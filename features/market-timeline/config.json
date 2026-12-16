@@ -1,0 +1,33 @@
+{
+  "resources": [
+    {
+      "id": "macro",
+      "title": "Macro & Market Calendar",
+      "color": "#fb923c",
+      "fixed": true,
+      "driveFileId": "1XDgkRgOk74wv3u96kb6L4lJWggO7mZms"
+    },
+    {
+      "id": "political",
+      "title": "Political Events",
+      "color": "#60a5fa",
+      "fixed": true,
+      "driveFileId": "1GCbfi897sE2Y8CEy-kRwzWkHsA8H0PtV"
+    },
+    {
+      "id": "corporate",
+      "title": "Corporate Events",
+      "color": "#34d399",
+      "fixed": false,
+      "driveFileId": "1WvD6nDoTt8SpIQLYdRFay8vdP9q7e21C"
+    }
+  ],
+  "view": {
+    "scale": "week",
+    "anchorDate": "2026-12-15",
+    "initialVisibleStart": "2026-12-09",
+    "initialVisibleEndExclusive": "2026-12-24",
+    "weekStartsOn": 0,
+    "selectedResourceIds": ["macro", "political", "corporate"]
+  }
+}
