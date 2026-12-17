@@ -40,6 +40,19 @@ async function save(name, data) {
   const p=resolve(DIR,name); await mkdir(dirname(p),{recursive:true});
   await writeFile(p+'.tmp',JSON.stringify(data,null,2)+'\n'); await rename(p+'.tmp',p);
 }
+async function savePublished(name, data) {
+  const p=resolve(process.env.GITHUB_WORKSPACE||process.cwd(),'data',name);
+  await mkdir(dirname(p),{recursive:true});
+  await writeFile(p+'.tmp',JSON.stringify(data,null,2)+'\n'); await rename(p+'.tmp',p);
+}
+async function publishedPriceTimestamp() {
+  try {
+    const path=resolve(process.env.GITHUB_WORKSPACE||process.cwd(),'data','reverse-earnings.json');
+    const value=JSON.parse(await readFile(path,'utf8'));
+    return typeof value.priceUpdatedAt==='string'&&Number.isFinite(Date.parse(value.priceUpdatedAt))?value.priceUpdatedAt:null;
+  } catch { return null; }
+}
+const publishedPercent = value => typeof value === 'number' && Number.isFinite(value) ? `${(value*100).toFixed(2)}%` : null;
 async function request(url,headers) {
   const r=await fetch(url,{headers,signal:AbortSignal.timeout(60000)});
   if(!r.ok) throw new Error(new URL(url).hostname+' HTTP '+r.status);
@@ -88,28 +101,31 @@ function mapExchange(r,d,historical){
   if(historical){if(exchange(r.exchange))return {...r,exchange:exchange(r.exchange)};for(const x of d.inactive.get(r.ticker)||[])m.add(x);}
   return {...r,exchange:m.size===1?[...m][0]:''};
 }
-export function priceMetrics(r,bars,asOf) {
+export function priceMetrics(r,bars,asOf,options={}) {
   // Match the original before_open vs after_close cutoff, but do not assume unknown timing.
-  const empty={price_change_since_earnings:null,earnings_open_gap:null,price_as_of:null,price_basis:'completed_daily_sip_split_adjusted'};
+  const empty={price_change_since_earnings:null,earnings_open_gap:null,price_as_of:null,price_reference_close:null,price_basis:'completed_daily_sip_split_adjusted'};
   if(!['before_open','after_close'].includes(r.session))return empty;
   const cutoff=r.session==='before_open'?shift(r.earnings_date,-1):r.earnings_date;
   const sorted=bars.filter(b=>b.date<=asOf).sort((a,b)=>a.date.localeCompare(b.date));
   const base=sorted.filter(b=>b.date<=cutoff&&b.date>=shift(cutoff,-10)).at(-1);
   const reaction=sorted.find(b=>b.date>cutoff&&b.date<=shift(cutoff,10));
   const last=sorted.at(-1);
-  if(!base||!reaction||!last||!(base.c>0))return empty;
-  return {...empty,price_change_since_earnings:last.c/base.c-1,earnings_open_gap:reaction.o/base.c-1,price_as_of:last.date};
+  const referenceClose=Number.isFinite(options.referenceClose)&&options.referenceClose>0?options.referenceClose:base?.c;
+  const current=options.latestPrice||last;
+  const openingGap=Number.isFinite(options.existingOpenGap)?options.existingOpenGap:reaction&&referenceClose>0?reaction.o/referenceClose-1:null;
+  if(!Number.isFinite(referenceClose)||referenceClose<=0||!current||!Number.isFinite(current.c)||openingGap===null)return empty;
+  return {...empty,price_change_since_earnings:current.c/referenceClose-1,earnings_open_gap:openingGap,price_as_of:current.date,price_reference_close:referenceClose};
 }
-async function bulkBars(symbols,start,end){
+export async function bulkBars(symbols,start,end,{batchSize=100,timeframe='1Day',feed='sip',delayMs=400}={}){
   const out=new Map();
   // Conservative URL-size batching. All symbols and all pages are consumed.
   let lastRequest=0;
-  for(let i=0;i<symbols.length;i+=100){
+  for(let i=0;i<symbols.length;i+=batchSize){
     let token=null;const seen=new Set();
     do{
-      const q=new URLSearchParams({symbols:symbols.slice(i,i+100).join(','),timeframe:'1Day',start,end,limit:'10000',feed:'sip',adjustment:'split',sort:'asc'});
+      const q=new URLSearchParams({symbols:symbols.slice(i,i+batchSize).join(','),timeframe,start,end,limit:'10000',feed,adjustment:'split',sort:'asc'});
       if(token)q.set('page_token',token);
-      const wait=400-(Date.now()-lastRequest);if(wait>0)await sleep(wait);lastRequest=Date.now();
+      const wait=delayMs-(Date.now()-lastRequest);if(wait>0)await sleep(wait);lastRequest=Date.now();
       const data=await request('https://data.alpaca.markets/v2/stocks/bars?'+q,auth());
       if(!data||!Object.hasOwn(data,'bars')||!Object.hasOwn(data,'next_page_token')||!(data.next_page_token===null||typeof data.next_page_token==='string'))throw new Error('Invalid Alpaca bars response');
       for(const [ticker,bars] of Object.entries(data.bars||{})){
@@ -152,11 +168,16 @@ async function main(){
   // Re-fetch the bounded 120-day window once per run, in bulk; no raw price-bar archive.
   // Split-adjusted prices avoid artificial split-day returns; dividends are not included.
   const prices=await bulkBars(symbols,shift(cutoff,-12),asOf);
-  historical=historical.map(r=>{const {confirmed,...raw}=r;return {...raw,...priceMetrics(r,prices.get(r.ticker)||[],asOf)};});
+  historical=historical.map(r=>{const {confirmed,...raw}=r;const metrics=priceMetrics(r,prices.get(r.ticker)||[],asOf);return {...raw,...Object.fromEntries(Object.entries(metrics).filter(([,value])=>value!==null&&value!==undefined))};});
   const filteredUpcoming=nextUpcoming.filter(r=>r.earnings_date>=today&&r.earnings_date<=end&&!rows.has(key(r)));
   await save('historical.json',historical);await save('upcoming.json',filteredUpcoming);
   state={...state,next,complete,lastDaily:dailyComplete?today:state.lastDaily};
   await save('state.json',state);
+  const fetchedAt=new Date().toISOString();
+  const publishedHistorical=historical.map(r=>({...r,price_change_since_earnings:publishedPercent(r.price_change_since_earnings),earnings_open_gap:publishedPercent(r.earnings_open_gap)}));
+  const priceUpdatedAt=await publishedPriceTimestamp();
+  await savePublished('reverse-earnings.json',{source:'Tradytics / Alpaca',fetchedAt,...(priceUpdatedAt?{priceUpdatedAt}:{}),rows:publishedHistorical});
+  await savePublished('upcoming-earnings.json',{source:'Tradytics',fetchedAt,rows:filteredUpcoming});
   console.log('Historical '+historical.length+'; upcoming '+filteredUpcoming.length+'; price coverage '+historical.filter(r=>r.price_as_of).length+'; backfill '+(complete?'complete':next));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)main().catch(e=>{console.error(e.message);process.exitCode=1;});

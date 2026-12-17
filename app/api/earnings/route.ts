@@ -18,11 +18,19 @@ type EarningsRecord = {
   confirmed?: unknown
 }
 
-type EarningsFile = { rows: EarningsRecord[] }
+type EarningsFile = { rows: EarningsRecord[]; priceUpdatedAt?: string }
+
+export const dynamic = "force-dynamic"
+export const revalidate = 0
 
 export async function GET() {
-  const rows = (reverseEarnings as EarningsFile).rows
-  const upcomingRows = (upcomingEarnings as EarningsFile).rows
+  const [historicalFile, upcomingFile] = await Promise.all([
+    readPublishedFile("reverse-earnings.json", reverseEarnings as EarningsFile),
+    readPublishedFile("upcoming-earnings.json", upcomingEarnings as EarningsFile),
+  ])
+  const rows = historicalFile.rows
+  const upcomingRows = upcomingFile.rows
+  const priceUpdate = await ensurePriceUpdate(historicalFile.priceUpdatedAt)
   const days = new Map<string, { date: string; complete: boolean; rows: Array<Record<string, unknown>> }>()
 
   for (const record of rows) {
@@ -80,12 +88,118 @@ export async function GET() {
   return NextResponse.json(
     {
       today: new Date().toISOString().slice(0, 10),
-      provider: "Local JSON · reverse-earnings.json + upcoming-earnings.json",
+      provider: "GitHub JSON · reverse-earnings.json + upcoming-earnings.json",
+      priceUpdate,
       days: [...days.values()],
       upcoming: [...upcoming.values()],
     },
     { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
   )
+}
+
+const repository = "talpx0/Monitor"
+const branch = "main"
+const workflow = "prices.yml"
+const freshnessMs = 15 * 60 * 1000
+const marketTime = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  weekday: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+})
+let recentDispatchAt = 0
+let dispatchInFlight: Promise<PriceUpdateState> | null = null
+
+type PriceUpdateState = { status: string; runId?: number; priceUpdatedAt?: string }
+
+async function ensurePriceUpdate(lastUpdated?: string): Promise<PriceUpdateState> {
+  const timestamp = Date.parse(lastUpdated ?? "")
+  const age = Date.now() - timestamp
+  if (Number.isFinite(timestamp) && age >= 0 && age < freshnessMs) {
+    return { status: "fresh", priceUpdatedAt: new Date(timestamp).toISOString() }
+  }
+  if (!marketWindowIsOpen()) return { status: "outside_window" }
+  if (dispatchInFlight) return dispatchInFlight
+  dispatchInFlight = startPriceWorkflow(timestamp)
+  try {
+    return await dispatchInFlight
+  } finally {
+    dispatchInFlight = null
+  }
+}
+
+function marketWindowIsOpen() {
+  const parts = Object.fromEntries(marketTime.formatToParts(new Date()).map(part => [part.type, part.value]))
+  const weekday = ["Mon", "Tue", "Wed", "Thu", "Fri"].includes(parts.weekday)
+  const minute = Number(parts.hour) * 60 + Number(parts.minute)
+  return weekday && minute >= 240 && minute <= 1215
+}
+
+async function startPriceWorkflow(priceUpdatedAt: number): Promise<PriceUpdateState> {
+  const token = process.env.GITHUB_TOKEN
+  if (!token) return { status: "token_missing" }
+  if (Date.now() - recentDispatchAt < freshnessMs) return { status: "rate_limited" }
+  try {
+    const list = await githubRequest(token, `/actions/workflows/${workflow}/runs?branch=${branch}&per_page=10`)
+    if (!list.ok) throw new Error(`GitHub workflow status check failed (${list.status})`)
+    const result = await list.json()
+    const runs = Array.isArray(result.workflow_runs) ? result.workflow_runs : []
+    const active = runs.find((run: { status?: string }) => run.status === "queued" || run.status === "in_progress")
+    if (active) return { status: "running", runId: active.id }
+
+    // Workflow history is a distributed cooldown/rate limit, including across server instances.
+    const recentlyStarted = runs.find((run: { created_at?: string }) => {
+      const created = Date.parse(run.created_at ?? "")
+      return Number.isFinite(created) && Date.now() - created < freshnessMs
+    })
+    if (recentlyStarted) {
+      const freshAfterRun = Number.isFinite(priceUpdatedAt) && priceUpdatedAt > Date.parse(recentlyStarted.created_at ?? "")
+      return { status: freshAfterRun ? "fresh" : "rate_limited", runId: recentlyStarted.id }
+    }
+
+    const dispatch = await githubRequest(token, `/actions/workflows/${workflow}/dispatches`, {
+      method: "POST",
+      body: JSON.stringify({ ref: branch }),
+    })
+    if (!dispatch.ok) throw new Error(`GitHub workflow dispatch failed (${dispatch.status})`)
+    const body = await dispatch.json().catch(() => ({}))
+    recentDispatchAt = Date.now()
+    return { status: "dispatched", runId: body.workflow_run_id }
+  } catch (error) {
+    console.error("Unable to request price update:", error)
+    return { status: "unavailable" }
+  }
+}
+
+async function githubRequest(token: string, path: string, init: RequestInit = {}) {
+  return fetch(`https://api.github.com/repos/${repository}${path}`, {
+    ...init,
+    headers: {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${token}`,
+      "X-GitHub-Api-Version": "2022-11-28",
+      "Content-Type": "application/json",
+      ...init.headers,
+    },
+    cache: "no-store",
+    signal: AbortSignal.timeout(15000),
+  })
+}
+
+async function readPublishedFile(name: string, fallback: EarningsFile): Promise<EarningsFile> {
+  try {
+    const response = await fetch(
+      `https://raw.githubusercontent.com/talpx0/Monitor/main/data/${name}?v=${Date.now()}`,
+      { cache: "no-store" }
+    )
+    if (!response.ok) return fallback
+    const value: unknown = await response.json()
+    if (!value || typeof value !== "object" || !Array.isArray((value as EarningsFile).rows)) return fallback
+    return value as EarningsFile
+  } catch {
+    return fallback
+  }
 }
 
 function numberOrNull(value: unknown) {

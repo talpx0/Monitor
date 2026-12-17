@@ -1,0 +1,46 @@
+name: Earnings Price Updates
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: earnings-monitor-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh checkout to the latest branch JSON
+        run: |
+          git fetch origin "$GITHUB_REF_NAME"
+          git reset --hard FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Skip if prices were updated recently
+        id: freshness
+        run: node scripts/earnings/update-prices.mjs --if-fresh --minutes 15
+      - name: Update prices only
+        if: steps.freshness.outcome == 'success' && steps.freshness.outputs.fresh != 'true'
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
+          REPO_VISIBILITY: ${{ github.event.repository.visibility }}
+          ALLOW_PUBLIC_EARNINGS_DATA: ${{ vars.ALLOW_PUBLIC_EARNINGS_DATA }}
+        run: |
+          if [ "$REPO_VISIBILITY" != private ] && [ "$ALLOW_PUBLIC_EARNINGS_DATA" != true ]; then
+            echo "::error::Use a private repository, or explicitly permit licensed public data redistribution."
+            exit 1
+          fi
+          node scripts/earnings/update-prices.mjs
+      - name: Commit and push price updates
+        if: steps.freshness.outputs.fresh != 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/reverse-earnings.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update earnings prices"
+          git push origin HEAD:"${GITHUB_REF_NAME}"

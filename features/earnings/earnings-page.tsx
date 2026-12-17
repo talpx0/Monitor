@@ -65,6 +65,7 @@ export function EarningsPage() {
   const [filter, setFilter] = useState("all")
   const [data, setData] = useState(fallbackEarnings)
   const [loading, setLoading] = useState(false)
+  const [refreshMessage, setRefreshMessage] = useState("")
   const [monthOffset, setMonthOffset] = useState(0)
   const [sortKey, setSortKey] = useState<SortKey>("marketCap")
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc")
@@ -91,25 +92,74 @@ export function EarningsPage() {
   })
   const calendarDays = getCalendarDays(month, days, mode, week)
 
-  const refresh = useCallback(async () => {
-    const url = process.env.NEXT_PUBLIC_EARNINGS_DATA_URL ?? "/api/earnings"
-    setLoading(true)
-    try {
-      const response = await fetch(url, { cache: "no-store" })
-      if (response.ok) {
-        const next = normalizeEarningsResponse(await response.json())
-        setData(next)
-        setSelected(next.today)
-      }
-    } finally {
-      setLoading(false)
-    }
+  const loadEarnings = useCallback(async () => {
+    const response = await fetch("/api/earnings", { cache: "no-store" })
+    if (!response.ok) throw new Error("Could not load the latest earnings data.")
+    const payload = await response.json()
+    const next = normalizeEarningsResponse(payload)
+    setData(next)
+    setSelected(next.today)
+    return payload.priceUpdate as { status?: string; runId?: number } | undefined
   }, [])
 
+  const checkForPriceUpdates = useCallback(async (showSpinner: boolean) => {
+    if (showSpinner) setLoading(true)
+    setRefreshMessage("Loading the latest data from GitHub…")
+    try {
+      const result = await loadEarnings()
+      if (["dispatched", "running", "rate_limited"].includes(result?.status ?? "")) {
+        setRefreshMessage("Showing current data while the price update runs…")
+        for (let attempt = 0; attempt < 120; attempt += 1) {
+          await new Promise((resolve) => window.setTimeout(resolve, 5000))
+          const statusUrl = result?.runId
+            ? `/api/earnings/refresh?runId=${encodeURIComponent(String(result.runId))}`
+            : "/api/earnings/refresh"
+          const statusResponse = await fetch(statusUrl, { cache: "no-store" })
+          const status = await statusResponse.json()
+          if (!statusResponse.ok || status.status === "unavailable") {
+            setRefreshMessage("Price update status is unavailable. Existing data remains visible.")
+            return
+          }
+          if (status.status === "queued" || status.status === "in_progress") {
+            setRefreshMessage("Showing current data while the price update runs…")
+            continue
+          }
+          if (status.status === "completed") {
+            if (status.conclusion !== "success") {
+              setRefreshMessage("The price update failed. Existing data remains visible.")
+              return
+            }
+            await new Promise((resolve) => window.setTimeout(resolve, 1500))
+            const latest = await loadEarnings()
+            setRefreshMessage(latest?.status === "fresh"
+              ? "Latest prices loaded."
+              : "Price workflow completed; no fresh bar was available. Existing values remain visible.")
+            return
+          }
+        }
+        setRefreshMessage("Price update is still running. Existing data remains visible.")
+        return
+      }
+      if (result?.status === "fresh") setRefreshMessage("Prices are current; no update was needed.")
+      else if (result?.status === "outside_window") setRefreshMessage("Latest data loaded. Intraday updates run during the market-data window.")
+      else if (result?.status === "token_missing") setRefreshMessage("Latest data loaded, but the server GitHub token is not configured.")
+      else if (result?.status === "unavailable") setRefreshMessage("Latest data loaded; GitHub could not start or check a price update.")
+      else setRefreshMessage("Latest GitHub data loaded.")
+    } catch (error) {
+      setRefreshMessage(error instanceof Error ? error.message : "Earnings refresh failed.")
+    } finally {
+      if (showSpinner) setLoading(false)
+    }
+  }, [loadEarnings])
+
+  const refresh = useCallback(() => checkForPriceUpdates(true), [checkForPriceUpdates])
+
   useEffect(() => {
-    const timer = window.setTimeout(() => void refresh(), 0)
+    const timer = window.setTimeout(() => {
+      void checkForPriceUpdates(false).catch(() => setRefreshMessage("Could not load the latest earnings data."))
+    }, 0)
     return () => window.clearTimeout(timer)
-  }, [refresh])
+  }, [checkForPriceUpdates])
 
   function changeMode(value: string) {
     const nextMode = value as EarningsMode
@@ -177,13 +227,18 @@ export function EarningsPage() {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={refresh}
+                onClick={() => void refresh()}
                 disabled={loading}
               >
                 <RefreshCwIcon className={loading ? "animate-spin" : ""} />{" "}
-                Refresh
+                {loading ? "Updating…" : "Refresh"}
               </Button>
             </div>
+            {refreshMessage && (
+              <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
+                {refreshMessage}
+              </p>
+            )}
             <Tabs value={mode} onValueChange={changeMode} className="pt-3">
               <TabsList>
                 <TabsTrigger value="reverse">Reverse earnings</TabsTrigger>
