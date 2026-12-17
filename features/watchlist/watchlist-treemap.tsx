@@ -419,8 +419,8 @@ function buildOption(data: ReturnType<typeof buildTree>, dark: boolean, surfaceC
               return `{theme|${theme.name}}\n{average|${returnLabel}}`
             },
             rich: {
-              theme: { color: foreground, fontSize: 18, fontWeight: 700, lineHeight: 24 },
-              average: { color: muted, fontSize: 14, fontWeight: 700, lineHeight: 20 },
+              theme: { color: foreground, fontSize: 15, fontWeight: 700, lineHeight: 20 },
+              average: { color: muted, fontSize: 12, fontWeight: 700, lineHeight: 16 },
             },
           },
         },
