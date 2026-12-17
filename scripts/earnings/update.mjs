@@ -101,20 +101,23 @@ function mapExchange(r,d,historical){
   if(historical){if(exchange(r.exchange))return {...r,exchange:exchange(r.exchange)};for(const x of d.inactive.get(r.ticker)||[])m.add(x);}
   return {...r,exchange:m.size===1?[...m][0]:''};
 }
+export function referenceBar(earningsDate,bars) {
+  return bars.filter(b=>b.date<earningsDate&&finite(b.c)!==null).sort((a,b)=>a.date.localeCompare(b.date)).at(-1)||null;
+}
+export function historicalTickers(rows) {
+  return [...new Set(rows.filter(r=>r.exchange!=='OTC'&&typeof r.ticker==='string'&&/^[A-Z0-9][A-Z0-9.\-]*$/i.test(r.ticker)).map(r=>r.ticker.trim().toUpperCase()))].sort();
+}
 export function priceMetrics(r,bars,asOf,options={}) {
-  // Match the original before_open vs after_close cutoff, but do not assume unknown timing.
-  const empty={price_change_since_earnings:null,earnings_open_gap:null,price_as_of:null,price_reference_close:null,price_basis:'completed_daily_sip_split_adjusted'};
-  if(!['before_open','after_close'].includes(r.session))return empty;
-  const cutoff=r.session==='before_open'?shift(r.earnings_date,-1):r.earnings_date;
+  // Earnings session is deliberately ignored for both the reference and return.
+  const empty={price_change_since_earnings:null,earnings_open_gap:null,price_as_of:null,price_reference_date:null,price_reference_close:null,price_basis:'iex_split_adjusted'};
   const sorted=bars.filter(b=>b.date<=asOf).sort((a,b)=>a.date.localeCompare(b.date));
-  const base=sorted.filter(b=>b.date<=cutoff&&b.date>=shift(cutoff,-10)).at(-1);
-  const reaction=sorted.find(b=>b.date>cutoff&&b.date<=shift(cutoff,10));
-  const last=sorted.at(-1);
-  const referenceClose=Number.isFinite(options.referenceClose)&&options.referenceClose>0?options.referenceClose:base?.c;
-  const current=options.latestPrice||last;
-  const openingGap=Number.isFinite(options.existingOpenGap)?options.existingOpenGap:reaction&&referenceClose>0?reaction.o/referenceClose-1:null;
-  if(!Number.isFinite(referenceClose)||referenceClose<=0||!current||!Number.isFinite(current.c)||openingGap===null)return empty;
-  return {...empty,price_change_since_earnings:current.c/referenceClose-1,earnings_open_gap:openingGap,price_as_of:current.date,price_reference_close:referenceClose};
+  const selected=referenceBar(r.earnings_date,sorted);
+  const storedClose=finite(options.referenceClose)??finite(r.price_reference_close);
+  const referenceClose=storedClose>0?storedClose:selected?.c;
+  const referenceDate=typeof options.referenceDate==='string'?options.referenceDate:valid(r.price_reference_date)?r.price_reference_date:selected?.date;
+  const current=options.latestPrice||sorted.at(-1);
+  if(!(referenceClose>0)||!referenceDate||!current||finite(current.c)===null)return empty;
+  return {...empty,price_change_since_earnings:current.c/referenceClose-1,price_as_of:current.date,price_reference_date:referenceDate,price_reference_close:referenceClose};
 }
 export async function bulkBars(symbols,start,end,{batchSize=100,timeframe='1Day',feed='sip',delayMs=400}={}){
   const out=new Map();
@@ -138,6 +141,29 @@ export async function bulkBars(symbols,start,end,{batchSize=100,timeframe='1Day'
     }while(token);
   }
   return new Map([...out].map(([ticker,m])=>[ticker,[...m.values()]]));
+}
+async function splitActions(symbols,start,end){
+  const out=new Map();let lastRequest=0;
+  for(let i=0;i<symbols.length;i+=1000){
+    let token=null;const seen=new Set();
+    do{
+      const q=new URLSearchParams({symbols:symbols.slice(i,i+1000).join(','),types:'forward_split,reverse_split,unit_split',start,end,limit:'1000',sort:'asc'});
+      if(token)q.set('page_token',token);
+      const wait=400-(Date.now()-lastRequest);if(wait>0)await sleep(wait);lastRequest=Date.now();
+      const data=await request('https://data.alpaca.markets/v1/corporate-actions?'+q,auth());
+      const groups=data?.corporate_actions;
+      if(!groups||typeof groups!=='object'||!Object.hasOwn(data,'next_page_token'))throw new Error('Invalid Alpaca corporate actions response');
+      for(const kind of ['forward_splits','reverse_splits','unit_splits'])for(const action of Array.isArray(groups[kind])?groups[kind]:[]){
+        const date=action.ex_date||action.effective_date||action.process_date;
+        const id=String(action.id||`${kind}:${date}:${action.old_rate||''}:${action.new_rate||''}`);
+        for(const ticker of new Set([action.symbol,action.old_symbol,action.source_symbol,action.new_symbol].filter(x=>typeof x==='string'&&x))){
+          if(!out.has(ticker))out.set(ticker,[]);out.get(ticker).push({id,date});
+        }
+      }
+      token=data.next_page_token;if(token&&seen.has(token))throw new Error('Repeated Alpaca corporate action cursor');if(token)seen.add(token);
+    }while(token);
+  }
+  return out;
 }
 const historySort=(a,b)=>b.earnings_date.localeCompare(a.earnings_date)||a.ticker.localeCompare(b.ticker)||String(b.fiscal_period_end||'').localeCompare(String(a.fiscal_period_end||''));
 const forwardSort=(a,b)=>a.earnings_date.localeCompare(b.earnings_date)||a.ticker.localeCompare(b.ticker);
@@ -164,11 +190,30 @@ async function main(){
     catch(e){if(e instanceof QuotaError){console.log('Backfill paused at '+next);break;}throw e;}
   }
   let historical=[...rows.values()].map(r=>mapExchange(r,d,true)).sort(historySort);
-  const symbols=[...new Set(historical.filter(r=>r.exchange!=='OTC'&&/^[A-Z0-9][A-Z0-9.\-]*$/.test(r.ticker)).map(r=>r.ticker))].sort();
-  // Re-fetch the bounded 120-day window once per run, in bulk; no raw price-bar archive.
-  // Split-adjusted prices avoid artificial split-day returns; dividends are not included.
-  const prices=await bulkBars(symbols,shift(cutoff,-12),asOf);
-  historical=historical.map(r=>{const {confirmed,...raw}=r;const metrics=priceMetrics(r,prices.get(r.ticker)||[],asOf);return {...raw,...Object.fromEntries(Object.entries(metrics).filter(([,value])=>value!==null&&value!==undefined))};});
+  const symbols=historicalTickers(historical);
+  const actions=symbols.length?await splitActions(symbols,shift(cutoff,-14),today):new Map();
+  const needsReference=r=>{
+    const hasReference=valid(r.price_reference_date)&&finite(r.price_reference_close)>0;
+    if(!hasReference)return true;
+    const known=new Set(Array.isArray(r.price_reference_split_ids)?r.price_reference_split_ids:[]);
+    return (actions.get(r.ticker)||[]).some(a=>valid(a.date)&&a.date>r.price_reference_date&&a.date<=today&&!known.has(a.id));
+  };
+  const referenceRows=historical.filter(needsReference);
+  const referenceTickers=historicalTickers(referenceRows);
+  // Fetch 120 days plus 14 calendar days for the earliest pre-earnings close, only for rows that need a reference.
+  const prices=referenceTickers.length?await bulkBars(referenceTickers,shift(cutoff,-14),asOf,{batchSize:1000,feed:'iex',delayMs:400}):new Map();
+  historical=historical.map(r=>{
+    if(!needsReference(r)||r.exchange==='OTC')return r;
+    const bars=prices.get(r.ticker)||[],reference=referenceBar(r.earnings_date,bars);
+    if(!reference)return r;
+    const applicable=(actions.get(r.ticker)||[]).filter(a=>valid(a.date)&&a.date>reference.date&&a.date<=today).map(a=>a.id);
+    const metrics=priceMetrics(r,bars,asOf,{referenceDate:reference.date,referenceClose:reference.c});
+    const next={...r,price_reference_date:reference.date,price_reference_close:reference.c,price_reference_split_ids:applicable,price_basis:'iex_split_adjusted'};
+    // The daily job initializes missing values but never rolls back a newer intraday value.
+    if(finite(r.price_change_since_earnings)===null&&finite(metrics.price_change_since_earnings)!==null){next.price_change_since_earnings=metrics.price_change_since_earnings;next.price_as_of=metrics.price_as_of;}
+    if(!r.price_updated_at&&finite(metrics.price_change_since_earnings)!==null)next.price_as_of=metrics.price_as_of;
+    return next;
+  });
   const filteredUpcoming=nextUpcoming.filter(r=>r.earnings_date>=today&&r.earnings_date<=end&&!rows.has(key(r)));
   await save('historical.json',historical);await save('upcoming.json',filteredUpcoming);
   state={...state,next,complete,lastDaily:dailyComplete?today:state.lastDaily};
