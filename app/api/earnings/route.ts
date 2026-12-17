@@ -1,36 +1,48 @@
 import { NextResponse } from "next/server"
 
-const spreadsheetId = process.env.EARNINGS_SHEET_ID ?? "1zcNPWcvqmbXruj6tu3jD7dow3CcQ8f0RpEsR1boJQn4"
-const sheetName = process.env.EARNINGS_SHEET_NAME ?? "TradyticsData"
-const upcomingSheetName = process.env.EARNINGS_UPCOMING_SHEET_NAME ?? "UpcomingEarnings"
+import reverseEarnings from "@/data/reverse-earnings.json"
+import upcomingEarnings from "@/data/upcoming-earnings.json"
 
-type SheetCell = { v?: unknown }
+type EarningsRecord = {
+  earnings_date?: unknown
+  ticker?: unknown
+  company_name?: unknown
+  exchange?: unknown
+  session?: unknown
+  eps_actual?: unknown
+  eps_estimate?: unknown
+  revenue_actual?: unknown
+  revenue_estimate?: unknown
+  market_cap?: unknown
+  price_change_since_earnings?: unknown
+  confirmed?: unknown
+}
+
+type EarningsFile = { rows: EarningsRecord[] }
 
 export async function GET() {
-  const [rows, upcomingRows] = await Promise.all([readSheet(sheetName), readSheet(upcomingSheetName)])
+  const rows = (reverseEarnings as EarningsFile).rows
+  const upcomingRows = (upcomingEarnings as EarningsFile).rows
   const days = new Map<string, { date: string; complete: boolean; rows: Array<Record<string, unknown>> }>()
 
   for (const record of rows) {
-    const date = normalizeDate(cell(record, "earnings_date", 0))
-    if (!date) continue
-    if (!days.has(date)) days.set(date, { date, complete: false, rows: [] })
+    const date = normalizeDate(record.earnings_date)
+    const ticker = String(record.ticker ?? "").trim()
+    if (!date || !ticker) continue
+
+    if (!days.has(date)) days.set(date, { date, complete: true, rows: [] })
     const day = days.get(date)!
-    const ticker = String(cell(record, "ticker", 1) ?? "").trim()
-    if (!ticker) {
-      day.complete = true
-      continue
-    }
-    const epsActual = numberOrNull(cell(record, "eps_actual", 4))
-    const epsEstimate = numberOrNull(cell(record, "eps_estimate", 5))
-    const revenueActual = numberOrNull(cell(record, "revenue_actual", 6))
-    const revenueEstimate = numberOrNull(cell(record, "revenue_estimate", 7))
+    const epsActual = numberOrNull(record.eps_actual)
+    const epsEstimate = numberOrNull(record.eps_estimate)
+    const revenueActual = numberOrNull(record.revenue_actual)
+    const revenueEstimate = numberOrNull(record.revenue_estimate)
     day.rows.push({
       ticker,
-      name: String(cell(record, "company_name", 2) ?? ""),
-      exchange: String(cell(record, "exchange", -1) ?? "").trim() || null,
-      session: String(cell(record, "session", 3) ?? "Unspecified"),
-      marketCap: numberOrNull(cell(record, "market_cap", 8)),
-      priceChangeSinceEarnings: numberOrNull(cell(record, "price_change_since_earnings", -1)),
+      name: String(record.company_name ?? "").trim(),
+      exchange: String(record.exchange ?? "").trim() || null,
+      session: displaySession(record.session),
+      marketCap: numberOrNull(record.market_cap),
+      priceChangeSinceEarnings: percentFraction(record.price_change_since_earnings),
       eps: epsActual,
       epsEstimate,
       revenue: revenueActual,
@@ -43,59 +55,37 @@ export async function GET() {
 
   const upcoming = new Map<string, { date: string; complete: boolean; rows: Array<Record<string, unknown>> }>()
   for (const record of upcomingRows) {
-    const date = normalizeDate(cell(record, "earnings_date", 0))
-    const ticker = String(cell(record, "ticker", 1) ?? "").trim()
+    const date = normalizeDate(record.earnings_date)
+    const ticker = String(record.ticker ?? "").trim()
     if (!date || !ticker) continue
+
     if (!upcoming.has(date)) upcoming.set(date, { date, complete: true, rows: [] })
     upcoming.get(date)!.rows.push({
       ticker,
-      name: String(cell(record, "company_name", 2) ?? "").trim(),
-      exchange: String(cell(record, "exchange", -1) ?? "").trim() || null,
-      session: String(cell(record, "session", 3) ?? "Unspecified").trim() || "Unspecified",
+      name: String(record.company_name ?? "").trim(),
+      exchange: String(record.exchange ?? "").trim() || null,
+      session: displaySession(record.session),
       eps: null,
-      epsEstimate: numberOrNull(cell(record, "eps_estimate", 4)),
+      epsEstimate: numberOrNull(record.eps_estimate),
       revenue: null,
-      revenueEstimate: numberOrNull(cell(record, "revenue_estimate", 5)),
-      marketCap: numberOrNull(cell(record, "market_cap", 6)),
+      revenueEstimate: numberOrNull(record.revenue_estimate),
+      marketCap: numberOrNull(record.market_cap),
       epsSurprise: null,
       revenueSurprise: null,
       result: "Upcoming",
-      confirmed: normalizeConfirmed(cell(record, "confirmed", 7)),
+      confirmed: normalizeConfirmed(record.confirmed),
     })
   }
 
   return NextResponse.json(
     {
       today: new Date().toISOString().slice(0, 10),
-      provider: "Google Sheets · TradyticsData + UpcomingEarnings",
+      provider: "Local JSON · reverse-earnings.json + upcoming-earnings.json",
       days: [...days.values()],
       upcoming: [...upcoming.values()],
     },
     { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
   )
-}
-
-async function readSheet(name: string) {
-  const query = new URLSearchParams({ tqx: "out:json", sheet: name })
-  const response = await fetch(`https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?${query}`, { cache: "no-store" })
-  if (!response.ok) throw new Error(`Unable to read the ${name} sheet.`)
-  const source = await response.text()
-  const match = source.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);?$/)
-  if (!match) throw new Error(`Unexpected response from the ${name} sheet.`)
-  const table = JSON.parse(match[1]).table as {
-    cols?: Array<{ label?: string }>
-    rows?: Array<{ c?: SheetCell[] }>
-  }
-  const headers = (table.cols ?? []).map((column) => String(column.label ?? "").trim().toLowerCase())
-  return (table.rows ?? []).map((row) => ({
-    headers,
-    values: (row.c ?? []).map((cell) => cell?.v ?? null),
-  }))
-}
-
-function cell(record: { headers: string[]; values: unknown[] }, header: string, fallbackIndex: number) {
-  const index = record.headers.indexOf(header)
-  return record.values[index >= 0 ? index : fallbackIndex] ?? null
 }
 
 function numberOrNull(value: unknown) {
@@ -104,18 +94,31 @@ function numberOrNull(value: unknown) {
   return null
 }
 
+function percentFraction(value: unknown) {
+  if (typeof value === "number" && Number.isFinite(value)) return value / 100
+  if (typeof value !== "string" || !value.trim()) return null
+  const normalized = value.trim()
+  const amount = Number(normalized.endsWith("%") ? normalized.slice(0, -1) : normalized)
+  return Number.isFinite(amount) ? amount / 100 : null
+}
+
 function normalizeDate(value: unknown) {
-  if (typeof value !== "string") return null
-  const match = value.match(/^(?:Date\()?([0-9]{4})[-,](\d{1,2})[-,](\d{1,2})\)?$/)
-  if (!match) return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null
-  const month = value.startsWith("Date(") ? Number(match[2]) + 1 : Number(match[2])
-  return `${match[1]}-${String(month).padStart(2, "0")}-${match[3].padStart(2, "0")}`
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null
+  const date = new Date(`${value}T00:00:00Z`)
+  return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value ? null : value
+}
+
+function displaySession(value: unknown) {
+  const normalized = String(value ?? "").trim().toLowerCase()
+  if (normalized === "before_open") return "Before open"
+  if (normalized === "after_close") return "After-hours"
+  return normalized ? normalized.replaceAll("_", " ") : "Unspecified"
 }
 
 function normalizeConfirmed(value: unknown): "Confirmed" | "Estimated" | "Unknown" {
   const normalized = String(value ?? "").trim().toLowerCase()
-  if (normalized === "confirmed") return "Confirmed"
-  if (normalized === "estimated") return "Estimated"
+  if (normalized === "confirmed" || normalized === "true") return "Confirmed"
+  if (normalized === "estimated" || normalized === "false") return "Estimated"
   return "Unknown"
 }
 

@@ -1,0 +1,55 @@
+name: Earnings Monitor
+on:
+  schedule:
+    - cron: '0 8 * * *'
+      timezone: 'America/New_York'
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: Force refresh recent earnings
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: earnings-monitor-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/earnings/update.test.mjs
+      - name: Update earnings
+        id: update
+        env:
+          TRADYTICS_API_KEY: ${{ secrets.TRADYTICS_API_KEY }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
+          ALLOW_PUBLIC_EARNINGS_DATA: ${{ vars.ALLOW_PUBLIC_EARNINGS_DATA }}
+          REPO_VISIBILITY: ${{ github.event.repository.visibility }}
+          FORCE_REFRESH: ${{ inputs.refresh }}
+        run: |
+          if [ "$REPO_VISIBILITY" != private ] && [ "$ALLOW_PUBLIC_EARNINGS_DATA" != true ]; then
+            echo "::error::Use a private repository, or explicitly permit licensed public data redistribution."
+            exit 1
+          fi
+          if [ "$FORCE_REFRESH" = true ]; then
+            node scripts/earnings/update.mjs --refresh
+          else
+            node scripts/earnings/update.mjs
+          fi
+      - name: Persist data and quota checkpoint
+        if: ${{ always() && steps.update.outcome != 'skipped' }}
+        run: |
+          if [ ! -d data/earnings ]; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/earnings/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update earnings data"
+          git push origin HEAD:"${GITHUB_REF_NAME}"
