@@ -37,7 +37,7 @@ export function WatchlistTreemap() {
   const hasPayloadRef = useRef(false)
   const [payload, setPayload] = useState<WatchlistResponse | null>(null)
   const [period, setPeriod] = useState<MarketPeriod>("1D")
-  const [weighting, setWeighting] = useState<Weighting>("marketCap")
+  const [weighting, setWeighting] = useState<Weighting>("equal")
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [error, setError] = useState("")
