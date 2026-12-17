@@ -11,7 +11,7 @@ import {
   type TradingViewMarketOverviewSection,
 } from "@/components/tradingview/tradingview-market-overview"
 
-import type { WatchlistResponse, WatchlistStock } from "./types"
+import { averageReturn, type WatchlistResponse, type WatchlistStock } from "./types"
 
 type WatchlistSection = TradingViewMarketOverviewSection & { stocks: WatchlistStock[] }
 
@@ -153,7 +153,7 @@ function WatchlistGroupCard({
               className="flex min-w-0 flex-wrap gap-1 pb-1"
             >
               {sections.map((section) => {
-                const averageReturn = averageDailyReturn(section.stocks)
+                const sectionAverageReturn = averageReturn(section.stocks)
                 return <Button
                   key={section.sectionName}
                   type="button"
@@ -170,8 +170,8 @@ function WatchlistGroupCard({
                   onClick={() => onSelectSection(section.sectionName)}
                 >
                   <span>{section.sectionName}</span>
-                  <span className={`font-mono text-[11px] tabular-nums ${averageReturn == null ? "text-muted-foreground" : averageReturn > 0 ? "text-success" : averageReturn < 0 ? "text-destructive" : "text-muted-foreground"}`}>
-                    {averageReturn == null ? "—" : `${averageReturn > 0 ? "+" : ""}${averageReturn.toFixed(2)}%`}
+                  <span className={`font-mono text-[11px] tabular-nums ${sectionAverageReturn == null ? "text-muted-foreground" : sectionAverageReturn > 0 ? "text-success" : sectionAverageReturn < 0 ? "text-destructive" : "text-muted-foreground"}`}>
+                    {sectionAverageReturn == null ? "—" : `${sectionAverageReturn > 0 ? "+" : ""}${sectionAverageReturn.toFixed(2)}%`}
                   </span>
                 </Button>
               })}
@@ -198,11 +198,3 @@ function WatchlistGroupCard({
   )
 }
 
-function averageDailyReturn(stocks: WatchlistStock[]) {
-  const returns = stocks
-    .map((stock) => stock.changes["1D"])
-    .filter((value): value is number => value != null && Number.isFinite(value))
-  return returns.length
-    ? returns.reduce((total, value) => total + value, 0) / returns.length
-    : null
-}

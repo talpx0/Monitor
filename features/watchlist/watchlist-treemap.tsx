@@ -10,23 +10,24 @@ import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } 
 
 import { Button } from "@/components/ui/button"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
-import { MARKET_PERIODS, type MarketPeriod, type WatchlistCategory, type WatchlistResponse, type WatchlistStock } from "./types"
-import { TradingViewCompanyCard } from "@/components/tradingview/tradingview-company-hover-card"
+import { averageReturn, MARKET_PERIODS, type MarketPeriod, type WatchlistCategory, type WatchlistResponse, type WatchlistStock } from "./types"
 
 echarts.use([TreemapChart, TooltipComponent, CanvasRenderer])
 
-type ActiveStock = { stock: WatchlistStock; x: number; y: number }
-type TreeLeaf = WatchlistStock & { name: string; value: number; weightShare: number; changePct: number | null; itemStyle: { color: string; borderColor: string } }
+type ThemeTile = { name: string; value: number; averageReturn: number | null; stocks: WatchlistStock[]; itemStyle: { color: string } }
+type ThemeGroup = { name: string; value: number; children: ThemeTile[] }
+type StockTile = { name: string; ticker: string; companyName: string; value: number; change: number | null; itemStyle: { color: string } }
+type ThemeStockGroup = { name: string; value: number; children: StockTile[] }
+type ActiveTheme = { theme: ThemeTile; x: number; y: number }
 type Weighting = "equal" | "marketCap" | "dollarVolume"
 
 export function WatchlistTreemap() {
   const chartRootRef = useRef<HTMLDivElement>(null)
   const chartRef = useRef<EChartsType | null>(null)
-  const activeRef = useRef<ActiveStock | null>(null)
+  const activeRef = useRef<ActiveTheme | null>(null)
   const pointerRef = useRef({ x: 16, y: 16 })
   const showTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -35,13 +36,13 @@ export function WatchlistTreemap() {
   const refreshInFlightRef = useRef(false)
   const hasPayloadRef = useRef(false)
   const [payload, setPayload] = useState<WatchlistResponse | null>(null)
-  const [categoryName, setCategoryName] = useState("")
   const [period, setPeriod] = useState<MarketPeriod>("1D")
   const [weighting, setWeighting] = useState<Weighting>("marketCap")
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [error, setError] = useState("")
-  const [activeStock, setActiveStock] = useState<ActiveStock | null>(null)
+  const [activeTheme, setActiveTheme] = useState<ActiveTheme | null>(null)
+  const [drilledCategory, setDrilledCategory] = useState<ThemeGroup | null>(null)
   const [dark, setDark] = useState(false)
   const [surfaceColor, setSurfaceColor] = useState("#212121")
 
@@ -57,7 +58,6 @@ export function WatchlistTreemap() {
       if (!response.ok) throw new Error(next.error || "Unable to load watchlist.")
       hasPayloadRef.current = true
       setPayload(next)
-      setCategoryName((current) => next.categories.some((item) => item.name === current) ? current : next.categories[0]?.name ?? "")
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Unable to load watchlist.")
     } finally {
@@ -100,17 +100,26 @@ export function WatchlistTreemap() {
     chartRef.current = chart
     const resizeObserver = new ResizeObserver(() => chart.resize())
     resizeObserver.observe(element)
-    const handleStockHover = (event: { data?: TreeLeaf }) => {
-      const stock = event.data
-      if (!stock?.ticker) return
+    const handleThemeHover = (event: { data?: ThemeTile }) => {
+      const theme = event.data
+      if (!theme?.stocks?.length) return
       clearTimer(closeTimerRef.current ?? undefined)
-      activeRef.current = { stock, ...pointerRef.current }
+      activeRef.current = { theme, ...pointerRef.current }
       clearTimer(showTimerRef.current ?? undefined)
-      showTimerRef.current = setTimeout(() => setActiveStock(activeRef.current), 420)
+      showTimerRef.current = setTimeout(() => setActiveTheme(activeRef.current), 120)
     }
-    chart.on("mouseover", handleStockHover)
+    const handleCategoryClick = (event: { data?: { name?: string; value?: number; children?: Array<{ stocks?: WatchlistStock[] }> } }) => {
+      const category = event.data
+      if (category?.name && category.children?.some((child) => "stocks" in child)) {
+        closePopup()
+        setDrilledCategory(category as ThemeGroup)
+      }
+    }
+    chart.on("mouseover", handleThemeHover)
+    chart.on("click", handleCategoryClick)
     return () => {
-      chart.off("mouseover", handleStockHover)
+      chart.off("mouseover", handleThemeHover)
+      chart.off("click", handleCategoryClick)
       resizeObserver.disconnect()
       clearTimer(showTimerRef.current ?? undefined)
       clearTimer(closeTimerRef.current ?? undefined)
@@ -119,18 +128,19 @@ export function WatchlistTreemap() {
     }
   }, [])
 
-  const selectedCategory = useMemo(
-    () => payload?.categories.find((item) => item.name === categoryName),
-    [categoryName, payload]
+  const treeData = useMemo(() => buildTree(payload?.categories ?? [], period, weighting, dark, surfaceColor), [dark, payload, period, surfaceColor, weighting])
+  const detailTreeData = useMemo(
+    () => drilledCategory ? buildCategoryDetailTree(drilledCategory, period, weighting, dark, surfaceColor) : [],
+    [dark, drilledCategory, period, surfaceColor, weighting]
   )
-
-  const treeData = useMemo(() => selectedCategory ? buildTree(selectedCategory, period, weighting, dark, surfaceColor) : [], [dark, period, selectedCategory, surfaceColor, weighting])
 
   useEffect(() => {
     const chart = chartRef.current
     if (!chart) return
-    chart.setOption(buildOption(treeData, dark, surfaceColor), { notMerge: true })
-  }, [dark, surfaceColor, treeData])
+    chart.setOption(drilledCategory
+      ? buildDetailOption(detailTreeData, dark, surfaceColor)
+      : buildOption(treeData, dark, surfaceColor), { notMerge: true })
+  }, [dark, detailTreeData, drilledCategory, surfaceColor, treeData])
 
   const categories = payload?.categories ?? []
   const supportedPeriods = new Set(payload?.availablePeriods ?? [])
@@ -168,21 +178,20 @@ export function WatchlistTreemap() {
     clearTimer(showTimerRef.current ?? undefined)
     clearTimer(closeTimerRef.current ?? undefined)
     activeRef.current = null
-    setActiveStock(null)
+    setActiveTheme(null)
   }
 
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-2 overflow-x-clip">
       <div className="flex min-w-0 flex-nowrap items-center gap-2 overflow-x-auto pb-1">
-        <Select value={categoryName} onValueChange={setCategoryName} disabled={loading || categories.length === 0}>
-          <SelectTrigger aria-label="Main category" className="min-w-36 max-w-56 shrink-0 dark:bg-transparent dark:hover:bg-transparent">
-            <SelectValue placeholder={loading ? "Loading" : "Category"} />
-          </SelectTrigger>
-          <SelectContent align="start" className="w-[min(22rem,calc(100vw-2rem))]">
-            {categories.map((item) => <SelectItem key={item.name} value={item.name}>{item.name}</SelectItem>)}
-          </SelectContent>
-        </Select>
+        {drilledCategory && <>
+          <Button type="button" variant="outline" size="sm" className="shrink-0" onClick={() => { closePopup(); setDrilledCategory(null) }}>
+            ← Back
+          </Button>
+          <span className="shrink-0 text-sm font-medium">{drilledCategory.name}</span>
+        </>}
 
+        <div className="ms-auto flex shrink-0 items-center gap-2">
         <ToggleGroup
           aria-label="Tile weighting"
           value={[weighting]}
@@ -218,6 +227,7 @@ export function WatchlistTreemap() {
           <TooltipContent>Refresh market data</TooltipContent>
         </Tooltip>
         <span className={error && payload ? "max-w-64 truncate text-xs text-destructive" : "sr-only"} role="status" aria-live="polite">{error}</span>
+        </div>
       </div>
 
       <div className="relative min-h-[min(72vh,760px)] min-w-0 flex-1 overflow-hidden" onPointerEnter={enterChart} onPointerMove={trackPointer} onPointerLeave={leaveChart}>
@@ -225,12 +235,28 @@ export function WatchlistTreemap() {
         {error && !payload && <div className="absolute inset-0 grid place-items-center px-4 text-center text-sm text-muted-foreground">{error}</div>}
         {!loading && payload && categories.length === 0 && <div className="absolute inset-0 grid place-items-center text-sm text-muted-foreground">No tickers in the Watchlist sheet</div>}
 
-        <Popover open={Boolean(activeStock)} onOpenChange={(open) => { if (!open) closePopup() }}>
-          <PopoverTrigger render={<button type="button" tabIndex={-1} aria-hidden="true" className="pointer-events-none absolute size-px opacity-0" style={{ left: activeStock?.x ?? -1, top: activeStock?.y ?? -1 }} />} />
-          {activeStock && <PopoverContent side="right" align="start" sideOffset={10} collisionAvoidance={{ side: "shift", align: "shift" }} collisionPadding={12} style={{ backgroundColor: dark ? "#131313" : "#ffffff" }} className="h-[min(80vh,720px)] max-h-[min(80vh,720px)] w-[min(940px,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] overflow-x-hidden overflow-y-auto rounded-xl border-0 bg-popover p-0 shadow-none ring-0" onPointerEnter={() => { insidePopupRef.current = true; clearTimer(closeTimerRef.current ?? undefined) }} onPointerLeave={() => { insidePopupRef.current = false; scheduleClose() }}>
-            <TradingViewCompanyCard ticker={activeStock.stock.ticker} exchange={activeStock.stock.exchange} theme={dark ? "dark" : "light"} />
-          </PopoverContent>}
-        </Popover>
+        <HoverCard open={Boolean(activeTheme)} onOpenChange={(open) => { if (!open) closePopup() }}>
+          <HoverCardTrigger render={<button type="button" tabIndex={-1} aria-hidden="true" className="pointer-events-none absolute size-px opacity-0" style={{ left: activeTheme?.x ?? -1, top: activeTheme?.y ?? -1 }} />} />
+          {activeTheme && <HoverCardContent side="right" align="start" sideOffset={10} className="news-feed-panel-scroll max-h-[min(70vh,520px)] w-[min(360px,calc(100vw-2rem))] overflow-y-auto rounded-xl p-3 motion-safe:duration-200 motion-safe:ease-out" onPointerEnter={() => { insidePopupRef.current = true; clearTimer(closeTimerRef.current ?? undefined) }} onPointerLeave={() => { insidePopupRef.current = false; scheduleClose() }}>
+            <div className="mb-2 flex items-baseline justify-between gap-3 border-b pb-2">
+              <h3 className="truncate text-sm font-semibold">{activeTheme.theme.name}</h3>
+              <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
+                {activeTheme.theme.averageReturn == null ? "—" : `${activeTheme.theme.averageReturn > 0 ? "+" : ""}${activeTheme.theme.averageReturn.toFixed(2)}% avg`}
+              </span>
+            </div>
+            <ul className="space-y-1">
+              {activeTheme.theme.stocks.map((stock) => {
+                const change = stock.changes[period]
+                return <li key={stock.ticker} className="flex items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm hover:bg-muted/60">
+                  <span className="min-w-0 truncate"><span className="font-semibold">{stock.ticker}</span><span className="ms-2 text-muted-foreground">{stock.companyName}</span></span>
+                  <span className={`shrink-0 font-mono text-xs tabular-nums ${change == null ? "text-muted-foreground" : change > 0 ? "text-success" : change < 0 ? "text-destructive" : "text-muted-foreground"}`}>
+                    {change == null ? "—" : `${change > 0 ? "+" : ""}${change.toFixed(2)}%`}
+                  </span>
+                </li>
+              })}
+            </ul>
+          </HoverCardContent>}
+        </HoverCard>
       </div>
       <div aria-label="Daily performance color scale" className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 pt-1 text-xs text-muted-foreground">
         <span>−5%</span>
@@ -245,32 +271,105 @@ export function WatchlistTreemap() {
   )
 }
 
-function buildTree(category: WatchlistCategory, period: MarketPeriod, weighting: Weighting, dark: boolean, surfaceColor: string) {
-  const subcategories = category.subcategories.map((subcategory) => {
-    const stocks = subcategory.stocks.map((stock) => {
-      const changePct = stock.changes[period] ?? null
+function buildTree(categories: WatchlistCategory[], period: MarketPeriod, weighting: Weighting, dark: boolean, surfaceColor: string): ThemeGroup[] {
+  return categories.map((category) => {
+    const children = category.subcategories.map((subcategory) => {
+      const value = subcategory.stocks.reduce((total, stock) => {
       const weightedValue = weighting === "marketCap"
         ? stock.marketCap
         : weighting === "dollarVolume" && stock.price != null && stock.volume != null
           ? stock.price * stock.volume
           : null
+      // Keep themes visible when weighting data is missing; each missing ticker contributes one unit.
+      return total + (weighting === "equal" ? 1 : Math.max(weightedValue ?? 1, 1))
+      }, 0)
+      const average = averageReturn(subcategory.stocks, period)
       return {
-        ...stock,
-        name: stock.companyName,
-        // Keep rows with missing weighting data visible; their area falls back to one equal unit.
-        value: weighting === "equal" ? 1 : Math.max(weightedValue ?? 1, 1),
-        weightShare: 0,
-        changePct,
-        itemStyle: { color: tileColor(changePct, dark, surfaceColor), borderColor: surfaceColor },
+        name: subcategory.name,
+        value,
+        averageReturn: average,
+        stocks: subcategory.stocks,
+        itemStyle: { color: tileColor(average, dark, surfaceColor) },
       }
     })
-    return { name: subcategory.name, value: stocks.reduce((total, stock) => total + stock.value, 0), children: stocks }
+    return {
+      name: category.name,
+      value: children.reduce((total, child) => total + child.value, 0),
+      children,
+    }
   })
-  const totalWeight = subcategories.reduce((total, item) => total + item.value, 0)
-  return subcategories.map((subcategory) => ({
-    ...subcategory,
-    children: subcategory.children.map((stock) => ({ ...stock, weightShare: totalWeight ? stock.value / totalWeight : 0 })),
-  }))
+}
+
+function buildCategoryDetailTree(category: ThemeGroup, period: MarketPeriod, weighting: Weighting, dark: boolean, surfaceColor: string): ThemeStockGroup[] {
+  return category.children.map((theme) => {
+    const children = theme.stocks.map((stock): StockTile => {
+      const weightedValue = weighting === "marketCap"
+        ? stock.marketCap
+        : weighting === "dollarVolume" && stock.price != null && stock.volume != null
+          ? stock.price * stock.volume
+          : null
+      const change = stock.changes[period]
+      return {
+        name: stock.ticker,
+        ticker: stock.ticker,
+        companyName: stock.companyName,
+        value: weighting === "equal" ? 1 : Math.max(weightedValue ?? 1, 1),
+        change,
+        itemStyle: { color: tileColor(change, dark, surfaceColor) },
+      }
+    })
+    return { name: theme.name, value: children.reduce((total, stock) => total + stock.value, 0), children }
+  })
+}
+
+function buildDetailOption(data: ThemeStockGroup[], dark: boolean, surfaceColor: string): EChartsOption {
+  const foreground = dark ? "#f1f3f4" : "#202124"
+  const muted = dark ? "rgba(255,255,255,0.68)" : "#5f6368"
+  return {
+    backgroundColor: "transparent",
+    animationDurationUpdate: 250,
+    tooltip: { show: false },
+    series: [{
+      type: "treemap",
+      left: 0,
+      right: 0,
+      top: 0,
+      bottom: 0,
+      data,
+      roam: false,
+      nodeClick: false,
+      breadcrumb: { show: false },
+      squareRatio: 1.05,
+      visibleMin: 1,
+      childrenVisibleMin: 1,
+      sort: "desc",
+      upperLabel: { show: true, height: 22, color: muted, fontSize: 12, fontWeight: 700, padding: [2, 4] },
+      itemStyle: { borderColor: surfaceColor, borderWidth: 1, gapWidth: 3, borderRadius: 8 },
+      levels: [
+        { itemStyle: { borderWidth: 0, gapWidth: 4, borderColor: surfaceColor } },
+        { itemStyle: { borderWidth: 0, gapWidth: 4, borderColor: surfaceColor, borderRadius: 8 }, label: { show: false } },
+        {
+          itemStyle: { borderWidth: 0, gapWidth: 3, borderColor: surfaceColor, borderRadius: 8 },
+          label: {
+            show: true,
+            position: "insideTopLeft",
+            padding: [5, 6],
+            overflow: "truncate",
+            formatter: (params: { data?: StockTile }) => {
+              const stock = params.data
+              if (!stock) return ""
+              const change = stock.change == null ? "—" : `${stock.change > 0 ? "+" : ""}${stock.change.toFixed(2)}%`
+              return `{ticker|${stock.ticker}}\n{return|${change}}`
+            },
+            rich: {
+              ticker: { color: foreground, fontSize: 14, fontWeight: 700, lineHeight: 18 },
+              return: { color: muted, fontSize: 11, fontWeight: 600, lineHeight: 15 },
+            },
+          },
+        },
+      ],
+    }],
+  }
 }
 
 function buildOption(data: ReturnType<typeof buildTree>, dark: boolean, surfaceColor: string): EChartsOption {
@@ -296,14 +395,14 @@ function buildOption(data: ReturnType<typeof buildTree>, dark: boolean, surfaceC
       childrenVisibleMin: 1,
       sort: "desc",
       label: { show: true, position: "insideTopLeft", padding: [8, 9], overflow: "truncate" },
-      upperLabel: { show: true, height: 18, color: muted, fontSize: 10, fontWeight: 600, padding: [1, 2] },
+      upperLabel: { show: false },
       itemStyle: { borderColor: border, borderWidth: 1, gapWidth: 3, borderRadius: 10 },
       levels: [
         { itemStyle: { borderWidth: 0, gapWidth: 4, borderColor: border } },
         {
           itemStyle: { borderWidth: 0, gapWidth: 4, borderColor: border, borderRadius: 10 },
           label: { show: false },
-          upperLabel: { show: true, height: 18, color: muted, fontSize: 10, fontWeight: 600, padding: [1, 2] },
+          upperLabel: { show: true, height: 22, color: muted, fontSize: 12, fontWeight: 700, padding: [2, 4] },
         },
         {
           itemStyle: { borderWidth: 0, gapWidth: 3, borderColor: border, borderRadius: 10 },
@@ -312,33 +411,16 @@ function buildOption(data: ReturnType<typeof buildTree>, dark: boolean, surfaceC
             position: "insideTopLeft",
             padding: [8, 9],
             overflow: "truncate",
-            formatter: (params: { data?: TreeLeaf }) => {
-              const leaf = params.data
-              if (!leaf) return ""
-              const change = leaf.changePct == null ? "—" : `${leaf.changePct > 0 ? "+" : ""}${leaf.changePct.toFixed(2)}%`
-              const direction = leaf.changePct == null || leaf.changePct === 0 ? "Neutral" : leaf.changePct > 0 ? "Up" : "Down"
-              const indicator = direction === "Up" ? "↑" : direction === "Down" ? "↓" : "•"
-              if (leaf.weightShare < 0.006) return `{tickerCompact|${leaf.ticker}}\n{changeCompact${direction}|${change}}`
-              if (leaf.weightShare < 0.018) return `{tickerMedium|${leaf.ticker}}\n{changeMedium${direction}|${change}} {${direction.toLowerCase()}|${indicator}}`
-              return `{ticker|${leaf.ticker}}\n{company|${leaf.companyName}}\n{change${direction}|${change}} {${direction.toLowerCase()}|${indicator}}`
+            formatter: (params: { data?: ThemeTile }) => {
+              const theme = params.data
+              if (!theme) return ""
+              const average = theme.averageReturn
+              const returnLabel = average == null ? "—" : `${average > 0 ? "+" : ""}${average.toFixed(2)}% avg`
+              return `{theme|${theme.name}}\n{average|${returnLabel}}`
             },
             rich: {
-              up: { color: dark ? "#b7f7ce" : "#137333", backgroundColor: dark ? "rgba(183,247,206,0.16)" : "rgba(19,115,51,0.12)", borderRadius: 8, fontSize: 10, fontWeight: 700, padding: [1, 4] },
-              down: { color: dark ? "#ffd1ce" : "#a50e0e", backgroundColor: dark ? "rgba(255,209,206,0.15)" : "rgba(165,14,14,0.1)", borderRadius: 8, fontSize: 10, fontWeight: 700, padding: [1, 4] },
-              neutral: { color: muted, fontSize: 10, padding: [0, 2] },
-              ticker: { color: foreground, fontSize: 18, fontWeight: 700, lineHeight: 22 },
-              company: { color: dark ? "rgba(255,255,255,0.72)" : "rgba(32,33,36,0.72)", fontSize: 12, lineHeight: 17, width: 190, overflow: "truncate" },
-              changeUp: { color: dark ? "#b7f7ce" : "#137333", fontSize: 15, fontWeight: 700, lineHeight: 20 },
-              changeDown: { color: dark ? "#ffd1ce" : "#a50e0e", fontSize: 15, fontWeight: 700, lineHeight: 20 },
-              changeNeutral: { color: dark ? "#e0e0e0" : "#5f6368", fontSize: 15, fontWeight: 700, lineHeight: 20 },
-              tickerMedium: { color: foreground, fontSize: 13, fontWeight: 700, lineHeight: 16 },
-              changeMediumUp: { color: dark ? "#b7f7ce" : "#137333", fontSize: 11, fontWeight: 700, lineHeight: 14 },
-              changeMediumDown: { color: dark ? "#ffd1ce" : "#a50e0e", fontSize: 11, fontWeight: 700, lineHeight: 14 },
-              changeMediumNeutral: { color: dark ? "#e0e0e0" : "#5f6368", fontSize: 11, fontWeight: 700, lineHeight: 14 },
-              tickerCompact: { color: foreground, fontSize: 10, fontWeight: 700, lineHeight: 12 },
-              changeCompactUp: { color: dark ? "#b7f7ce" : "#137333", fontSize: 9, fontWeight: 700, lineHeight: 11 },
-              changeCompactDown: { color: dark ? "#ffd1ce" : "#a50e0e", fontSize: 9, fontWeight: 700, lineHeight: 11 },
-              changeCompactNeutral: { color: dark ? "#e0e0e0" : "#5f6368", fontSize: 9, fontWeight: 700, lineHeight: 11 },
+              theme: { color: foreground, fontSize: 18, fontWeight: 700, lineHeight: 24 },
+              average: { color: muted, fontSize: 14, fontWeight: 700, lineHeight: 20 },
             },
           },
         },

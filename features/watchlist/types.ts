@@ -26,3 +26,12 @@ export type WatchlistResponse = {
   source: "google-sheets"
   error?: string
 }
+
+export function averageReturn(stocks: WatchlistStock[], period: MarketPeriod = "1D") {
+  const returns = stocks
+    .map((stock) => stock.changes[period])
+    .filter((value): value is number => value != null && Number.isFinite(value))
+  return returns.length
+    ? returns.reduce((total, value) => total + value, 0) / returns.length
+    : null
+}

@@ -49,11 +49,3 @@ export function parseThemeCss(css: string): { light: TokenMap; dark: TokenMap } 
   return { light, dark }
 }
 
-/** The CSS a buyer pastes into globals.css to keep the current look. */
-export function themeCss(light: TokenMap, dark: TokenMap, radius: string): string {
-  const lines = (tokens: TokenMap) =>
-    Object.entries(tokens)
-      .map(([name, value]) => `  --${name}: ${value};`)
-      .join("\n")
-  return `:root {\n  --radius: ${radius};\n${lines(light)}\n}\n\n.dark {\n${lines(dark)}\n}\n`
-}

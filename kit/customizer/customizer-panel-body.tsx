@@ -2,38 +2,22 @@
 
 import {
   BanIcon,
-  FileInputIcon,
   MonitorIcon,
   MoonIcon,
   RotateCcwIcon,
   SunIcon,
 } from "lucide-react"
 import { useTheme } from "next-themes"
-import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
-import { PopoverDescription, PopoverHeader, PopoverTitle } from "@/components/ui/popover"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
-import { toast } from "@/components/ui/toast"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 import { Segmented } from "../ui-patterns/segmented"
-import { SwapIcon, useCopied } from "../ui-patterns/swap-icon"
 import { crossFade } from "./cross-fade"
 import { useCustomizer, useKitTheme } from "./customizer-provider"
-import { findPreset, parseThemeCss, themeCss } from "./presets"
+import { findPreset } from "./presets"
 import type { CustomizerSettings } from "./settings"
 
 const RADIUS_OPTIONS = [
@@ -81,91 +65,18 @@ function IconAction({ label, onClick, children }: { label: string; onClick: () =
   )
 }
 
-export function ImportDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
-  const set = useCustomizer((state) => state.set)
-  const [css, setCss] = useState("")
-  const [error, setError] = useState<string | null>(null)
-
-  const apply = () => {
-    const parsed = parseThemeCss(css)
-    if (!parsed) {
-      setError("No `:root { --token: value; }` or `.dark { … }` block found in the pasted CSS.")
-      return
-    }
-    const radius = parsed.light.radius
-    delete parsed.light.radius
-    set({ custom: parsed, ...(radius ? { radius } : {}) })
-    setCss("")
-    setError(null)
-    onOpenChange(false)
-    toast.add({ title: "Theme imported", description: "Every screen now uses the pasted tokens.", type: "success" })
-  }
-
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
-        <DialogHeader>
-          <DialogTitle>Import a theme</DialogTitle>
-          <DialogDescription>Paste the CSS that shadcn/create or tweakcn gives you. Both light and dark blocks are used.</DialogDescription>
-        </DialogHeader>
-        <FieldGroup>
-          <Field data-invalid={error ? true : undefined}>
-            <FieldLabel htmlFor="theme-css" className="sr-only">
-              Theme CSS
-            </FieldLabel>
-            <Textarea
-              id="theme-css"
-              rows={10}
-              className="font-mono text-xs"
-              placeholder={":root {\n  --primary: oklch(0.55 0.2 260);\n  --radius: 0.5rem;\n}\n\n.dark {\n  --primary: oklch(0.7 0.16 260);\n}"}
-              value={css}
-              aria-invalid={error ? true : undefined}
-              onChange={(event) => setCss(event.target.value)}
-            />
-            {error ? <FieldError>{error}</FieldError> : <FieldDescription>Only CSS variables are read. Nothing is sent anywhere.</FieldDescription>}
-          </Field>
-        </FieldGroup>
-        <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
-          <Button disabled={!css.trim()} onClick={apply}>
-            Apply theme
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  )
-}
-
 /** The panel's controls, loaded by `CustomizerPanel` the first time it opens. */
-export default function CustomizerPanelBody({ onImport }: { onImport: () => void }) {
+export default function CustomizerPanelBody() {
   const settings = useCustomizer((state) => state)
   const { presets, fonts } = useKitTheme()
   const fontLabel = (id: string) => fonts.find((font) => font.id === id)?.label ?? id
   const { theme, setTheme } = useTheme()
   const set = (patch: Partial<CustomizerSettings>) => settings.set(patch)
   const presetValue = settings.custom ? "custom" : settings.preset
-  const { copied, copy } = useCopied()
-
-  const copyTheme = async () => {
-    const preset = findPreset(presets, settings.preset)
-    await copy(themeCss(settings.custom?.light ?? preset.light, settings.custom?.dark ?? preset.dark, settings.radius))
-    toast.add({ title: "Theme CSS copied", description: "Paste it into app/globals.css to make it the default.", type: "success" })
-  }
-
   return (
     <>
-    <div className="flex items-start justify-between gap-2 p-4 pb-3">
-      <PopoverHeader className="gap-0.5">
-        <PopoverTitle>Theme customizer</PopoverTitle>
-        <PopoverDescription>Saved in this browser.</PopoverDescription>
-      </PopoverHeader>
+    <div className="flex justify-end p-4 pb-3">
       <div className="-me-1.5 -mt-1 flex items-center">
-        <IconAction label="Import theme CSS" onClick={onImport}>
-          <FileInputIcon />
-        </IconAction>
-        <IconAction label={copied ? "Theme CSS copied" : "Copy theme CSS"} onClick={copyTheme}>
-          <SwapIcon swapped={copied} />
-        </IconAction>
         <IconAction label="Reset to defaults" onClick={() => settings.reset()}>
           <RotateCcwIcon />
         </IconAction>
