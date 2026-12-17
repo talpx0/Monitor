@@ -13,13 +13,8 @@
       "Broker-dealers",
       "Market liquidity"
     ],
-    "news_keywords": [
-      "Treasury clearing",
-      "SEC cash Treasury clearing"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22Treasury%20clearing%22%20OR%20%22SEC%20cash%20Treasury%20clearing%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"Treasury clearing\" OR \"SEC cash Treasury clearing\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22Treasury%20clearing%22%20OR%20%22SEC%20cash%20Treasury%20clearing%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Compliance deadline for eligible secondary-market cash Treasury transactions.",
     "source_urls": [
       "https://www.sec.gov/newsroom/press-releases/2025-43-sec-extends-compliance-dates-provides-temporary-exemption-rule-related-clearing-us-treasury"
@@ -41,13 +36,8 @@
       "Trade",
       "Defense"
     ],
-    "news_keywords": [
-      "Lithuanian EU presidency",
-      "EU Council"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22Lithuanian%20EU%20presidency%22%20OR%20%22EU%20Council%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"Lithuanian EU presidency\" OR \"EU Council\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22Lithuanian%20EU%20presidency%22%20OR%20%22EU%20Council%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Start of the six-month rotating presidency; follow legislative and economic-policy priorities.",
     "source_urls": [
       "https://lithuanian-presidency.consilium.europa.eu/en/programme/trio-programme/"
@@ -67,13 +57,8 @@
       "Pharmaceuticals",
       "Healthcare"
     ],
-    "news_keywords": [
-      "Medicare drug price negotiation",
-      "CMS negotiated drug prices 2027"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22Medicare%20drug%20price%20negotiation%22%20OR%20%22CMS%20negotiated%20drug%20prices%202027%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"Medicare drug price negotiation\" OR \"CMS negotiated drug prices 2027\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22Medicare%20drug%20price%20negotiation%22%20OR%20%22CMS%20negotiated%20drug%20prices%202027%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Second-cycle negotiated maximum fair prices take effect for 15 Part D drugs.",
     "source_urls": [
       "https://www.cms.gov/initiatives/medicare-prescription-drug-affordability/overview/medicare-drug-price-negotiation-program/selected-drugs-negotiated-prices"
@@ -95,13 +80,8 @@
       "Printed circuit boards",
       "Electronics"
     ],
-    "news_keywords": [
-      "Defense printed circuit board procurement",
-      "10 USC 4873"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22Defense%20printed%20circuit%20board%20procurement%22%20OR%20%2210%20USC%204873%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"Defense printed circuit board procurement\" OR \"10 USC 4873\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22Defense%20printed%20circuit%20board%20procurement%22%20OR%20%2210%20USC%204873%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Restrictions on DoD acquisition of covered printed circuit boards from covered nations take effect, subject to waivers.",
     "source_urls": [
       "https://uscode.house.gov/us/usc/119-120/t10/s4873/"
@@ -123,14 +103,8 @@
       "Defense",
       "Healthcare"
     ],
-    "news_keywords": [
-      "120th Congress",
-      "appropriations",
-      "budget reconciliation"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22120th%20Congress%22%20OR%20%22appropriations%22%20OR%20%22budget%20reconciliation%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"120th Congress\" OR \"appropriations\" OR \"budget reconciliation\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22120th%20Congress%22%20OR%20%22appropriations%22%20OR%20%22budget%20reconciliation%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Constitutional default date for the new Congress, unless a different convening date is set by law.",
     "source_urls": [
       "https://www.everycrsreport.com/files/2026-12-08_RS20722_590892f83f3c883c3d2f538d59106c2f5e201896.html"
@@ -151,14 +125,8 @@
       "Retail",
       "Industrials"
     ],
-    "news_keywords": [
-      "Section 301",
-      "USTR",
-      "China tariffs"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22Section%20301%22%20OR%20%22USTR%22%20OR%20%22China%20tariffs%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"Section 301\" OR \"USTR\" OR \"China tariffs\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22Section%20301%22%20OR%20%22USTR%22%20OR%20%22China%20tariffs%22&hl=en-US&gl=US&ceid=US:en",
     "description": "The 178 exclusions are scheduled to expire at 11:59 p.m. ET unless further extended.",
     "source_urls": [
       "https://www.govinfo.gov/content/pkg/FR-2026-11-10/html/2026-22925.htm"
@@ -179,14 +147,8 @@
       "Oil",
       "Nigeria FX"
     ],
-    "news_keywords": [
-      "Nigeria election",
-      "INEC",
-      "oil policy"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22Nigeria%20election%22%20OR%20%22INEC%22%20OR%20%22oil%20policy%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"Nigeria election\" OR \"INEC\" OR \"oil policy\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22Nigeria%20election%22%20OR%20%22INEC%22%20OR%20%22oil%20policy%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Scheduled national elections; monitor energy and fiscal policy developments.",
     "source_urls": [
       "https://www.electionguide.org/elections/type/upcoming/",
@@ -208,14 +170,8 @@
       "Trade",
       "Technology"
     ],
-    "news_keywords": [
-      "Davos",
-      "World Economic Forum",
-      "global policy"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22Davos%22%20OR%20%22World%20Economic%20Forum%22%20OR%20%22global%20policy%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"Davos\" OR \"World Economic Forum\" OR \"global policy\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22Davos%22%20OR%20%22World%20Economic%20Forum%22%20OR%20%22global%20policy%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Annual meeting of government, business and institutional leaders.",
     "source_urls": [
       "https://events.weforum.org/en/events/world-economic-forum-annual-meeting-2027/home"
@@ -236,14 +192,8 @@
       "Defense",
       "Healthcare"
     ],
-    "news_keywords": [
-      "FY2028 budget",
-      "OMB",
-      "federal spending"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22FY2028%20budget%22%20OR%20%22OMB%22%20OR%20%22federal%20spending%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"FY2028 budget\" OR \"OMB\" OR \"federal spending\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22FY2028%20budget%22%20OR%20%22OMB%22%20OR%20%22federal%20spending%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Statutory latest date for the President to submit the next fiscal-year budget; actual submission can differ.",
     "source_urls": [
       "https://uscode.house.gov/us/usc/119-136/t31/s1105/"
@@ -263,13 +213,8 @@
       "Pharmaceuticals",
       "Biotechnology"
     ],
-    "news_keywords": [
-      "CMS 2029 selected drugs",
-      "Medicare drug price negotiation"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22CMS%202029%20selected%20drugs%22%20OR%20%22Medicare%20drug%20price%20negotiation%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"CMS 2029 selected drugs\" OR \"Medicare drug price negotiation\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22CMS%202029%20selected%20drugs%22%20OR%20%22Medicare%20drug%20price%20negotiation%22&hl=en-US&gl=US&ceid=US:en",
     "description": "CMS selects up to 20 additional eligible drugs for the fourth negotiation cycle by this date.",
     "source_urls": [
       "https://www.cms.gov/newsroom/press-releases/cms-final-rule-strengthens-supports-lasting-drug-savings"
@@ -291,13 +236,8 @@
       "EUR",
       "Trade"
     ],
-    "news_keywords": [
-      "EU leaders retreat",
-      "European Council"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22EU%20leaders%20retreat%22%20OR%20%22European%20Council%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"EU leaders retreat\" OR \"European Council\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22EU%20leaders%20retreat%22%20OR%20%22European%20Council%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Informal meeting of EU leaders; monitor common policy priorities.",
     "source_urls": [
       "https://www.consilium.europa.eu/en/meetings/calendar/?Entity=122132&daterange=future"
@@ -318,13 +258,8 @@
       "Semiconductors",
       "EDA"
     ],
-    "news_keywords": [
-      "BIS quantum semiconductor export controls",
-      "cryogenic EDA export controls"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22BIS%20quantum%20semiconductor%20export%20controls%22%20OR%20%22cryogenic%20EDA%20export%20controls%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"BIS quantum semiconductor export controls\" OR \"cryogenic EDA export controls\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22BIS%20quantum%20semiconductor%20export%20controls%22%20OR%20%22cryogenic%20EDA%20export%20controls%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Public comment deadline for the interim final rule effective December 15, 2026; not a new effective date.",
     "source_urls": [
       "https://www.govinfo.gov/content/pkg/FR-2026-12-15/html/2026-25447.htm"
@@ -346,13 +281,8 @@
       "Batteries",
       "Industrial manufacturing"
     ],
-    "news_keywords": [
-      "EU battery passport",
-      "EU battery regulation 2027"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22EU%20battery%20passport%22%20OR%20%22EU%20battery%20regulation%202027%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"EU battery passport\" OR \"EU battery regulation 2027\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22EU%20battery%20passport%22%20OR%20%22EU%20battery%20regulation%202027%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Electronic passports required for covered EV, light means of transport and industrial batteries over 2 kWh.",
     "source_urls": [
       "https://eur-lex.europa.eu/eli/reg/2023/1542/ojn"
@@ -374,13 +304,8 @@
       "EUR",
       "Defense"
     ],
-    "news_keywords": [
-      "European Council",
-      "EU summit"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22European%20Council%22%20OR%20%22EU%20summit%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"European Council\" OR \"EU summit\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22European%20Council%22%20OR%20%22EU%20summit%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Scheduled meeting of EU leaders.",
     "source_urls": [
       "https://www.consilium.europa.eu/en/meetings/calendar/?Entity=122132&daterange=future"
@@ -401,14 +326,8 @@
       "FX",
       "Global equities"
     ],
-    "news_keywords": [
-      "IMF Spring Meetings",
-      "World Bank",
-      "global outlook"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22IMF%20Spring%20Meetings%22%20OR%20%22World%20Bank%22%20OR%20%22global%20outlook%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"IMF Spring Meetings\" OR \"World Bank\" OR \"global outlook\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22IMF%20Spring%20Meetings%22%20OR%20%22World%20Bank%22%20OR%20%22global%20outlook%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Spring meetings in Washington, DC; follow policy discussions and economic outlooks.",
     "source_urls": [
       "https://www.worldbank.org/en/meetings/splash/about"
@@ -429,14 +348,8 @@
       "Defense",
       "Healthcare"
     ],
-    "news_keywords": [
-      "Congressional budget resolution",
-      "FY2028",
-      "budget reconciliation"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22Congressional%20budget%20resolution%22%20OR%20%22FY2028%22%20OR%20%22budget%20reconciliation%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"Congressional budget resolution\" OR \"FY2028\" OR \"budget reconciliation\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22Congressional%20budget%20resolution%22%20OR%20%22FY2028%22%20OR%20%22budget%20reconciliation%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Congressional budget timetable target, not a shutdown deadline.",
     "source_urls": [
       "https://uscode.house.gov/us/usc/t2/chapter17A.html"
@@ -457,14 +370,8 @@
       "French equities",
       "French sovereign bonds"
     ],
-    "news_keywords": [
-      "French presidential election",
-      "first round",
-      "France"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22French%20presidential%20election%22%20OR%20%22first%20round%22%20OR%20%22France%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"French presidential election\" OR \"first round\" OR \"France\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22French%20presidential%20election%22%20OR%20%22first%20round%22%20OR%20%22France%22&hl=en-US&gl=US&ceid=US:en",
     "description": "First round of the presidential election as listed by the French public-service portal.",
     "source_urls": [
       "https://www.service-public.gouv.fr/particuliers/vosdroits/F1939?lang=en"
@@ -485,14 +392,8 @@
       "French equities",
       "French sovereign bonds"
     ],
-    "news_keywords": [
-      "French presidential election",
-      "runoff",
-      "France"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22French%20presidential%20election%22%20OR%20%22runoff%22%20OR%20%22France%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"French presidential election\" OR \"runoff\" OR \"France\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22French%20presidential%20election%22%20OR%20%22runoff%22%20OR%20%22France%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Scheduled second round if required under election rules.",
     "source_urls": [
       "https://www.service-public.gouv.fr/particuliers/vosdroits/F1939?lang=en"
@@ -512,13 +413,8 @@
       "GBP",
       "UK equities"
     ],
-    "news_keywords": [
-      "England local elections",
-      "UK politics"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22England%20local%20elections%22%20OR%20%22UK%20politics%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"England local elections\" OR \"UK politics\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22England%20local%20elections%22%20OR%20%22UK%20politics%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Scheduled local elections; participating authorities may change.",
     "source_urls": [
       "https://www.gov.uk/government/publications/election-timetable-in-england/election-timetable-in-england",
@@ -540,13 +436,8 @@
       "EUR",
       "Trade"
     ],
-    "news_keywords": [
-      "EU leaders summit",
-      "European Council"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22EU%20leaders%20summit%22%20OR%20%22European%20Council%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"EU leaders summit\" OR \"European Council\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22EU%20leaders%20summit%22%20OR%20%22European%20Council%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Informal leaders meeting listed on the Council calendar.",
     "source_urls": [
       "https://www.consilium.europa.eu/en/meetings/calendar/?Entity=122132&daterange=future"
@@ -567,13 +458,8 @@
       "Energy",
       "Inflation"
     ],
-    "news_keywords": [
-      "OPEC+ ministerial meeting",
-      "OPEC oil production quotas"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22OPEC%2B%20ministerial%20meeting%22%20OR%20%22OPEC%20oil%20production%20quotas%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"OPEC+ ministerial meeting\" OR \"OPEC oil production quotas\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22OPEC%2B%20ministerial%20meeting%22%20OR%20%22OPEC%20oil%20production%20quotas%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Production-level decision scheduled for the 43rd ministerial meeting, or earlier if market conditions permit.",
     "source_urls": [
       "https://www.opec.org/pr-detail/628-29-november-2026.html"
@@ -595,14 +481,8 @@
       "Healthcare",
       "Tax-sensitive sectors"
     ],
-    "news_keywords": [
-      "budget reconciliation",
-      "Congress",
-      "tax policy"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22budget%20reconciliation%22%20OR%20%22Congress%22%20OR%20%22tax%20policy%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"budget reconciliation\" OR \"Congress\" OR \"tax policy\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22budget%20reconciliation%22%20OR%20%22Congress%22%20OR%20%22tax%20policy%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Statutory target for completing action on reconciliation legislation, if applicable.",
     "source_urls": [
       "https://uscode.house.gov/us/usc/t2/chapter17A.html"
@@ -623,13 +503,8 @@
       "EUR",
       "Defense"
     ],
-    "news_keywords": [
-      "European Council",
-      "EU summit"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22European%20Council%22%20OR%20%22EU%20summit%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"European Council\" OR \"EU summit\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22European%20Council%22%20OR%20%22EU%20summit%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Scheduled meeting of EU leaders.",
     "source_urls": [
       "https://www.consilium.europa.eu/en/meetings/calendar/?Entity=122132&daterange=future"
@@ -650,14 +525,8 @@
       "Defense",
       "Government contractors"
     ],
-    "news_keywords": [
-      "House appropriations",
-      "FY2028",
-      "federal funding"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22House%20appropriations%22%20OR%20%22FY2028%22%20OR%20%22federal%20funding%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"House appropriations\" OR \"FY2028\" OR \"federal funding\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22House%20appropriations%22%20OR%20%22FY2028%22%20OR%20%22federal%20funding%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Statutory target for House action on annual appropriations bills; not a funding expiration.",
     "source_urls": [
       "https://uscode.house.gov/us/usc/t2/chapter17A.html"
@@ -679,13 +548,8 @@
       "Treasuries",
       "Market liquidity"
     ],
-    "news_keywords": [
-      "Treasury repo central clearing",
-      "SEC repo clearing deadline"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22Treasury%20repo%20central%20clearing%22%20OR%20%22SEC%20repo%20clearing%20deadline%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"Treasury repo central clearing\" OR \"SEC repo clearing deadline\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22Treasury%20repo%20central%20clearing%22%20OR%20%22SEC%20repo%20clearing%20deadline%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Compliance deadline for eligible Treasury repo transactions.",
     "source_urls": [
       "https://www.sec.gov/newsroom/press-releases/2025-43-sec-extends-compliance-dates-provides-temporary-exemption-rule-related-clearing-us-treasury"
@@ -707,13 +571,8 @@
       "Trade",
       "Energy"
     ],
-    "news_keywords": [
-      "Greek EU presidency",
-      "EU Council"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22Greek%20EU%20presidency%22%20OR%20%22EU%20Council%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"Greek EU presidency\" OR \"EU Council\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22Greek%20EU%20presidency%22%20OR%20%22EU%20Council%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Start of the six-month rotating Council presidency.",
     "source_urls": [
       "https://www.consilium.europa.eu/en/council-eu/presidency-council-eu/list-of-presidencies-of-the-council-of-the-european-union/"
@@ -734,14 +593,8 @@
       "Cloud computing",
       "Software"
     ],
-    "news_keywords": [
-      "EU AI Act",
-      "GPAI",
-      "AI compliance"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22EU%20AI%20Act%22%20OR%20%22GPAI%22%20OR%20%22AI%20compliance%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"EU AI Act\" OR \"GPAI\" OR \"AI compliance\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22EU%20AI%20Act%22%20OR%20%22GPAI%22%20OR%20%22AI%20compliance%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Compliance deadline for providers of general-purpose AI models marketed before August 2, 2025.",
     "source_urls": [
       "https://eur-lex.europa.eu/eli/reg/2024/1689"
@@ -762,14 +615,8 @@
       "Kenya FX",
       "Sovereign debt"
     ],
-    "news_keywords": [
-      "Kenya election",
-      "IEBC",
-      "fiscal policy"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22Kenya%20election%22%20OR%20%22IEBC%22%20OR%20%22fiscal%20policy%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"Kenya election\" OR \"IEBC\" OR \"fiscal policy\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22Kenya%20election%22%20OR%20%22IEBC%22%20OR%20%22fiscal%20policy%22&hl=en-US&gl=US&ceid=US:en",
     "description": "National general election date announced by the electoral commission.",
     "source_urls": [
       "https://www.iebc.or.ke/news/?Frequently_Asked_Questions_-FAQs="
@@ -790,13 +637,8 @@
       "Defense",
       "Energy"
     ],
-    "news_keywords": [
-      "UNGA 82",
-      "United Nations"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22UNGA%2082%22%20OR%20%22United%20Nations%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"UNGA 82\" OR \"United Nations\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22UNGA%2082%22%20OR%20%22United%20Nations%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Opening of the regular session.",
     "source_urls": [
       "https://ask.un.org/faq?gid=181&qid=14598"
@@ -817,14 +659,8 @@
       "Defense",
       "Energy"
     ],
-    "news_keywords": [
-      "UNGA general debate",
-      "world leaders",
-      "UN"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22UNGA%20general%20debate%22%20OR%20%22world%20leaders%22%20OR%20%22UN%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"UNGA general debate\" OR \"world leaders\" OR \"UN\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22UNGA%20general%20debate%22%20OR%20%22world%20leaders%22%20OR%20%22UN%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Opening of the general debate; monitor international policy statements.",
     "source_urls": [
       "https://research.un.org/en/docs/ga/generaldebate"
@@ -845,14 +681,8 @@
       "Government contractors",
       "Defense"
     ],
-    "news_keywords": [
-      "government shutdown",
-      "appropriations",
-      "FY2028"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22government%20shutdown%22%20OR%20%22appropriations%22%20OR%20%22FY2028%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"government shutdown\" OR \"appropriations\" OR \"FY2028\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22government%20shutdown%22%20OR%20%22appropriations%22%20OR%20%22FY2028%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Fiscal year ends. A funding lapse is conditional on appropriations or a continuing resolution not being in effect.",
     "source_urls": [
       "https://uscode.house.gov/us/usc/119-136/t31/s1102/"
@@ -874,13 +704,8 @@
       "Cement",
       "Fertilizer"
     ],
-    "news_keywords": [
-      "EU CBAM certificate surrender",
-      "carbon border adjustment mechanism"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22EU%20CBAM%20certificate%20surrender%22%20OR%20%22carbon%20border%20adjustment%20mechanism%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"EU CBAM certificate surrender\" OR \"carbon border adjustment mechanism\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22EU%20CBAM%20certificate%20surrender%22%20OR%20%22carbon%20border%20adjustment%20mechanism%22&hl=en-US&gl=US&ceid=US:en",
     "description": "First declaration and certificate surrender deadline for covered 2026 imports.",
     "source_urls": [
       "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-communication-and-news_en"
@@ -902,14 +727,8 @@
       "FX",
       "Global equities"
     ],
-    "news_keywords": [
-      "IMF Annual Meetings",
-      "World Bank",
-      "global outlook"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22IMF%20Annual%20Meetings%22%20OR%20%22World%20Bank%22%20OR%20%22global%20outlook%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"IMF Annual Meetings\" OR \"World Bank\" OR \"global outlook\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22IMF%20Annual%20Meetings%22%20OR%20%22World%20Bank%22%20OR%20%22global%20outlook%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Annual meetings in Washington, DC.",
     "source_urls": [
       "https://www.worldbank.org/en/meetings/splash/about"
@@ -929,13 +748,8 @@
       "CHF",
       "Swiss equities"
     ],
-    "news_keywords": [
-      "Swiss federal election",
-      "Federal Assembly"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22Swiss%20federal%20election%22%20OR%20%22Federal%20Assembly%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"Swiss federal election\" OR \"Federal Assembly\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22Swiss%20federal%20election%22%20OR%20%22Federal%20Assembly%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Federal Assembly election date listed by OSCE.",
     "source_urls": [
       "https://odihr.osce.org/odihr/elections"
@@ -956,13 +770,8 @@
       "Market makers",
       "Brokerages"
     ],
-    "news_keywords": [
-      "SEC Regulation NMS tick size",
-      "SEC access fee caps"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22SEC%20Regulation%20NMS%20tick%20size%22%20OR%20%22SEC%20access%20fee%20caps%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"SEC Regulation NMS tick size\" OR \"SEC access fee caps\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22SEC%20Regulation%20NMS%20tick%20size%22%20OR%20%22SEC%20access%20fee%20caps%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Temporary relief for amended pricing increments and access-fee provisions runs until the first business day of November 2027.",
     "source_urls": [
       "https://www.sec.gov/newsroom/speeches-statements/atkins-statement-minimum-pricing-increments-access-fee-caps-061126"
@@ -983,14 +792,8 @@
       "US equities",
       "State policy"
     ],
-    "news_keywords": [
-      "off-year elections",
-      "Virginia legislature",
-      "New Jersey legislature"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22off-year%20elections%22%20OR%20%22Virginia%20legislature%22%20OR%20%22New%20Jersey%20legislature%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"off-year elections\" OR \"Virginia legislature\" OR \"New Jersey legislature\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22off-year%20elections%22%20OR%20%22Virginia%20legislature%22%20OR%20%22New%20Jersey%20legislature%22&hl=en-US&gl=US&ceid=US:en",
     "description": "State and local elections, including regularly scheduled legislative races; not a regular federal midterm election.",
     "source_urls": [
       "https://elections.ny.gov/election-information",
@@ -1012,14 +815,8 @@
       "FX",
       "Trade"
     ],
-    "news_keywords": [
-      "G20 Manchester",
-      "G20 summit",
-      "global trade"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22G20%20Manchester%22%20OR%20%22G20%20summit%22%20OR%20%22global%20trade%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"G20 Manchester\" OR \"G20 summit\" OR \"global trade\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22G20%20Manchester%22%20OR%20%22G20%20summit%22%20OR%20%22global%20trade%22&hl=en-US&gl=US&ceid=US:en",
     "description": "UK-hosted leaders summit, announced by the Cabinet Office.",
     "source_urls": [
       "https://www.gov.uk/government/news/manchester-to-host-world-leaders-at-the-2027-g20-summit"
@@ -1040,14 +837,8 @@
       "Software",
       "Financial services"
     ],
-    "news_keywords": [
-      "EU AI Act",
-      "Annex III",
-      "high-risk AI"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22EU%20AI%20Act%22%20OR%20%22Annex%20III%22%20OR%20%22high-risk%20AI%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"EU AI Act\" OR \"Annex III\" OR \"high-risk AI\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22EU%20AI%20Act%22%20OR%20%22Annex%20III%22%20OR%20%22high-risk%20AI%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Application date for Annex III high-risk AI requirements under the revised implementation timetable.",
     "source_urls": [
       "https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/when-does-enforcement-start"
@@ -1068,13 +859,8 @@
       "Software",
       "Connected hardware"
     ],
-    "news_keywords": [
-      "EU Cyber Resilience Act",
-      "digital product cybersecurity requirements"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%22EU%20Cyber%20Resilience%20Act%22%20OR%20%22digital%20product%20cybersecurity%20requirements%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"EU Cyber Resilience Act\" OR \"digital product cybersecurity requirements\"",
+    "news_feed": "https://news.google.com/rss/search?q=%22EU%20Cyber%20Resilience%20Act%22%20OR%20%22digital%20product%20cybersecurity%20requirements%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Main requirements apply to covered hardware and software products, with transitional provisions.",
     "source_urls": [
       "https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act"
@@ -1096,13 +882,8 @@
       "Wind",
       "Renewable energy"
     ],
-    "news_keywords": [
-      "45Y 48E wind solar tax credits",
-      "clean electricity tax credit deadline"
-    ],
-    "news_feeds": [
-      "https://news.google.com/rss/search?q=%2245Y%2048E%20wind%20solar%20tax%20credits%22%20OR%20%22clean%20electricity%20tax%20credit%20deadline%22&hl=en-US&gl=US&ceid=US:en"
-    ],
+    "news_keywords": "\"45Y 48E wind solar tax credits\" OR \"clean electricity tax credit deadline\"",
+    "news_feed": "https://news.google.com/rss/search?q=%2245Y%2048E%20wind%20solar%20tax%20credits%22%20OR%20%22clean%20electricity%20tax%20credit%20deadline%22&hl=en-US&gl=US&ceid=US:en",
     "description": "Applicable wind and solar facilities whose construction begins after July 4, 2026 must be placed in service before 2028 for these credits, subject to applicable rules.",
     "source_urls": [
       "https://www.irs.gov/irb/2025-36_IRB"
