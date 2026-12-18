@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useContext, useEffect, useState } from "react"
+import { createContext, useContext, useEffect, useLayoutEffect, useState } from "react"
 import { createStore, useStore, type StoreApi } from "zustand"
 import { persist } from "zustand/middleware"
 
@@ -13,6 +13,8 @@ import {
   type CustomizerSettings,
   type KitTheme,
 } from "./settings"
+
+const useClientLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect
 
 interface CustomizerState extends CustomizerSettings {
   hydrated: boolean
@@ -67,8 +69,13 @@ export function CustomizerProvider({ theme, children }: { theme: KitTheme; child
   const [store] = useState(() => createCustomizerStore(theme.defaults))
   const [value] = useState(() => ({ store, theme }))
 
-  useEffect(() => {
-    Promise.resolve(store.persist.rehydrate()).then(() => store.setState({ hydrated: true }))
+  useClientLayoutEffect(() => {
+    const rehydration = store.persist.rehydrate()
+    if (rehydration && typeof rehydration.then === "function") {
+      void rehydration.then(() => store.setState({ hydrated: true }))
+    } else {
+      store.setState({ hydrated: true })
+    }
   }, [store])
 
   return (

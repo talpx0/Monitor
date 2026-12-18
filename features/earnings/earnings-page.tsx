@@ -9,13 +9,13 @@ import {
   RefreshCwIcon,
 } from "lucide-react"
 import { useCallback, useEffect, useMemo, useState } from "react"
+import Script from "next/script"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
@@ -104,7 +104,7 @@ export function EarningsPage() {
 
   const checkForPriceUpdates = useCallback(async (showSpinner: boolean) => {
     if (showSpinner) setLoading(true)
-    setRefreshMessage("Loading the latest data from GitHub…")
+    setRefreshMessage("")
     try {
       const result = await loadEarnings()
       if (["dispatched", "running", "rate_limited"].includes(result?.status ?? "")) {
@@ -141,9 +141,9 @@ export function EarningsPage() {
         return
       }
       if (result?.status === "fresh") setRefreshMessage("Prices are current; no update was needed.")
-      else if (result?.status === "outside_window") setRefreshMessage("Latest data loaded. Intraday updates run during the market-data window.")
+      else if (result?.status === "outside_window") setRefreshMessage("")
       else if (result?.status === "token_missing") setRefreshMessage("Latest data loaded, but the server GitHub token is not configured.")
-      else if (result?.status === "unavailable") setRefreshMessage("Latest data loaded; GitHub could not start or check a price update.")
+      else if (result?.status === "unavailable") setRefreshMessage("")
       else setRefreshMessage("Latest GitHub data loaded.")
     } catch (error) {
       setRefreshMessage(error instanceof Error ? error.message : "Earnings refresh failed.")
@@ -167,11 +167,7 @@ export function EarningsPage() {
     setMonthOffset(0)
     setQuery("")
     setFilter("all")
-    setSelected(
-      nextMode === "upcoming"
-        ? (data.upcoming?.[0]?.date ?? data.today)
-        : data.today
-    )
+    setSelected(data.today)
   }
 
   function changeMonth(direction: -1 | 1) {
@@ -323,39 +319,32 @@ export function EarningsPage() {
             </div>
           </CardContent>
         </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>
-              {selectedDay ? formatDate(selectedDay.date) : "No saved data"}
-            </CardTitle>
-            <CardDescription>
-              {mode === "reverse"
-                ? `Reported results ${week} weeks earlier`
-                : "Forward earnings window"}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="text-3xl font-semibold tabular-nums">
-              {selectedDay?.rows.length ?? 0}
-            </div>
-            <p className="text-sm text-muted-foreground">
-              {mode === "reverse"
-                ? "companies with reported earnings"
-                : "upcoming companies"}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Badge variant="secondary">
-                {selectedDay?.rows.filter((row) =>
-                  row.result.toLowerCase().includes("beat")
-                ).length ?? 0}{" "}
-                beats
-              </Badge>
-              <Badge variant="outline">
-                {selectedDay?.rows.filter((row) =>
-                  row.result.toLowerCase().includes("miss")
-                ).length ?? 0}{" "}
-                misses
-              </Badge>
+        <Card className="min-w-0 gap-0 overflow-hidden py-0">
+          <CardContent className="p-0">
+            <div className="min-h-150 w-full overflow-hidden">
+              <div
+                className="traderwaves-widget"
+                data-widget="economic-calendar"
+                data-theme="dark"
+                data-transparent="true"
+                data-period="today"
+                data-countries="US"
+                data-impacts="high,medium"
+              >
+                Economic calendar by{" "}
+                <a
+                  href="https://traderwaves.com/?utm_source=widget&utm_medium=embed&utm_campaign=economic-calendar"
+                  rel="noopener"
+                  target="_blank"
+                >
+                  TraderWaves
+                </a>
+              </div>
+              <Script
+                id="traderwaves-economic-calendar"
+                src="https://traderwaves.com/app/embed/v1/loader.js"
+                strategy="afterInteractive"
+              />
             </div>
           </CardContent>
         </Card>
@@ -643,15 +632,17 @@ function surpriseClass(value: number | null) {
 function filterRows(rows: EarningsRow[], query: string, filter: string) {
   const normalized = query.toLowerCase().trim()
   return rows.filter(
-    (row) =>
-      (!normalized ||
+    (row) => {
+      const result = row.result.toLowerCase().trim()
+      return (!normalized ||
         row.ticker.toLowerCase().includes(normalized) ||
         row.name.toLowerCase().includes(normalized)) &&
       (filter === "all" ||
-        (filter === "beat" && row.result.toLowerCase().includes("beat")) ||
-        (filter === "miss" && row.result.toLowerCase().includes("miss")) ||
+        (filter === "beat" && result === "double beat") ||
+        (filter === "miss" && result === "double miss") ||
         (filter === "available" &&
           (row.epsSurprise != null || row.revenueSurprise != null)))
+    }
   )
 }
 

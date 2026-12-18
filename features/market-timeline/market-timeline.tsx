@@ -9,8 +9,8 @@ import type { GanttEvent, GanttResource } from "@/components/reui/gantt/gantt-ty
 import { GanttNav } from "@/components/reui/gantt/gantt-nav"
 import { GanttView } from "@/components/reui/gantt/gantt-view"
 import { Button } from "@/components/ui/button"
-import { refreshTimelineData } from "@/features/market-timeline/actions"
 import { TimelineSummary } from "@/features/market-timeline/timeline-summary"
+import { NewsFeedPage } from "@/features/news-feed/news-feed-page"
 import {
   Dialog,
   DialogContent,
@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/dialog"
 import type { MarketTimelineData, TimelineEvent } from "@/features/market-timeline/data"
 
-const DRIVE_REFRESH_INTERVAL_MS = 5 * 60_000
+const TIMELINE_REFRESH_INTERVAL_MS = 5 * 60_000
 
 function localDate(value: string): Date {
   const [year, month, day] = value.slice(0, 10).split("-").map(Number)
@@ -58,14 +58,14 @@ export function MarketTimeline({ data }: { data: MarketTimelineData }) {
     () => data.resources.map((resource) => resource.id)
   )
 
-  // Re-read the Drive JSON sources while the timeline is open. The route
+  // Re-read the GitHub JSON sources while the timeline is open. The route
   // is dynamic, and refresh preserves the mounted Gantt state (viewport,
   // scale, selection, and resource ordering) while replacing its data props.
   useEffect(() => {
     const refresh = () => {
       if (document.visibilityState === "visible") router.refresh()
     }
-    const timer = window.setInterval(refresh, DRIVE_REFRESH_INTERVAL_MS)
+    const timer = window.setInterval(refresh, TIMELINE_REFRESH_INTERVAL_MS)
     return () => window.clearInterval(timer)
   }, [router])
   const pinnedResourceIds = useMemo(
@@ -241,14 +241,11 @@ export function MarketTimeline({ data }: { data: MarketTimelineData }) {
           type="button"
           variant="ghost"
           size="icon-sm"
-          aria-label="Refresh timeline data from Google Drive"
-          title="Refresh timeline data from Google Drive"
+          aria-label="Refresh timeline data from GitHub"
+          title="Refresh timeline data from GitHub"
           disabled={isRefreshing}
           className="absolute end-3 top-1/2 z-40 -translate-y-1/2 text-muted-foreground"
-          onClick={() => startRefresh(async () => {
-            await refreshTimelineData()
-            router.refresh()
-          })}
+          onClick={() => startRefresh(() => router.refresh())}
         >
           <RefreshCwIcon className={isRefreshing ? "animate-spin" : undefined} />
         </Button>
@@ -257,10 +254,7 @@ export function MarketTimeline({ data }: { data: MarketTimelineData }) {
     </Gantt>
       </div>
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <section
-          aria-label="Reserved for news feed"
-          className="min-h-128 rounded-2xl border bg-card"
-        />
+        <NewsFeedPage embedded todayOnly keywordSource="timeline" />
         <TimelineSummary events={timelineEvents} resources={data.resources} />
       </div>
     </div>

@@ -1,3 +1,5 @@
+import { readFile, readdir } from "node:fs/promises"
+import path from "node:path"
 import { XMLParser } from "fast-xml-parser"
 import { NextResponse } from "next/server"
 
@@ -41,7 +43,7 @@ let refreshActive = false
 
 export const dynamic = "force-dynamic"
 
-export async function GET() {
+export async function GET(request: Request) {
   if (refreshActive) {
     return Response.json({ error: "A News Feed refresh is already in progress." }, {
       status: 409,
@@ -51,7 +53,11 @@ export async function GET() {
   refreshActive = true
 
   try {
-    const keywords = await readNewsKeywords()
+    const url = new URL(request.url)
+    const source = url.searchParams.get("source")
+    const keywords = source === "timeline"
+      ? await readTimelineNewsKeywords(url.searchParams.get("date") ?? "")
+      : await readNewsKeywords()
     const categories = [...new Set(keywords.map(({ category }) => category))].sort((a, b) => a.localeCompare(b))
     const encoder = new TextEncoder()
     let cancelled = false
@@ -88,6 +94,56 @@ export async function GET() {
       error: error instanceof Error ? error.message : "News could not be loaded.",
     }, { status: 502, headers: { "Cache-Control": "no-store, max-age=0" } })
   }
+}
+
+async function readTimelineNewsKeywords(date: string): Promise<NewsKeyword[]> {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new Error("A valid local date is required for timeline news.")
+  }
+
+  const timelineDirectory = path.join(process.cwd(), "data", "timeline")
+  const names = await readdir(timelineDirectory)
+  const jsonFiles = names.filter((name) => name.endsWith(".json"))
+  const fileResponses = await Promise.all(jsonFiles.map(async (name) => {
+    const content = await readFile(path.join(timelineDirectory, name), "utf8")
+    return JSON.parse(content) as unknown
+  }))
+
+  const keywords: NewsKeyword[] = []
+  for (const value of fileResponses) {
+    collectTimelineNewsKeywords(value, date, keywords)
+  }
+  const unique = new Map<string, NewsKeyword>()
+  for (const item of keywords) unique.set(`${item.category}\u0000${item.keyword}\u0000${item.region}`, item)
+  return [...unique.values()]
+}
+
+function collectTimelineNewsKeywords(value: unknown, date: string, result: NewsKeyword[]) {
+  if (Array.isArray(value)) {
+    for (const item of value) collectTimelineNewsKeywords(item, date, result)
+    return
+  }
+  if (!value || typeof value !== "object") return
+
+  const item = value as Record<string, unknown>
+  if (item.start_date === date) {
+    const rawKeywords = typeof item.news_keywords === "string"
+      ? [item.news_keywords]
+      : Array.isArray(item.news_keywords)
+        ? item.news_keywords.filter((keyword): keyword is string => typeof keyword === "string")
+        : []
+    for (const rawKeyword of rawKeywords) {
+      const keyword = rawKeyword.trim()
+      if (!keyword) continue
+      result.push({
+        category: typeof item.category === "string" && item.category.trim() ? item.category.trim() : "Timeline Events",
+        keyword,
+        region: typeof item.region === "string" ? item.region : "",
+      })
+    }
+  }
+
+  for (const nested of Object.values(item)) collectTimelineNewsKeywords(nested, date, result)
 }
 
 async function streamNewsFeed(

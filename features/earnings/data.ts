@@ -14,7 +14,7 @@ export type EarningsRow = {
   revenueSurprise: number | null
   result: string
   session: string
-  confirmed?: "Confirmed" | "Estimated" | "Unknown"
+  confirmed?: "Confirmed" | "Unconfirmed" | "Estimated" | "Unknown"
 }
 
 export type EarningsDay = {
@@ -117,7 +117,14 @@ export function normalizeEarningsResponse(value: unknown): EarningsResponse {
     >
   }
   if (Array.isArray(input.days))
-    return { ...fallbackEarnings, ...input, days: input.days }
+    return {
+      ...fallbackEarnings,
+      ...input,
+      days: input.days.map((day) => ({
+        ...day,
+        rows: day.rows.filter(hasReportedResult),
+      })),
+    }
 
   const days = new Map<string, EarningsDay>()
   Object.values(input.groups ?? {}).forEach((group) => {
@@ -145,7 +152,7 @@ export function normalizeEarningsResponse(value: unknown): EarningsResponse {
           revenueSurprise: numberOrNull(company.revenue),
           result: String(company.result ?? "Unavailable"),
           session: String(company.session ?? "Unspecified"),
-        })),
+        })).filter(hasReportedResult),
       })
     })
   })
@@ -155,6 +162,10 @@ export function normalizeEarningsResponse(value: unknown): EarningsResponse {
     days: [...days.values()],
     upcoming: fallbackEarnings.upcoming,
   }
+}
+
+function hasReportedResult(row: EarningsRow) {
+  return row.result?.toLowerCase() !== "upcoming" && (row.eps != null || row.revenue != null)
 }
 
 function numberOrNull(value: unknown) {

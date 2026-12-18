@@ -7,7 +7,7 @@ import { loadMarketTimelineData } from "@/features/market-timeline/data"
 export const metadata: Metadata = { title: "Timeline" }
 
 export default async function Page() {
-  // Fetch per request while allowing the Drive JSON responses to be cached.
+  // Fetch per request so the timeline reads the latest GitHub JSON.
   await connection()
   const data = await loadMarketTimelineData()
   return <MarketTimeline data={data} />

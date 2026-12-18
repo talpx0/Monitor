@@ -28,8 +28,31 @@ export async function GET() {
     readPublishedFile("reverse-earnings.json", reverseEarnings as EarningsFile),
     readPublishedFile("upcoming-earnings.json", upcomingEarnings as EarningsFile),
   ])
-  const rows = historicalFile.rows
-  const upcomingRows = upcomingFile.rows
+  const today = newYorkDate()
+  const rows = historicalFile.rows.filter(record => {
+    const date = normalizeDate(record.earnings_date)
+    return date !== null && date <= today
+      && (numberOrNull(record.eps_actual) !== null || numberOrNull(record.revenue_actual) !== null)
+  })
+  // A provider can emit multiple forecast records for the same symbol/date
+  // (for example, one sparse confirmed row and one row with estimates). Keep
+  // the most useful record for the calendar and ignore stale future-feed rows.
+  const upcomingByEvent = new Map<string, EarningsRecord>()
+  const upcomingScore = (record: EarningsRecord) =>
+    Number(numberOrNull(record.eps_estimate) !== null)
+    + Number(numberOrNull(record.revenue_estimate) !== null)
+    + Number(normalizeConfirmed(record.confirmed) === "Confirmed")
+  for (const record of upcomingFile.rows) {
+    const date = normalizeDate(record.earnings_date)
+    const ticker = String(record.ticker ?? "").trim()
+    if (!date || date < today || !ticker) continue
+    const key = `${date}|${ticker.toUpperCase()}`
+    const existing = upcomingByEvent.get(key)
+    if (!existing || upcomingScore(record) > upcomingScore(existing)) {
+      upcomingByEvent.set(key, record)
+    }
+  }
+  const upcomingRows = [...upcomingByEvent.values()]
   const priceUpdate = await ensurePriceUpdate(historicalFile.priceUpdatedAt)
   const days = new Map<string, { date: string; complete: boolean; rows: Array<Record<string, unknown>> }>()
 
@@ -80,14 +103,14 @@ export async function GET() {
       marketCap: numberOrNull(record.market_cap),
       epsSurprise: null,
       revenueSurprise: null,
-      result: "Upcoming",
+      result: normalizeConfirmed(record.confirmed) === "Confirmed" ? "Confirmed" : "Unconfirmed",
       confirmed: normalizeConfirmed(record.confirmed),
     })
   }
 
   return NextResponse.json(
     {
-      today: new Date().toISOString().slice(0, 10),
+      today,
       provider: "GitHub JSON · reverse-earnings.json + upcoming-earnings.json",
       priceUpdate,
       days: [...days.values()],
@@ -208,6 +231,17 @@ function numberOrNull(value: unknown) {
   return null
 }
 
+function newYorkDate() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date())
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]))
+  return `${values.year}-${values.month}-${values.day}`
+}
+
 function percentFraction(value: unknown) {
   if (typeof value === "number" && Number.isFinite(value)) return value / 100
   if (typeof value !== "string" || !value.trim()) return null
@@ -229,10 +263,10 @@ function displaySession(value: unknown) {
   return normalized ? normalized.replaceAll("_", " ") : "Unspecified"
 }
 
-function normalizeConfirmed(value: unknown): "Confirmed" | "Estimated" | "Unknown" {
+function normalizeConfirmed(value: unknown): "Confirmed" | "Unconfirmed" | "Unknown" {
   const normalized = String(value ?? "").trim().toLowerCase()
   if (normalized === "confirmed" || normalized === "true") return "Confirmed"
-  if (normalized === "estimated" || normalized === "false") return "Estimated"
+  if (normalized === "estimated" || normalized === "false") return "Unconfirmed"
   return "Unknown"
 }
 

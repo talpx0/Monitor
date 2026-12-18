@@ -9,6 +9,7 @@ export function CustomizerScript({ theme }: { theme: KitTheme }) {
   return (
     <script
       id="kit-customizer-script"
+      suppressHydrationWarning
       dangerouslySetInnerHTML={{ __html: customizerScriptSource(theme) }}
     />
   )

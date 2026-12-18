@@ -35,11 +35,7 @@ export interface MarketTimelineData {
   view: TimelineView
 }
 
-export const TIMELINE_DRIVE_CACHE_TAG = "market-timeline-drive"
-
-interface ResourceConfig extends TimelineResource {
-  driveFileId?: string
-}
+type ResourceConfig = TimelineResource
 
 interface TimelineConfig {
   resources: ResourceConfig[]
@@ -163,23 +159,30 @@ function mapMacroeconomicEvents(value: unknown, resource: ResourceConfig): Timel
   })
 }
 
-async function readDriveJson(fileId: string): Promise<unknown> {
-  const response = await fetch(`https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId)}`, {
-    next: { revalidate: 1_800, tags: [TIMELINE_DRIVE_CACHE_TAG] },
-  })
-  if (!response.ok) throw new Error(`Could not load a timeline JSON file from Google Drive (${response.status}).`)
+const TIMELINE_FILES: Record<string, string> = {
+  macro: "macroeconomic.json",
+  political: "political-events.json",
+  corporate: "corporate-events.json",
+}
+
+async function readGitHubJson(fileName: string): Promise<unknown> {
+  const url = `https://raw.githubusercontent.com/talpx0/Monitor/main/data/timeline/${fileName}`
+  const response = await fetch(url, { cache: "no-store" })
+  if (!response.ok) throw new Error(`Could not load ${fileName} from GitHub (${response.status}).`)
   return response.json()
 }
 
 export async function loadMarketTimelineData(): Promise<MarketTimelineData> {
   const { resources: resourceConfig, view } = timelineConfig as TimelineConfig
   const dataByResource = await Promise.all(resourceConfig.map(async (resource) => {
-    const files = resource.driveFileId ? [await readDriveJson(resource.driveFileId)] : []
+    const fileName = TIMELINE_FILES[resource.id]
+    if (!fileName) throw new Error(`No GitHub timeline JSON is configured for resource ${resource.id}.`)
+    const file = await readGitHubJson(fileName)
     const events = resource.id === "macro"
-      ? mapMacroeconomicEvents(files[0], resource)
+      ? mapMacroeconomicEvents(file, resource)
       : resource.id === "political"
-        ? mapPoliticalEvents(files[0], resource)
-        : mapCorporateEvents(files[0], resource)
+        ? mapPoliticalEvents(file, resource)
+        : mapCorporateEvents(file, resource)
     return { resource, events }
   }))
 

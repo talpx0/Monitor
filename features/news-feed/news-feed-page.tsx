@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowDownWideNarrowIcon, ArrowRightIcon, ArrowUpWideNarrowIcon, Clock3Icon, FilterXIcon, LoaderCircleIcon, RefreshCwIcon } from "lucide-react"
+import { ArrowDownWideNarrowIcon, ArrowRightIcon, ArrowUpWideNarrowIcon, ChevronUpIcon, Clock3Icon, FilterXIcon, LoaderCircleIcon, RefreshCwIcon } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { Badge } from "@/components/ui/badge"
@@ -38,12 +38,14 @@ const NEWS_CACHE_TTL = 30 * 60 * 1_000
 
 type CachedNewsPayload = { key: string; cachedAt: number; payload: NewsPayload }
 
-export function NewsFeedPage() {
+export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSource = "sheet" }: { todayOnly?: boolean; embedded?: boolean; keywordSource?: "sheet" | "timeline" } = {}) {
+  const pageSize = embedded ? 5 : PAGE_SIZE
   const [payload, setPayload] = useState<NewsPayload | null>(null)
   const [category, setCategory] = useState(ALL_CATEGORIES)
   const [selectedKeyword, setSelectedKeyword] = useState("")
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest")
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const [visibleCount, setVisibleCount] = useState(pageSize)
+  const [todayKey, setTodayKey] = useState(getLocalTodayKey)
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -58,7 +60,10 @@ export function NewsFeedPage() {
     if (initial) setLoading(true)
     else setRefreshing(true)
     try {
-      const response = await fetch("/api/news-feed", { cache: "no-store" })
+      const endpoint = keywordSource === "timeline"
+        ? `/api/news-feed?source=timeline&date=${todayKey}`
+        : "/api/news-feed"
+      const response = await fetch(endpoint, { cache: "no-store" })
       if (!response.ok) {
         const result = await response.json() as { error?: string }
         throw new Error(result.error || "News feed could not be refreshed.")
@@ -125,12 +130,19 @@ export function NewsFeedPage() {
       setLoading(false)
       setRefreshing(false)
     }
-  }, [])
+  }, [keywordSource, todayKey])
 
   useEffect(() => {
     let active = true
     lastRefreshStartedAt.current = Date.now()
-    void readNewsFeedCache().then((cached) => {
+    if (keywordSource === "timeline") {
+      setPayload(null)
+      setCategory(ALL_CATEGORIES)
+      setSelectedKeyword("")
+      setVisibleCount(pageSize)
+      setLoading(true)
+      void refresh(true)
+    } else void readNewsFeedCache().then((cached) => {
       if (!active || refreshInProgress.current) return
       if (cached) {
         setPayload(cached.payload)
@@ -156,16 +168,22 @@ export function NewsFeedPage() {
       window.clearInterval(timer)
       document.removeEventListener("visibilitychange", refreshWhenVisible)
     }
-  }, [refresh])
+  }, [keywordSource, refresh])
+
+  useEffect(() => {
+    if (keywordSource !== "timeline") return
+    const timer = window.setInterval(() => setTodayKey(getLocalTodayKey()), 60_000)
+    return () => window.clearInterval(timer)
+  }, [keywordSource])
 
   const articles = useMemo(() => {
     const all = payload?.articles ?? []
     return all.filter((article) => {
       const matchesCategory = category === ALL_CATEGORIES || article.category === category
       const matchesKeyword = !selectedKeyword || article.keyword === selectedKeyword || article.relatedKeywords.includes(selectedKeyword)
-      return matchesCategory && matchesKeyword
+      return matchesCategory && matchesKeyword && (!todayOnly || isPublishedToday(article.publishedAt))
     })
-  }, [category, payload, selectedKeyword])
+  }, [category, payload, selectedKeyword, todayOnly])
   const visibleKeywords = useMemo(() => {
     const keywords = payload?.keywords ?? []
     return category === ALL_CATEGORIES ? keywords : keywords.filter((item) => item.category === category)
@@ -191,20 +209,30 @@ export function NewsFeedPage() {
     return sortOrder === "newest" ? rightTime - leftTime : leftTime - rightTime
   }), [payload, sortOrder])
   const visibleArticles = (isLoading ? articles : sortedArticles).slice(0, visibleCount)
+  const articleListClass = embedded
+    ? "min-w-0 divide-y divide-border"
+    : "news-feed-panel-scroll -me-4 min-h-0 flex-1 divide-y divide-border overflow-y-auto pe-4 sm:-me-5 sm:pe-5"
+  const loadingListClass = embedded
+    ? "divide-y divide-border"
+    : "news-feed-panel-scroll -me-4 min-h-0 flex-1 divide-y divide-border overflow-y-auto pe-4 sm:-me-5 sm:pe-5"
 
   useEffect(() => {
     if (!cacheWritePending.current || isLoading || !payload) return
     cacheWritePending.current = false
-    void writeNewsFeedCache({ ...payload, articles: sortedPayloadArticles }).catch(() => {})
-  }, [isLoading, payload, sortedPayloadArticles])
+    if (keywordSource !== "timeline") {
+      void writeNewsFeedCache({ ...payload, articles: sortedPayloadArticles }).catch(() => {})
+    }
+  }, [isLoading, keywordSource, payload, sortedPayloadArticles])
 
   return (
-    <div className="grid min-h-0 min-w-0 flex-1 items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(220px,260px)] lg:grid-cols-[minmax(0,1fr)_340px]">
-      <Card className="min-h-0 min-w-0 gap-0 p-4 sm:p-5 md:sticky md:top-14 md:h-[calc(100dvh-7.5rem)]">
+    <div className={embedded ? "min-h-0 min-w-0" : "grid min-h-0 min-w-0 flex-1 items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(220px,260px)] lg:grid-cols-[minmax(0,1fr)_340px]"}>
+      <Card className={embedded
+        ? "h-auto min-h-128 min-w-0 gap-0 p-4 sm:p-5"
+        : "min-h-0 min-w-0 gap-0 p-4 sm:p-5 md:sticky md:top-14 md:h-[calc(100dvh-7.5rem)]"}>
         <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3">
           <label className="flex items-center gap-2 text-sm text-muted-foreground">
             <span>Category</span>
-            <Select value={category} onValueChange={(value) => { if (value) { setCategory(value); setSelectedKeyword(""); setVisibleCount(PAGE_SIZE) } }}>
+            <Select value={category} onValueChange={(value) => { if (value) { setCategory(value); setSelectedKeyword(""); setVisibleCount(pageSize) } }}>
               <SelectTrigger className="min-w-44" aria-label="Filter news by category"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value={ALL_CATEGORIES}>{ALL_CATEGORIES}</SelectItem>
@@ -235,25 +263,32 @@ export function NewsFeedPage() {
 
         {error && <p role="status" className="pt-3 text-sm text-destructive">{payload ? "Refresh failed; showing the last loaded articles." : error}</p>}
         {loading && !payload?.articles.length ? (
-          <div className="news-feed-panel-scroll -me-4 min-h-0 flex-1 divide-y divide-border overflow-y-auto pe-4 sm:-me-5 sm:pe-5" aria-label="Loading news">
+          <div className={loadingListClass} aria-label="Loading news">
             {Array.from({ length: 5 }, (_, index) => <div key={index} className="h-24 animate-pulse bg-muted/40" />)}
           </div>
         ) : visibleArticles.length ? (
-          <div className="news-feed-panel-scroll -me-4 min-h-0 flex-1 divide-y divide-border overflow-y-auto pe-4 sm:-me-5 sm:pe-5" aria-label="News articles">
-            {visibleArticles.map((article) => <NewsArticleRow key={article.id} article={article} />)}
+          <div className={articleListClass} aria-label="News articles">
+            {visibleArticles.map((article) => <NewsArticleRow key={article.id} article={article} compact />)}
           </div>
         ) : (
           <p className="py-12 text-center text-sm text-muted-foreground">No articles found for this selection.</p>
         )}
 
-        {articles.length > visibleCount && (
-          <div className="flex justify-center border-t pt-4">
-            <Button variant="outline" onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}>Load More Articles</Button>
+        {(articles.length > visibleCount || visibleCount > pageSize) && (
+          <div className="flex items-center justify-center gap-2 border-t pt-4">
+            {articles.length > visibleCount && (
+              <Button variant="outline" onClick={() => setVisibleCount((count) => count + pageSize)}>Load More Articles</Button>
+            )}
+            {visibleCount > pageSize && (
+              <Button variant="ghost" size="icon" aria-label="Collapse article list" title="Show fewer articles" onClick={() => setVisibleCount(pageSize)}>
+                <ChevronUpIcon />
+              </Button>
+            )}
           </div>
         )}
       </Card>
 
-      <aside className="min-h-0 md:sticky md:top-14 md:h-[calc(100dvh-7.5rem)]">
+      {!embedded && <aside className="min-h-0 md:sticky md:top-14 md:h-[calc(100dvh-7.5rem)]">
         <Card className="h-full min-h-0 gap-4 p-4">
           <div className="grid grid-cols-2 gap-2">
             <div className="rounded-lg bg-muted/60 p-3">
@@ -272,7 +307,7 @@ export function NewsFeedPage() {
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <h3 className="text-sm font-medium text-muted-foreground">{group}</h3>
                     {selectedKeyword && index === 0 && (
-                      <Button type="button" variant="ghost" size="icon-sm" className="size-7" onClick={() => { setSelectedKeyword(""); setVisibleCount(PAGE_SIZE) }} aria-label="Clear keyword filter" title="Clear keyword filter">
+                      <Button type="button" variant="ghost" size="icon-sm" className="size-7" onClick={() => { setSelectedKeyword(""); setVisibleCount(pageSize) }} aria-label="Clear keyword filter" title="Clear keyword filter">
                         <FilterXIcon />
                       </Button>
                     )}
@@ -281,7 +316,7 @@ export function NewsFeedPage() {
                     {items.map((item) => {
                       const active = selectedKeyword === item.keyword
                       return (
-                        <button key={`${item.category}-${item.keyword}-${item.region}`} type="button" onClick={() => { setSelectedKeyword(active ? "" : item.keyword); setVisibleCount(PAGE_SIZE) }} aria-pressed={active} title={item.keyword} className={`max-w-full truncate rounded-md border px-3 py-1.5 text-left text-sm transition-colors hover:bg-accent hover:text-accent-foreground ${active ? "border-primary bg-accent text-accent-foreground" : "border-input bg-transparent"}`}>
+                        <button key={`${item.category}-${item.keyword}-${item.region}`} type="button" onClick={() => { setSelectedKeyword(active ? "" : item.keyword); setVisibleCount(pageSize) }} aria-pressed={active} title={item.keyword} className={`max-w-full truncate rounded-md border px-3 py-1.5 text-left text-sm transition-colors hover:bg-accent hover:text-accent-foreground ${active ? "border-primary bg-accent text-accent-foreground" : "border-input bg-transparent"}`}>
                           {formatKeywordLabel(item.keyword)}
                         </button>
                       )
@@ -293,12 +328,27 @@ export function NewsFeedPage() {
             </div>
           </div>
         </Card>
-      </aside>
+      </aside>}
     </div>
   )
 }
 
-function NewsArticleRow({ article }: { article: NewsArticle }) {
+function isPublishedToday(value: string | null) {
+  if (!value) return false
+  const publishedAt = new Date(value)
+  if (Number.isNaN(publishedAt.getTime())) return false
+  const today = new Date()
+  return publishedAt.getFullYear() === today.getFullYear()
+    && publishedAt.getMonth() === today.getMonth()
+    && publishedAt.getDate() === today.getDate()
+}
+
+function getLocalTodayKey() {
+  const today = new Date()
+  return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`
+}
+
+function NewsArticleRow({ article, compact = false }: { article: NewsArticle; compact?: boolean }) {
   const publisherIcon = faviconUrl(article)
   const publishedTime = article.publishedAt ? new Date(article.publishedAt) : null
   const validTime = publishedTime && !Number.isNaN(publishedTime.getTime())
@@ -307,9 +357,9 @@ function NewsArticleRow({ article }: { article: NewsArticle }) {
     : "Publication time unavailable"
 
   return (
-    <article className="flex min-w-0 flex-col gap-3 py-5 sm:py-6">
+    <article className={`flex min-w-0 flex-col ${compact ? "gap-2 py-4" : "gap-3 py-5 sm:py-6"}`}>
       <div className="min-w-0">
-        <div className="mb-5 flex flex-wrap items-center gap-3">
+        <div className={`${compact ? "mb-3" : "mb-5"} flex flex-wrap items-center gap-3`}>
           <Badge variant="secondary" className="font-normal">{article.category}</Badge>
           <time className="text-sm text-muted-foreground" dateTime={article.publishedAt ?? undefined} title={absoluteTime}>
             {absoluteTime}
@@ -322,7 +372,7 @@ function NewsArticleRow({ article }: { article: NewsArticle }) {
       </div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <span className="inline-flex items-center gap-3 text-sm font-medium">
-          <img src={publisherIcon} alt="" loading="lazy" className="size-8.5 rounded-full bg-muted object-contain" />
+          <img src={publisherIcon} alt="" loading="lazy" className={`${compact ? "size-6" : "size-8.5"} rounded-full bg-muted object-contain`} />
           <span>{article.publisher}</span>
         </span>
         <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
