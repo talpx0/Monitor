@@ -113,7 +113,7 @@ function mapCorporateEvents(value: unknown, resource: ResourceConfig): TimelineE
 }
 
 function mapPoliticalEvents(value: unknown, resource: ResourceConfig): TimelineEvent[] {
-  if (!Array.isArray(value)) throw new Error("political-events.json must contain an array.")
+  if (!Array.isArray(value)) throw new Error("GPT-political-events.json must contain an array.")
   return value.flatMap((item, index) => {
     if (!isRecord(item) || typeof item.start_date !== "string") return []
     const start = dateOnly(item.start_date)
@@ -160,7 +160,7 @@ function mapMacroeconomicEvents(value: unknown, resource: ResourceConfig): Timel
 
 const TIMELINE_FILES: Record<string, string> = {
   macro: "macroeconomic.json",
-  political: "political-events.json",
+  political: "GPT-political-events.json",
   corporate: "corporate-events.json",
 }
 
