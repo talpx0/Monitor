@@ -116,7 +116,6 @@ function mapPoliticalEvents(value: unknown, resource: ResourceConfig): TimelineE
   if (!Array.isArray(value)) throw new Error("political-events.json must contain an array.")
   return value.flatMap((item, index) => {
     if (!isRecord(item) || typeof item.start_date !== "string") return []
-    const allDay = item.all_day === true
     const start = dateOnly(item.start_date)
     const inclusiveEnd = typeof item.end_date === "string" ? dateOnly(item.end_date) : start
     const event = createEvent({
@@ -124,9 +123,9 @@ function mapPoliticalEvents(value: unknown, resource: ResourceConfig): TimelineE
       title: typeof item.title === "string" ? item.title : "Political event",
       resource,
       date: start,
-      allDay,
+      allDay: true,
     })
-    if (allDay) event.end = nextDate(inclusiveEnd)
+    event.end = nextDate(inclusiveEnd)
     return [event]
   })
 }
