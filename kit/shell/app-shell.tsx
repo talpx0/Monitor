@@ -3,21 +3,18 @@
 import { MenuIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Separator } from "@/components/ui/separator"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { cn } from "@/lib/utils"
 
-import { Link } from "../framework"
+import { Link, usePathname } from "../framework"
 import { useCustomizer } from "../customizer/customizer-provider"
 import { CustomizerPanel } from "../customizer/customizer-panel"
 import { AppSidebar } from "./app-sidebar"
 import { BreadcrumbLabelProvider, Breadcrumbs, titleFor } from "./breadcrumbs"
 import { ModeToggle } from "./mode-toggle"
-import { initials, UserMenuContent } from "./nav-user"
 import { TopNav } from "./top-nav"
 import type { ShellConfig } from "./types"
 
@@ -69,6 +66,8 @@ function TodayDateLabel() {
  * width come from the customizer; navigation comes from `config`.
  */
 export function AppShell({ config, badges, aside, home: homeTitle, children }: AppShellProps) {
+  const pathname = usePathname()
+  const hasPageToolbar = pathname === "/news-feed"
   const layout = useCustomizer((state) => state.layout)
   const contentWidth = useCustomizer((state) => state.contentWidth)
   const Brand = config.brand.logo
@@ -117,29 +116,16 @@ export function AppShell({ config, badges, aside, home: homeTitle, children }: A
               </SheetContent>
             </Sheet>
             <Link href="/" className="flex items-center gap-2 font-medium">
-              <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                <Brand className="size-4" />
-              </span>
+              <Brand className="size-7" />
               <span className="sr-only sm:not-sr-only">{config.brand.name}</span>
             </Link>
             <TopNav groups={config.nav} />
             {toolbar}
-            <DropdownMenu>
-              <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="rounded-full" aria-label="Account menu" />}>
-                <Avatar className="size-7">
-                  {config.user.avatar && <AvatarImage src={config.user.avatar} alt={config.user.name} />}
-                  <AvatarFallback>{initials(config.user.name)}</AvatarFallback>
-                </Avatar>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="min-w-56">
-                <UserMenuContent user={config.user} />
-              </DropdownMenuContent>
-            </DropdownMenu>
           </header>
           <div className={cn("flex w-full min-w-0 flex-1 flex-col", contentWidth === "contained" && "mx-auto max-w-7xl")}>
-            <div className="px-4 pt-4 md:px-6">
+            {!hasPageToolbar && <div className="px-4 pt-4 md:px-6">
               <Breadcrumbs links={links} home={home} />
-            </div>
+            </div>}
             {main}
           </div>
           {aside}
@@ -157,7 +143,7 @@ export function AppShell({ config, badges, aside, home: homeTitle, children }: A
           <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/80 md:rounded-t-xl">
             <SidebarTrigger className="-ms-1" />
             <Separator orientation="vertical" className="me-1 data-vertical:h-4 data-vertical:self-center" />
-            <Breadcrumbs links={links} home={home} />
+            {!hasPageToolbar && <Breadcrumbs links={links} home={home} />}
             {toolbar}
           </header>
           {main}

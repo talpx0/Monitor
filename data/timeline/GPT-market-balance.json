@@ -1,0 +1,438 @@
+[
+  {
+    "id": "ant-2026-12-15-ipo_lockup",
+    "title": "ANT IPO lockup release (303M)",
+    "start_date": "2026-12-15",
+    "end_date": "2026-12-15",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Anthropic lockup OR Anthropic \"lock-up\" OR ANT IPO lockup OR Anthropic shares unlock",
+    "description": "Anthropic, PBC: up to 303M shares may become eligible for sale. Eligibility does not imply actual selling.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "ndx-2026-12-18-index_rebalance",
+    "title": "Nasdaq-100 rebalance trading day",
+    "start_date": "2026-12-18",
+    "end_date": "2026-12-18",
+    "category": "Index Rebalancing",
+    "region": "US",
+    "date_status": "Expected trading date",
+    "news_keywords": "\"Nasdaq-100\" rebalance OR \"Nasdaq 100\" rebalancing OR Nasdaq index closing auction",
+    "description": "Expected closing-auction trading ahead of annual index reconstitution; actual flows are not guaranteed.",
+    "source_urls": [
+      "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "ant-2026-12-21-index_inclusion",
+    "title": "ANT Nasdaq-100 inclusion",
+    "start_date": "2026-12-21",
+    "end_date": "2026-12-21",
+    "category": "Index Inclusion",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Anthropic Nasdaq-100 inclusion OR Anthropic Nasdaq-100 addition OR ANT Nasdaq-100 rebalance",
+    "description": "Anthropic, PBC is scheduled to enter the Nasdaq-100 before market open. Passive index-tracking demand may occur before the effective date.",
+    "source_urls": [
+      "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "fisn-2026-12-21-ipo_lockup",
+    "title": "FISN IPO lockup release (21.33M)",
+    "start_date": "2026-12-21",
+    "end_date": "2026-12-21",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "\"Deep Fission\" lockup OR \"Deep Fission\" \"lock-up\" OR FISN IPO lockup",
+    "description": "Deep Fission: up to 21.33M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "ndx-2026-12-21-index_reconstitution",
+    "title": "Nasdaq-100 annual reconstitution",
+    "start_date": "2026-12-21",
+    "end_date": "2026-12-21",
+    "category": "Index Reconstitution",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Nasdaq-100\" reconstitution OR \"Nasdaq 100\" annual changes OR Nasdaq-100 additions deletions",
+    "description": "Annual Nasdaq-100 membership changes take effect before market open. Passive fund flows may occur around the effective date.",
+    "source_urls": [
+      "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "dpc-2026-12-22-ipo_lockup",
+    "title": "DPC IPO lockup release (112.94M)",
+    "start_date": "2026-12-22",
+    "end_date": "2026-12-22",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "\"DPC Holdings\" IPO lockup OR \"DPC Holdings\" IPO \"lock-up\" OR DPC IPO \"lockup expiration\"",
+    "description": "DPC Holdings: up to 112.94M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "dsc-2026-12-22-ipo_lockup",
+    "title": "DSC IPO lockup release (47.07M)",
+    "start_date": "2026-12-22",
+    "end_date": "2026-12-22",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "\"DSC Holdings\" IPO lockup OR \"DSC Holdings\" IPO \"lock-up\" OR DSC IPO \"lockup expiration\"",
+    "description": "DSC Holdings: up to 47.07M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "sind-2026-12-23-ipo_lockup",
+    "title": "SIND IPO lockup release (139.13M)",
+    "start_date": "2026-12-23",
+    "end_date": "2026-12-23",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "Sinda IPO lockup OR Sinda IPO \"lock-up\" OR SIND IPO \"lockup expiration\"",
+    "description": "Sinda: up to 139.13M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "itg-2026-12-28-ipo_lockup",
+    "title": "ITG IPO lockup release (101.72M)",
+    "start_date": "2026-12-28",
+    "end_date": "2026-12-28",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "ITG IPO lockup OR ITG IPO \"lock-up\" OR ITG IPO \"lockup expiration\"",
+    "description": "ITG: up to 101.72M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "ant-2027-01-05-ipo_lockup",
+    "title": "ANT IPO lockup release (303M)",
+    "start_date": "2027-01-05",
+    "end_date": "2027-01-05",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Anthropic lockup OR Anthropic \"lock-up\" OR ANT IPO lockup OR Anthropic shares unlock",
+    "description": "Anthropic, PBC: up to 303M shares may become eligible for sale. Eligibility does not imply actual selling.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "buda-2027-01-11-ipo_lockup",
+    "title": "BUDA IPO lockup release (10M)",
+    "start_date": "2027-01-11",
+    "end_date": "2027-01-11",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "\"Buda Juice\" lockup OR \"Buda Juice\" \"lock-up\" OR BUDA IPO lockup",
+    "description": "Buda Juice: up to 10M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "yddl-2027-01-11-ipo_lockup",
+    "title": "YDDL IPO lockup release (41.22M)",
+    "start_date": "2027-01-11",
+    "end_date": "2027-01-11",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "\"One and One Green Technologies\" lockup OR \"One and One Green Technologies\" \"lock-up\" OR YDDL IPO lockup",
+    "description": "One and One Green Technologies: up to 41.22M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "csqr-2027-01-12-ipo_lockup",
+    "title": "CSQR IPO lockup release (106.89M)",
+    "start_date": "2027-01-12",
+    "end_date": "2027-01-12",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "Csquare IPO lockup OR Csquare IPO \"lock-up\" OR CSQR IPO \"lockup expiration\"",
+    "description": "Csquare: up to 106.89M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "stdn-2027-01-12-ipo_lockup",
+    "title": "STDN IPO lockup release (150.67M)",
+    "start_date": "2027-01-12",
+    "end_date": "2027-01-12",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "\"Standard Nuclear\" lockup OR \"Standard Nuclear\" \"lock-up\" OR STDN IPO lockup",
+    "description": "Standard Nuclear: up to 150.67M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "ant-2027-01-19-ipo_lockup",
+    "title": "ANT IPO lockup release (353M)",
+    "start_date": "2027-01-19",
+    "end_date": "2027-01-19",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Anthropic lockup OR Anthropic \"lock-up\" OR ANT IPO lockup OR Anthropic shares unlock",
+    "description": "Anthropic, PBC: up to 353M shares may become eligible for sale. Eligibility does not imply actual selling.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "sctx-2027-01-20-ipo_lockup",
+    "title": "SCTX IPO lockup release (500K)",
+    "start_date": "2027-01-20",
+    "end_date": "2027-01-20",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "\"Scribe Therapeutics\" lockup OR \"Scribe Therapeutics\" \"lock-up\" OR SCTX IPO lockup",
+    "description": "Scribe Therapeutics: up to 500K shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "davi-2027-01-21-ipo_lockup",
+    "title": "DAVI IPO lockup release (11.49M)",
+    "start_date": "2027-01-21",
+    "end_date": "2027-01-21",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "\"Davion Healthcare\" lockup OR \"Davion Healthcare\" \"lock-up\" OR DAVI IPO lockup",
+    "description": "Davion Healthcare: up to 11.49M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "jmke-2027-01-26-ipo_lockup",
+    "title": "JMKE IPO lockup release (274.16M)",
+    "start_date": "2027-01-26",
+    "end_date": "2027-01-26",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "\"Jersey Mike's\" lockup OR \"Jersey Mike's\" \"lock-up\" OR JMKE IPO lockup",
+    "description": "Jersey Mike's Subs: up to 274.16M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "ref-2027-01-26-ipo_lockup",
+    "title": "REF IPO lockup release (45.01M)",
+    "start_date": "2027-01-26",
+    "end_date": "2027-01-26",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "Reformation IPO lockup OR Reformation IPO \"lock-up\" OR REF IPO \"lockup expiration\"",
+    "description": "Reformation: up to 45.01M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "apmd-2027-01-27-ipo_lockup",
+    "title": "APMD IPO lockup release (27.82M)",
+    "start_date": "2027-01-27",
+    "end_date": "2027-01-27",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "Apnimed lockup OR Apnimed \"lock-up\" OR APMD IPO lockup",
+    "description": "Apnimed: up to 27.82M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "atto-2027-02-01-ipo_lockup",
+    "title": "ATTO IPO lockup release (26.75M)",
+    "start_date": "2027-02-01",
+    "end_date": "2027-02-01",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "\"Attovia Therapeutics\" lockup OR \"Attovia Therapeutics\" \"lock-up\" OR ATTO IPO lockup",
+    "description": "Attovia Therapeutics: up to 26.75M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "imc-2027-02-01-ipo_lockup",
+    "title": "IMC IPO lockup release (101.10M)",
+    "start_date": "2027-02-01",
+    "end_date": "2027-02-01",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "\"IMC Rare Earths\" lockup OR \"IMC Rare Earths\" \"lock-up\" OR IMC IPO lockup",
+    "description": "IMC Rare Earths: up to 101.10M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "ant-2027-02-02-ipo_lockup",
+    "title": "ANT IPO lockup release (353M)",
+    "start_date": "2027-02-02",
+    "end_date": "2027-02-02",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Anthropic lockup OR Anthropic \"lock-up\" OR ANT IPO lockup OR Anthropic shares unlock",
+    "description": "Anthropic, PBC: up to 353M shares may become eligible for sale. Eligibility does not imply actual selling.",
+    "source_urls": [
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "brve-2027-02-02-ipo_lockup",
+    "title": "BRVE IPO lockup release (51.90M)",
+    "start_date": "2027-02-02",
+    "end_date": "2027-02-02",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "\"Braveheart Bio\" lockup OR \"Braveheart Bio\" \"lock-up\" OR BRVE IPO lockup",
+    "description": "Braveheart Bio: up to 51.90M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "blsm-2027-02-03-ipo_lockup",
+    "title": "BLSM IPO lockup release (21.27M)",
+    "start_date": "2027-02-03",
+    "end_date": "2027-02-03",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "\"BlossomHill Therapeutics\" lockup OR \"BlossomHill Therapeutics\" \"lock-up\" OR BLSM IPO lockup",
+    "description": "BlossomHill Therapeutics: up to 21.27M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "ltgo-2027-02-03-ipo_lockup",
+    "title": "LTGO IPO lockup release (44.04M)",
+    "start_date": "2027-02-03",
+    "end_date": "2027-02-03",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Estimated",
+    "news_keywords": "\"Latigo Biotherapeutics\" lockup OR \"Latigo Biotherapeutics\" \"lock-up\" OR LTGO IPO lockup",
+    "description": "Latigo Biotherapeutics: up to 44.04M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
+    "source_urls": [
+      "https://stockanalysis.com/ipos/lockups/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "spcx-2027-03-18-ipo_lockup",
+    "title": "SPCX IPO lockup release (176M)",
+    "start_date": "2027-03-18",
+    "end_date": "2027-03-18",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "SpaceX lockup OR SpaceX \"lock-up\" OR SPCX IPO lockup OR SpaceX shares unlock",
+    "description": "Space Exploration Technologies: up to 176M shares may become eligible for sale. Eligibility does not imply actual selling.",
+    "source_urls": [
+      "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001181412/590df001-1c6e-4932-b4c1-07685e3d0351.html"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "spcx-2027-05-17-ipo_lockup",
+    "title": "SPCX IPO lockup release (176M)",
+    "start_date": "2027-05-17",
+    "end_date": "2027-05-17",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "SpaceX lockup OR SpaceX \"lock-up\" OR SPCX IPO lockup OR SpaceX shares unlock",
+    "description": "Space Exploration Technologies: up to 176M shares may become eligible for sale. Eligibility does not imply actual selling.",
+    "source_urls": [
+      "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001181412/590df001-1c6e-4932-b4c1-07685e3d0351.html"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "spcx-2027-06-14-ipo_lockup",
+    "title": "SPCX IPO lockup release (6.752B)",
+    "start_date": "2027-06-14",
+    "end_date": "2027-06-14",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Next trading session",
+    "news_keywords": "SpaceX lockup OR SpaceX \"lock-up\" OR SPCX IPO lockup OR SpaceX shares unlock",
+    "description": "Space Exploration Technologies: up to 6.752B shares may become eligible for sale. Eligibility does not imply actual selling. Original prospectus maxima; Musk received a limited subsequent waiver for gifts. Eligibility does not imply sales. Contractual date: 2027-06-12; displayed on the next regular trading session.",
+    "source_urls": [
+      "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001181412/590df001-1c6e-4932-b4c1-07685e3d0351.html",
+      "https://www.reuters.com/business/media-telecom/spacex-eases-musk-lock-up-restrictions-so-he-can-fund-child-trump-accounts-2026-12-17/"
+    ],
+    "market_impact": "high"
+  }
+]

@@ -1,0 +1,707 @@
+[
+  {
+    "id": "conf-2027-deutsche-bank-insurance-dialogue",
+    "title": "Deutsche Bank Insurance Dialogue",
+    "start_date": "2027-01-07",
+    "end_date": "2027-01-26",
+    "category": "Financials",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "dbAccess Insurance Dialogue OR Deutsche Bank insurance dialogue",
+    "description": "Series of virtual discussions with European insurers during the published date window.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-nrf-retail-s-big-show",
+    "title": "NRF Retail's Big Show",
+    "start_date": "2027-01-10",
+    "end_date": "2027-01-12",
+    "category": "Consumer",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "NRF 2027 retail big show OR NRF retail conference 2027",
+    "description": "Retail executive outlooks, consumer trends and retail technology.",
+    "source_urls": [
+      "https://nrf.com/blog/explore-the-biggest-retail-topics-and-speakers-at-nrf-2027-retails-big-show"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-j-p-morgan-healthcare-conference",
+    "title": "J.P. Morgan Healthcare Conference",
+    "start_date": "2027-01-11",
+    "end_date": "2027-01-14",
+    "category": "Healthcare",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "JPM Healthcare Conference OR JP Morgan healthcare conference",
+    "description": "Healthcare and biotechnology strategy, investment and deal activity.",
+    "source_urls": [
+      "https://www.jpmorgan.com/about-us/events-conferences/health-care-conference"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-needham-growth-conference-publicly-listed-participation-window",
+    "title": "Needham Growth Conference (publicly listed participation window)",
+    "start_date": "2027-01-14",
+    "end_date": "2027-01-15",
+    "category": "Multi-Sector",
+    "region": "Global",
+    "date_status": "Partial schedule",
+    "news_keywords": "Needham Growth Conference 2027 OR 29th annual Needham growth conference",
+    "description": "Jan 14–15 participant-confirmed window; full organizer schedule not established.",
+    "source_urls": [
+      "https://vecima.com/event/needham-growth-conference/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-uk-ireland-conference",
+    "title": "Deutsche Bank UK & Ireland Conference",
+    "start_date": "2027-01-19",
+    "end_date": "2027-01-20",
+    "category": "Multi-Sector",
+    "region": "UK",
+    "date_status": "Scheduled",
+    "news_keywords": "dbAccess UK Ireland conference OR Deutsche Bank UK Ireland conference",
+    "description": "Cross-sector UK and Irish corporate management meetings.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-ubs-and-eth-zurich-deeptech-investor-summit",
+    "title": "UBS and ETH Zurich DeepTech Investor Summit",
+    "start_date": "2027-01-25",
+    "end_date": "2027-01-26",
+    "category": "TMT",
+    "region": "CH",
+    "date_status": "Scheduled",
+    "news_keywords": "UBS DeepTech Investor Summit OR ETH DeepTech Investor Summit",
+    "description": "Deep technology startup investment and commercialization.",
+    "source_urls": [
+      "https://entrepreneurship.ethz.ch/investors/deeptech-investor-summit.html"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-ubs-financial-services-conference",
+    "title": "UBS Financial Services Conference",
+    "start_date": "2027-02-09",
+    "end_date": "2027-02-09",
+    "category": "Financials",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "UBS financial services conference 2027",
+    "description": "Financial-sector investor conference; public calendar lists February 9 only.",
+    "source_urls": [
+      "https://www.adrbny.com/news-and-publications/dr-calendar/highlights.html?coid=272776&eventId=16756308&type=conf"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-bio-investment-growth-summit",
+    "title": "BIO Investment & Growth Summit",
+    "start_date": "2027-02-16",
+    "end_date": "2027-02-17",
+    "category": "Healthcare",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "BIO Investment Growth Summit OR BIO investor summit",
+    "description": "Biotechnology financing and investor meetings.",
+    "source_urls": [
+      "https://www.biopharmadive.com/news/top-biotech-pharma-medical-conferences-2027/832075/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-infrastructure-investor-global-summit",
+    "title": "Infrastructure Investor Global Summit",
+    "start_date": "2027-02-22",
+    "end_date": "2027-02-25",
+    "category": "Real Estate & Infrastructure",
+    "region": "DE",
+    "date_status": "Scheduled",
+    "news_keywords": "Infrastructure Investor Global Summit OR Infrastructure Investor Berlin 2027",
+    "description": "Institutional infrastructure investment and capital allocation.",
+    "source_urls": [
+      "https://live.peievents.com/infrastructure-investor-global-summit"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-media-internet-telecom-conference",
+    "title": "Deutsche Bank Media, Internet & Telecom Conference",
+    "start_date": "2027-03-01",
+    "end_date": "2027-03-03",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank \"Media Internet\" conference OR Deutsche Bank telecom conference",
+    "description": "Management discussions and investor meetings across media, internet and telecom.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-39th-annual-roth-conference",
+    "title": "39th Annual ROTH Conference",
+    "start_date": "2027-03-07",
+    "end_date": "2027-03-09",
+    "category": "Multi-Sector",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "39th annual ROTH conference OR ROTH investor conference 2027",
+    "description": "Small-cap and growth-company investor presentations.",
+    "source_urls": [
+      "https://www.roth.com/conferences?blaid=2710497"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-ofc-optical-fiber-communication-conference",
+    "title": "OFC Optical Fiber Communication Conference",
+    "start_date": "2027-03-07",
+    "end_date": "2027-03-11",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "OFC 2027 optical networking OR \"Optical Fiber Communication Conference\"",
+    "description": "Optical interconnects, fiber networking and data center connectivity.",
+    "source_urls": [
+      "https://www.ofcconference.org/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-pdac-mineral-exploration-mining-convention",
+    "title": "PDAC Mineral Exploration & Mining Convention",
+    "start_date": "2027-03-07",
+    "end_date": "2027-03-10",
+    "category": "Energy & Materials",
+    "region": "CA",
+    "date_status": "Scheduled",
+    "news_keywords": "PDAC 2027 mining OR PDAC mineral exploration convention",
+    "description": "Mining investment, exploration and critical minerals.",
+    "source_urls": [
+      "https://pdac.ca/convention-2027/attending-2027/key-dates-venue-info-2027"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-ceraweek",
+    "title": "CERAWeek",
+    "start_date": "2027-03-08",
+    "end_date": "2027-03-12",
+    "category": "Energy & Materials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "CERAWeek 2027 OR CERAWeek Houston energy",
+    "description": "Global energy markets, investment, policy and technology.",
+    "source_urls": [
+      "https://energycities.org/event/ceraweek/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-morgan-stanley-technology-media-telecom-conference",
+    "title": "Morgan Stanley Technology, Media & Telecom Conference",
+    "start_date": "2027-03-08",
+    "end_date": "2027-03-11",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Morgan Stanley TMT conference OR Morgan Stanley technology media telecom conference",
+    "description": "Technology, media and telecom management presentations.",
+    "source_urls": [
+      "https://msevents.dealogic.com/clientportal/Conferences/Custom/List/681?menuItemId=103"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-shipping-summit",
+    "title": "Deutsche Bank Shipping Summit",
+    "start_date": "2027-03-11",
+    "end_date": "2027-03-11",
+    "category": "Industrials",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank shipping summit 2027",
+    "description": "Virtual investor meetings covering maritime freight and tanker markets.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-nvidia-gtc",
+    "title": "NVIDIA GTC",
+    "start_date": "2027-03-15",
+    "end_date": "2027-03-18",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "NVIDIA GTC 2027 OR NVIDIA GTC keynote",
+    "description": "AI computing, accelerator roadmaps and infrastructure announcements.",
+    "source_urls": [
+      "https://www.nvidia.com/GTC/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-mipim",
+    "title": "MIPIM",
+    "start_date": "2027-03-16",
+    "end_date": "2027-03-19",
+    "category": "Real Estate & Infrastructure",
+    "region": "FR",
+    "date_status": "Scheduled",
+    "news_keywords": "MIPIM 2027 OR MIPIM Cannes real estate",
+    "description": "Global property investment, development and financing.",
+    "source_urls": [
+      "https://www.mipim.com/en-gb.html"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-semicon-china",
+    "title": "SEMICON China",
+    "start_date": "2027-03-24",
+    "end_date": "2027-03-26",
+    "category": "TMT",
+    "region": "CN",
+    "date_status": "Scheduled",
+    "news_keywords": "SEMICON China 2027 OR SEMICON China semiconductor",
+    "description": "Semiconductor manufacturing and supply chain developments.",
+    "source_urls": [
+      "https://www.semiconchina.org/en/1"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-semicon-west",
+    "title": "SEMICON West",
+    "start_date": "2027-03-30",
+    "end_date": "2027-04-01",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "SEMICON West 2027 OR SEMICON West semiconductor",
+    "description": "Microelectronics manufacturing, equipment and technology.",
+    "source_urls": [
+      "https://www.semiconwest.org/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-healthcare-reit-summit",
+    "title": "Deutsche Bank Healthcare REIT Summit",
+    "start_date": "2027-03-31",
+    "end_date": "2027-03-31",
+    "category": "Real Estate & Infrastructure",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank healthcare REIT summit",
+    "description": "Healthcare property demand, supply and investor meetings.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-australian-credit-for-global-investors-forum",
+    "title": "Deutsche Bank Australian Credit for Global Investors Forum",
+    "start_date": "2027-04-01",
+    "end_date": "2027-04-02",
+    "category": "Financials",
+    "region": "AU",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank Australian Credit for Global Investors Forum",
+    "description": "Australian credit markets and institutional investor discussions.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-aacr-annual-meeting",
+    "title": "AACR Annual Meeting",
+    "start_date": "2027-04-02",
+    "end_date": "2027-04-07",
+    "category": "Healthcare",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "AACR 2027 clinical data OR AACR annual meeting",
+    "description": "Cancer research and clinical development results.",
+    "source_urls": [
+      "https://www.biopharmadive.com/news/top-biotech-pharma-medical-conferences-2027/832075/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-rsa-conference",
+    "title": "RSA Conference",
+    "start_date": "2027-04-05",
+    "end_date": "2027-04-08",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "RSA Conference 2027 OR RSAC 2027 cybersecurity",
+    "description": "Cybersecurity technology, vendor strategy and enterprise demand.",
+    "source_urls": [
+      "https://www.rsaconference.com/About/FAQ"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-american-college-of-cardiology-scientific-session",
+    "title": "American College of Cardiology Scientific Session",
+    "start_date": "2027-04-10",
+    "end_date": "2027-04-12",
+    "category": "Healthcare",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "ACC 2027 scientific session OR American College of Cardiology 2027 trial",
+    "description": "Cardiovascular and metabolic clinical research.",
+    "source_urls": [
+      "https://www.biopharmadive.com/news/top-biotech-pharma-medical-conferences-2027/832075/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-private-fintech-conference",
+    "title": "Deutsche Bank Private FinTech Conference",
+    "start_date": "2027-04-13",
+    "end_date": "2027-04-14",
+    "category": "Financials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank private fintech conference",
+    "description": "Private fintech firms and pre-IPO investment discussions.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-world-nuclear-fuel-cycle",
+    "title": "World Nuclear Fuel Cycle",
+    "start_date": "2027-04-20",
+    "end_date": "2027-04-22",
+    "category": "Energy & Materials",
+    "region": "JP",
+    "date_status": "Scheduled",
+    "news_keywords": "World Nuclear Fuel Cycle 2027 OR WNFC 2027 uranium",
+    "description": "Commercial nuclear fuel markets and supply-chain economics.",
+    "source_urls": [
+      "https://world-nuclear.org/events/world-nuclear-fuel-cycle-2027"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-american-academy-of-neurology-annual-meeting",
+    "title": "American Academy of Neurology Annual Meeting",
+    "start_date": "2027-05-01",
+    "end_date": "2027-05-05",
+    "category": "Healthcare",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "AAN 2027 annual meeting OR American Academy of Neurology clinical trial",
+    "description": "Neurological drug research and clinical data.",
+    "source_urls": [
+      "https://www.biopharmadive.com/news/top-biotech-pharma-medical-conferences-2027/832075/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-asgct-annual-meeting",
+    "title": "ASGCT Annual Meeting",
+    "start_date": "2027-05-03",
+    "end_date": "2027-05-07",
+    "category": "Healthcare",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "ASGCT annual meeting 2027 OR ASGCT gene therapy",
+    "description": "Cell and gene therapy research and trial updates.",
+    "source_urls": [
+      "https://www.biopharmadive.com/news/top-biotech-pharma-medical-conferences-2027/832075/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-automate-show-and-conference",
+    "title": "Automate Show and Conference",
+    "start_date": "2027-05-10",
+    "end_date": "2027-05-13",
+    "category": "Industrials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Automate 2027 robotics OR Automate show Las Vegas",
+    "description": "Industrial robotics, automation and machine vision.",
+    "source_urls": [
+      "https://www.automateshow.com/blog/automate-news/automate-2027-save-the-date"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-european-champions-conference",
+    "title": "Deutsche Bank European Champions Conference",
+    "start_date": "2027-05-18",
+    "end_date": "2027-05-19",
+    "category": "Multi-Sector",
+    "region": "DE",
+    "date_status": "Scheduled",
+    "news_keywords": "dbAccess European Champions conference OR Deutsche Bank European Champions conference",
+    "description": "Cross-sector European corporate executive meetings.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-global-consumer-conference",
+    "title": "Deutsche Bank Global Consumer Conference",
+    "start_date": "2027-05-25",
+    "end_date": "2027-05-27",
+    "category": "Consumer",
+    "region": "FR",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank global consumer conference OR dbAccess global consumer",
+    "description": "Consumer company management presentations and investor meetings.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-global-financial-services-conference",
+    "title": "Deutsche Bank Global Financial Services Conference",
+    "start_date": "2027-06-02",
+    "end_date": "2027-06-03",
+    "category": "Financials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank global financial services conference",
+    "description": "Financial services management meetings.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-investmentexpo",
+    "title": "INVESTMENTexpo",
+    "start_date": "2027-06-02",
+    "end_date": "2027-06-03",
+    "category": "Real Estate & Infrastructure",
+    "region": "DE",
+    "date_status": "Scheduled",
+    "news_keywords": "INVESTMENTexpo 2027 OR INVESTMENTexpo Berlin real estate",
+    "description": "Institutional real estate and infrastructure investments.",
+    "source_urls": [
+      "https://www.investmentexpo.de/en"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-asco-annual-meeting",
+    "title": "ASCO Annual Meeting",
+    "start_date": "2027-06-04",
+    "end_date": "2027-06-08",
+    "category": "Healthcare",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "ASCO annual meeting 2027 OR ASCO 2027 oncology data",
+    "description": "Oncology clinical results and treatment development.",
+    "source_urls": [
+      "https://www.biopharmadive.com/news/top-biotech-pharma-medical-conferences-2027/832075/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-bio-international-convention",
+    "title": "BIO International Convention",
+    "start_date": "2027-06-07",
+    "end_date": "2027-06-10",
+    "category": "Healthcare",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "BIO International Convention 2027 OR BIO convention biotech partnering",
+    "description": "Biopharmaceutical business development and partnerships.",
+    "source_urls": [
+      "https://www.biopharmadive.com/news/top-biotech-pharma-medical-conferences-2027/832075/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-nareit-reitweek-investor-conference",
+    "title": "Nareit REITweek Investor Conference",
+    "start_date": "2027-06-07",
+    "end_date": "2027-06-10",
+    "category": "Real Estate & Infrastructure",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Nareit REITweek 2027 OR REITweek investor conference",
+    "description": "REIT management guidance, strategy and investor presentations.",
+    "source_urls": [
+      "https://www.reit.com/events/reitweek/reitweek-2027-investor-conference"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-superreturn-international",
+    "title": "SuperReturn International",
+    "start_date": "2027-06-07",
+    "end_date": "2027-06-11",
+    "category": "Financials",
+    "region": "DE",
+    "date_status": "Scheduled",
+    "news_keywords": "SuperReturn International 2027 OR SuperReturn Berlin private equity",
+    "description": "Private equity, venture capital and private credit markets.",
+    "source_urls": [
+      "https://informaconnect.com/superreturn/events/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-global-autos-mobility-robotics-conference",
+    "title": "Deutsche Bank Global Autos, Mobility & Robotics Conference",
+    "start_date": "2027-06-09",
+    "end_date": "2027-06-10",
+    "category": "Industrials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank autos mobility robotics conference",
+    "description": "Management updates from automotive, mobility and robotics companies.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-european-hematology-association-congress",
+    "title": "European Hematology Association Congress",
+    "start_date": "2027-06-10",
+    "end_date": "2027-06-13",
+    "category": "Healthcare",
+    "region": "ES",
+    "date_status": "Scheduled",
+    "news_keywords": "EHA congress 2027 OR European Hematology Association congress",
+    "description": "Hematology research and drug development results.",
+    "source_urls": [
+      "https://www.biopharmadive.com/news/top-biotech-pharma-medical-conferences-2027/832075/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-paris-air-show",
+    "title": "Paris Air Show",
+    "start_date": "2027-06-14",
+    "end_date": "2027-06-20",
+    "category": "Industrials",
+    "region": "FR",
+    "date_status": "Scheduled",
+    "news_keywords": "Paris Air Show 2027 OR Le Bourget air show orders",
+    "description": "Aerospace and defense products, commercial orders and industry developments.",
+    "source_urls": [
+      "https://www.siae.fr/en/useful-info/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-technology-conference",
+    "title": "Deutsche Bank Technology Conference",
+    "start_date": "2027-08-25",
+    "end_date": "2027-08-26",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank technology conference 2027",
+    "description": "Technology executive discussions with investors.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-european-tmt-conference",
+    "title": "Deutsche Bank European TMT Conference",
+    "start_date": "2027-09-01",
+    "end_date": "2027-09-02",
+    "category": "TMT",
+    "region": "UK",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank European TMT conference OR dbAccess European TMT",
+    "description": "European technology, media and telecom investment trends.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-aviation-forum",
+    "title": "Deutsche Bank Aviation Forum",
+    "start_date": "2027-09-07",
+    "end_date": "2027-09-09",
+    "category": "Industrials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank aviation forum 2027",
+    "description": "Airline, lessor and aircraft manufacturer discussions.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-healthcare-summit",
+    "title": "Deutsche Bank Healthcare Summit",
+    "start_date": "2027-09-14",
+    "end_date": "2027-09-15",
+    "category": "Healthcare",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank healthcare summit 2027",
+    "description": "Healthcare management and investor meetings.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-pei-private-credit-global-summit",
+    "title": "PEI Private Credit Global Summit",
+    "start_date": "2027-10-11",
+    "end_date": "2027-10-13",
+    "category": "Financials",
+    "region": "DE",
+    "date_status": "Scheduled",
+    "news_keywords": "PEI private credit global summit OR private credit global summit Berlin",
+    "description": "Corporate, real estate and infrastructure credit allocation.",
+    "source_urls": [
+      "https://live.peievents.com/private-credit/global-summit/faqs"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-money20-20-usa",
+    "title": "Money20/20 USA",
+    "start_date": "2027-10-19",
+    "end_date": "2027-10-21",
+    "category": "Financials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Money20/20 USA 2027 OR Money2020 Las Vegas fintech",
+    "description": "Payments, fintech and financial services technology.",
+    "source_urls": [
+      "https://us.money2020.com/"
+    ],
+    "market_impact": "medium"
+  }
+]

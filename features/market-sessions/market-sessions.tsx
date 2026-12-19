@@ -168,17 +168,21 @@ export function MarketSessions() {
   const timeZone = localTimeZone
 
   useEffect(() => {
-    const detected = Intl.DateTimeFormat().resolvedOptions().timeZone
-    const safeZone = detected || "UTC"
-    setLocalTimeZone(safeZone)
-    setDate(dateForZone(Date.now(), safeZone))
-    setMounted(true)
+    const timeout = window.setTimeout(() => {
+      const detected = Intl.DateTimeFormat().resolvedOptions().timeZone
+      const safeZone = detected || "UTC"
+      setLocalTimeZone(safeZone)
+      setDate(dateForZone(Date.now(), safeZone))
+      setMounted(true)
+    }, 0)
+
+    return () => window.clearTimeout(timeout)
   }, [])
 
   const sessions = useMemo(() => mounted && date && timeZone ? sessionsForLocalDay(date, timeZone) : [], [date, mounted, timeZone])
-  const window = useMemo(() => mounted && date && timeZone ? localDayWindow(date, timeZone) : null, [date, mounted, timeZone])
+  const dayWindow = useMemo(() => mounted && date && timeZone ? localDayWindow(date, timeZone) : null, [date, mounted, timeZone])
   const ids = useMemo(() => (Object.keys(MARKET_METADATA) as MarketCalendarId[]).filter((id) => region === "All regions" || MARKET_METADATA[id].region === region), [region])
-  const hours = window ? Math.round(window.duration / 3_600_000) : 24
+  const hours = dayWindow ? Math.round(dayWindow.duration / 3_600_000) : 24
   const ticks = Array.from({ length: hours }, (_, index) => index)
   const coverage = useMemo(() => {
     const all = Object.values(calendars).flatMap((calendar) => calendar.sessions.map((session) => session.date)).sort()
@@ -188,7 +192,7 @@ export function MarketSessions() {
   const changeDay = (offset: number) => setDate((current) => current ? shiftLocalDate(current, offset) : current)
   const goNow = () => localTimeZone && setDate(dateForZone(Date.now(), localTimeZone))
 
-  if (!mounted || !date || !timeZone || !window) {
+  if (!mounted || !date || !timeZone || !dayWindow) {
     return <section className="h-64 animate-pulse rounded-xl bg-muted" aria-label="Loading market sessions" />
   }
 
@@ -234,7 +238,7 @@ export function MarketSessions() {
               <div className="grid h-10 min-w-0 text-xs text-muted-foreground" style={{ gridTemplateColumns: `repeat(${hours}, minmax(0, 1fr))` }}>
                 {ticks.map((hour) => (
                   <span key={hour} className="relative -translate-x-1/2 pt-2 tabular-nums" style={{ gridColumn: hour + 1 }}>
-                    {hour % 4 === 0 && formatClock(window.start + hour * 3_600_000, timeZone)}
+                    {hour % 4 === 0 && formatClock(dayWindow.start + hour * 3_600_000, timeZone)}
                   </span>
                 ))}
               </div>
@@ -245,10 +249,10 @@ export function MarketSessions() {
               </div>
               <div className="relative z-10">
                 {ids.map((id) => (
-                  <SessionRow key={id} calendarId={id} sessions={sessions} date={date} timeZone={timeZone} window={window} />
+                  <SessionRow key={id} calendarId={id} sessions={sessions} date={date} timeZone={timeZone} window={dayWindow} />
                 ))}
               </div>
-              <CurrentTimeMarker date={date} timeZone={timeZone} window={window} rowCount={ids.length} />
+              <CurrentTimeMarker date={date} timeZone={timeZone} window={dayWindow} rowCount={ids.length} />
             </div>
           </div>
         </div>

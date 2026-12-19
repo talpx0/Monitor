@@ -1,0 +1,577 @@
+[
+  {
+    "id": "34c6a95f-3468-49d1-b8ea-5f722d44c881",
+    "title": "SEC cash Treasury central clearing deadline",
+    "start_date": "2026-12-31",
+    "end_date": "2026-12-31",
+    "category": "Regulatory Policy",
+    "region": "US",
+    "date_status": "Statutory date",
+    "news_keywords": "SEC \"Treasury clearing\" OR \"cash Treasury clearing\" OR SEC \"Treasury central clearing\"",
+    "description": "Compliance deadline for eligible secondary-market cash Treasury transactions.",
+    "source_urls": [
+      "https://www.sec.gov/newsroom/press-releases/2025-43-sec-extends-compliance-dates-provides-temporary-exemption-rule-related-clearing-us-treasury"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "9b5cc050-fa53-5ead-a809-120cb30654e0",
+    "title": "Lithuania assumes EU Council presidency",
+    "start_date": "2027-01-01",
+    "end_date": "2027-01-01",
+    "category": "International Policy",
+    "region": "EU",
+    "date_status": "Scheduled",
+    "news_keywords": "Lithuania \"EU presidency\" OR Lithuania \"Council presidency\" OR \"Lithuanian EU presidency\"",
+    "description": "Start of the six-month rotating presidency; follow legislative and economic-policy priorities.",
+    "source_urls": [
+      "https://lithuanian-presidency.consilium.europa.eu/en/programme/trio-programme/"
+    ]
+  },
+  {
+    "id": "7c8d124a-e80d-4308-9e3d-08b3114d5108",
+    "title": "Medicare negotiated prices take effect for 15 additional drugs",
+    "start_date": "2027-01-01",
+    "end_date": "2027-01-01",
+    "category": "Regulatory Policy",
+    "region": "US",
+    "date_status": "Statutory date",
+    "news_keywords": "Medicare \"negotiated drug prices\" OR Medicare \"drug price negotiation\" 2027 OR CMS \"maximum fair prices\" 2027",
+    "description": "Second-cycle negotiated maximum fair prices take effect for 15 Part D drugs.",
+    "source_urls": [
+      "https://www.cms.gov/initiatives/medicare-prescription-drug-affordability/overview/medicare-drug-price-negotiation-program/selected-drugs-negotiated-prices"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "1ada5c6d-4e3e-4e68-80b2-1c8ef495dce1",
+    "title": "Defense printed circuit board procurement restrictions take effect",
+    "start_date": "2027-01-01",
+    "end_date": "2027-01-01",
+    "category": "Regulatory Policy",
+    "region": "US",
+    "date_status": "Statutory date",
+    "news_keywords": "Pentagon \"printed circuit boards\" procurement OR DoD \"printed circuit boards\" restrictions OR \"10 USC 4873\"",
+    "description": "Restrictions on DoD acquisition of covered printed circuit boards from covered nations take effect, subject to waivers.",
+    "source_urls": [
+      "https://uscode.house.gov/us/usc/119-120/t10/s4873/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "d88db44e-28e7-5b95-bb90-3aa331f64517",
+    "title": "120th U.S. Congress convenes",
+    "start_date": "2027-01-03",
+    "end_date": "2027-01-03",
+    "category": "Fiscal Policy",
+    "region": "US",
+    "date_status": "Statutory date",
+    "news_keywords": "\"120th Congress\" OR \"new Congress\" 2027 OR Congress convenes January 2027",
+    "description": "Constitutional default date for the new Congress, unless a different convening date is set by law.",
+    "source_urls": [
+      "https://www.everycrsreport.com/files/2026-12-08_RS20722_590892f83f3c883c3d2f538d59106c2f5e201896.html"
+    ]
+  },
+  {
+    "id": "31a99549-f8c3-54e5-a21a-44ef10f01de6",
+    "title": "China Section 301 tariff exclusions expire",
+    "start_date": "2027-01-09",
+    "end_date": "2027-01-09",
+    "category": "Trade Policy",
+    "region": "US / China",
+    "date_status": "Deadline unless extended",
+    "news_keywords": "China \"Section 301\" exclusions OR USTR tariff exclusions extension OR China tariff exclusions expiration",
+    "description": "The 178 exclusions are scheduled to expire at 11:59 p.m. ET unless further extended.",
+    "source_urls": [
+      "https://www.govinfo.gov/content/pkg/FR-2026-11-10/html/2026-22925.htm"
+    ]
+  },
+  {
+    "id": "bbde7a2b-e263-507a-91e6-c6dfe9905698",
+    "title": "Nigeria presidential and National Assembly elections",
+    "start_date": "2027-01-16",
+    "end_date": "2027-01-16",
+    "category": "Election",
+    "region": "Nigeria",
+    "date_status": "Scheduled",
+    "news_keywords": "Nigeria presidential election 2027 OR Nigeria general election 2027 OR INEC election 2027",
+    "description": "Scheduled national elections; monitor energy and fiscal policy developments.",
+    "source_urls": [
+      "https://www.electionguide.org/elections/type/upcoming/",
+      "https://elect.ng/news/2027-elections-nigeria-dates-timetable"
+    ]
+  },
+  {
+    "id": "c9e89037-5d77-50ef-a891-e7d8fd06973e",
+    "title": "World Economic Forum — Davos",
+    "start_date": "2027-01-18",
+    "end_date": "2027-01-22",
+    "category": "International Summit",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "Davos 2027 OR \"World Economic Forum\" annual meeting",
+    "description": "Annual meeting of government, business and institutional leaders.",
+    "source_urls": [
+      "https://events.weforum.org/en/events/world-economic-forum-annual-meeting-2027/home"
+    ]
+  },
+  {
+    "id": "7d2eee41-b991-563f-8796-48299e31ff5d",
+    "title": "U.S. FY2028 presidential budget deadline",
+    "start_date": "2027-02-01",
+    "end_date": "2027-02-01",
+    "category": "Fiscal Policy",
+    "region": "US",
+    "date_status": "Statutory date",
+    "news_keywords": "\"FY2028 budget\" OR \"FY 2028 budget\" OR US presidential budget 2028",
+    "description": "Statutory latest date for the President to submit the next fiscal-year budget; actual submission can differ.",
+    "source_urls": [
+      "https://uscode.house.gov/us/usc/119-136/t31/s1105/"
+    ]
+  },
+  {
+    "id": "0465ec6b-7e5f-49b9-926c-d1fa0580428b",
+    "title": "CMS deadline to select drugs for 2029 price negotiations",
+    "start_date": "2027-02-01",
+    "end_date": "2027-02-01",
+    "category": "Regulatory Policy",
+    "region": "US",
+    "date_status": "Statutory date",
+    "news_keywords": "Medicare drug price negotiation 2029 OR CMS selected drugs 2029 OR Medicare fourth negotiation cycle",
+    "description": "CMS selects up to 20 additional eligible drugs for the fourth negotiation cycle by this date.",
+    "source_urls": [
+      "https://www.cms.gov/newsroom/press-releases/cms-final-rule-strengthens-supports-lasting-drug-savings"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "86ce3d41-a35e-590e-b9ff-2903940e22de",
+    "title": "Informal EU leaders retreat",
+    "start_date": "2027-02-05",
+    "end_date": "2027-02-05",
+    "category": "International Summit",
+    "region": "EU",
+    "date_status": "Scheduled",
+    "news_keywords": "\"EU leaders retreat\" OR \"European Council\" informal retreat OR EU leaders informal meeting",
+    "description": "Informal meeting of EU leaders; monitor common policy priorities.",
+    "source_urls": [
+      "https://www.consilium.europa.eu/en/meetings/calendar/?Entity=122132&daterange=future"
+    ]
+  },
+  {
+    "id": "c8968ea2-1a97-4ee1-9729-5d56cb51db2b",
+    "title": "BIS quantum and semiconductor export-control comment deadline",
+    "start_date": "2027-02-16",
+    "end_date": "2027-02-16",
+    "category": "Trade Policy",
+    "region": "US / Global",
+    "date_status": "Scheduled",
+    "news_keywords": "BIS quantum export controls OR BIS semiconductor export controls OR BIS cryogenic export controls OR BIS EDA export controls",
+    "description": "Public comment deadline for the interim final rule effective December 15, 2026; not a new effective date.",
+    "source_urls": [
+      "https://www.govinfo.gov/content/pkg/FR-2026-12-15/html/2026-25447.htm"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "6d1da46b-3bd7-4f1d-8963-48dc32581dc6",
+    "title": "EU battery passport requirement takes effect",
+    "start_date": "2027-02-18",
+    "end_date": "2027-02-18",
+    "category": "Regulatory Policy",
+    "region": "EU",
+    "date_status": "Statutory date",
+    "news_keywords": "\"EU battery passport\" OR \"battery passport\" regulation OR EU battery regulation passport",
+    "description": "Electronic passports required for covered EV, light means of transport and industrial batteries over 2 kWh.",
+    "source_urls": [
+      "https://eur-lex.europa.eu/eli/reg/2023/1542/ojn"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "d192b7a2-50fb-5f76-b847-666f23d72909",
+    "title": "European Council summit — March",
+    "start_date": "2027-03-18",
+    "end_date": "2027-03-19",
+    "category": "International Summit",
+    "region": "EU",
+    "date_status": "Scheduled",
+    "news_keywords": "\"European Council\" March summit OR EU leaders summit March 2027",
+    "description": "Scheduled meeting of EU leaders.",
+    "source_urls": [
+      "https://www.consilium.europa.eu/en/meetings/calendar/?Entity=122132&daterange=future"
+    ]
+  },
+  {
+    "id": "b77fd4b8-2107-5bfd-9559-5c82d643382f",
+    "title": "IMF–World Bank Spring Meetings",
+    "start_date": "2027-04-12",
+    "end_date": "2027-04-18",
+    "category": "International Summit",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "\"IMF Spring Meetings\" OR \"World Bank Spring Meetings\" OR IMF World Bank spring meetings",
+    "description": "Spring meetings in Washington, DC; follow policy discussions and economic outlooks.",
+    "source_urls": [
+      "https://www.worldbank.org/en/meetings/splash/about"
+    ]
+  },
+  {
+    "id": "5c94f029-4522-51d5-9120-a3ad0a6d502c",
+    "title": "U.S. congressional budget resolution deadline",
+    "start_date": "2027-04-15",
+    "end_date": "2027-04-15",
+    "category": "Fiscal Policy",
+    "region": "US",
+    "date_status": "Statutory date",
+    "news_keywords": "Congress \"budget resolution\" 2028 OR \"FY2028 budget resolution\" OR \"FY 2028 budget resolution\"",
+    "description": "Congressional budget timetable target, not a shutdown deadline.",
+    "source_urls": [
+      "https://uscode.house.gov/us/usc/t2/chapter17A.html"
+    ]
+  },
+  {
+    "id": "467e4615-87e9-5c78-936a-01ab6c3623fb",
+    "title": "France presidential election — first round",
+    "start_date": "2027-04-18",
+    "end_date": "2027-04-18",
+    "category": "Election",
+    "region": "France",
+    "date_status": "Scheduled",
+    "news_keywords": "France presidential election 2027 OR French presidential election first round",
+    "description": "First round of the presidential election as listed by the French public-service portal.",
+    "source_urls": [
+      "https://www.service-public.gouv.fr/particuliers/vosdroits/F1939?lang=en"
+    ]
+  },
+  {
+    "id": "63adc849-650e-52b1-a209-b916ca7b22fa",
+    "title": "France presidential election — runoff",
+    "start_date": "2027-05-02",
+    "end_date": "2027-05-02",
+    "category": "Election",
+    "region": "France",
+    "date_status": "Conditional",
+    "news_keywords": "France presidential election runoff OR French presidential election second round OR France presidential election 2027",
+    "description": "Scheduled second round if required under election rules.",
+    "source_urls": [
+      "https://www.service-public.gouv.fr/particuliers/vosdroits/F1939?lang=en"
+    ]
+  },
+  {
+    "id": "501ada8d-b9e1-5d39-a029-3bdb45be28eb",
+    "title": "England local elections",
+    "start_date": "2027-05-06",
+    "end_date": "2027-05-06",
+    "category": "Election",
+    "region": "UK",
+    "date_status": "Scheduled",
+    "news_keywords": "England local elections 2027 OR English council elections 2027 OR UK local elections 2027",
+    "description": "Scheduled local elections; participating authorities may change.",
+    "source_urls": [
+      "https://www.gov.uk/government/publications/election-timetable-in-england/election-timetable-in-england",
+      "https://www.cambridge.gov.uk/upcoming-elections"
+    ]
+  },
+  {
+    "id": "f559f0c6-4b2b-5bfd-9244-edcf79eb7f16",
+    "title": "Informal EU heads of state or government meeting",
+    "start_date": "2027-05-13",
+    "end_date": "2027-05-14",
+    "category": "International Summit",
+    "region": "EU",
+    "date_status": "Scheduled",
+    "news_keywords": "EU leaders informal summit OR \"informal European Council\" OR EU informal leaders meeting",
+    "description": "Informal leaders meeting listed on the Council calendar.",
+    "source_urls": [
+      "https://www.consilium.europa.eu/en/meetings/calendar/?Entity=122132&daterange=future"
+    ]
+  },
+  {
+    "id": "ee1078ed-4a62-429c-b343-42f4a6a1542f",
+    "title": "OPEC+ ministerial meeting and production-level decision",
+    "start_date": "2027-06-06",
+    "end_date": "2027-06-06",
+    "category": "International Summit",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "OPEC production decision OR OPEC oil output quotas OR OPEC ministerial meeting",
+    "description": "Production-level decision scheduled for the 43rd ministerial meeting, or earlier if market conditions permit.",
+    "source_urls": [
+      "https://www.opec.org/pr-detail/628-29-november-2026.html"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "4fb475fd-fced-5c25-895f-53477d1bc5c9",
+    "title": "U.S. budget reconciliation timetable deadline",
+    "start_date": "2027-06-15",
+    "end_date": "2027-06-15",
+    "category": "Fiscal Policy",
+    "region": "US",
+    "date_status": "Statutory date",
+    "news_keywords": "Congress \"budget reconciliation\" OR US reconciliation bill 2027 OR \"FY2028\" reconciliation",
+    "description": "Statutory target for completing action on reconciliation legislation, if applicable.",
+    "source_urls": [
+      "https://uscode.house.gov/us/usc/t2/chapter17A.html"
+    ]
+  },
+  {
+    "id": "191da901-e479-5955-9992-61c3ed238542",
+    "title": "European Council summit — June",
+    "start_date": "2027-06-17",
+    "end_date": "2027-06-18",
+    "category": "International Summit",
+    "region": "EU",
+    "date_status": "Scheduled",
+    "news_keywords": "\"European Council\" June summit OR EU leaders summit June 2027",
+    "description": "Scheduled meeting of EU leaders.",
+    "source_urls": [
+      "https://www.consilium.europa.eu/en/meetings/calendar/?Entity=122132&daterange=future"
+    ]
+  },
+  {
+    "id": "c234f5f4-eb61-5e42-a7d4-510e6f0de154",
+    "title": "U.S. House appropriations timetable deadline",
+    "start_date": "2027-06-30",
+    "end_date": "2027-06-30",
+    "category": "Fiscal Policy",
+    "region": "US",
+    "date_status": "Statutory date",
+    "news_keywords": "House appropriations 2028 OR Congress spending bills 2028 OR \"FY2028 appropriations\"",
+    "description": "Statutory target for House action on annual appropriations bills; not a funding expiration.",
+    "source_urls": [
+      "https://uscode.house.gov/us/usc/t2/chapter17A.html"
+    ]
+  },
+  {
+    "id": "c415a96a-434b-47b1-85f3-d5ee5b5c1634",
+    "title": "SEC Treasury repo central clearing deadline",
+    "start_date": "2027-06-30",
+    "end_date": "2027-06-30",
+    "category": "Regulatory Policy",
+    "region": "US",
+    "date_status": "Statutory date",
+    "news_keywords": "SEC Treasury repo clearing OR \"Treasury repo central clearing\" OR Treasury repo clearing deadline",
+    "description": "Compliance deadline for eligible Treasury repo transactions.",
+    "source_urls": [
+      "https://www.sec.gov/newsroom/press-releases/2025-43-sec-extends-compliance-dates-provides-temporary-exemption-rule-related-clearing-us-treasury"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "dd647460-d985-54c9-b565-d031a83bf822",
+    "title": "Greece assumes EU Council presidency",
+    "start_date": "2027-07-01",
+    "end_date": "2027-07-01",
+    "category": "International Policy",
+    "region": "EU",
+    "date_status": "Scheduled",
+    "news_keywords": "Greece \"EU presidency\" OR Greece \"Council presidency\" OR \"Greek EU presidency\"",
+    "description": "Start of the six-month rotating Council presidency.",
+    "source_urls": [
+      "https://www.consilium.europa.eu/en/council-eu/presidency-council-eu/list-of-presidencies-of-the-council-of-the-european-union/"
+    ]
+  },
+  {
+    "id": "cdca3a1b-cfd5-51ca-9bfa-7c9afc2acb2c",
+    "title": "EU AI Act — legacy GPAI compliance",
+    "start_date": "2027-08-02",
+    "end_date": "2027-08-02",
+    "category": "Regulatory Policy",
+    "region": "EU",
+    "date_status": "Statutory date",
+    "news_keywords": "\"EU AI Act\" GPAI OR \"EU AI Act\" general purpose AI OR EU legacy AI models compliance",
+    "description": "Compliance deadline for providers of general-purpose AI models marketed before August 2, 2025.",
+    "source_urls": [
+      "https://eur-lex.europa.eu/eli/reg/2024/1689"
+    ]
+  },
+  {
+    "id": "58b737ef-4487-500f-bec7-5b75915693d2",
+    "title": "Kenya general election",
+    "start_date": "2027-08-10",
+    "end_date": "2027-08-10",
+    "category": "Election",
+    "region": "Kenya",
+    "date_status": "Scheduled",
+    "news_keywords": "Kenya general election 2027 OR Kenya presidential election 2027 OR IEBC election 2027",
+    "description": "National general election date announced by the electoral commission.",
+    "source_urls": [
+      "https://www.iebc.or.ke/news/?Frequently_Asked_Questions_-FAQs="
+    ]
+  },
+  {
+    "id": "aca2017c-276d-5eb5-9137-33a2cbd0a580",
+    "title": "UN General Assembly 82nd session opens",
+    "start_date": "2027-09-07",
+    "end_date": "2027-09-07",
+    "category": "International Summit",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "\"UNGA 82\" OR UN General Assembly 82nd session OR UN General Assembly September 2027",
+    "description": "Opening of the regular session.",
+    "source_urls": [
+      "https://ask.un.org/faq?gid=181&qid=14598"
+    ]
+  },
+  {
+    "id": "e73b9d64-55e9-5a2e-baed-43d80563b2fb",
+    "title": "UN General Assembly general debate opens",
+    "start_date": "2027-09-21",
+    "end_date": "2027-09-21",
+    "category": "International Summit",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "UN General Assembly general debate OR UNGA general debate OR UNGA world leaders 2027",
+    "description": "Opening of the general debate; monitor international policy statements.",
+    "source_urls": [
+      "https://research.un.org/en/docs/ga/generaldebate"
+    ]
+  },
+  {
+    "id": "35b3ca3f-5b80-5048-bfe6-bfd2d42c9f37",
+    "title": "U.S. FY2027 ends — FY2028 funding cutoff",
+    "start_date": "2027-09-30",
+    "end_date": "2027-09-30",
+    "category": "Fiscal Policy",
+    "region": "US",
+    "date_status": "Statutory date",
+    "news_keywords": "US government shutdown OR US government funding deadline OR Congress appropriations 2028 OR US continuing resolution",
+    "description": "Fiscal year ends. A funding lapse is conditional on appropriations or a continuing resolution not being in effect.",
+    "source_urls": [
+      "https://uscode.house.gov/us/usc/119-136/t31/s1102/"
+    ]
+  },
+  {
+    "id": "f398199d-ce78-4138-bf4a-f46061b91c4d",
+    "title": "EU CBAM first certificate surrender deadline",
+    "start_date": "2027-09-30",
+    "end_date": "2027-09-30",
+    "category": "Regulatory Policy",
+    "region": "EU / Global",
+    "date_status": "Statutory date",
+    "news_keywords": "EU CBAM certificate surrender OR CBAM compliance deadline OR EU carbon border tax certificates",
+    "description": "First declaration and certificate surrender deadline for covered 2026 imports.",
+    "source_urls": [
+      "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-communication-and-news_en"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "601d707f-375e-5f3d-a8e7-082078794fbf",
+    "title": "IMF–World Bank Annual Meetings",
+    "start_date": "2027-10-04",
+    "end_date": "2027-10-09",
+    "category": "International Summit",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "\"IMF Annual Meetings\" OR \"World Bank Annual Meetings\" OR IMF World Bank annual meetings",
+    "description": "Annual meetings in Washington, DC.",
+    "source_urls": [
+      "https://www.worldbank.org/en/meetings/splash/about"
+    ]
+  },
+  {
+    "id": "17366727-1de5-55fa-8e11-9deab9204ec0",
+    "title": "Swiss federal parliamentary elections",
+    "start_date": "2027-10-24",
+    "end_date": "2027-10-24",
+    "category": "Election",
+    "region": "Switzerland",
+    "date_status": "Scheduled",
+    "news_keywords": "Swiss federal elections 2027 OR Switzerland parliamentary elections 2027",
+    "description": "Federal Assembly election date listed by OSCE.",
+    "source_urls": [
+      "https://odihr.osce.org/odihr/elections"
+    ]
+  },
+  {
+    "id": "1458bdd5-42be-4e13-9ea2-cfa51ebd9461",
+    "title": "SEC Regulation NMS tick size and access fee compliance",
+    "start_date": "2027-11-01",
+    "end_date": "2027-11-01",
+    "category": "Regulatory Policy",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "SEC Regulation NMS tick size OR SEC access fee caps OR SEC stock pricing increments",
+    "description": "Temporary relief for amended pricing increments and access-fee provisions runs until the first business day of November 2027.",
+    "source_urls": [
+      "https://www.sec.gov/newsroom/speeches-statements/atkins-statement-minimum-pricing-increments-access-fee-caps-061126"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "eeedaa27-09ab-582a-afc4-61e5f9397314",
+    "title": "U.S. off-year elections",
+    "start_date": "2027-11-02",
+    "end_date": "2027-11-02",
+    "category": "Election",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "US off-year elections 2027 OR Virginia state elections 2027 OR New Jersey state elections 2027",
+    "description": "State and local elections, including regularly scheduled legislative races; not a regular federal midterm election.",
+    "source_urls": [
+      "https://elections.ny.gov/election-information",
+      "https://www.congresscountdown.com/elections/2027"
+    ]
+  },
+  {
+    "id": "4974f159-126d-5020-89e2-8797952ab63d",
+    "title": "G20 Leaders’ Summit — Manchester",
+    "start_date": "2027-11-27",
+    "end_date": "2027-11-28",
+    "category": "International Summit",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "G20 Manchester OR G20 summit 2027 OR UK G20 presidency 2027",
+    "description": "UK-hosted leaders summit, announced by the Cabinet Office.",
+    "source_urls": [
+      "https://www.gov.uk/government/news/manchester-to-host-world-leaders-at-the-2027-g20-summit"
+    ]
+  },
+  {
+    "id": "b6b5b80c-379c-5f59-8006-5ffaa075ac11",
+    "title": "EU AI Act — Annex III high-risk systems",
+    "start_date": "2027-12-02",
+    "end_date": "2027-12-02",
+    "category": "Regulatory Policy",
+    "region": "EU",
+    "date_status": "Statutory date",
+    "news_keywords": "\"EU AI Act\" high-risk systems OR \"AI Act\" Annex III OR EU high-risk AI compliance",
+    "description": "Application date for Annex III high-risk AI requirements under the revised implementation timetable.",
+    "source_urls": [
+      "https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/when-does-enforcement-start"
+    ]
+  },
+  {
+    "id": "9b95d886-c007-4a8a-b53a-b36a8017cfd2",
+    "title": "EU Cyber Resilience Act main obligations apply",
+    "start_date": "2027-12-11",
+    "end_date": "2027-12-11",
+    "category": "Regulatory Policy",
+    "region": "EU",
+    "date_status": "Statutory date",
+    "news_keywords": "\"Cyber Resilience Act\" OR EU cybersecurity product requirements OR EU CRA compliance",
+    "description": "Main requirements apply to covered hardware and software products, with transitional provisions.",
+    "source_urls": [
+      "https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "39491bea-b0fc-4126-beb9-68cd4ce3762b",
+    "title": "US clean electricity tax credit placed-in-service cutoff",
+    "start_date": "2027-12-31",
+    "end_date": "2027-12-31",
+    "category": "Fiscal Policy",
+    "region": "US",
+    "date_status": "Statutory date",
+    "news_keywords": "wind solar tax credit deadline OR clean electricity tax credits 45Y 48E OR wind solar placed in service tax credits",
+    "description": "Applicable wind and solar facilities whose construction begins after July 4, 2026 must be placed in service before 2028 for these credits, subject to applicable rules.",
+    "source_urls": [
+      "https://www.irs.gov/irb/2025-36_IRB"
+    ],
+    "market_impact": "high"
+  }
+]

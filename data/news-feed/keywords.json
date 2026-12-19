@@ -1,0 +1,104 @@
+[
+  {
+    "category": "Corporate",
+    "keyword": "\"Debt restructuring\" OR \"Debt refinancing\" OR \"Debt exchange\" OR \"Debt repurchase\"",
+    "region": "US",
+    "active": true
+  },
+  {
+    "category": "Market",
+    "keyword": "\"Solid-state battery\"",
+    "region": "US",
+    "active": true
+  },
+  {
+    "category": "Macro",
+    "keyword": "\"Bank liquidity\"",
+    "region": "US",
+    "active": false
+  },
+  {
+    "category": "Market",
+    "keyword": "\"IPO\" OR \"IPO rumors\" OR \"IPO rumor\" OR \"2027 IPO\" OR \"IPO in 2027\"",
+    "region": "US",
+    "active": true
+  },
+  {
+    "category": "Catalyst",
+    "keyword": "\"Cyberattack\" OR \"cyber attack\" OR \"data breach\" OR \"ransomware\" OR \"zero-day\" OR \"state-sponsored hacking\" OR \"cyber espionage\" OR \"security breach\"",
+    "region": "US",
+    "active": true
+  },
+  {
+    "category": "Catalyst",
+    "keyword": "\"Affordable housing\" OR \"housing affordability\" OR \"housing crisis\" OR \"housing shortage\" OR \"housing reform\" OR \"zoning reform\" OR \"housing subsidy\" OR \"mortgage relief\"",
+    "region": "US",
+    "active": true
+  },
+  {
+    "category": "Catalyst",
+    "keyword": "Uranium OR \"Nuclear Fuel\" OR \"Uranium Enrichment\" OR \"Uranium Conversion\" OR HALEU OR \"SWU Prices\" OR \"Nuclear Fuel Cycle\" OR \"Yellowcake\"",
+    "region": "US",
+    "active": true
+  },
+  {
+    "category": "Catalyst",
+    "keyword": "\"Nuclear Power\" OR \"Nuclear Reactor\" OR \"Nuclear Energy\" OR \"Small Modular Reactor\" OR \"Nuclear Fusion\" OR \"Nuclear Fission\" OR \"Microreactor\" OR \"Reactor Restart\" OR \"Nuclear Plant\" OR \"Advanced Reactor\"",
+    "region": "US",
+    "active": true
+  },
+  {
+    "category": "Corporate",
+    "keyword": "\"Bankruptcy\" OR \"Chapter 11\" OR \"Debt default\" OR \"Missed interest payment\" OR \"Covenant breach\"",
+    "region": "US",
+    "active": true
+  },
+  {
+    "category": "Corporate",
+    "keyword": "\"Strategic alternatives\" OR \"Strategic review\" OR \"Exploring a sale\" OR \"Potential sale\"",
+    "region": "US",
+    "active": true
+  },
+  {
+    "category": "Corporate",
+    "keyword": "\"Acquisition offer\" OR \"Takeover bid\" OR \"Buyout offer\" OR \"Merger talks\"",
+    "region": "US",
+    "active": true
+  },
+  {
+    "category": "Corporate",
+    "keyword": "\"Corporate restructuring\" OR \"Spin-off\" OR \"Asset sale\" OR \"Divestiture\"",
+    "region": "US",
+    "active": true
+  },
+  {
+    "category": "Corporate",
+    "keyword": "\"Share repurchase\" OR \"Stock buyback\" OR \"Special dividend\" OR \"Tender offer\"",
+    "region": "US",
+    "active": true
+  },
+  {
+    "category": "Corporate",
+    "keyword": "\"Registered direct offering\" OR \"Private placement\" OR \"Warrant inducement\" OR \"Equity offering\"",
+    "region": "US",
+    "active": true
+  },
+  {
+    "category": "Corporate",
+    "keyword": "\"Activist investor\" OR \"Activist stake\" OR \"Proxy fight\" OR \"Board overhaul\"",
+    "region": "US",
+    "active": true
+  },
+  {
+    "category": "Corporate",
+    "keyword": "\"Accounting irregularities\" OR \"Financial restatement\" OR \"Auditor resignation\" OR \"Material weakness\"",
+    "region": "US",
+    "active": true
+  },
+  {
+    "category": "Corporate",
+    "keyword": "\"SEC investigation\" OR \"DOJ investigation\" OR \"Accounting fraud\"",
+    "region": "US",
+    "active": true
+  }
+]

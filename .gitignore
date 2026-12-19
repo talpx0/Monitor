@@ -78,6 +78,7 @@ storybook-static
 
 # Local files
 *.local
+.state/
 *.suo
 *.ntvs*
 *.njsproj

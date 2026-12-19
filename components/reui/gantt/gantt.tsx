@@ -1376,6 +1376,8 @@ interface GanttViewConfig<TData = unknown> {
   columnsMenu?: ReactNode
   /** Tree-panel width, splitter bounds, and resizability. */
   treePanel?: GanttTreePanelConfig
+  /** Size the view to its rows instead of introducing an inner vertical scroll area. */
+  autoHeight?: boolean
   /**
    * Timeline gridlines. The object form controls the two axes independently
    * and gives each its own stroke: `{ vertical: "dashed", horizontal: true }`.
@@ -1483,6 +1485,13 @@ interface GanttViewConfig<TData = unknown> {
     isGroup: boolean
     collapsed: boolean
   }) => ReactNode
+  /** Fixed trailing resource-row pin column; space is reserved when omitted. */
+  renderResourcePin?: (props: {
+    resource: GanttResource
+    depth: number
+    isGroup: boolean
+    collapsed: boolean
+  }) => ReactNode
   /**
    * Right-click menu for a tree row (same contract as renderEventMenu):
    * return shadcn ContextMenu items and drive actions through your own state.
@@ -1555,6 +1564,7 @@ const DEFAULT_VIEW_CONFIG: GanttViewConfig = {
   scheduleMode: "multiple",
   overlapDisplay: "overlay",
   rowAlign: "start",
+  autoHeight: false,
 }
 
 const GanttViewConfigContext = createContext<
@@ -1582,6 +1592,7 @@ const VIEW_CONFIG_KEYS: Array<keyof GanttViewConfig> = [
   "offDays",
   "columns",
   "columnsMenu",
+  "autoHeight",
   "treePanel",
   "metrics",
   "timelineLines",
@@ -1610,6 +1621,7 @@ const VIEW_CONFIG_KEYS: Array<keyof GanttViewConfig> = [
   "renderEvent",
   "renderEventMenu",
   "renderResourceLabel",
+  "renderResourcePin",
   "renderResourceMenu",
   "renderNoResources",
   "renderDragPreview",

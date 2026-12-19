@@ -15,7 +15,6 @@ import {
 } from "react"
 import {
   DEFAULT_ROW_ALIGN,
-  resolveScheduleMode,
   resolveTimelineLines,
   useGantt,
   useGanttSelector,
@@ -289,6 +288,8 @@ const DEFAULT_TREE_PANEL = {
   resizable: true,
   nameColumnWidth: 208,
 }
+const RESOURCE_PIN_COLUMN_WIDTH = 28
+const RESOURCE_LAYOUT_COLUMN_WIDTH = 28
 const DEFAULT_COLUMN_WIDTH = 96
 const DEFAULT_ZOOM_RANGE = { min: 0.5, max: 3 }
 /** Timeline pane never shrinks below this so it stays usable on narrow screens. */
@@ -344,10 +345,17 @@ interface RowLevelBaseline {
   variance: GanttBaselineVariance | null
 }
 
+/** A visual representative plus every unchanged source segment it stands for. */
+interface GanttSegmentGroup {
+  key: string
+  segment: GanttSegment
+  segments: GanttSegment[]
+}
+
 /** Per-row packed bars plus the extents the off-screen chips need. */
 interface TimelineRowBars {
-  /** Multi-day events are painted beneath the packed, foreground schedules. */
-  backgroundSegments: GanttSegment[]
+  /** Unified overlapping-event groups; source segments remain intact. */
+  intervalGroups: GanttSegmentGroup[]
   segments: GanttSegment[]
   laneCount: number
   /**
@@ -478,6 +486,41 @@ function GanttView({
   )
   const collapsedIds = viewConfig.collapsedGroups ?? internalCollapsed
   const collapsedGroups = useMemo(() => new Set(collapsedIds), [collapsedIds])
+  const [expandedResourceRows, setExpandedResourceRows] = useState<Set<string>>(
+    () => new Set()
+  )
+  const [resourceLayoutPreferencesLoaded, setResourceLayoutPreferencesLoaded] =
+    useState(false)
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(
+        "monitor:gantt-expanded-resource-rows:v1"
+      )
+      if (saved) {
+        const resourceIds: unknown = JSON.parse(saved)
+        if (Array.isArray(resourceIds) && resourceIds.every((id) => typeof id === "string")) {
+          setExpandedResourceRows(new Set(resourceIds))
+        }
+      }
+    } catch {
+      // Storage can be unavailable in private browsing or blocked contexts.
+    } finally {
+      setResourceLayoutPreferencesLoaded(true)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!resourceLayoutPreferencesLoaded) return
+    try {
+      window.localStorage.setItem(
+        "monitor:gantt-expanded-resource-rows:v1",
+        JSON.stringify([...expandedResourceRows])
+      )
+    } catch {
+      // Keep the timeline usable when storage is unavailable or full.
+    }
+  }, [expandedResourceRows, resourceLayoutPreferencesLoaded])
 
   const scale = useGanttSelector((state) => state.scale)
   const interval = Math.min(
@@ -862,7 +905,6 @@ function GanttView({
   // idempotent - feeding its own output back in produces the same assignment -
   // so a StrictMode double render is a no-op.
   const laneMemory = useRef(new Map<string, GanttLaneMemo>())
-  const scheduleMode = viewConfig.scheduleMode
 
   // Per-row packed bars, hoisted so the tree and timeline rows share heights
   // A drag-create in flight. Reduced to the three fields the layout needs, and
@@ -975,39 +1017,33 @@ function GanttView({
           totalMin
         ),
       }))
-      const multiDaySegments = allSegments.filter((segment) => {
-        const startDay = getDayKey(segment.occurrence.start, timeZone)
-        const lastVisibleInstant = new Date(
-          Math.max(
-            segment.occurrence.start.getTime(),
-            segment.occurrence.end.getTime() - 1
-          )
-        )
-        return startDay !== getDayKey(lastVisibleInstant, timeZone)
-      })
-      // Multi-day events are context bands whether or not another event
-      // overlaps them. Their exclusive end is preserved in endMin below,
-      // keeping each band bounded to the event's actual date range.
-      const backgroundSegments = multiDaySegments
-      const backgroundKeys = new Set(
-        backgroundSegments.map((segment) => segment.occurrence.key)
-      )
-      const segments = allSegments.filter(
-        (segment) => !backgroundKeys.has(segment.occurrence.key)
-      )
-      const mode = resolveScheduleMode(row.resource, scheduleMode)
-      // Overlay is the shared default; stacking remains available as an
-      // explicit display option. Gesture policy still uses scheduleMode.
-      const layoutMode = viewConfig.overlapDisplay === "overlay" ? "single" : mode
-      packTimedSegments(segments, { mode: layoutMode, preferredLanes: previousLanes })
-      for (const segment of segments) {
-        nextLanes.set(getLaneKey(segment.occurrence), {
-          lane: segment.column ?? 0,
-          startMs: segment.occurrence.start.getTime(),
-          endMs: segment.occurrence.end.getTime(),
-        })
+      // Every event in the resource row participates in the same interval
+      // grouping rule; duration, multi-day, and milestone rendering are not
+      // split into separate foreground/background grouping paths.
+      const segments = allSegments
+      const expanded = expandedResourceRows.has(row.resource.id)
+      const intervalGroups = expanded
+        ? groupExpandedSegments(segments)
+        : groupOverlappingSegments(segments)
+      const packedSegments = intervalGroups.map((group) => group.segment)
+      // Collapsed rows use one merged track; expansion explicitly opts this
+      // resource into separate lanes regardless of the global overlap mode.
+      const layoutMode = expanded ? "multiple" : "single"
+      packTimedSegments(packedSegments, { mode: layoutMode, preferredLanes: previousLanes })
+      for (const group of intervalGroups) {
+        const lane = group.segment.column ?? 0
+        for (const segment of group.segments) {
+          // All source events in a merged interval share the representative's
+          // lane without changing their original timestamps or identities.
+          segment.column = lane
+          nextLanes.set(getLaneKey(segment.occurrence), {
+            lane,
+            startMs: segment.occurrence.start.getTime(),
+            endMs: segment.occurrence.end.getTime(),
+          })
+        }
       }
-      const laneCount = segments.reduce(
+      const laneCount = packedSegments.reduce(
         (max, segment) => Math.max(max, (segment.column ?? 0) + 1),
         1
       )
@@ -1141,7 +1177,7 @@ function GanttView({
       )
 
       map.set(row.resource.id, {
-        backgroundSegments,
+        intervalGroups,
         segments,
         laneCount,
         baselines,
@@ -1195,7 +1231,7 @@ function GanttView({
     rowPaddingRem,
     laneGapRem,
     minRowRem,
-    scheduleMode,
+    expandedResourceRows,
   ])
 
   // ----- split panes: width state, splitter drag/keyboard, scroll sync -----
@@ -1374,10 +1410,7 @@ function GanttView({
   const clampedTreeWidth = clampContainer(configuredTreeWidth, containerWidth)
   // The resource-name column must yield with the pane on narrow layouts;
   // otherwise it overflows the tree viewport even after the splitter clamps.
-  const effectiveNameColumnWidth = Math.min(
-    treeConfig.nameColumnWidth,
-    clampedTreeWidth
-  )
+  const effectiveNameColumnWidth = treeConfig.nameColumnWidth
   /** Live width while the splitter is dragging; render reads it so a
       mid-drag re-render can't snap the pane back to stale state. */
   const liveTreeWidthRef = useRef<number | null>(null)
@@ -2259,6 +2292,14 @@ function GanttView({
     }
     viewConfigRef.current.onCollapsedGroupsChange?.(next)
   }, [])
+  const onToggleResourceLayout = useCallback((resourceId: string) => {
+    setExpandedResourceRows((current) => {
+      const next = new Set(current)
+      if (next.has(resourceId)) next.delete(resourceId)
+      else next.add(resourceId)
+      return next
+    })
+  }, [])
 
   const loading = useGanttSelector<unknown, boolean>((state) => state.loading)
   const customScrollbars = viewConfig.scrollbars !== "native"
@@ -2309,12 +2350,12 @@ function GanttView({
         data-slot="gantt-tree-header"
         className="bg-muted sticky top-0 z-30 box-content h-16 shrink-0 border-b"
       >
-        <div className="flex h-8 border-b">
+        <div className="relative flex h-8 border-b">
           <div className="flex h-full min-w-0 flex-1">
             <div
-              className="flex h-full shrink-0 items-center"
+              className="flex h-full min-w-0 flex-1 items-center"
               style={{
-                width: effectiveNameColumnWidth,
+                flexBasis: effectiveNameColumnWidth,
                 paddingInlineStart: namePaddingStart,
               }}
             >
@@ -2338,14 +2379,15 @@ function GanttView({
                 <span className="truncate">{column.title ?? column.id}</span>
               </div>
             ))}
-            <div className="min-w-0 flex-1" />
           </div>
+          <div aria-hidden className="shrink-0" style={{ width: RESOURCE_PIN_COLUMN_WIDTH }} />
+          <div aria-hidden className="shrink-0" style={{ width: RESOURCE_LAYOUT_COLUMN_WIDTH }} />
           {viewConfig.columnsMenu && (
             <div
               data-slot="gantt-columns-menu"
               // gradient lead-in: scrolled column headers dissolve into this
               // sticky control instead of hard-clipping against its background
-              className="bg-muted before:from-muted sticky inset-e-0 z-10 flex h-full shrink-0 items-center ps-1.5 pe-2.5 before:pointer-events-none before:absolute before:inset-y-0 before:-inset-s-5 before:w-5 before:bg-linear-to-l before:to-transparent rtl:before:bg-linear-to-r"
+              className="bg-muted before:from-muted absolute inset-e-0 top-0 z-10 flex h-full shrink-0 items-center ps-1.5 pe-2.5 before:pointer-events-none before:absolute before:inset-y-0 before:-inset-s-5 before:w-5 before:bg-linear-to-l before:to-transparent rtl:before:bg-linear-to-r"
             >
               {viewConfig.columnsMenu}
             </div>
@@ -2362,6 +2404,8 @@ function GanttView({
             bandRem={rowBars.get(row.resource.id)?.bandRem ?? minRowRem}
             columns={columns}
             nameWidth={effectiveNameColumnWidth}
+            expanded={expandedResourceRows.has(row.resource.id)}
+            onToggleLayout={onToggleResourceLayout}
             dimmed={reorder?.resourceId === row.resource.id}
             selected={selectedSet.has(row.resource.id)}
             onSelectedChange={row.isGroup ? undefined : toggleRowSelected}
@@ -2663,15 +2707,33 @@ function GanttView({
     />
   )
 
+  // In auto-height mode, let the Gantt grow with the synchronized row sizes.
+  // The fixed header, optional create-task spacer, and custom scrollbar gutter
+  // are included so expanding a row never creates an inner vertical scrollbar.
+  const autoHeightRem =
+    4 +
+    rows.reduce(
+      (total, row) =>
+        total + (rowBars.get(row.resource.id)?.heightRem ?? minRowRem),
+      0
+    ) +
+    (showCreateTask ? 2.5 : 0) +
+    (customScrollbars ? 0.625 : 0)
+
   const defaultProps = {
     "data-slot": "gantt-view",
     "data-scale": scale,
     "aria-busy": loading || undefined,
     className: cn(
-      "flex min-h-0 flex-1 flex-col overflow-hidden",
+      "isolate flex min-h-0 flex-col overflow-hidden",
+      !viewConfig.autoHeight && "flex-1",
+      viewConfig.autoHeight && "flex-none",
       viewConfig.classNames?.view,
       className
     ),
+    style: viewConfig.autoHeight
+      ? { height: `calc(${autoHeightRem}rem + 1px)` }
+      : undefined,
     children: (
       <div ref={bodyRef} className="relative flex min-h-0 flex-1">
         {/* Tree pane */}
@@ -3264,6 +3326,8 @@ const GanttTreeRow = memo(function GanttTreeRow({
   bandRem,
   columns,
   nameWidth,
+  expanded,
+  onToggleLayout,
   dimmed,
   selected,
   onSelectedChange,
@@ -3276,6 +3340,8 @@ const GanttTreeRow = memo(function GanttTreeRow({
   bandRem: number
   columns: GanttColumn[]
   nameWidth: number
+  expanded: boolean
+  onToggleLayout: (resourceId: string) => void
   dimmed: boolean
   selected: boolean
   onSelectedChange?: (id: string, checked: boolean) => void
@@ -3306,7 +3372,7 @@ const GanttTreeRow = memo(function GanttTreeRow({
       data-gantt-row-id={row.resource.id}
       data-selected={selected || undefined}
       className={cn(
-        "group/gantt-row data-hover:bg-muted/40 data-selected:bg-primary/5 data-selected:data-hover:bg-primary/5 flex border-b",
+        "group/gantt-row data-hover:bg-muted/40 data-selected:bg-primary/5 data-selected:data-hover:bg-primary/5 flex border-b transition-[height] duration-200 ease-in-out motion-reduce:transition-none",
         dimmed && "opacity-50"
       )}
       style={{ height: `${heightRem}rem` }}
@@ -3338,11 +3404,11 @@ const GanttTreeRow = memo(function GanttTreeRow({
           className={cn(
             // ps-3 keeps the row toggles off the left edge (kept in sync with
             // namePaddingStart above so headers stay aligned with row titles)
-            "flex shrink-0 ps-3 pe-3",
+            "min-w-0 flex-1 ps-3 pe-3",
             alignStart ? "items-start" : "items-center",
             row.isGroup && "font-medium"
           )}
-          style={{ width: nameWidth }}
+          style={{ flexBasis: nameWidth }}
         >
           {/* exactly the band the first schedule occupies: same height, both
             top-anchored, so the label and that schedule share a centerline */}
@@ -3415,9 +3481,11 @@ const GanttTreeRow = memo(function GanttTreeRow({
                 )}
               </span>
             )}
-            {viewConfig.renderResourceLabel?.(ctx) ?? (
-              <span className="truncate">{row.resource.title}</span>
-            )}
+            <span className="min-w-0 flex-1">
+              {viewConfig.renderResourceLabel?.(ctx) ?? (
+                <span className="block truncate">{row.resource.title}</span>
+              )}
+            </span>
           </div>
         </div>
         {columns.map((column) => (
@@ -3444,7 +3512,36 @@ const GanttTreeRow = memo(function GanttTreeRow({
             </div>
           </div>
         ))}
-        <div className="min-w-0 flex-1" />
+        <div
+          data-slot="gantt-resource-pin-column"
+          className="flex h-full shrink-0 items-center justify-center"
+          style={{ width: RESOURCE_PIN_COLUMN_WIDTH }}
+        >
+          {viewConfig.renderResourcePin?.(ctx)}
+        </div>
+        <div
+          data-slot="gantt-resource-layout-column"
+          className="flex h-full shrink-0 items-center justify-end pe-1"
+          style={{ width: RESOURCE_LAYOUT_COLUMN_WIDTH }}
+        >
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-xs"
+            aria-expanded={expanded}
+            aria-label={`${expanded ? "Collapse" : "Expand"} ${row.resource.title} event lanes`}
+            className="size-6!"
+            onClick={(event) => {
+              event.stopPropagation()
+              onToggleLayout(row.resource.id)
+            }}
+          >
+            <ChevronRightIcon
+              className={cn("size-3.5 transition-transform", expanded && "rotate-90")}
+              aria-hidden="true"
+            />
+          </Button>
+        </div>
       </div>
     </div>
   )
@@ -3459,6 +3556,114 @@ const GanttTreeRow = memo(function GanttTreeRow({
     </ContextMenu>
   )
 })
+
+/**
+ * Merge connected components of overlapping intervals within one row.
+ * Strict overlap keeps duration intervals that only touch at an endpoint
+ * separate. Milestones retain their diamond rendering and only group at an
+ * identical timestamp. Source segments remain unchanged for tooltip details.
+ */
+function groupOverlappingSegments(segments: GanttSegment[]): GanttSegmentGroup[] {
+  const milestones = groupMilestones(segments)
+  const sorted = segments.filter((segment) =>
+    segment.occurrence.end.getTime() > segment.occurrence.start.getTime()
+  ).sort(
+    (a, b) =>
+      a.occurrence.start.getTime() - b.occurrence.start.getTime() ||
+      b.occurrence.end.getTime() - a.occurrence.end.getTime()
+  )
+  const groups: GanttSegmentGroup[] = []
+  let members: GanttSegment[] = []
+  let earliestStart = 0
+  let latestEnd = 0
+
+  const flush = () => {
+    if (members.length === 0) return
+    const first = members[0]
+    const start = new Date(earliestStart)
+    const end = new Date(latestEnd)
+    const segment = members.length === 1
+      ? first
+      : {
+          ...first,
+          occurrence: {
+            ...first.occurrence,
+            start,
+            end,
+            allDay: members.every((member) => member.occurrence.allDay),
+          },
+          startMin: Math.min(...members.map((member) => member.startMin ?? 0)),
+          endMin: Math.max(...members.map((member) => member.endMin ?? 0)),
+          isStart: members.every((member) => member.isStart),
+          isEnd: members.every((member) => member.isEnd),
+          continuesBefore: members.some((member) => member.continuesBefore),
+          continuesAfter: members.some((member) => member.continuesAfter),
+        }
+    groups.push({
+      key: `interval:${earliestStart}:${latestEnd}`,
+      segment,
+      segments: members,
+    })
+    members = []
+  }
+
+  for (const candidate of sorted) {
+    const startMs = candidate.occurrence.start.getTime()
+    const endMs = candidate.occurrence.end.getTime()
+    if (members.length > 0 && startMs >= latestEnd) {
+      flush()
+    }
+    if (members.length === 0) {
+      earliestStart = startMs
+      latestEnd = endMs
+    } else {
+      latestEnd = Math.max(latestEnd, endMs)
+    }
+    members.push(candidate)
+  }
+  flush()
+
+  return [...groups, ...milestones].sort((a, b) => {
+    const firstA = a.segment.occurrence
+    const firstB = b.segment.occurrence
+    return firstA.start.getTime() - firstB.start.getTime() ||
+      firstB.end.getTime() - firstA.end.getTime()
+  })
+}
+
+/** Milestones retain their diamond shape and only group at identical instants. */
+function groupMilestones(segments: GanttSegment[]): GanttSegmentGroup[] {
+  const groups = new Map<number, GanttSegment[]>()
+  for (const segment of segments) {
+    const start = segment.occurrence.start.getTime()
+    if (start !== segment.occurrence.end.getTime()) continue
+    const sameInstant = groups.get(start)
+    if (sameInstant) sameInstant.push(segment)
+    else groups.set(start, [segment])
+  }
+  return [...groups].map(([instant, members]) => ({
+    key: `milestone:${instant}`,
+    segment: members[0],
+    segments: members,
+  }))
+}
+
+/** Expanded rows expose each duration event as its own packable bar. */
+function groupExpandedSegments(segments: GanttSegment[]): GanttSegmentGroup[] {
+  const durations = segments
+    .filter((segment) =>
+      segment.occurrence.end.getTime() > segment.occurrence.start.getTime()
+    )
+    .map((segment) => ({
+      key: `event:${segment.occurrence.key}`,
+      segment,
+      segments: [segment],
+    }))
+  return [...durations, ...groupMilestones(segments)].sort((a, b) =>
+    a.segment.occurrence.start.getTime() - b.segment.occurrence.start.getTime() ||
+    b.segment.occurrence.end.getTime() - a.segment.occurrence.end.getTime()
+  )
+}
 
 const GanttTimelineRow = memo(function GanttTimelineRow({
   row,
@@ -3501,46 +3706,19 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
   const settings = useGanttSettings()
   const viewConfig = useGanttViewConfig()
   const gestures = useGanttGestures()
-  const backgroundSegments = bars?.backgroundSegments ?? []
   const segments = bars?.segments ?? []
-  const backgroundGroups = useMemo(() => {
-    const groups = new Map<string, GanttSegment[]>()
-    for (const segment of backgroundSegments) {
-      const key = `${segment.occurrence.start.getTime()}:${segment.occurrence.end.getTime()}`
-      const group = groups.get(key)
-      if (group) group.push(segment)
-      else groups.set(key, [segment])
-    }
-    return [...groups].map(([key, group]) => ({ key, segments: group }))
-  }, [backgroundSegments])
-  const foregroundGroups = useMemo(() => {
-    const groups = new Map<string, GanttSegment[]>()
-    for (const segment of segments) {
-      const key = `${segment.occurrence.start.getTime()}:${segment.occurrence.end.getTime()}`
-      const group = groups.get(key)
-      if (group) group.push(segment)
-      else groups.set(key, [segment])
-    }
-    return [...groups]
-      .map(([key, group]) => ({ key, segments: group }))
-      // Paint containers/earlier events first so contained/later bars sit on top.
-      .sort((a, b) => {
-        const firstA = a.segments[0].occurrence
-        const firstB = b.segments[0].occurrence
-        return firstA.start.getTime() - firstB.start.getTime() ||
-          firstB.end.getTime() - firstA.end.getTime()
-      })
-  }, [segments])
+  // Render exactly the same unified interval groups used by row packing.
+  const intervalGroups = bars?.intervalGroups ?? []
   const translucentGroupKeys = useMemo(() => {
     const translucent = new Set<string>()
     // Groups are sorted by start time, so the next group's start is the
     // earliest possible later overlap. A single forward scan replaces the
     // former all-pairs comparison while preserving the same underlay rule.
-    for (let index = 0; index < foregroundGroups.length - 1; index++) {
-      const current = foregroundGroups[index]
-      const next = foregroundGroups[index + 1]
-      const currentEvent = current.segments[0].occurrence
-      const nextEvent = next.segments[0].occurrence
+    for (let index = 0; index < intervalGroups.length - 1; index++) {
+      const current = intervalGroups[index]
+      const next = intervalGroups[index + 1]
+      const currentEvent = current.segment.occurrence
+      const nextEvent = next.segment.occurrence
       if (nextEvent.start < currentEvent.end) {
         // The earlier event (or longer event at an equal start) is the
         // translucent underlay; the contained/later event stays on top.
@@ -3548,14 +3726,12 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
       }
     }
     return translucent
-  }, [foregroundGroups])
+  }, [intervalGroups])
   // parents aggregate their subtree; they take no direct scheduling gestures
   const schedulable = !row.isGroup || viewConfig.parentScheduling
   const heightRem = bars?.heightRem ?? minRowRem
   const laneCount = bars?.laneCount ?? 1
-  const singleTrack =
-    viewConfig.overlapDisplay === "overlay" ||
-    resolveScheduleMode(row.resource, viewConfig.scheduleMode) === "single"
+  const singleTrack = bars?.scheduleMode !== "multiple"
   // shared with the tree pane so the two can never drift apart
   const laneOffsetRem = bars?.laneOffsetRem ?? (minRowRem - laneHeightRem) / 2
 
@@ -3779,7 +3955,7 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
       data-drop-target={dragTarget ?? undefined}
       data-selected={selected || undefined}
       className={cn(
-        "data-hover:bg-muted/30 data-selected:bg-primary/5 data-selected:data-hover:bg-primary/5 relative w-full min-w-0",
+        "data-hover:bg-muted/30 data-selected:bg-primary/5 data-selected:data-hover:bg-primary/5 relative w-full min-w-0 transition-[height] duration-200 ease-in-out motion-reduce:transition-none",
         // The ring is pointer-events-none, so a cursor set on IT can never be
         // reached - the row is the element actually under the pointer, so the
         // cursor belongs here. Gated on the same flag as the ring: wherever the
@@ -4042,23 +4218,9 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
             </div>
           )
         })}
-        {[
-          ...backgroundGroups.map((group, segmentIndex) => ({
-            segment: group.segments[0],
-            segmentIndex,
-            isBackground: true,
-            groupKey: group.key,
-            groupSegments: group.segments,
-          })),
-          ...foregroundGroups.map((group, segmentIndex) => ({
-            segment: group.segments[0],
-            segmentIndex,
-            isBackground: false,
-            groupKey: group.key,
-            groupSegments: group.segments,
-          })),
-        ].map(({ segment, segmentIndex, isBackground, groupKey, groupSegments }) => {
-          const lane = isBackground ? 0 : (segment.column ?? 0)
+        {intervalGroups.map((group, segmentIndex) => {
+          const { segment, groupKey, segments: groupSegments } = group
+          const lane = segment.column ?? 0
           const from = fractionOf(
             rangeStartMs + (segment.startMin ?? 0) * 60000
           )
@@ -4069,6 +4231,9 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
             segment.occurrence.end.getTime() ===
             segment.occurrence.start.getTime()
           if (to <= from && !milestone) return null
+          const segmentColor = milestone
+            ? row.resource.color ?? segment.occurrence.event.color
+            : segment.occurrence.event.color ?? row.resource.color
           // Title placement: outside beside the bar when configured (or too
           // short in "auto"), flipped before the bar near the range end, and
           // back inside when the bar spans the whole view. Milestones keep
@@ -4104,27 +4269,21 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
                 data-gantt-occurrence-key={segment.occurrence.key}
                 data-gantt-segment-start-ms={segment.occurrence.start.getTime()}
                 data-gantt-segment-label={segment.occurrence.event.title}
-                data-gantt-segment-color={
-                  segment.occurrence.event.color ?? row.resource.color
-                }
+                data-gantt-segment-color={segmentColor}
                 data-milestone={milestone || undefined}
                 data-lane={lane}
                 data-lane-count={laneCount}
                 className={cn(
                   "group/gantt-seg pointer-events-auto absolute data-[drag-kind=move]:opacity-0",
-                  // Background overlap bands represent the exact date span,
-                  // so don't apply the 1px breathing room used by foreground
-                  // bars. That inset made their edges drift from the grid by
-                  // 2px across a band.
-                  !isBackground && "px-px",
-                  !isBackground && translucentGroupKeys.has(groupKey) && "opacity-60"
+                  "px-px",
+                  translucentGroupKeys.has(groupKey) && "opacity-60"
                 )}
                 style={{
                 /* a milestone wrapper is a lane-height square centered on the
                    instant, clamped into the row box exactly like the planned
                    milestone diamond */
                 insetInlineStart: milestone
-                  ? `clamp(0rem, ${from * 100}% - ${laneHeightRem / 2}rem, 100% - ${laneHeightRem}rem)`
+                  ? `calc(${from * 100}% - ${laneHeightRem / 2}rem)`
                   : `${from * 100}%`,
                 width: milestone
                   ? `${laneHeightRem}rem`
@@ -4133,24 +4292,20 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
                 height: `${laneHeightRem}rem`,
                 // one track means every lane is 0, so paint order (not the
                 // lane) is what keeps overlapping bars individually reachable
-                  zIndex: isBackground
-                    ? 1
-                    : (segment.occurrence.event.zIndex ??
-                      10 + (singleTrack ? segmentIndex : lane)),
+                zIndex: segment.occurrence.event.zIndex ??
+                  10 + (singleTrack ? segmentIndex : lane),
                 }}
               >
                 <GanttBar
                   segment={segment}
                   labelOutside={placement !== "inside"}
                   rowTitle={row.resource.title}
-                  overlapTitles={groupSegments.length > 1
-                    ? groupSegments.map((groupSegment) => groupSegment.occurrence.event.title)
-                    : undefined}
+                  rowColor={row.resource.color}
+                  groupCount={groupSegments.length}
+                  groupedOccurrences={groupSegments.map((groupSegment) => groupSegment.occurrence)}
                   className={cn(
                     "h-full",
-                    !isBackground && translucentGroupKeys.has(groupKey) && "opacity-60",
-                    isBackground &&
-                      "border-0 bg-(--gantt-event-color)/20 hover:bg-(--gantt-event-color)/25 data-selected:bg-(--gantt-event-color)/25"
+                    translucentGroupKeys.has(groupKey) && "opacity-60"
                   )}
                 />
                 {!milestone && placement !== "inside" && (
@@ -4160,7 +4315,6 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
                     className={cn(
                       "text-foreground pointer-events-none absolute top-1/2 z-10 max-w-60 -translate-y-1/2 truncate font-medium",
                       "group-data-[drag-kind^=resize]/gantt-seg:opacity-0",
-                      isBackground && "opacity-60",
                       placement === "after"
                         ? dependencySourceIds.has(segment.occurrence.eventId)
                           ? "start-full ms-4"
@@ -4177,7 +4331,7 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
         })}
         {bars?.summary &&
           segments.length === 0 &&
-          backgroundSegments.length === 0 && (
+          (
           <div
             data-slot="gantt-summary"
             aria-hidden

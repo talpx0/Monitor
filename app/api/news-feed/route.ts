@@ -3,9 +3,6 @@ import path from "node:path"
 import { XMLParser } from "fast-xml-parser"
 import { NextResponse } from "next/server"
 
-const spreadsheetId = "1ZdAhfVPkk76Ua37wR0h6wSogWV4u1nze7TCd6pHLPzw"
-const sheetName = "News"
-const sheetRange = "A2:D"
 const rssEndpoint = "https://news.google.com/rss/search"
 const parser = new XMLParser({
   ignoreAttributes: false,
@@ -27,9 +24,6 @@ type NewsArticle = {
   publishedAt: string | null
   description: string | null
 }
-
-type SheetCell = { v?: unknown; f?: string } | null
-type SheetRow = { c?: SheetCell[] }
 type NewsFeedStreamEvent =
   | { type: "meta"; categories: string[]; keywords: NewsKeyword[] }
   | { type: "update"; articles: NewsArticle[]; completed: number; total: number }
@@ -193,22 +187,20 @@ function sortedArticles(unique: Map<string, NewsArticle>) {
 }
 
 async function readNewsKeywords(): Promise<NewsKeyword[]> {
-  const query = new URLSearchParams({ tqx: "out:json", sheet: sheetName, range: sheetRange })
-  const response = await fetch(`https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?${query}`, {
-    next: { revalidate: 86_400 },
-  })
-  if (!response.ok) throw new Error(`Google Sheets returned ${response.status} for the News sheet.`)
-  const source = await response.text()
-  const match = source.match(/google\.visualization\.Query\.setResponse\(([\s\S]*?)\);?\s*$/)
-  if (!match) throw new Error("Google Sheets returned an unexpected News sheet response.")
-  const rows = (JSON.parse(match[1]).table?.rows ?? []) as SheetRow[]
+  const filePath = path.join(process.cwd(), "data", "news-feed", "keywords.json")
+  const value: unknown = JSON.parse(await readFile(filePath, "utf8"))
+  if (!Array.isArray(value)) throw new Error("News keywords JSON must contain an array.")
 
-  return rows.flatMap(({ c = [] }) => {
-    const category = cellText(c[0])
-    const keyword = cellText(c[1])
-    const region = cellText(c[2])
-    if (!keyword || !isActive(c[3])) return []
-    return [{ category: category || "General", keyword, region }]
+  return value.flatMap((entry): NewsKeyword[] => {
+    if (!entry || typeof entry !== "object") return []
+    const item = entry as Record<string, unknown>
+    const keyword = typeof item.keyword === "string" ? item.keyword.trim() : ""
+    if (!keyword || item.active !== true) return []
+    return [{
+      category: typeof item.category === "string" && item.category.trim() ? item.category.trim() : "General",
+      keyword,
+      region: typeof item.region === "string" ? item.region.trim() : "",
+    }]
   })
 }
 
@@ -353,11 +345,3 @@ function stringOrNull(value: unknown): string | null {
   return typeof value === "string" && value.trim() ? value.trim() : null
 }
 
-function cellText(cell: SheetCell): string {
-  return cell?.v == null ? "" : String(cell.v).trim()
-}
-
-function isActive(cell: SheetCell): boolean {
-  const value = cell?.v ?? cell?.f
-  return value === true || ["true", "yes", "y", "1", "active", "on"].includes(String(value ?? "").trim().toLowerCase())
-}

@@ -39,14 +39,6 @@ function toGanttEvent(event: TimelineEvent): GanttEvent {
   }
 }
 
-function getInitialCenter(start: string, endExclusive: string): Date {
-  const center = localDate(start)
-  const end = localDate(endExclusive)
-  const days = Math.round((end.getTime() - center.getTime()) / 86_400_000)
-  center.setDate(center.getDate() + Math.floor(days / 2))
-  return center
-}
-
 export function MarketTimeline({ data }: { data: MarketTimelineData }) {
   const router = useRouter()
   const [isRefreshing, startRefresh] = useTransition()
@@ -192,29 +184,24 @@ export function MarketTimeline({ data }: { data: MarketTimelineData }) {
     <Gantt
       aria-label="Market Events Timeline"
       className="w-full overflow-hidden rounded-3xl border bg-background text-sm"
-      style={{ height: `${180 + resources.length * 48}px` }}
+      autoHeight
       resources={resources}
       events={events}
       defaultScale={data.view.scale}
-      defaultDate={localDate(data.view.anchorDate)}
       defaultZoom={1}
       weekStartsOn={data.view.weekStartsOn}
       nowIndicator
-      initialCenter={getInitialCenter(data.view.initialVisibleStart, data.view.initialVisibleEndExclusive)}
       offDays
       offscreenIndicators
       zoomControl
       scrollbars="custom"
       rowCheckboxes={false}
       columnsMenu={columnsMenu}
-      renderResourceLabel={({ resource, isGroup }) => (
-        <span className="flex min-w-0 items-center gap-2">
-          <span className="min-w-0 truncate">{resource.title}</span>
-          {!isGroup && pinnedResourceIds.has(resource.id) && (
-            <PinIcon aria-hidden="true" className="text-primary size-3.5 shrink-0" />
-          )}
-        </span>
-      )}
+      renderResourcePin={({ resource, isGroup }) =>
+        !isGroup && pinnedResourceIds.has(resource.id) ? (
+          <PinIcon aria-hidden="true" className="text-primary size-3.5" />
+        ) : null
+      }
       onResourceReorder={(proposal) => {
         setResourceOrder((current) => {
           const reordered = proposal.resources.map((resource) => resource.id)
@@ -244,7 +231,7 @@ export function MarketTimeline({ data }: { data: MarketTimelineData }) {
           aria-label="Refresh timeline data from GitHub"
           title="Refresh timeline data from GitHub"
           disabled={isRefreshing}
-          className="absolute end-3 top-1/2 z-40 -translate-y-1/2 text-muted-foreground"
+          className="absolute inset-e-3 top-1/2 z-40 -translate-y-1/2 text-muted-foreground"
           onClick={() => startRefresh(() => router.refresh())}
         >
           <RefreshCwIcon className={isRefreshing ? "animate-spin" : undefined} />

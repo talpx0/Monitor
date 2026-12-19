@@ -14,17 +14,20 @@
     },
     {
       "id": "corporate",
-      "title": "Corporate Events",
+      "title": "Market Balance",
       "color": "#34d399",
+      "fixed": false
+    },
+    {
+      "id": "conferences",
+      "title": "Conferences",
+      "color": "#c084fc",
       "fixed": false
     }
   ],
   "view": {
     "scale": "week",
-    "anchorDate": "2026-12-15",
-    "initialVisibleStart": "2026-12-09",
-    "initialVisibleEndExclusive": "2026-12-24",
     "weekStartsOn": 0,
-    "selectedResourceIds": ["macro", "political", "corporate"]
+    "selectedResourceIds": ["macro", "political", "corporate", "conferences"]
   }
 }

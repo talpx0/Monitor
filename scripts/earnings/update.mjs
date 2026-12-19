@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 
 const TZ = 'America/New_York';
 const DIR = resolve(process.env.EARNINGS_DATA_DIR || 'data/earnings');
+const STATE_FILE = resolve(process.env.EARNINGS_STATE_FILE || '.state/earnings/state.json');
 const RETENTION = 120, LOOKBACK = 14, MAX_CALLS = 45, INTERVAL = 15000;
 const fields = ['earnings_date','ticker','company_name','exchange','session','eps_actual','eps_estimate','revenue_actual','revenue_estimate','market_cap','fiscal_period_end','confirmed'];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -40,6 +41,15 @@ async function save(name, data) {
   const p=resolve(DIR,name); await mkdir(dirname(p),{recursive:true});
   await writeFile(p+'.tmp',JSON.stringify(data,null,2)+'\n'); await rename(p+'.tmp',p);
 }
+async function readState(fallback) {
+  try { return JSON.parse(await readFile(STATE_FILE,'utf8')); }
+  catch(e) { if(e.code==='ENOENT') return fallback; throw e; }
+}
+async function saveState(state) {
+  await mkdir(dirname(STATE_FILE),{recursive:true});
+  await writeFile(STATE_FILE+'.tmp',JSON.stringify(state,null,2)+'\n');
+  await rename(STATE_FILE+'.tmp',STATE_FILE);
+}
 async function savePublished(name, data) {
   const p=resolve(process.env.GITHUB_WORKSPACE||process.cwd(),'data',name);
   await mkdir(dirname(p),{recursive:true});
@@ -69,7 +79,7 @@ async function earnings(from,to,state) {
     const utc=new Date().toISOString().slice(0,10);
     if(state.usageDate!==utc){state.usageDate=utc;state.usageCount=0;}
     if(state.usageCount>=MAX_CALLS) throw new QuotaError('Daily Tradytics request limit reached');
-    state.usageCount++;state.lastRequest=Date.now(); await save('state.json',state);
+    state.usageCount++;state.lastRequest=Date.now(); await saveState(state);
     const q=new URLSearchParams({from,to,limit:'1000'});if(cursor)q.set('cursor',cursor);
     const body=await request('https://tradytics.com/api/public/v1/calendar/earnings?'+q,{Authorization:'Bearer '+requireEnv('TRADYTICS_API_KEY')});
     if(!Array.isArray(body?.data)||!(body.next_cursor===null||typeof body.next_cursor==='string'&&body.next_cursor)) throw new Error('Invalid Tradytics response');
@@ -170,7 +180,7 @@ const forwardSort=(a,b)=>a.earnings_date.localeCompare(b.earnings_date)||a.ticke
 async function main(){
   requireEnv('TRADYTICS_API_KEY');auth();
   const today=day(), cutoff=shift(today,-RETENTION), start=shift(today,-LOOKBACK), end=monthEnd(today), asOf=shift(today,-1);
-  let state=await read('state.json',{usageCount:0,next:cutoff,through:shift(start,-1),complete:false});
+  let state=await readState({usageCount:0,next:cutoff,through:shift(start,-1),complete:false});
   const history=await read('historical.json',[]), upcoming=await read('upcoming.json',[]);
   if(!Array.isArray(history)||!Array.isArray(upcoming)||!valid(state.next)||!valid(state.through)||typeof state.complete!=='boolean')throw new Error('Invalid existing earnings data/state');
   const rows=new Map(history.filter(r=>valid(r.earnings_date)&&r.ticker&&reported(r)&&r.earnings_date>=cutoff&&r.earnings_date<=today).map(r=>[key(r),r]));
@@ -217,7 +227,7 @@ async function main(){
   const filteredUpcoming=nextUpcoming.filter(r=>r.earnings_date>=today&&r.earnings_date<=end&&!rows.has(key(r)));
   await save('historical.json',historical);await save('upcoming.json',filteredUpcoming);
   state={...state,next,complete,lastDaily:dailyComplete?today:state.lastDaily};
-  await save('state.json',state);
+  await saveState(state);
   const fetchedAt=new Date().toISOString();
   const publishedHistorical=historical.map(r=>({...r,price_change_since_earnings:publishedPercent(r.price_change_since_earnings),earnings_open_gap:publishedPercent(r.earnings_open_gap)}));
   const priceUpdatedAt=await publishedPriceTimestamp();

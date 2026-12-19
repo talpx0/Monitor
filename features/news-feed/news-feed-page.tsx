@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { NewsFeedToolbar } from "@/features/news-feed/news-feed-toolbar"
 
 type NewsKeyword = { category: string; keyword: string; region: string }
 type NewsArticle = {
@@ -44,6 +45,7 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
   const [category, setCategory] = useState(ALL_CATEGORIES)
   const [selectedKeyword, setSelectedKeyword] = useState("")
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest")
+  const [excludedPublishers, setExcludedPublishers] = useState<string[]>([])
   const [visibleCount, setVisibleCount] = useState(pageSize)
   const [todayKey, setTodayKey] = useState(getLocalTodayKey)
   const [loading, setLoading] = useState(true)
@@ -181,9 +183,11 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
     return all.filter((article) => {
       const matchesCategory = category === ALL_CATEGORIES || article.category === category
       const matchesKeyword = !selectedKeyword || article.keyword === selectedKeyword || article.relatedKeywords.includes(selectedKeyword)
-      return matchesCategory && matchesKeyword && (!todayOnly || isPublishedToday(article.publishedAt))
+      const matchesPublisher = !excludedPublishers.includes(article.publisher)
+      return matchesCategory && matchesKeyword && matchesPublisher && (!todayOnly || isPublishedToday(article.publishedAt))
     })
-  }, [category, payload, selectedKeyword, todayOnly])
+  }, [category, excludedPublishers, payload, selectedKeyword, todayOnly])
+  const publishers = useMemo(() => [...new Set((payload?.articles ?? []).map((article) => article.publisher))].sort((left, right) => left.localeCompare(right)), [payload])
   const visibleKeywords = useMemo(() => {
     const keywords = payload?.keywords ?? []
     return category === ALL_CATEGORIES ? keywords : keywords.filter((item) => item.category === category)
@@ -216,6 +220,13 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
     ? "divide-y divide-border"
     : "news-feed-panel-scroll -me-4 min-h-0 flex-1 divide-y divide-border overflow-y-auto pe-4 sm:-me-5 sm:pe-5"
 
+  function togglePublisher(publisher: string, checked: boolean) {
+    setExcludedPublishers((current) => checked
+      ? current.filter((item) => item !== publisher)
+      : current.includes(publisher) ? current : [...current, publisher])
+    setVisibleCount(pageSize)
+  }
+
   useEffect(() => {
     if (!cacheWritePending.current || isLoading || !payload) return
     cacheWritePending.current = false
@@ -226,6 +237,7 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
 
   return (
     <div className={embedded ? "min-h-0 min-w-0" : "grid min-h-0 min-w-0 flex-1 items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(220px,260px)] lg:grid-cols-[minmax(0,1fr)_340px]"}>
+      {!embedded && <NewsFeedToolbar publishers={publishers} excludedPublishers={excludedPublishers} onTogglePublisher={togglePublisher} />}
       <Card className={embedded
         ? "h-auto min-h-128 min-w-0 gap-0 p-4 sm:p-5"
         : "min-h-0 min-w-0 gap-0 p-4 sm:p-5 md:sticky md:top-14 md:h-[calc(100dvh-7.5rem)]"}>

@@ -22,9 +22,6 @@ export interface TimelineEvent {
 
 export interface TimelineView {
   scale: "day" | "week" | "month" | "quarter" | "year"
-  anchorDate: string
-  initialVisibleStart: string
-  initialVisibleEndExclusive: string
   weekStartsOn: 0 | 1 | 2 | 3 | 4 | 5 | 6
   selectedResourceIds: string[]
 }
@@ -93,21 +90,28 @@ function createEvent(input: {
 }
 
 function mapCorporateEvents(value: unknown, resource: ResourceConfig): TimelineEvent[] {
-  if (!Array.isArray(value)) throw new Error("corporate-events.json must contain an array.")
+  if (!Array.isArray(value)) throw new Error("The corporate timeline source must contain an array.")
   return value.flatMap((item, index) => {
     if (!isRecord(item)) return []
-    const date = typeof item.date === "string" ? item.date : ""
+    // Market Balance publishes date-only catalyst records with start_date,
+    // while older corporate-event feeds use date and ticker fields.
+    const date = typeof item.start_date === "string"
+      ? item.start_date
+      : typeof item.date === "string" ? item.date : ""
     if (!date) return []
     const time = typeof item.start_time === "string" ? item.start_time : null
     const ticker = typeof item.ticker === "string" ? item.ticker : ""
     const title = typeof item.title === "string" ? item.title : "Corporate event"
     const status = typeof item.status === "string" ? item.status : ""
+    const impact = item.market_impact === "high" ? 3 : item.market_impact === "medium" ? 2 : 1
     return [createEvent({
       id: String(item.id ?? index),
       title: `${ticker ? `${ticker} · ` : ""}${title}${status && status !== "scheduled" ? ` (${status})` : ""}`,
       resource,
       date,
       startTime: time,
+      allDay: item.start_date !== undefined ? true : undefined,
+      priority: item.market_impact === undefined ? undefined : impact,
     })]
   })
 }
@@ -116,7 +120,9 @@ function mapPoliticalEvents(value: unknown, resource: ResourceConfig): TimelineE
   if (!Array.isArray(value)) throw new Error("political-events.json must contain an array.")
   return value.flatMap((item, index) => {
     if (!isRecord(item) || typeof item.start_date !== "string") return []
-    const allDay = item.all_day === true
+    // Political source records are date-only by default. The GitHub schema
+    // no longer includes `all_day`; only an explicit false marks a timed item.
+    const allDay = item.all_day !== false
     const start = dateOnly(item.start_date)
     const inclusiveEnd = typeof item.end_date === "string" ? dateOnly(item.end_date) : start
     const event = createEvent({
@@ -128,6 +134,28 @@ function mapPoliticalEvents(value: unknown, resource: ResourceConfig): TimelineE
     })
     if (allDay) event.end = nextDate(inclusiveEnd)
     return [event]
+  })
+}
+
+function mapConferenceEvents(values: unknown[], resource: ResourceConfig): TimelineEvent[] {
+  return values.flatMap((value) => {
+    if (!Array.isArray(value)) return []
+    return value.flatMap((item, index) => {
+      if (!isRecord(item) || typeof item.start_date !== "string") return []
+      const start = dateOnly(item.start_date)
+      const inclusiveEnd = typeof item.end_date === "string" ? dateOnly(item.end_date) : start
+      const status = typeof item.date_status === "string" ? item.date_status : ""
+      const event = createEvent({
+        id: String(item.id ?? `${resource.id}-${index}`),
+        title: `${typeof item.title === "string" ? item.title : "Conference"}${status && status !== "Scheduled" ? ` · ${status}` : ""}`,
+        resource,
+        date: start,
+        allDay: true,
+        priority: item.market_impact === "high" ? 3 : item.market_impact === "medium" ? 2 : 1,
+      })
+      event.end = nextDate(inclusiveEnd)
+      return [event]
+    })
   })
 }
 
@@ -161,8 +189,8 @@ function mapMacroeconomicEvents(value: unknown, resource: ResourceConfig): Timel
 
 const TIMELINE_FILES: Record<string, string> = {
   macro: "macroeconomic.json",
-  political: "political-events.json",
-  corporate: "corporate-events.json",
+  political: "GPT-political-events.json",
+  corporate: "GPT-market-balance.json",
 }
 
 async function readGitHubJson(fileName: string): Promise<unknown> {
@@ -175,6 +203,10 @@ async function readGitHubJson(fileName: string): Promise<unknown> {
 export async function loadMarketTimelineData(): Promise<MarketTimelineData> {
   const { resources: resourceConfig, view } = timelineConfig as TimelineConfig
   const dataByResource = await Promise.all(resourceConfig.map(async (resource) => {
+    if (resource.id === "conferences") {
+      const file = await readGitHubJson("GPT-conference.json")
+      return { resource, events: mapConferenceEvents([file], resource) }
+    }
     const fileName = TIMELINE_FILES[resource.id]
     if (!fileName) throw new Error(`No GitHub timeline JSON is configured for resource ${resource.id}.`)
     const file = await readGitHubJson(fileName)

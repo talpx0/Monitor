@@ -98,8 +98,12 @@ interface GanttBarProps<TData = unknown> extends Omit<
    * scope (the internal view does); omitting falls back to a tree lookup.
    */
   rowTitle?: string
-  /** Other events sharing this exact time interval, shown on hover. */
-  overlapTitles?: string[]
+  /** The owning resource's color, inherited by milestone diamonds. */
+  rowColor?: string
+  /** Number of identical-interval events represented by this shape. */
+  groupCount?: number
+  /** Original occurrences represented by this visual, shown on hover. */
+  groupedOccurrences?: GanttOccurrence<TData>[]
 }
 
 /**
@@ -113,8 +117,10 @@ function GanttBar<TData = unknown>({
   render,
   children,
   labelOutside,
-  overlapTitles,
+  groupedOccurrences,
   rowTitle: rowTitleProp,
+  rowColor,
+  groupCount,
   ...props
 }: GanttBarProps<TData>) {
   const instance = useGantt<TData>()
@@ -140,9 +146,8 @@ function GanttBar<TData = unknown>({
       state.drag?.occurrence.key === occurrence.key ? state.drag.kind : null,
     { calendar: instance }
   )
-  // Hover-only range tooltip. Focus opens are ignored (the known button+
-  // tooltip flash: clicking a bar opens a dialog, focus returns, and a
-  // focus-triggered tooltip would pop). Hidden while dragging/resizing.
+  // Range details open on hover; milestones also open them on click so the
+  // point events remain inspectable on touch devices. Hidden during gestures.
   const [tipOpen, setTipOpen] = useState(false)
   // Gated on tipOpen: with the tooltip closed the selector returns a stable
   // false, so gesture start/end doesn't re-render every mounted bar.
@@ -228,6 +233,16 @@ function GanttBar<TData = unknown>({
       settings.locale,
     ]
   )
+  const groupedDetails = groupedOccurrences?.map((groupedOccurrence) => ({
+    key: groupedOccurrence.key,
+    title: groupedOccurrence.event.title,
+    timeLabel: settings.i18n.functions.formatEventTime(
+      toZoned(groupedOccurrence.start, settings.timeZone),
+      toZoned(groupedOccurrence.end, settings.timeZone),
+      groupedOccurrence.allDay,
+      settings.locale
+    ),
+  }))
   // name the row too: the split-pane layout carries no grid semantics.
   // The prop path is O(1); the lookup fallback is memoized so external
   // GanttBar usage never flattens the tree per render.
@@ -306,7 +321,7 @@ function GanttBar<TData = unknown>({
       continues: segment.continuesBefore || segment.continuesAfter,
     }),
     style: {
-      "--gantt-event-color": event.color ?? "var(--color-primary)",
+      "--gantt-event-color": (milestone ? rowColor ?? event.color : event.color) ?? "var(--color-primary)",
     } as CSSProperties,
     onPointerDown: (e: React.PointerEvent) => {
       e.stopPropagation()
@@ -316,6 +331,7 @@ function GanttBar<TData = unknown>({
       e.stopPropagation()
       if (wasRecentDrag()) return
       instance.api.selectEvent(occurrence.key)
+      if (milestone) setTipOpen(true)
       settings.onEventClick?.(occurrence, e)
     },
     onDoubleClick: (e: React.MouseEvent) => {
@@ -353,10 +369,16 @@ function GanttBar<TData = unknown>({
             aria-hidden
             data-slot="gantt-bar-milestone"
             className={cn(
-              "size-2.5 shrink-0 rotate-45 rounded-[2px] border border-(--gantt-event-color) bg-(--gantt-event-color)/80",
+              "relative size-4 shrink-0 rotate-45 rounded-xs border border-(--gantt-event-color) bg-(--gantt-event-color)",
               isSelected && "ring-ring/50 ring-2"
             )}
-          />
+          >
+            {groupCount !== undefined && groupCount > 1 && (
+              <span className="absolute inset-0 flex -rotate-45 items-center justify-center text-[10px] leading-none font-semibold text-black">
+                {groupCount}
+              </span>
+            )}
+          </span>
         )}
         {progress !== null && !milestone && (
           // Chrome, not content: it is an absolutely-positioned layer BEHIND
@@ -377,6 +399,15 @@ function GanttBar<TData = unknown>({
           <CheckIcon className="relative size-2.5 shrink-0 opacity-80" aria-hidden="true" />
         )}
         {content}
+        {!milestone && groupCount !== undefined && groupCount > 1 && (
+          <span
+            aria-hidden="true"
+            data-slot="gantt-bar-event-count"
+            className="ms-auto shrink-0 ps-1 font-semibold tabular-nums"
+          >
+            {groupCount}
+          </span>
+        )}
         {resizeHandles}
       </>
     ),
@@ -404,8 +435,10 @@ function GanttBar<TData = unknown>({
     <TooltipProvider delay={500} closeDelay={0} timeout={300}>
       <Tooltip
         open={tipOpen && !anyInteracting}
+        trackCursorAxis="both"
         onOpenChange={(next: boolean, details: { reason?: string }) => {
-          // opens only on hover; focus/press opens are dropped
+          // Ignore incidental focus/press opens; milestone clicks explicitly
+          // set this state in the bar handler above.
           if (next && details?.reason !== "trigger-hover") return
           setTipOpen(next)
         }}
@@ -413,15 +446,15 @@ function GanttBar<TData = unknown>({
         {trigger}
         {tipOpen && !anyInteracting && (
           <TooltipContent side="top" className="pointer-events-none">
-            {overlapTitles && overlapTitles.length > 1 ? (
-              <>
-                <div className="mb-1 font-medium">Multiple events · {timeLabel}</div>
-                <ul className="space-y-0.5">
-                  {overlapTitles.map((title, index) => (
-                    <li key={`${index}-${title}`} className="max-w-64 truncate">{title}</li>
-                  ))}
-                </ul>
-              </>
+            {groupedDetails && groupedDetails.length > 1 ? (
+              <ul className="space-y-0.5">
+                {groupedDetails.map((detail) => (
+                  <li key={detail.key} className="max-w-64">
+                    <div className="truncate">{detail.title}</div>
+                    <div className="text-xs opacity-80">{detail.timeLabel}</div>
+                  </li>
+                ))}
+              </ul>
             ) : (
               <>
                 <div className="font-medium">{event.title}</div>
