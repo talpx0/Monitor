@@ -1,0 +1,77 @@
+[
+  {
+    "id": "conf-2027-deutsche-bank-shipping-summit",
+    "title": "Deutsche Bank Shipping Summit",
+    "start_date": "2027-03-11",
+    "end_date": "2027-03-11",
+    "category": "Industrials",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank shipping summit 2027",
+    "description": "Virtual investor meetings covering maritime freight and tanker markets.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-automate-show-and-conference",
+    "title": "Automate Show and Conference",
+    "start_date": "2027-05-10",
+    "end_date": "2027-05-13",
+    "category": "Industrials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Automate 2027 robotics OR Automate show Las Vegas",
+    "description": "Industrial robotics, automation and machine vision.",
+    "source_urls": [
+      "https://www.automateshow.com/blog/automate-news/automate-2027-save-the-date"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-global-autos-mobility-robotics-conference",
+    "title": "Deutsche Bank Global Autos, Mobility & Robotics Conference",
+    "start_date": "2027-06-09",
+    "end_date": "2027-06-10",
+    "category": "Industrials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank autos mobility robotics conference",
+    "description": "Management updates from automotive, mobility and robotics companies.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-paris-air-show",
+    "title": "Paris Air Show",
+    "start_date": "2027-06-14",
+    "end_date": "2027-06-20",
+    "category": "Industrials",
+    "region": "FR",
+    "date_status": "Scheduled",
+    "news_keywords": "Paris Air Show 2027 OR Le Bourget air show orders",
+    "description": "Aerospace and defense products, commercial orders and industry developments.",
+    "source_urls": [
+      "https://www.siae.fr/en/useful-info/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-aviation-forum",
+    "title": "Deutsche Bank Aviation Forum",
+    "start_date": "2027-09-07",
+    "end_date": "2027-09-09",
+    "category": "Industrials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank aviation forum 2027",
+    "description": "Airline, lessor and aircraft manufacturer discussions.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  }
+]

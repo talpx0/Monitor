@@ -1,0 +1,32 @@
+[
+  {
+    "id": "conf-2027-nrf-retail-s-big-show",
+    "title": "NRF Retail's Big Show",
+    "start_date": "2027-01-10",
+    "end_date": "2027-01-12",
+    "category": "Consumer",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "NRF 2027 retail big show OR NRF retail conference 2027",
+    "description": "Retail executive outlooks, consumer trends and retail technology.",
+    "source_urls": [
+      "https://nrf.com/blog/explore-the-biggest-retail-topics-and-speakers-at-nrf-2027-retails-big-show"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-global-consumer-conference",
+    "title": "Deutsche Bank Global Consumer Conference",
+    "start_date": "2027-05-25",
+    "end_date": "2027-05-27",
+    "category": "Consumer",
+    "region": "FR",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank global consumer conference OR dbAccess global consumer",
+    "description": "Consumer company management presentations and investor meetings.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "high"
+  }
+]

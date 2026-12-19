@@ -1,0 +1,152 @@
+[
+  {
+    "id": "conf-2027-ubs-and-eth-zurich-deeptech-investor-summit",
+    "title": "UBS and ETH Zurich DeepTech Investor Summit",
+    "start_date": "2027-01-25",
+    "end_date": "2027-01-26",
+    "category": "TMT",
+    "region": "CH",
+    "date_status": "Scheduled",
+    "news_keywords": "UBS DeepTech Investor Summit OR ETH DeepTech Investor Summit",
+    "description": "Deep technology startup investment and commercialization.",
+    "source_urls": [
+      "https://entrepreneurship.ethz.ch/investors/deeptech-investor-summit.html"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-media-internet-telecom-conference",
+    "title": "Deutsche Bank Media, Internet & Telecom Conference",
+    "start_date": "2027-03-01",
+    "end_date": "2027-03-03",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank \"Media Internet\" conference OR Deutsche Bank telecom conference",
+    "description": "Management discussions and investor meetings across media, internet and telecom.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-ofc-optical-fiber-communication-conference",
+    "title": "OFC Optical Fiber Communication Conference",
+    "start_date": "2027-03-07",
+    "end_date": "2027-03-11",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "OFC 2027 optical networking OR \"Optical Fiber Communication Conference\"",
+    "description": "Optical interconnects, fiber networking and data center connectivity.",
+    "source_urls": [
+      "https://www.ofcconference.org/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-morgan-stanley-technology-media-telecom-conference",
+    "title": "Morgan Stanley Technology, Media & Telecom Conference",
+    "start_date": "2027-03-08",
+    "end_date": "2027-03-11",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Morgan Stanley TMT conference OR Morgan Stanley technology media telecom conference",
+    "description": "Technology, media and telecom management presentations.",
+    "source_urls": [
+      "https://msevents.dealogic.com/clientportal/Conferences/Custom/List/681?menuItemId=103"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-nvidia-gtc",
+    "title": "NVIDIA GTC",
+    "start_date": "2027-03-15",
+    "end_date": "2027-03-18",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "NVIDIA GTC 2027 OR NVIDIA GTC keynote",
+    "description": "AI computing, accelerator roadmaps and infrastructure announcements.",
+    "source_urls": [
+      "https://www.nvidia.com/GTC/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-semicon-china",
+    "title": "SEMICON China",
+    "start_date": "2027-03-24",
+    "end_date": "2027-03-26",
+    "category": "TMT",
+    "region": "CN",
+    "date_status": "Scheduled",
+    "news_keywords": "SEMICON China 2027 OR SEMICON China semiconductor",
+    "description": "Semiconductor manufacturing and supply chain developments.",
+    "source_urls": [
+      "https://www.semiconchina.org/en/1"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-semicon-west",
+    "title": "SEMICON West",
+    "start_date": "2027-03-30",
+    "end_date": "2027-04-01",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "SEMICON West 2027 OR SEMICON West semiconductor",
+    "description": "Microelectronics manufacturing, equipment and technology.",
+    "source_urls": [
+      "https://www.semiconwest.org/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-rsa-conference",
+    "title": "RSA Conference",
+    "start_date": "2027-04-05",
+    "end_date": "2027-04-08",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "RSA Conference 2027 OR RSAC 2027 cybersecurity",
+    "description": "Cybersecurity technology, vendor strategy and enterprise demand.",
+    "source_urls": [
+      "https://www.rsaconference.com/About/FAQ"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-technology-conference",
+    "title": "Deutsche Bank Technology Conference",
+    "start_date": "2027-08-25",
+    "end_date": "2027-08-26",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank technology conference 2027",
+    "description": "Technology executive discussions with investors.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-deutsche-bank-european-tmt-conference",
+    "title": "Deutsche Bank European TMT Conference",
+    "start_date": "2027-09-01",
+    "end_date": "2027-09-02",
+    "category": "TMT",
+    "region": "UK",
+    "date_status": "Scheduled",
+    "news_keywords": "Deutsche Bank European TMT conference OR dbAccess European TMT",
+    "description": "European technology, media and telecom investment trends.",
+    "source_urls": [
+      "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  }
+]
