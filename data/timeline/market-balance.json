@@ -7,12 +7,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Scheduled",
-    "market_exposure": [
-      "ANT",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Anthropic, PBC\" (\"lockup\" OR \"lock-up\") OR \"ANT lockup\"",
+    "news_keywords": "\"Anthropic, PBC\" (\"lockup\" OR \"lock-up\") OR \"ANT lockup\" OR \"ANT\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Anthropic, PBC: up to 303M shares may become eligible for sale. Eligibility does not imply actual selling.",
     "source_urls": [
       "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
@@ -27,12 +22,7 @@
     "category": "Index Rebalancing",
     "region": "US",
     "date_status": "Expected trading date",
-    "market_exposure": [
-      "Nasdaq-100",
-      "Passive fund flows",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Nasdaq-100 reconstitution\" OR \"Nasdaq-100 rebalance\"",
+    "news_keywords": "\"Nasdaq-100 reconstitution\" OR \"Nasdaq-100 rebalance\" OR \"Nasdaq-100\" OR \"Passive fund flows\" OR \"Market liquidity\"",
     "description": "Expected closing-auction trading ahead of annual index reconstitution; actual flows are not guaranteed.",
     "source_urls": [
       "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12"
@@ -47,12 +37,7 @@
     "category": "Index Inclusion",
     "region": "US",
     "date_status": "Scheduled",
-    "market_exposure": [
-      "ANT",
-      "Nasdaq-100",
-      "Passive fund flows"
-    ],
-    "news_keywords": "\"Anthropic, PBC\" \"Nasdaq-100\" OR \"ANT Nasdaq-100\"",
+    "news_keywords": "\"Anthropic, PBC\" \"Nasdaq-100\" OR \"ANT Nasdaq-100\" OR \"ANT\" OR \"Passive fund flows\"",
     "description": "Anthropic, PBC is scheduled to enter the Nasdaq-100 before market open. Passive index-tracking demand may occur before the effective date.",
     "source_urls": [
       "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12"
@@ -67,12 +52,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "FISN",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Deep Fission\" (\"lockup\" OR \"lock-up\") OR \"FISN lockup\"",
+    "news_keywords": "\"Deep Fission\" (\"lockup\" OR \"lock-up\") OR \"FISN lockup\" OR \"FISN\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Deep Fission: up to 21.33M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -87,12 +67,7 @@
     "category": "Index Reconstitution",
     "region": "US",
     "date_status": "Scheduled",
-    "market_exposure": [
-      "Nasdaq-100",
-      "Passive fund flows",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Nasdaq-100 reconstitution\" OR \"Nasdaq-100 rebalance\"",
+    "news_keywords": "\"Nasdaq-100 reconstitution\" OR \"Nasdaq-100 rebalance\" OR \"Nasdaq-100\" OR \"Passive fund flows\" OR \"Market liquidity\"",
     "description": "Annual Nasdaq-100 membership changes take effect before market open. Passive fund flows may occur around the effective date.",
     "source_urls": [
       "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12"
@@ -107,12 +82,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "DPC",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"DPC Holdings\" (\"lockup\" OR \"lock-up\") OR \"DPC lockup\"",
+    "news_keywords": "\"DPC Holdings\" (\"lockup\" OR \"lock-up\") OR \"DPC lockup\" OR \"DPC\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "DPC Holdings: up to 112.94M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -127,12 +97,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "DSC",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"DSC Holdings\" (\"lockup\" OR \"lock-up\") OR \"DSC lockup\"",
+    "news_keywords": "\"DSC Holdings\" (\"lockup\" OR \"lock-up\") OR \"DSC lockup\" OR \"DSC\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "DSC Holdings: up to 47.07M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -147,12 +112,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "SIND",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Sinda\" (\"lockup\" OR \"lock-up\") OR \"SIND lockup\"",
+    "news_keywords": "\"Sinda\" (\"lockup\" OR \"lock-up\") OR \"SIND lockup\" OR \"SIND\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Sinda: up to 139.13M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -167,12 +127,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "ITG",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"ITG\" (\"lockup\" OR \"lock-up\") OR \"ITG lockup\"",
+    "news_keywords": "\"ITG\" (\"lockup\" OR \"lock-up\") OR \"ITG lockup\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "ITG: up to 101.72M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -187,12 +142,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Scheduled",
-    "market_exposure": [
-      "ANT",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Anthropic, PBC\" (\"lockup\" OR \"lock-up\") OR \"ANT lockup\"",
+    "news_keywords": "\"Anthropic, PBC\" (\"lockup\" OR \"lock-up\") OR \"ANT lockup\" OR \"ANT\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Anthropic, PBC: up to 303M shares may become eligible for sale. Eligibility does not imply actual selling.",
     "source_urls": [
       "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
@@ -207,12 +157,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "BUDA",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Buda Juice\" (\"lockup\" OR \"lock-up\") OR \"BUDA lockup\"",
+    "news_keywords": "\"Buda Juice\" (\"lockup\" OR \"lock-up\") OR \"BUDA lockup\" OR \"BUDA\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Buda Juice: up to 10M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -227,12 +172,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "YDDL",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"One and One Green Technologies\" (\"lockup\" OR \"lock-up\") OR \"YDDL lockup\"",
+    "news_keywords": "\"One and One Green Technologies\" (\"lockup\" OR \"lock-up\") OR \"YDDL lockup\" OR \"YDDL\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "One and One Green Technologies: up to 41.22M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -247,12 +187,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "CSQR",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Csquare\" (\"lockup\" OR \"lock-up\") OR \"CSQR lockup\"",
+    "news_keywords": "\"Csquare\" (\"lockup\" OR \"lock-up\") OR \"CSQR lockup\" OR \"CSQR\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Csquare: up to 106.89M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -267,12 +202,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "STDN",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Standard Nuclear\" (\"lockup\" OR \"lock-up\") OR \"STDN lockup\"",
+    "news_keywords": "\"Standard Nuclear\" (\"lockup\" OR \"lock-up\") OR \"STDN lockup\" OR \"STDN\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Standard Nuclear: up to 150.67M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -287,12 +217,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Scheduled",
-    "market_exposure": [
-      "ANT",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Anthropic, PBC\" (\"lockup\" OR \"lock-up\") OR \"ANT lockup\"",
+    "news_keywords": "\"Anthropic, PBC\" (\"lockup\" OR \"lock-up\") OR \"ANT lockup\" OR \"ANT\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Anthropic, PBC: up to 353M shares may become eligible for sale. Eligibility does not imply actual selling.",
     "source_urls": [
       "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
@@ -307,12 +232,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "SCTX",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Scribe Therapeutics\" (\"lockup\" OR \"lock-up\") OR \"SCTX lockup\"",
+    "news_keywords": "\"Scribe Therapeutics\" (\"lockup\" OR \"lock-up\") OR \"SCTX lockup\" OR \"SCTX\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Scribe Therapeutics: up to 500K shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -327,12 +247,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "DAVI",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Davion Healthcare\" (\"lockup\" OR \"lock-up\") OR \"DAVI lockup\"",
+    "news_keywords": "\"Davion Healthcare\" (\"lockup\" OR \"lock-up\") OR \"DAVI lockup\" OR \"DAVI\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Davion Healthcare: up to 11.49M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -347,12 +262,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "JMKE",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Jersey Mike's Subs\" (\"lockup\" OR \"lock-up\") OR \"JMKE lockup\"",
+    "news_keywords": "\"Jersey Mike's Subs\" (\"lockup\" OR \"lock-up\") OR \"JMKE lockup\" OR \"JMKE\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Jersey Mike's Subs: up to 274.16M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -367,12 +277,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "REF",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Reformation\" (\"lockup\" OR \"lock-up\") OR \"REF lockup\"",
+    "news_keywords": "\"Reformation\" (\"lockup\" OR \"lock-up\") OR \"REF lockup\" OR \"REF\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Reformation: up to 45.01M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -387,12 +292,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "APMD",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Apnimed\" (\"lockup\" OR \"lock-up\") OR \"APMD lockup\"",
+    "news_keywords": "\"Apnimed\" (\"lockup\" OR \"lock-up\") OR \"APMD lockup\" OR \"APMD\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Apnimed: up to 27.82M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -407,12 +307,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "ATTO",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Attovia Therapeutics\" (\"lockup\" OR \"lock-up\") OR \"ATTO lockup\"",
+    "news_keywords": "\"Attovia Therapeutics\" (\"lockup\" OR \"lock-up\") OR \"ATTO lockup\" OR \"ATTO\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Attovia Therapeutics: up to 26.75M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -427,12 +322,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "IMC",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"IMC Rare Earths\" (\"lockup\" OR \"lock-up\") OR \"IMC lockup\"",
+    "news_keywords": "\"IMC Rare Earths\" (\"lockup\" OR \"lock-up\") OR \"IMC lockup\" OR \"IMC\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "IMC Rare Earths: up to 101.10M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -447,12 +337,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Scheduled",
-    "market_exposure": [
-      "ANT",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Anthropic, PBC\" (\"lockup\" OR \"lock-up\") OR \"ANT lockup\"",
+    "news_keywords": "\"Anthropic, PBC\" (\"lockup\" OR \"lock-up\") OR \"ANT lockup\" OR \"ANT\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Anthropic, PBC: up to 353M shares may become eligible for sale. Eligibility does not imply actual selling.",
     "source_urls": [
       "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
@@ -467,12 +352,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "BRVE",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Braveheart Bio\" (\"lockup\" OR \"lock-up\") OR \"BRVE lockup\"",
+    "news_keywords": "\"Braveheart Bio\" (\"lockup\" OR \"lock-up\") OR \"BRVE lockup\" OR \"BRVE\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Braveheart Bio: up to 51.90M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -487,12 +367,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "BLSM",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"BlossomHill Therapeutics\" (\"lockup\" OR \"lock-up\") OR \"BLSM lockup\"",
+    "news_keywords": "\"BlossomHill Therapeutics\" (\"lockup\" OR \"lock-up\") OR \"BLSM lockup\" OR \"BLSM\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "BlossomHill Therapeutics: up to 21.27M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -507,12 +382,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Estimated",
-    "market_exposure": [
-      "LTGO",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Latigo Biotherapeutics\" (\"lockup\" OR \"lock-up\") OR \"LTGO lockup\"",
+    "news_keywords": "\"Latigo Biotherapeutics\" (\"lockup\" OR \"lock-up\") OR \"LTGO lockup\" OR \"LTGO\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Latigo Biotherapeutics: up to 44.04M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
     "source_urls": [
       "https://stockanalysis.com/ipos/lockups/"
@@ -527,12 +397,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Scheduled",
-    "market_exposure": [
-      "SPCX",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Space Exploration Technologies\" (\"lockup\" OR \"lock-up\") OR \"SPCX lockup\"",
+    "news_keywords": "\"Space Exploration Technologies\" (\"lockup\" OR \"lock-up\") OR \"SPCX lockup\" OR \"SPCX\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Space Exploration Technologies: up to 176M shares may become eligible for sale. Eligibility does not imply actual selling.",
     "source_urls": [
       "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001181412/590df001-1c6e-4932-b4c1-07685e3d0351.html"
@@ -547,12 +412,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Scheduled",
-    "market_exposure": [
-      "SPCX",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Space Exploration Technologies\" (\"lockup\" OR \"lock-up\") OR \"SPCX lockup\"",
+    "news_keywords": "\"Space Exploration Technologies\" (\"lockup\" OR \"lock-up\") OR \"SPCX lockup\" OR \"SPCX\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Space Exploration Technologies: up to 176M shares may become eligible for sale. Eligibility does not imply actual selling.",
     "source_urls": [
       "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001181412/590df001-1c6e-4932-b4c1-07685e3d0351.html"
@@ -567,12 +427,7 @@
     "category": "IPO Lockup",
     "region": "US",
     "date_status": "Next trading session",
-    "market_exposure": [
-      "SPCX",
-      "Equity supply",
-      "Market liquidity"
-    ],
-    "news_keywords": "\"Space Exploration Technologies\" (\"lockup\" OR \"lock-up\") OR \"SPCX lockup\"",
+    "news_keywords": "\"Space Exploration Technologies\" (\"lockup\" OR \"lock-up\") OR \"SPCX lockup\" OR \"SPCX\" OR \"Equity supply\" OR \"Market liquidity\"",
     "description": "Space Exploration Technologies: up to 6.752B shares may become eligible for sale. Eligibility does not imply actual selling. Original prospectus maxima; Musk received a limited subsequent waiver for gifts. Eligibility does not imply sales. Contractual date: 2027-06-12; displayed on the next regular trading session.",
     "source_urls": [
       "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001181412/590df001-1c6e-4932-b4c1-07685e3d0351.html",
