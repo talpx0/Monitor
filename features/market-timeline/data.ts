@@ -117,12 +117,9 @@ function mapCorporateEvents(value: unknown, resource: ResourceConfig): TimelineE
 }
 
 function mapPoliticalEvents(value: unknown, resource: ResourceConfig): TimelineEvent[] {
-  if (!Array.isArray(value)) throw new Error("political-events.json must contain an array.")
+  if (!Array.isArray(value)) throw new Error("GPT-political-events.json must contain an array.")
   return value.flatMap((item, index) => {
     if (!isRecord(item) || typeof item.start_date !== "string") return []
-    // Political source records are date-only by default. The GitHub schema
-    // no longer includes `all_day`; only an explicit false marks a timed item.
-    const allDay = item.all_day !== false
     const start = dateOnly(item.start_date)
     const inclusiveEnd = typeof item.end_date === "string" ? dateOnly(item.end_date) : start
     const event = createEvent({
@@ -130,9 +127,9 @@ function mapPoliticalEvents(value: unknown, resource: ResourceConfig): TimelineE
       title: typeof item.title === "string" ? item.title : "Political event",
       resource,
       date: start,
-      allDay,
+      allDay: true,
     })
-    if (allDay) event.end = nextDate(inclusiveEnd)
+    event.end = nextDate(inclusiveEnd)
     return [event]
   })
 }
