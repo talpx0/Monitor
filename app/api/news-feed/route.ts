@@ -2,6 +2,7 @@ import { readFile, readdir } from "node:fs/promises"
 import path from "node:path"
 import { XMLParser } from "fast-xml-parser"
 import { NextResponse } from "next/server"
+import { isAllowedNewsPublisher } from "@/lib/news-feed-publishers"
 
 const rssEndpoint = "https://news.google.com/rss/search"
 const parser = new XMLParser({
@@ -287,12 +288,9 @@ function parseFeed(xml: string, keyword: NewsKeyword): NewsArticle[] {
     const link = xmlText(item.link)
     if (!title || !link) return []
     const source = item.source
-    const sourceName = xmlText(source)
+    const publisher = xmlText(source)
+    if (!isAllowedNewsPublisher(publisher)) return []
     const publisherUrl = source && typeof source === "object" ? stringOrNull(source["@_url"]) : null
-    let publisher = sourceName
-    if (!publisher) {
-      try { publisher = new URL(link).hostname.replace(/^www\./, "") } catch { publisher = "Google News" }
-    }
     const timestamp = Date.parse(xmlText(item.pubDate))
     const description = meaningfulDescription(xmlText(item.description), title, publisher)
     return [{

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { NewsFeedToolbar } from "@/features/news-feed/news-feed-toolbar"
+import { isAllowedNewsPublisher } from "@/lib/news-feed-publishers"
 
 type NewsKeyword = { category: string; keyword: string; region: string }
 type NewsArticle = {
@@ -34,7 +35,7 @@ const ALL_CATEGORIES = "All categories"
 const AUTO_REFRESH_INTERVAL = 900_000
 const NEWS_CACHE_DB = "monitor-news-feed"
 const NEWS_CACHE_STORE = "cache"
-const NEWS_CACHE_KEY = "latest"
+const NEWS_CACHE_KEY = "latest-whitelist-v1"
 const NEWS_CACHE_TTL = 30 * 60 * 1_000
 
 type CachedNewsPayload = { key: string; cachedAt: number; payload: NewsPayload }
@@ -91,14 +92,14 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
           setPayload((current) => ({
             categories: current?.categories ?? [],
             keywords: current?.keywords ?? [],
-            articles: mergeArticles(current?.articles ?? [], event.articles),
+            articles: mergeArticles(current?.articles ?? [], event.articles.filter((article) => isAllowedNewsPublisher(article.publisher))),
             refreshedAt: current?.refreshedAt ?? "",
           }))
         } else if (event.type === "complete") {
           const completedPayload: NewsPayload = {
             categories,
             keywords,
-            articles: event.articles,
+            articles: event.articles.filter((article) => isAllowedNewsPublisher(article.publisher)),
             refreshedAt: event.refreshedAt,
           }
           setPayload(completedPayload)
@@ -465,7 +466,7 @@ async function readNewsFeedCache(): Promise<{ payload: NewsPayload; cachedAt: nu
     if (!record || !isNewsPayload(record.payload) || !Number.isFinite(record.cachedAt)) return null
     const age = Date.now() - record.cachedAt
     return age >= 0 && age < NEWS_CACHE_TTL
-      ? { payload: record.payload, cachedAt: record.cachedAt }
+      ? { payload: { ...record.payload, articles: record.payload.articles.filter((article) => isAllowedNewsPublisher(article.publisher)) }, cachedAt: record.cachedAt }
       : null
   } finally {
     database.close()
