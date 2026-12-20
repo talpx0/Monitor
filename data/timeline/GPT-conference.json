@@ -1,5 +1,35 @@
 [
   {
+    "id": "conf-2027-ces",
+    "title": "CES",
+    "start_date": "2027-01-06",
+    "end_date": "2027-01-09",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"CES 2027\" OR \"Consumer Electronics Show\"",
+    "description": "Consumer electronics and AI product announcements may affect chip and hardware demand.",
+    "source_urls": [
+      "https://www.marvell.com/company/events.html"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-cjs-new-ideas",
+    "title": "CJS Securities New Ideas for the New Year",
+    "start_date": "2027-01-07",
+    "end_date": "2027-01-07",
+    "category": "Multi-Sector",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"CJS Securities\" \"New Ideas\"",
+    "description": "Public-company presentations and management outlooks; date supported by Astronics participation announcement.",
+    "source_urls": [
+      "https://investors.astronics.com/news-events/press-releases/detail/471/astronics-corporation-to-webcast-presentations-at-the-cjs"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-deutsche-bank-insurance-dialogue",
     "title": "Deutsche Bank Insurance Dialogue",
     "start_date": "2027-01-07",
@@ -45,17 +75,33 @@
     "market_impact": "high"
   },
   {
+    "id": "conf-2027-ubs-greater-china",
+    "title": "UBS Greater China Conference",
+    "start_date": "2027-01-11",
+    "end_date": "2027-01-13",
+    "category": "Multi-Sector",
+    "region": "Asia",
+    "date_status": "Scheduled",
+    "news_keywords": "\"UBS Greater China Conference\"",
+    "description": "China demand and corporate outlooks relevant to global listed equities.",
+    "source_urls": [
+      "https://www.adrbny.com/news-and-publications/dr-calendar/highlights.html?coid=272776&eventId=16756308&type=conf"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-needham-growth-conference-publicly-listed-participation-window",
     "title": "Needham Growth Conference (publicly listed participation window)",
-    "start_date": "2027-01-14",
+    "start_date": "2027-01-12",
     "end_date": "2027-01-15",
     "category": "Multi-Sector",
     "region": "Global",
     "date_status": "Partial schedule",
     "news_keywords": "Needham Growth Conference 2027 OR 29th annual Needham growth conference",
-    "description": "Jan 14–15 participant-confirmed window; full organizer schedule not established.",
+    "description": "Jan 14–15 participant-confirmed window; full organizer schedule not established. Astronics confirms participation on January 12; January 12–15 is a known participation span, not a verified full organizer schedule.",
     "source_urls": [
-      "https://vecima.com/event/needham-growth-conference/"
+      "https://vecima.com/event/needham-growth-conference/",
+      "https://investors.astronics.com/news-events/press-releases/detail/471/astronics-corporation-to-webcast-presentations-at-the-cjs"
     ],
     "market_impact": "high"
   },
@@ -75,6 +121,21 @@
     "market_impact": "medium"
   },
   {
+    "id": "conf-2027-tevcon",
+    "title": "TEVCON",
+    "start_date": "2027-01-19",
+    "end_date": "2027-01-21",
+    "category": "Industrials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"TEVCON 2027\" OR \"Technology Energy and Vehicle Conference\"",
+    "description": "Defense technology, energy and procurement discussions.",
+    "source_urls": [
+      "https://www.tevcon.com/event/tevcon-2027"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-ubs-and-eth-zurich-deeptech-investor-summit",
     "title": "UBS and ETH Zurich DeepTech Investor Summit",
     "start_date": "2027-01-25",
@@ -90,6 +151,66 @@
     "market_impact": "medium"
   },
   {
+    "id": "conf-2027-ubs-latin-america",
+    "title": "UBS Latin America Investment Conference",
+    "start_date": "2027-01-26",
+    "end_date": "2027-01-27",
+    "category": "Multi-Sector",
+    "region": "Latin America",
+    "date_status": "Scheduled",
+    "news_keywords": "\"UBS Latin America Investment Conference\"",
+    "description": "Regional corporate and investment outlooks.",
+    "source_urls": [
+      "https://www.adrbny.com/news-and-publications/dr-calendar/highlights.html?coid=272776&eventId=16756308&type=conf"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-photonics-west",
+    "title": "SPIE Photonics West",
+    "start_date": "2027-01-30",
+    "end_date": "2027-02-04",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"SPIE Photonics West\" OR \"Photonics West 2027\"",
+    "description": "Optical component and photonics technology updates.",
+    "source_urls": [
+      "https://www.marvell.com/company/events.html"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-designcon",
+    "title": "DesignCon",
+    "start_date": "2027-02-02",
+    "end_date": "2027-02-04",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"DesignCon 2027\" OR \"DesignCon conference\"",
+    "description": "High-speed interconnect and chip design developments.",
+    "source_urls": [
+      "https://www.marvell.com/company/events.html"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-121-mining-cape-town",
+    "title": "121 Mining Cape Town",
+    "start_date": "2027-02-08",
+    "end_date": "2027-02-09",
+    "category": "Energy & Materials",
+    "region": "Africa",
+    "date_status": "Scheduled",
+    "news_keywords": "\"121 Mining Cape Town\" OR \"121 Mining Investment Cape Town\"",
+    "description": "Mining project financing and issuer updates.",
+    "source_urls": [
+      "https://b2idigital.com/conferences"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-ubs-financial-services-conference",
     "title": "UBS Financial Services Conference",
     "start_date": "2027-02-09",
@@ -101,6 +222,21 @@
     "description": "Financial-sector investor conference; public calendar lists February 9 only.",
     "source_urls": [
       "https://www.adrbny.com/news-and-publications/dr-calendar/highlights.html?coid=272776&eventId=16756308&type=conf"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-isscc",
+    "title": "ISSCC",
+    "start_date": "2027-02-14",
+    "end_date": "2027-02-18",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"ISSCC 2027\" OR \"International Solid-State Circuits Conference\"",
+    "description": "Semiconductor circuit and architecture research.",
+    "source_urls": [
+      "https://www.marvell.com/company/events.html"
     ],
     "market_impact": "medium"
   },
@@ -148,6 +284,21 @@
       "https://conferences.db.com/"
     ],
     "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-ubs-european-healthcare",
+    "title": "UBS European Healthcare Conference",
+    "start_date": "2027-03-02",
+    "end_date": "2027-03-03",
+    "category": "Healthcare",
+    "region": "Europe",
+    "date_status": "Scheduled",
+    "news_keywords": "\"UBS European Healthcare Conference\"",
+    "description": "Healthcare company outlooks and pipeline updates.",
+    "source_urls": [
+      "https://www.adrbny.com/news-and-publications/dr-calendar/highlights.html?coid=272776&eventId=16756308&type=conf"
+    ],
+    "market_impact": "medium"
   },
   {
     "id": "conf-2027-39th-annual-roth-conference",
@@ -225,6 +376,21 @@
     "market_impact": "high"
   },
   {
+    "id": "conf-2027-ubs-consumer-retail",
+    "title": "UBS Global Consumer & Retail Conference",
+    "start_date": "2027-03-08",
+    "end_date": "2027-03-12",
+    "category": "Consumer",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "\"UBS Global Consumer\" OR \"UBS Consumer and Retail Conference\"",
+    "description": "Retail demand, margins and consumer company outlooks.",
+    "source_urls": [
+      "https://www.adrbny.com/news-and-publications/dr-calendar/highlights.html?coid=272776&eventId=16756308&type=conf"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-deutsche-bank-shipping-summit",
     "title": "Deutsche Bank Shipping Summit",
     "start_date": "2027-03-11",
@@ -266,6 +432,21 @@
     "description": "Global property investment, development and financing.",
     "source_urls": [
       "https://www.mipim.com/en-gb.html"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-ubs-global-energy",
+    "title": "UBS Global Energy and Utilities Conference",
+    "start_date": "2027-03-16",
+    "end_date": "2027-03-16",
+    "category": "Energy & Materials",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "\"UBS Global Energy and Utilities Conference\"",
+    "description": "Energy and utility capital spending and demand outlooks.",
+    "source_urls": [
+      "https://www.adrbny.com/news-and-publications/dr-calendar/highlights.html?coid=272776&eventId=16756308&type=conf"
     ],
     "market_impact": "medium"
   },
@@ -360,6 +541,36 @@
     "market_impact": "high"
   },
   {
+    "id": "conf-2027-121-mining-miami",
+    "title": "121 Mining Miami",
+    "start_date": "2027-04-06",
+    "end_date": "2027-04-07",
+    "category": "Energy & Materials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"121 Mining Miami\" OR \"121 Mining Investment Miami\"",
+    "description": "Mining project financing and issuer updates.",
+    "source_urls": [
+      "https://b2idigital.com/conferences"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-ocp-emea",
+    "title": "OCP EMEA Summit",
+    "start_date": "2027-04-06",
+    "end_date": "2027-04-08",
+    "category": "TMT",
+    "region": "Europe",
+    "date_status": "Scheduled",
+    "news_keywords": "\"OCP EMEA Summit\" OR \"Open Compute Project EMEA\"",
+    "description": "Data center infrastructure standards and hardware developments.",
+    "source_urls": [
+      "https://www.marvell.com/company/events.html"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-american-college-of-cardiology-scientific-session",
     "title": "American College of Cardiology Scientific Session",
     "start_date": "2027-04-10",
@@ -388,6 +599,21 @@
       "https://conferences.db.com/"
     ],
     "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-google-cloud-next",
+    "title": "Google Cloud Next",
+    "start_date": "2027-04-13",
+    "end_date": "2027-04-15",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Google Cloud Next 2027\" OR \"Google Cloud Next\"",
+    "description": "Cloud AI products and infrastructure strategy may affect software and hardware suppliers.",
+    "source_urls": [
+      "https://www.marvell.com/company/events.html"
+    ],
+    "market_impact": "high"
   },
   {
     "id": "conf-2027-world-nuclear-fuel-cycle",
@@ -446,6 +672,21 @@
     "description": "Industrial robotics, automation and machine vision.",
     "source_urls": [
       "https://www.automateshow.com/blog/automate-news/automate-2027-save-the-date"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-ubs-small-midcap",
+    "title": "UBS Small & Midcap Conference",
+    "start_date": "2027-05-11",
+    "end_date": "2027-05-13",
+    "category": "Multi-Sector",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "\"UBS Small & Midcap Conference\" OR \"UBS Small and Midcap Conference\"",
+    "description": "Small and mid-cap management updates.",
+    "source_urls": [
+      "https://www.adrbny.com/news-and-publications/dr-calendar/highlights.html?coid=272776&eventId=16756308&type=conf"
     ],
     "market_impact": "medium"
   },
@@ -703,5 +944,20 @@
       "https://us.money2020.com/"
     ],
     "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-ash",
+    "title": "ASH Annual Meeting",
+    "start_date": "2027-12-04",
+    "end_date": "2027-12-07",
+    "category": "Healthcare",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"ASH Annual Meeting\" OR \"American Society of Hematology 2027\"",
+    "description": "Hematology clinical trial disclosures may affect biotechnology valuations.",
+    "source_urls": [
+      "https://www.hematology.org/Meetings/Annual-Meeting"
+    ],
+    "market_impact": "high"
   }
 ]

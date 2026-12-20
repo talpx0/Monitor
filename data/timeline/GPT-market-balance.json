@@ -68,7 +68,7 @@
     "region": "US",
     "date_status": "Scheduled",
     "news_keywords": "\"Nasdaq-100\" reconstitution OR \"Nasdaq 100\" annual changes OR Nasdaq-100 additions deletions",
-    "description": "Annual Nasdaq-100 membership changes take effect before market open. Passive fund flows may occur around the effective date.",
+    "description": "Effective before market open. Nasdaq announced additions ANT, GM, HLT, KMB and MDLN and removals ALNY, CRWV, DXCM, MCHP and ODFL. ANT is a fast-entry inclusion. Passive adjustment does not guarantee price direction.",
     "source_urls": [
       "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12"
     ],
@@ -390,6 +390,36 @@
     "market_impact": "medium"
   },
   {
+    "id": "msci-2027-february-announcement",
+    "title": "MSCI February index review announcement",
+    "start_date": "2027-02-09",
+    "end_date": "2027-02-09",
+    "category": "Index Rebalance",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "\"MSCI february index review\" OR \"MSCI index review 2027\"",
+    "description": "Scheduled publication of index changes; constituents not yet known.",
+    "source_urls": [
+      "https://www.msci.com/eqb/pressreleases/archive/ir_dates.pdf#page=1"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "msci-2027-february-effective",
+    "title": "MSCI February index review effective date",
+    "start_date": "2027-03-01",
+    "end_date": "2027-03-01",
+    "category": "Index Rebalance",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "\"MSCI february index review\" OR \"MSCI index review 2027\"",
+    "description": "Scheduled implementation of index changes; actual flows depend on constituents and tracking assets.",
+    "source_urls": [
+      "https://www.msci.com/eqb/pressreleases/archive/ir_dates.pdf#page=1"
+    ],
+    "market_impact": "high"
+  },
+  {
     "id": "spcx-2027-03-18-ipo_lockup",
     "title": "SPCX IPO lockup release (176M)",
     "start_date": "2027-03-18",
@@ -401,6 +431,21 @@
     "description": "Space Exploration Technologies: up to 176M shares may become eligible for sale. Eligibility does not imply actual selling.",
     "source_urls": [
       "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001181412/590df001-1c6e-4932-b4c1-07685e3d0351.html"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "msci-2027-may-announcement",
+    "title": "MSCI May index review announcement",
+    "start_date": "2027-05-10",
+    "end_date": "2027-05-10",
+    "category": "Index Rebalance",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "\"MSCI may index review\" OR \"MSCI index review 2027\"",
+    "description": "Scheduled publication of index changes; constituents not yet known.",
+    "source_urls": [
+      "https://www.msci.com/eqb/pressreleases/archive/ir_dates.pdf#page=1"
     ],
     "market_impact": "high"
   },
@@ -420,6 +465,21 @@
     "market_impact": "high"
   },
   {
+    "id": "msci-2027-may-effective",
+    "title": "MSCI May index review effective date",
+    "start_date": "2027-05-28",
+    "end_date": "2027-05-28",
+    "category": "Index Rebalance",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "\"MSCI may index review\" OR \"MSCI index review 2027\"",
+    "description": "Scheduled implementation of index changes; actual flows depend on constituents and tracking assets.",
+    "source_urls": [
+      "https://www.msci.com/eqb/pressreleases/archive/ir_dates.pdf#page=1"
+    ],
+    "market_impact": "high"
+  },
+  {
     "id": "spcx-2027-06-14-ipo_lockup",
     "title": "SPCX IPO lockup release (6.752B)",
     "start_date": "2027-06-14",
@@ -432,6 +492,66 @@
     "source_urls": [
       "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001181412/590df001-1c6e-4932-b4c1-07685e3d0351.html",
       "https://www.reuters.com/business/media-telecom/spacex-eases-musk-lock-up-restrictions-so-he-can-fund-child-trump-accounts-2026-12-17/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "msci-2027-august-announcement",
+    "title": "MSCI August index review announcement",
+    "start_date": "2027-08-12",
+    "end_date": "2027-08-12",
+    "category": "Index Rebalance",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "\"MSCI august index review\" OR \"MSCI index review 2027\"",
+    "description": "Scheduled publication of index changes; constituents not yet known.",
+    "source_urls": [
+      "https://www.msci.com/eqb/pressreleases/archive/ir_dates.pdf#page=1"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "msci-2027-august-effective",
+    "title": "MSCI August index review effective date",
+    "start_date": "2027-09-01",
+    "end_date": "2027-09-01",
+    "category": "Index Rebalance",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "\"MSCI august index review\" OR \"MSCI index review 2027\"",
+    "description": "Scheduled implementation of index changes; actual flows depend on constituents and tracking assets.",
+    "source_urls": [
+      "https://www.msci.com/eqb/pressreleases/archive/ir_dates.pdf#page=1"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "msci-2027-november-announcement",
+    "title": "MSCI November index review announcement",
+    "start_date": "2027-11-11",
+    "end_date": "2027-11-11",
+    "category": "Index Rebalance",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "\"MSCI november index review\" OR \"MSCI index review 2027\"",
+    "description": "Scheduled publication of index changes; constituents not yet known.",
+    "source_urls": [
+      "https://www.msci.com/eqb/pressreleases/archive/ir_dates.pdf#page=1"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "msci-2027-november-effective",
+    "title": "MSCI November index review effective date",
+    "start_date": "2027-12-01",
+    "end_date": "2027-12-01",
+    "category": "Index Rebalance",
+    "region": "Global",
+    "date_status": "Scheduled",
+    "news_keywords": "\"MSCI november index review\" OR \"MSCI index review 2027\"",
+    "description": "Scheduled implementation of index changes; actual flows depend on constituents and tracking assets.",
+    "source_urls": [
+      "https://www.msci.com/eqb/pressreleases/archive/ir_dates.pdf#page=1"
     ],
     "market_impact": "high"
   }
