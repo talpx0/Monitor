@@ -1,5 +1,20 @@
 [
   {
+    "id": "conf-2027-crefc-miami",
+    "title": "CREFC Miami",
+    "start_date": "2027-01-05",
+    "end_date": "2027-01-08",
+    "category": "Real Estate & Infrastructure",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"CREFC Miami\" OR \"CREFC Miami 2027\"",
+    "description": "Commercial real estate credit conditions, refinancing and lender risk appetite.",
+    "source_urls": [
+      "https://www.crefc.org/cre/cre/content/News/Items/advocacy-items/2026/CREFC_Miami_2027_Breaks_Registration_Record_as_CRE_Leaders_Look_Ahead.aspx"
+    ],
+    "market_impact": "high"
+  },
+  {
     "id": "conf-2027-ces",
     "title": "CES",
     "start_date": "2027-01-06",
@@ -151,6 +166,21 @@
     "market_impact": "medium"
   },
   {
+    "id": "conf-2027-td-cowen-mining",
+    "title": "TD Cowen Global Mining Conference (published participation window)",
+    "start_date": "2027-01-26",
+    "end_date": "2027-01-28",
+    "category": "Energy & Materials",
+    "region": "Canada",
+    "date_status": "Published participation window",
+    "news_keywords": "\"TD Cowen Global Mining\" OR \"TD Cowen Global Mining Conference 2027\"",
+    "description": "Mining company capital allocation and commodity outlooks; dates from Trilogy Metals IR.",
+    "source_urls": [
+      "https://trilogymetals.com/investors/events/?query-1-page=1"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-ubs-latin-america",
     "title": "UBS Latin America Investment Conference",
     "start_date": "2027-01-26",
@@ -226,6 +256,21 @@
     "market_impact": "medium"
   },
   {
+    "id": "conf-2027-kbw-winter",
+    "title": "KBW Winter Financial Services Conference",
+    "start_date": "2027-02-10",
+    "end_date": "2027-02-12",
+    "category": "Financials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"KBW Winter Financial Services\" OR \"KBW Winter Financial Services Conference 2027\"",
+    "description": "Bank and financial company outlooks, credit and profitability.",
+    "source_urls": [
+      "https://www.kbw.com/thought-leadership/conferences/?trk=public_post_comment-text"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-isscc",
     "title": "ISSCC",
     "start_date": "2027-02-14",
@@ -241,6 +286,21 @@
     "market_impact": "medium"
   },
   {
+    "id": "conf-2027-cagny",
+    "title": "CAGNY Conference",
+    "start_date": "2027-02-15",
+    "end_date": "2027-02-19",
+    "category": "Consumer",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"CAGNY Conference\" OR \"CAGNY Conference 2027\"",
+    "description": "Consumer staples management updates on pricing, volumes and margins.",
+    "source_urls": [
+      "https://consumeranalystgroupny.com/cagny-conference-2027/"
+    ],
+    "market_impact": "high"
+  },
+  {
     "id": "conf-2027-bio-investment-growth-summit",
     "title": "BIO Investment & Growth Summit",
     "start_date": "2027-02-16",
@@ -252,6 +312,21 @@
     "description": "Biotechnology financing and investor meetings.",
     "source_urls": [
       "https://www.biopharmadive.com/news/top-biotech-pharma-medical-conferences-2027/832075/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-noble-mining",
+    "title": "Noble Mining Investment Conference",
+    "start_date": "2027-02-17",
+    "end_date": "2027-02-18",
+    "category": "Energy & Materials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Noble Mining Conference\" OR \"Noble Mining Investment Conference 2027\"",
+    "description": "Mining issuer presentations and financing outlooks.",
+    "source_urls": [
+      "https://www.newsfile-prod.tmx.cloud/release/311398/THE-Mining-Investment-Event-in-Partnership-with-Noble-Capital-Markets-Announces-THE-Noble-Mining-Investment-Conference"
     ],
     "market_impact": "medium"
   },
@@ -284,6 +359,21 @@
       "https://conferences.db.com/"
     ],
     "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-gabelli-pump",
+    "title": "Gabelli Pump, Valve and Water Symposium",
+    "start_date": "2027-03-02",
+    "end_date": "2027-03-02",
+    "category": "Industrials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Gabelli Pump Valve\" OR \"Gabelli Pump, Valve and Water Symposium 2027\"",
+    "description": "Industrial equipment demand and water infrastructure spending.",
+    "source_urls": [
+      "https://gabelli.com/insights/gabelli-events/"
+    ],
+    "market_impact": "medium"
   },
   {
     "id": "conf-2027-ubs-european-healthcare",
@@ -451,6 +541,21 @@
     "market_impact": "medium"
   },
   {
+    "id": "conf-2027-gabelli-chemicals",
+    "title": "Gabelli Specialty Chemicals Symposium",
+    "start_date": "2027-03-18",
+    "end_date": "2027-03-18",
+    "category": "Energy & Materials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Gabelli Specialty Chemicals\" OR \"Gabelli Specialty Chemicals Symposium 2027\"",
+    "description": "Specialty chemicals demand, pricing and margins.",
+    "source_urls": [
+      "https://gabelli.com/insights/gabelli-events/"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-semicon-china",
     "title": "SEMICON China",
     "start_date": "2027-03-24",
@@ -567,6 +672,21 @@
     "description": "Data center infrastructure standards and hardware developments.",
     "source_urls": [
       "https://www.marvell.com/company/events.html"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-gabelli-waste",
+    "title": "Gabelli Waste & Environmental Services Symposium",
+    "start_date": "2027-04-08",
+    "end_date": "2027-04-08",
+    "category": "Industrials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Gabelli Waste\" OR \"Gabelli Waste & Environmental Services Symposium 2027\"",
+    "description": "Waste services pricing and infrastructure investment.",
+    "source_urls": [
+      "https://gabelli.com/insights/gabelli-events/"
     ],
     "market_impact": "medium"
   },
@@ -901,6 +1021,36 @@
     "market_impact": "medium"
   },
   {
+    "id": "conf-2027-nuclear-symposium",
+    "title": "World Nuclear Symposium",
+    "start_date": "2027-09-08",
+    "end_date": "2027-09-10",
+    "category": "Energy & Materials",
+    "region": "UK",
+    "date_status": "Scheduled",
+    "news_keywords": "\"World Nuclear Symposium\" OR \"World Nuclear Symposium 2027\"",
+    "description": "Nuclear capacity, financing and fuel demand outlook.",
+    "source_urls": [
+      "https://world-nuclear.org/events/world-nuclear-symposium-2027"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-gabelli-defense",
+    "title": "Gabelli Aerospace & Defense Symposium",
+    "start_date": "2027-09-09",
+    "end_date": "2027-09-09",
+    "category": "Industrials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Gabelli Aerospace\" OR \"Gabelli Aerospace & Defense Symposium 2027\"",
+    "description": "Defense procurement, aerospace production and supplier outlooks.",
+    "source_urls": [
+      "https://gabelli.com/insights/gabelli-events/"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-deutsche-bank-healthcare-summit",
     "title": "Deutsche Bank Healthcare Summit",
     "start_date": "2027-09-14",
@@ -914,6 +1064,36 @@
       "https://conferences.db.com/"
     ],
     "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-esmo",
+    "title": "ESMO Congress",
+    "start_date": "2027-09-17",
+    "end_date": "2027-09-21",
+    "category": "Healthcare",
+    "region": "Europe",
+    "date_status": "Scheduled",
+    "news_keywords": "\"ESMO Congress\" OR \"ESMO Congress 2027\"",
+    "description": "Oncology clinical data and treatment developments may affect biotech valuations.",
+    "source_urls": [
+      "https://www.esmo.org/about-esmo-meetings/esmo-congresses/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-ocp-global",
+    "title": "OCP Global Summit",
+    "start_date": "2027-10-04",
+    "end_date": "2027-10-07",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"OCP Global Summit\" OR \"OCP Global Summit 2027\"",
+    "description": "AI data center hardware, networking, power and cooling roadmaps.",
+    "source_urls": [
+      "https://www.opencompute.org/events/ocp-summit/2027-ocp-global-summit/registration/"
+    ],
+    "market_impact": "high"
   },
   {
     "id": "conf-2027-pei-private-credit-global-summit",

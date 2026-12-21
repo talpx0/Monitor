@@ -15,6 +15,21 @@
     "market_impact": "high"
   },
   {
+    "id": "1ada5c6d-4e3e-4e68-80b2-1c8ef495dce1",
+    "title": "Defense printed circuit board procurement restrictions take effect",
+    "start_date": "2027-01-01",
+    "end_date": "2027-01-01",
+    "category": "Regulatory Policy",
+    "region": "US",
+    "date_status": "Statutory date",
+    "news_keywords": "Pentagon \"printed circuit boards\" procurement OR DoD \"printed circuit boards\" restrictions OR \"10 USC 4873\"",
+    "description": "Restrictions on DoD acquisition of covered printed circuit boards from covered nations take effect, subject to waivers.",
+    "source_urls": [
+      "https://uscode.house.gov/us/usc/119-120/t10/s4873/"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "9b5cc050-fa53-5ead-a809-120cb30654e0",
     "title": "Lithuania assumes EU Council presidency",
     "start_date": "2027-01-01",
@@ -44,21 +59,6 @@
     "market_impact": "high"
   },
   {
-    "id": "1ada5c6d-4e3e-4e68-80b2-1c8ef495dce1",
-    "title": "Defense printed circuit board procurement restrictions take effect",
-    "start_date": "2027-01-01",
-    "end_date": "2027-01-01",
-    "category": "Regulatory Policy",
-    "region": "US",
-    "date_status": "Statutory date",
-    "news_keywords": "Pentagon \"printed circuit boards\" procurement OR DoD \"printed circuit boards\" restrictions OR \"10 USC 4873\"",
-    "description": "Restrictions on DoD acquisition of covered printed circuit boards from covered nations take effect, subject to waivers.",
-    "source_urls": [
-      "https://uscode.house.gov/us/usc/119-120/t10/s4873/"
-    ],
-    "market_impact": "medium"
-  },
-  {
     "id": "d88db44e-28e7-5b95-bb90-3aa331f64517",
     "title": "120th U.S. Congress convenes",
     "start_date": "2027-01-03",
@@ -81,10 +81,12 @@
     "region": "US / China",
     "date_status": "Deadline unless extended",
     "news_keywords": "China \"Section 301\" exclusions OR USTR tariff exclusions extension OR China tariff exclusions expiration",
-    "description": "The 178 exclusions are scheduled to expire at 11:59 p.m. ET unless further extended.",
+    "description": "USTR extended all 178 existing product exclusions through 11:59 p.m. ET January 9, 2027; duties may resume January 10 unless extended again.",
     "source_urls": [
-      "https://www.govinfo.gov/content/pkg/FR-2026-11-10/html/2026-22925.htm"
-    ]
+      "https://www.govinfo.gov/content/pkg/FR-2026-11-10/html/2026-22925.htm",
+      "https://www.govinfo.gov/app/details/FR-2026-11-10/2026-22925"
+    ],
+    "market_impact": "high"
   },
   {
     "id": "bbde7a2b-e263-507a-91e6-c6dfe9905698",
@@ -116,20 +118,6 @@
     ]
   },
   {
-    "id": "7d2eee41-b991-563f-8796-48299e31ff5d",
-    "title": "U.S. FY2028 presidential budget deadline",
-    "start_date": "2027-02-01",
-    "end_date": "2027-02-01",
-    "category": "Fiscal Policy",
-    "region": "US",
-    "date_status": "Statutory date",
-    "news_keywords": "\"FY2028 budget\" OR \"FY 2028 budget\" OR US presidential budget 2028",
-    "description": "Statutory latest date for the President to submit the next fiscal-year budget; actual submission can differ.",
-    "source_urls": [
-      "https://uscode.house.gov/us/usc/119-136/t31/s1105/"
-    ]
-  },
-  {
     "id": "0465ec6b-7e5f-49b9-926c-d1fa0580428b",
     "title": "CMS deadline to select drugs for 2029 price negotiations",
     "start_date": "2027-02-01",
@@ -143,6 +131,20 @@
       "https://www.cms.gov/newsroom/press-releases/cms-final-rule-strengthens-supports-lasting-drug-savings"
     ],
     "market_impact": "high"
+  },
+  {
+    "id": "7d2eee41-b991-563f-8796-48299e31ff5d",
+    "title": "U.S. FY2028 presidential budget deadline",
+    "start_date": "2027-02-01",
+    "end_date": "2027-02-01",
+    "category": "Fiscal Policy",
+    "region": "US",
+    "date_status": "Statutory date",
+    "news_keywords": "\"FY2028 budget\" OR \"FY 2028 budget\" OR US presidential budget 2028",
+    "description": "Statutory latest date for the President to submit the next fiscal-year budget; actual submission can differ.",
+    "source_urls": [
+      "https://uscode.house.gov/us/usc/119-136/t31/s1105/"
+    ]
   },
   {
     "id": "86ce3d41-a35e-590e-b9ff-2903940e22de",
@@ -331,20 +333,6 @@
     ]
   },
   {
-    "id": "c234f5f4-eb61-5e42-a7d4-510e6f0de154",
-    "title": "U.S. House appropriations timetable deadline",
-    "start_date": "2027-06-30",
-    "end_date": "2027-06-30",
-    "category": "Fiscal Policy",
-    "region": "US",
-    "date_status": "Statutory date",
-    "news_keywords": "House appropriations 2028 OR Congress spending bills 2028 OR \"FY2028 appropriations\"",
-    "description": "Statutory target for House action on annual appropriations bills; not a funding expiration.",
-    "source_urls": [
-      "https://uscode.house.gov/us/usc/t2/chapter17A.html"
-    ]
-  },
-  {
     "id": "c415a96a-434b-47b1-85f3-d5ee5b5c1634",
     "title": "SEC Treasury repo central clearing deadline",
     "start_date": "2027-06-30",
@@ -358,6 +346,20 @@
       "https://www.sec.gov/newsroom/press-releases/2025-43-sec-extends-compliance-dates-provides-temporary-exemption-rule-related-clearing-us-treasury"
     ],
     "market_impact": "high"
+  },
+  {
+    "id": "c234f5f4-eb61-5e42-a7d4-510e6f0de154",
+    "title": "U.S. House appropriations timetable deadline",
+    "start_date": "2027-06-30",
+    "end_date": "2027-06-30",
+    "category": "Fiscal Policy",
+    "region": "US",
+    "date_status": "Statutory date",
+    "news_keywords": "House appropriations 2028 OR Congress spending bills 2028 OR \"FY2028 appropriations\"",
+    "description": "Statutory target for House action on annual appropriations bills; not a funding expiration.",
+    "source_urls": [
+      "https://uscode.house.gov/us/usc/t2/chapter17A.html"
+    ]
   },
   {
     "id": "dd647460-d985-54c9-b565-d031a83bf822",
@@ -430,20 +432,6 @@
     ]
   },
   {
-    "id": "35b3ca3f-5b80-5048-bfe6-bfd2d42c9f37",
-    "title": "U.S. FY2027 ends — FY2028 funding cutoff",
-    "start_date": "2027-09-30",
-    "end_date": "2027-09-30",
-    "category": "Fiscal Policy",
-    "region": "US",
-    "date_status": "Statutory date",
-    "news_keywords": "US government shutdown OR US government funding deadline OR Congress appropriations 2028 OR US continuing resolution",
-    "description": "Fiscal year ends. A funding lapse is conditional on appropriations or a continuing resolution not being in effect.",
-    "source_urls": [
-      "https://uscode.house.gov/us/usc/119-136/t31/s1102/"
-    ]
-  },
-  {
     "id": "f398199d-ce78-4138-bf4a-f46061b91c4d",
     "title": "EU CBAM first certificate surrender deadline",
     "start_date": "2027-09-30",
@@ -457,6 +445,20 @@
       "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-communication-and-news_en"
     ],
     "market_impact": "medium"
+  },
+  {
+    "id": "35b3ca3f-5b80-5048-bfe6-bfd2d42c9f37",
+    "title": "U.S. FY2027 ends — FY2028 funding cutoff",
+    "start_date": "2027-09-30",
+    "end_date": "2027-09-30",
+    "category": "Fiscal Policy",
+    "region": "US",
+    "date_status": "Statutory date",
+    "news_keywords": "US government shutdown OR US government funding deadline OR Congress appropriations 2028 OR US continuing resolution",
+    "description": "Fiscal year ends. A funding lapse is conditional on appropriations or a continuing resolution not being in effect.",
+    "source_urls": [
+      "https://uscode.house.gov/us/usc/119-136/t31/s1102/"
+    ]
   },
   {
     "id": "601d707f-375e-5f3d-a8e7-082078794fbf",

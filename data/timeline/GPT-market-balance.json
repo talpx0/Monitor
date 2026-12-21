@@ -1,5 +1,20 @@
 [
   {
+    "id": "fisn-2026-12-14-underwriter-lockup",
+    "title": "FISN underwriter IPO lockup release (17.15M)",
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-14",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Confirmed",
+    "news_keywords": "\"Deep Fission\" lockup OR \"Deep Fission\" \"lock-up\" OR FISN IPO lockup",
+    "description": "Issuer December 18 prospectus confirms underwriter lockups covering 17,149,879 shares expired December 14. Affiliate Rule 144 limits may apply; eligibility does not imply selling.",
+    "source_urls": [
+      "https://www.deepfission.com/investors/sec-filings/all-sec-filings/content/0001104659-26-138893/tm2628600-6_424b5.htm"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "ant-2026-12-15-ipo_lockup",
     "title": "ANT IPO lockup release (303M)",
     "start_date": "2026-12-15",
@@ -13,6 +28,21 @@
       "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
     ],
     "market_impact": "high"
+  },
+  {
+    "id": "fisn-2026-12-21-ipo_lockup",
+    "title": "FISN IPO lockup release (21.33M)",
+    "start_date": "2026-12-18",
+    "end_date": "2026-12-18",
+    "category": "IPO Lockup",
+    "region": "US",
+    "date_status": "Confirmed",
+    "news_keywords": "\"Deep Fission\" lockup OR \"Deep Fission\" \"lock-up\" OR FISN IPO lockup",
+    "description": "Issuer December 18 prospectus states separate issuer lockups covering 21,330,552 shares expire December 18, not December 21; affiliate Rule 144 limits may apply. Eligibility does not imply actual selling.",
+    "source_urls": [
+      "https://www.deepfission.com/investors/sec-filings/all-sec-filings/content/0001104659-26-138893/tm2628600-6_424b5.htm"
+    ],
+    "market_impact": "medium"
   },
   {
     "id": "ndx-2026-12-18-index_rebalance",
@@ -43,21 +73,6 @@
       "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12"
     ],
     "market_impact": "high"
-  },
-  {
-    "id": "fisn-2026-12-21-ipo_lockup",
-    "title": "FISN IPO lockup release (21.33M)",
-    "start_date": "2026-12-21",
-    "end_date": "2026-12-21",
-    "category": "IPO Lockup",
-    "region": "US",
-    "date_status": "Estimated",
-    "news_keywords": "\"Deep Fission\" lockup OR \"Deep Fission\" \"lock-up\" OR FISN IPO lockup",
-    "description": "Deep Fission: up to 21.33M shares may become eligible for sale. Eligibility does not imply actual selling. Calendar estimate; individual prospectus not checked.",
-    "source_urls": [
-      "https://stockanalysis.com/ipos/lockups/"
-    ],
-    "market_impact": "medium"
   },
   {
     "id": "ndx-2026-12-21-index_reconstitution",
