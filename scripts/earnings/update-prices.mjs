@@ -1,17 +1,9 @@
 import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
-import { day, key, priceMetrics } from './update.mjs';
+import { day, priceMetrics } from './update.mjs';
 
 const file = resolve('data/reverse-earnings.json');
 const finite = value => typeof value === 'number' && Number.isFinite(value) ? value : null;
-const parsePercent = value => {
-  if (typeof value === 'number' && Number.isFinite(value)) return value / 100;
-  if (typeof value !== 'string') return null;
-  const normalized = value.replace(/%$/, '').trim();
-  if (!normalized) return null;
-  const parsed = Number(normalized);
-  return Number.isFinite(parsed) ? parsed / 100 : null;
-};
 const pct = value => Number.isFinite(value) ? `${(value * 100).toFixed(2)}%` : null;
 const etParts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
 const clock = date => { const p = Object.fromEntries(etParts.formatToParts(date).map(x => [x.type, x.value])); return Number(p.hour) * 60 + Number(p.minute); };
@@ -85,21 +77,6 @@ async function main() {
   if (!updated) { console.log('No fresh IEX bars; existing prices preserved.'); return; }
   const next = { ...payload, ...(updated ? { priceUpdatedAt: now.toISOString() } : {}), rows };
   await atomicWrite(file,next);
-  const historyFile=resolve('data/earnings/historical.json');
-  try {
-    const history=JSON.parse(await readFile(historyFile,'utf8'));
-    if(Array.isArray(history)){
-      const priceByKey=new Map(rows.filter(r=>r.price_updated_at===now.toISOString()).map(r=>[key(r),r]));
-      const updatedHistory=history.map(r=>{
-        const published=priceByKey.get(key(r));
-        if(!published)return r;
-        return {...r,price_change_since_earnings:parsePercent(published.price_change_since_earnings),price_as_of:published.price_as_of,
-          price_updated_at:published.price_updated_at,price_reference_date:published.price_reference_date,
-          price_reference_close:published.price_reference_close,price_basis:published.price_basis};
-      });
-      await atomicWrite(historyFile,updatedHistory);
-    }
-  } catch(error) { if(error.code!=='ENOENT')throw error; }
   console.log(`Updated intraday prices for ${updated} earnings rows.`);
 }
 

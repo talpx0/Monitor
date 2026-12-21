@@ -3,7 +3,7 @@ import { resolve, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const TZ = 'America/New_York';
-const DIR = resolve(process.env.EARNINGS_DATA_DIR || 'data/earnings');
+const DIR = resolve(process.env.EARNINGS_DATA_DIR || 'data');
 const STATE_FILE = resolve(process.env.EARNINGS_STATE_FILE || '.state/earnings/state.json');
 const RETENTION = 120, LOOKBACK = 14, MAX_CALLS = 45, INTERVAL = 15000;
 const fields = ['earnings_date','ticker','company_name','exchange','session','eps_actual','eps_estimate','revenue_actual','revenue_estimate','market_cap','fiscal_period_end','confirmed'];
@@ -49,11 +49,6 @@ async function saveState(state) {
   await mkdir(dirname(STATE_FILE),{recursive:true});
   await writeFile(STATE_FILE+'.tmp',JSON.stringify(state,null,2)+'\n');
   await rename(STATE_FILE+'.tmp',STATE_FILE);
-}
-async function savePublished(name, data) {
-  const p=resolve(process.env.GITHUB_WORKSPACE||process.cwd(),'data',name);
-  await mkdir(dirname(p),{recursive:true});
-  await writeFile(p+'.tmp',JSON.stringify(data,null,2)+'\n'); await rename(p+'.tmp',p);
 }
 async function publishedPriceTimestamp() {
   try {
@@ -181,7 +176,15 @@ async function main(){
   requireEnv('TRADYTICS_API_KEY');auth();
   const today=day(), cutoff=shift(today,-RETENTION), start=shift(today,-LOOKBACK), end=monthEnd(today), asOf=shift(today,-1);
   let state=await readState({usageCount:0,next:cutoff,through:shift(start,-1),complete:false});
-  const history=await read('historical.json',[]), upcoming=await read('upcoming.json',[]);
+  const historicalFile=await read('reverse-earnings.json',{rows:[]});
+  const upcomingFile=await read('upcoming-earnings.json',{rows:[]});
+  const history=historicalFile?.rows?.map(r=>({...r,
+    price_change_since_earnings:typeof r.price_change_since_earnings==='string'&&r.price_change_since_earnings.endsWith('%')
+      ? Number(r.price_change_since_earnings.slice(0,-1))/100 : r.price_change_since_earnings,
+    earnings_open_gap:typeof r.earnings_open_gap==='string'&&r.earnings_open_gap.endsWith('%')
+      ? Number(r.earnings_open_gap.slice(0,-1))/100 : r.earnings_open_gap,
+  }));
+  const upcoming=upcomingFile?.rows;
   if(!Array.isArray(history)||!Array.isArray(upcoming)||!valid(state.next)||!valid(state.through)||typeof state.complete!=='boolean')throw new Error('Invalid existing earnings data/state');
   const rows=new Map(history.filter(r=>valid(r.earnings_date)&&r.ticker&&reported(r)&&r.earnings_date>=cutoff&&r.earnings_date<=today).map(r=>[key(r),r]));
   const d=await directory();
@@ -225,14 +228,13 @@ async function main(){
     return next;
   });
   const filteredUpcoming=nextUpcoming.filter(r=>r.earnings_date>=today&&r.earnings_date<=end&&!rows.has(key(r)));
-  await save('historical.json',historical);await save('upcoming.json',filteredUpcoming);
   state={...state,next,complete,lastDaily:dailyComplete?today:state.lastDaily};
   await saveState(state);
   const fetchedAt=new Date().toISOString();
   const publishedHistorical=historical.map(r=>({...r,price_change_since_earnings:publishedPercent(r.price_change_since_earnings),earnings_open_gap:publishedPercent(r.earnings_open_gap)}));
   const priceUpdatedAt=await publishedPriceTimestamp();
-  await savePublished('reverse-earnings.json',{source:'Tradytics / Alpaca',fetchedAt,...(priceUpdatedAt?{priceUpdatedAt}:{}),rows:publishedHistorical});
-  await savePublished('upcoming-earnings.json',{source:'Tradytics',fetchedAt,rows:filteredUpcoming});
+  await save('reverse-earnings.json',{source:'Tradytics / Alpaca',fetchedAt,...(priceUpdatedAt?{priceUpdatedAt}:{}),rows:publishedHistorical});
+  await save('upcoming-earnings.json',{source:'Tradytics',fetchedAt,rows:filteredUpcoming});
   console.log('Historical '+historical.length+'; upcoming '+filteredUpcoming.length+'; price coverage '+historical.filter(r=>r.price_as_of).length+'; backfill '+(complete?'complete':next));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)main().catch(e=>{console.error(e.message);process.exitCode=1;});
