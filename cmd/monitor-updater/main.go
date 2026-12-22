@@ -24,6 +24,13 @@ var et *time.Location
 var client = &http.Client{Timeout: 60 * time.Second}
 var tickerPattern = regexp.MustCompile(`^[A-Z0-9][A-Z0-9.\-]*$`)
 
+func init() {
+	location, err := time.LoadLocation("America/New_York")
+	if err == nil {
+		et = location
+	}
+}
+
 func main() {
 	var err error
 	et, err = time.LoadLocation("America/New_York")
