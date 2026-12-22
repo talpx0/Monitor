@@ -19,13 +19,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-go@v5
         with:
-          node-version: '22'
+          go-version-file: go.mod
+          cache: false
+      - name: Test updater
+        run: go test ./...
       - name: Update SEC ticker mapping
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-        run: node scripts/update-sec-tickers.mjs
+        run: go run ./cmd/monitor-updater sec-tickers
       - name: Commit changed SEC ticker mapping
         run: |
           git config user.name 'github-actions[bot]'
