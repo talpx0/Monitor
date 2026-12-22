@@ -20,10 +20,11 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-go@v5
         with:
-          node-version: '22'
-      - run: node --test scripts/earnings/update.test.mjs
+          go-version-file: go.mod
+          cache: false
+      - run: go test ./...
       - name: Update earnings
         id: update
         env:
@@ -39,9 +40,9 @@ jobs:
             exit 1
           fi
           if [ "$FORCE_REFRESH" = true ]; then
-            node scripts/earnings/update.mjs --refresh
+            go run ./cmd/monitor-updater earnings --refresh
           else
-            node scripts/earnings/update.mjs
+            go run ./cmd/monitor-updater earnings
           fi
       - name: Persist earnings data and runtime checkpoint
         if: ${{ always() && steps.update.outcome != 'skipped' }}
