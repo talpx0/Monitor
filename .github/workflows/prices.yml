@@ -16,12 +16,15 @@ jobs:
         run: |
           git fetch origin "$GITHUB_REF_NAME"
           git reset --hard FETCH_HEAD
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-go@v5
         with:
-          node-version: '22'
+          go-version-file: go.mod
+          cache: false
+      - name: Test updater
+        run: go test ./...
       - name: Skip if prices were updated recently
         id: freshness
-        run: node scripts/earnings/update-prices.mjs --if-fresh --minutes 15
+        run: go run ./cmd/monitor-updater prices --if-fresh --minutes 15
       - name: Update prices only
         if: steps.freshness.outcome == 'success' && steps.freshness.outputs.fresh != 'true'
         env:
@@ -34,7 +37,7 @@ jobs:
             echo "::error::Use a private repository, or explicitly permit licensed public data redistribution."
             exit 1
           fi
-          node scripts/earnings/update-prices.mjs
+          go run ./cmd/monitor-updater prices
       - name: Commit and push price updates
         if: steps.freshness.outputs.fresh != 'true'
         run: |
