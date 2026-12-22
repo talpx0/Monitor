@@ -19,14 +19,17 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-go@v5
         with:
-          node-version: "22"
+          go-version-file: go.mod
+          cache: false
+      - name: Test updater
+        run: go test ./...
       - name: Update timeline data
         id: update
         env:
           API_NINJAS_KEY: ${{ secrets.API_NINJAS_KEY }}
-        run: node scripts/timeline/update.mjs
+        run: go run ./cmd/monitor-updater timeline
       - name: Commit successfully updated JSON files
         if: ${{ always() && steps.update.outcome != 'skipped' }}
         run: |
