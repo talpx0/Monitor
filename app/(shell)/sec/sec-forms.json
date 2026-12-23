@@ -1,0 +1,261 @@
+[
+  {
+    "group": "Corporate Announcements",
+    "forms": [
+      {
+        "label": "8-K / 8-K12B / 8-K12G3 / 8-K15D5",
+        "query": "8-K",
+        "tooltip": "Current report",
+        "items": {
+          "1.01": "Material agreement signed or amended",
+          "1.02": "Material agreement terminated",
+          "1.03": "Bankruptcy or receivership",
+          "1.04": "Mine safety shutdown or violations",
+          "1.05": "Material cybersecurity incident",
+          "2.01": "Acquisition or asset disposal completed",
+          "2.02": "Operating results / financial condition",
+          "2.03": "New financial obligation",
+          "2.04": "Financial obligation acceleration or increase",
+          "2.05": "Exit or disposal costs",
+          "2.06": "Material impairment",
+          "3.01": "Listing deficiency, delisting or transfer",
+          "3.02": "Unregistered equity sale",
+          "3.03": "Security holder rights modified",
+          "4.01": "Auditor change",
+          "4.02": "Prior financial statements or audit non-reliance",
+          "5.01": "Change of control",
+          "5.02": "Director / officer / compensation change",
+          "5.03": "Charter, bylaws or fiscal year change",
+          "5.04": "Employee plan trading suspension",
+          "5.05": "Ethics code amendment or waiver",
+          "5.06": "Shell company status change",
+          "5.07": "Security holder vote disclosure",
+          "5.08": "Shareholder director nominations (Rule 14a-11 reference)",
+          "6.01": "ABS information / calculations",
+          "6.02": "ABS servicer or trustee change",
+          "6.03": "ABS credit support change",
+          "6.04": "ABS required distribution missed",
+          "6.05": "ABS registration disclosure update",
+          "6.06": "ABS static pool disclosure",
+          "7.01": "Regulation FD disclosure",
+          "8.01": "Other material or relevant events",
+          "9.01": "Financial statements / exhibits"
+        }
+      },
+      {
+        "label": "6-K",
+        "query": "6-K",
+        "tooltip": "Foreign current report"
+      },
+      {
+        "label": "1-U",
+        "query": "1-U",
+        "tooltip": "Reg A current report",
+        "items": {
+          "1": "Fundamental changes",
+          "2": "Bankruptcy or receivership",
+          "3": "Security holder rights modified",
+          "4": "Auditor change",
+          "5": "Prior financial statements or audit non-reliance",
+          "6": "Change of control",
+          "7": "Officer departure",
+          "8": "Unregistered equity sale",
+          "9.1": "Other events",
+          "9.2": "Other events / quarterly financials"
+        }
+      }
+    ]
+  },
+  {
+    "group": "Capital Raising & Dilution",
+    "forms": [
+      {
+        "label": "S-1 / S-11 / S-1MEF / S-11MEF",
+        "query": "S-1",
+        "tooltip": "Securities registration"
+      },
+      {
+        "label": "F-1 / F-10 / F-10EF / F-1MEF",
+        "query": "F-1",
+        "tooltip": "Foreign securities registration"
+      },
+      {
+        "label": "S-3 / S-3ASR / S-3MEF / S-3D",
+        "query": "S-3",
+        "tooltip": "Shelf & related registration"
+      },
+      {
+        "label": "F-3 / F-3ASR / F-3MEF / F-3D",
+        "query": "F-3",
+        "tooltip": "Foreign shelf registration"
+      },
+      {
+        "label": "S-8 / S-8 POS",
+        "query": "S-8",
+        "tooltip": "Employee plan registration"
+      },
+      {
+        "label": "POS AM / POSASR",
+        "query": "POS",
+        "tooltip": "Post-effective amendment"
+      },
+      {
+        "label": "EFFECT",
+        "query": "EFFECT",
+        "tooltip": "Registration effectiveness"
+      },
+      {
+        "label": "RW",
+        "query": "RW",
+        "tooltip": "Registration withdrawal"
+      },
+      {
+        "label": "AW",
+        "query": "AW",
+        "tooltip": "Amendment withdrawal"
+      },
+      {
+        "label": "424A / 424B1 / 424B2 / 424B3 / 424B4 / 424B5 / 424B7 / 424B8",
+        "query": "424",
+        "tooltip": "Prospectus"
+      },
+      {
+        "label": "FWP",
+        "query": "FWP",
+        "tooltip": "Free writing prospectus"
+      },
+      {
+        "label": "D",
+        "query": "D",
+        "tooltip": "Exempt offering",
+        "items": {
+          "04": "Rule 504(b)(1)",
+          "04.1": "Rule 504(b)(1)(i)",
+          "04.2": "Rule 504(b)(1)(ii)",
+          "04.3": "Rule 504(b)(1)(iii)",
+          "06b": "Rule 506(b)",
+          "06c": "Rule 506(c)",
+          "4a5": "Securities Act §4(a)(5)",
+          "3C": "Investment Company Act §3(c)",
+          "3C.1": "Investment Company Act §3(c)(1)",
+          "3C.2": "Investment Company Act §3(c)(2)",
+          "3C.4": "Investment Company Act §3(c)(4)",
+          "3C.5": "Investment Company Act §3(c)(5)",
+          "3C.6": "Investment Company Act §3(c)(6)",
+          "3C.7": "Investment Company Act §3(c)(7)",
+          "3C.9": "Investment Company Act §3(c)(9)",
+          "3C.10": "Investment Company Act §3(c)(10)",
+          "3C.11": "Investment Company Act §3(c)(11)",
+          "3C.12": "Investment Company Act §3(c)(12)",
+          "3C.13": "Investment Company Act §3(c)(13)",
+          "3C.14": "Investment Company Act §3(c)(14)"
+        }
+      },
+      {
+        "label": "1-A / 1-A POS / 1-A-W",
+        "query": "1-A",
+        "tooltip": "Regulation A offering"
+      }
+    ]
+  },
+  {
+    "group": "Shareholder Voting",
+    "forms": [
+      {
+        "label": "PRE 14A / PRE 14C / PREC14A / PRER14A / PRER14C / PREM14A / PREM14C",
+        "query": "PRE",
+        "tooltip": "Preliminary proxy materials"
+      },
+      {
+        "label": "DEF 14A / DEF 14C / DEFA14A / DEFC14A / DEFR14A / DEFA14C / DEFM14A / DEFM14C",
+        "query": "DEF",
+        "tooltip": "Definitive proxy materials"
+      }
+    ]
+  },
+  {
+    "group": "Mergers & Acquisitions",
+    "forms": [
+      {
+        "label": "S-4 / S-4MEF / S-4EF",
+        "query": "S-4",
+        "tooltip": "Merger registration"
+      },
+      {
+        "label": "F-4 / F-4MEF",
+        "query": "F-4",
+        "tooltip": "Foreign merger registration"
+      },
+      {
+        "label": "425",
+        "query": "425",
+        "tooltip": "Merger communication"
+      },
+      {
+        "label": "SC TO-T / SC TO-I / SC TO-C / SC 14D9 / SC14D9C / SC14D1F / SC14D9F / SC 13E3 / SC 13E1 / SC13E4F",
+        "query": "SC",
+        "tooltip": "Tender / going-private filings"
+      },
+      {
+        "label": "CB",
+        "query": "CB",
+        "tooltip": "Cross-border tender/rights offer"
+      }
+    ]
+  },
+  {
+    "group": "Listing & Delisting",
+    "forms": [
+      {
+        "label": "25 / 25-NSE / 253G1 / 253G2 / 253G3 / 253G4",
+        "query": "25",
+        "tooltip": "Delisting / offering circulars"
+      },
+      {
+        "label": "15 / 15-12B / 15-12G / 15-15D / 15F-12B / 15F-12G / 15F-15D",
+        "query": "15",
+        "tooltip": "Reporting termination/suspension"
+      },
+      {
+        "label": "8-A12B / 8-A12G",
+        "query": "8-A",
+        "tooltip": "Exchange Act registration"
+      },
+      {
+        "label": "10 / 10-12B / 10-12G",
+        "query": "10",
+        "tooltip": "Exchange Act registration"
+      },
+      {
+        "label": "20FR12B / 20FR12G",
+        "query": "20FR",
+        "tooltip": "Foreign Exchange Act registration"
+      },
+      {
+        "label": "40FR12B / 40FR12G",
+        "query": "40FR",
+        "tooltip": "Canadian Exchange Act registration"
+      },
+      {
+        "label": "CERT",
+        "query": "CERT",
+        "tooltip": "Exchange certification"
+      }
+    ]
+  },
+  {
+    "group": "Other Disclosures",
+    "forms": [
+      {
+        "label": "1-Z",
+        "query": "1-Z",
+        "tooltip": "Reg A exit report"
+      },
+      {
+        "label": "NT 10-K / NT 10-Q / NT 20-F",
+        "query": "NT",
+        "tooltip": "Late filing notices"
+      }
+    ]
+  }
+]

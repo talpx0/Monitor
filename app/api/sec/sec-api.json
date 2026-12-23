@@ -1,0 +1,266 @@
+{
+  "filing_groups": [
+    {
+      "query": "8-K",
+      "forms": [
+        "8-K",
+        "8-K12B",
+        "8-K12G3",
+        "8-K15D5"
+      ]
+    },
+    {
+      "query": "6-K",
+      "forms": [
+        "6-K"
+      ]
+    },
+    {
+      "query": "1-U",
+      "forms": [
+        "1-U"
+      ]
+    },
+    {
+      "query": "S-1",
+      "forms": [
+        "S-1",
+        "S-11",
+        "S-1MEF",
+        "S-11MEF"
+      ]
+    },
+    {
+      "query": "F-1",
+      "forms": [
+        "F-1",
+        "F-10",
+        "F-10EF",
+        "F-1MEF"
+      ]
+    },
+    {
+      "query": "S-3",
+      "forms": [
+        "S-3",
+        "S-3ASR",
+        "S-3MEF",
+        "S-3D"
+      ]
+    },
+    {
+      "query": "F-3",
+      "forms": [
+        "F-3",
+        "F-3ASR",
+        "F-3MEF",
+        "F-3D"
+      ]
+    },
+    {
+      "query": "S-8",
+      "forms": [
+        "S-8",
+        "S-8 POS"
+      ]
+    },
+    {
+      "query": "POS",
+      "forms": [
+        "POS AM",
+        "POSASR"
+      ]
+    },
+    {
+      "query": "EFFECT",
+      "forms": [
+        "EFFECT"
+      ]
+    },
+    {
+      "query": "RW",
+      "forms": [
+        "RW"
+      ]
+    },
+    {
+      "query": "AW",
+      "forms": [
+        "AW"
+      ]
+    },
+    {
+      "query": "424",
+      "forms": [
+        "424A",
+        "424B1",
+        "424B2",
+        "424B3",
+        "424B4",
+        "424B5",
+        "424B7",
+        "424B8"
+      ]
+    },
+    {
+      "query": "FWP",
+      "forms": [
+        "FWP"
+      ]
+    },
+    {
+      "query": "D",
+      "forms": [
+        "D"
+      ]
+    },
+    {
+      "query": "1-A",
+      "forms": [
+        "1-A",
+        "1-A POS",
+        "1-A-W"
+      ]
+    },
+    {
+      "query": "PRE",
+      "forms": [
+        "PRE 14A",
+        "PRE 14C",
+        "PREC14A",
+        "PRER14A",
+        "PRER14C",
+        "PREM14A",
+        "PREM14C"
+      ]
+    },
+    {
+      "query": "DEF",
+      "forms": [
+        "DEF 14A",
+        "DEF 14C",
+        "DEFA14A",
+        "DEFC14A",
+        "DEFR14A",
+        "DEFA14C",
+        "DEFM14A",
+        "DEFM14C"
+      ]
+    },
+    {
+      "query": "S-4",
+      "forms": [
+        "S-4",
+        "S-4MEF",
+        "S-4EF"
+      ]
+    },
+    {
+      "query": "F-4",
+      "forms": [
+        "F-4",
+        "F-4MEF"
+      ]
+    },
+    {
+      "query": "425",
+      "forms": [
+        "425"
+      ]
+    },
+    {
+      "query": "SC",
+      "forms": [
+        "SC TO-T",
+        "SC TO-I",
+        "SC TO-C",
+        "SC 14D9",
+        "SC14D9C",
+        "SC14D1F",
+        "SC14D9F",
+        "SC 13E3",
+        "SC 13E1",
+        "SC13E4F"
+      ]
+    },
+    {
+      "query": "CB",
+      "forms": [
+        "CB"
+      ]
+    },
+    {
+      "query": "25",
+      "forms": [
+        "25",
+        "25-NSE",
+        "253G1",
+        "253G2",
+        "253G3",
+        "253G4"
+      ]
+    },
+    {
+      "query": "15",
+      "forms": [
+        "15",
+        "15-12B",
+        "15-12G",
+        "15-15D",
+        "15F-12B",
+        "15F-12G",
+        "15F-15D"
+      ]
+    },
+    {
+      "query": "8-A",
+      "forms": [
+        "8-A12B",
+        "8-A12G"
+      ]
+    },
+    {
+      "query": "10",
+      "forms": [
+        "10",
+        "10-12B",
+        "10-12G"
+      ]
+    },
+    {
+      "query": "20FR",
+      "forms": [
+        "20FR12B",
+        "20FR12G"
+      ]
+    },
+    {
+      "query": "40FR",
+      "forms": [
+        "40FR12B",
+        "40FR12G"
+      ]
+    },
+    {
+      "query": "CERT",
+      "forms": [
+        "CERT"
+      ]
+    },
+    {
+      "query": "1-Z",
+      "forms": [
+        "1-Z"
+      ]
+    },
+    {
+      "query": "NT",
+      "forms": [
+        "NT 10-K",
+        "NT 10-Q",
+        "NT 20-F"
+      ]
+    }
+  ],
+  "amendment_suffix": "/A"
+}
