@@ -80,6 +80,7 @@ import {
 
 import { cn } from "cn"
 import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
   ContextMenu,
@@ -1451,6 +1452,7 @@ function GanttView({
   const treePaneRef = useRef<HTMLDivElement | null>(null)
   const timelinePaneRef = useRef<HTMLDivElement | null>(null)
   const treeRowsRef = useRef<HTMLDivElement | null>(null)
+  const [initialPositioned, setInitialPositioned] = useState(false)
 
   // Track the body width so the tree pane can yield on narrow containers.
   // Layout effect, not effect: the first measure must flush BEFORE the first
@@ -1672,7 +1674,10 @@ function GanttView({
       waiter = null
       const viewport = getPaneViewport(timelinePaneRef.current)
       const axis = viewport?.querySelector<HTMLElement>("[data-gantt-axis]")
-      if (!viewport || !axis) return
+      if (!viewport || !axis) {
+        setInitialPositioned(true)
+        return
+      }
       if (viewport.clientWidth === 0) {
         waiter = new ResizeObserver(() => {
           if (viewport.clientWidth > 0) run()
@@ -1689,7 +1694,10 @@ function GanttView({
         return
       }
       extendLockRef.current = false
-      if (viewport.scrollWidth <= viewport.clientWidth) return
+      if (viewport.scrollWidth <= viewport.clientWidth) {
+        setInitialPositioned(true)
+        return
+      }
       // read the clock at run time - the effect must not depend on a
       // reactive now that re-runs it (and the whole grid) every 30s.
       // Target now ONLY when the anchor period itself contains it: keying
@@ -1716,6 +1724,7 @@ function GanttView({
         viewport,
         Math.max(0, fraction * viewport.scrollWidth - viewport.clientWidth / 2)
       )
+      setInitialPositioned(true)
     }
     run()
     return () => {
@@ -2302,6 +2311,7 @@ function GanttView({
   }, [])
 
   const loading = useGanttSelector<unknown, boolean>((state) => state.loading)
+  const showSkeleton = loading || !initialPositioned
   const customScrollbars = viewConfig.scrollbars !== "native"
   const gridLines = resolveTimelineLines(viewConfig.timelineLines)
   const showVerticalLines = gridLines.vertical !== null
@@ -2941,6 +2951,7 @@ function GanttView({
             <ScrollArea
               key={scale}
               className="h-full *:data-[orientation=vertical]:top-16.25! *:data-[orientation=vertical]:bottom-4! *:data-[orientation=vertical]:h-auto!"
+              style={{ visibility: showSkeleton ? "hidden" : undefined }}
             >
               {/* A FLEX column, not a percentage: the content's own
                 min-h-full would resolve against this box's auto height and
@@ -2957,8 +2968,57 @@ function GanttView({
               data-slot="scroll-area-viewport"
               data-gantt-native-scroll=""
               className="h-full overflow-auto overscroll-contain"
+              style={{ visibility: showSkeleton ? "hidden" : undefined }}
             >
               {timelineContent}
+            </div>
+          )}
+          {showSkeleton && (
+            <div
+              data-slot="gantt-initial-skeleton"
+              role="status"
+              aria-label="Loading timeline"
+              aria-busy="true"
+              className="bg-background absolute inset-0 z-30 flex flex-col overflow-hidden"
+            >
+              <div className="bg-muted h-16 shrink-0 border-b">
+                <div className="flex h-8 items-center gap-3 border-b px-3">
+                  <Skeleton className="h-4 w-28" />
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-4 w-32" />
+                </div>
+                <div className="flex h-8 items-center justify-around gap-3 px-3">
+                  {Array.from({ length: 7 }, (_, index) => (
+                    <Skeleton key={index} className="h-3 w-8" />
+                  ))}
+                </div>
+              </div>
+              <div className="min-h-0 flex-1 overflow-hidden">
+                {rows.map((row, index) => {
+                  const rowHeight = rowBars.get(row.resource.id)?.heightRem ?? minRowRem
+                  const barCount = row.isGroup ? 2 : 1
+                  return (
+                    <div
+                      key={row.resource.id}
+                      aria-hidden="true"
+                      className="relative border-b"
+                      style={{ height: `${rowHeight}rem` }}
+                    >
+                      {Array.from({ length: barCount }, (_, barIndex) => (
+                        <Skeleton
+                          key={barIndex}
+                          className="absolute h-6 rounded-xs opacity-60"
+                          style={{
+                            top: "0.75rem",
+                            insetInlineStart: `${18 + ((index * 17 + barIndex * 31) % 64)}%`,
+                            width: `${12 + ((index * 11 + barIndex * 13) % 18)}%`,
+                          }}
+                        />
+                      ))}
+                    </div>
+                  )
+                })}
+              </div>
             </div>
           )}
           {/* Reserved scrollbar rail - the twin of the tree rail. Keeps the
@@ -2981,16 +3041,6 @@ function GanttView({
             />
           )}
         </div>
-        {loading && (
-          <div
-            data-slot="gantt-loading"
-            className="bg-background/60 absolute inset-0 z-50 flex items-center justify-center"
-          >
-            <span className="text-muted-foreground animate-pulse text-sm">
-              {settings.i18n.labels.loading}
-            </span>
-          </div>
-        )}
         {(viewConfig.renderDragPreview || viewConfig.renderResizeIndicator) && (
           <GanttCustomDragLayer />
         )}

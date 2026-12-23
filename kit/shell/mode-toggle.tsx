@@ -18,7 +18,7 @@ import { crossFade } from "../customizer/cross-fade"
  * right on the first paint: the theme is unknown on the server, and reading it
  * would swap the icon visibly after hydration.
  */
-export function ModeToggle() {
+export function ModeToggle({ compact = false }: { compact?: boolean }) {
   const { resolvedTheme, setTheme } = useTheme()
   const layer = "col-start-1 row-start-1 transition-[opacity,scale,rotate] duration-250 ease-smooth-out"
 
@@ -28,7 +28,7 @@ export function ModeToggle() {
         render={
           <Button
             variant="ghost"
-            size="icon"
+            size={compact ? "icon-sm" : "icon"}
             aria-label="Toggle dark mode"
             onClick={() => crossFade(() => setTheme(resolvedTheme === "dark" ? "light" : "dark"))}
           />

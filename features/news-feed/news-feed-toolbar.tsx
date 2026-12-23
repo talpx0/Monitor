@@ -7,8 +7,6 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverTrigger } from "@/components/ui/popover"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 type NewsFeedToolbarProps = {
@@ -19,38 +17,27 @@ type NewsFeedToolbarProps = {
 
 export function NewsFeedToolbar({ publishers, excludedPublishers, onTogglePublisher }: NewsFeedToolbarProps) {
   const [activeTab, setActiveTab] = useState("topics")
-  const [searchType, setSearchType] = useState("Ticker")
   const [searchValue, setSearchValue] = useState("")
   const [bookmarked, setBookmarked] = useState(false)
   const [layout, setLayout] = useState<"list" | "grid">("list")
 
   return (
     <section aria-label="News Feed toolbar" className="col-span-full min-w-0">
-      <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center">
-        <Tabs value={activeTab} onValueChange={(value) => { if (value) setActiveTab(value) }} className="shrink-0">
+      <div className="flex min-w-0 flex-col gap-3 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center lg:flex lg:flex-row lg:items-center">
+        <Tabs value={activeTab} onValueChange={(value) => { if (value) setActiveTab(value) }} className="shrink-0 md:col-start-1 md:row-start-1">
           <TabsList className="h-10 gap-1 rounded-full bg-transparent p-0">
             <TabsTrigger value="topics" className="h-9 flex-none rounded-full px-4 text-sm text-muted-foreground data-active:bg-muted data-active:text-foreground data-active:shadow-none dark:data-active:bg-muted/60">Topics</TabsTrigger>
             <TabsTrigger value="companies" className="h-9 flex-none rounded-full px-4 text-sm text-muted-foreground data-active:bg-muted data-active:text-foreground data-active:shadow-none dark:data-active:bg-muted/60">Companies</TabsTrigger>
           </TabsList>
         </Tabs>
 
-        <div className="flex h-10 min-w-0 flex-1 items-center rounded-xl border border-input bg-background/40 px-1">
-          <Select value={searchType} onValueChange={(value) => { if (value) setSearchType(value) }}>
-            <SelectTrigger aria-label="Search by" className="h-full w-28 shrink-0 rounded-none border-0 bg-transparent px-2 shadow-none focus-visible:ring-0 dark:bg-transparent dark:hover:bg-transparent">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="Ticker">Ticker</SelectItem>
-              <SelectItem value="Company">Company</SelectItem>
-            </SelectContent>
-          </Select>
-          <Separator orientation="vertical" className="mx-1 h-5" />
+        <div className="flex h-10 min-w-0 flex-1 items-center rounded-xl border border-input bg-background/40 px-1 md:col-span-2 md:row-start-2">
           <SearchIcon className="ms-2 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <Input
             value={searchValue}
             onChange={(event) => setSearchValue(event.target.value)}
-            placeholder={searchType === "Ticker" ? "Search ticker..." : "Search company..."}
-            aria-label={searchType === "Ticker" ? "Search ticker" : "Search company"}
+            placeholder="Search ticker or company..."
+            aria-label="Search news by ticker or company"
             className="h-9 min-w-0 border-0 bg-transparent px-2 shadow-none focus-visible:ring-0 dark:bg-transparent"
           />
           <Button
@@ -67,7 +54,7 @@ export function NewsFeedToolbar({ publishers, excludedPublishers, onTogglePublis
           </Button>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2 md:col-start-2 md:row-start-1 md:ms-auto">
           <Button
             type="button"
             variant="ghost"

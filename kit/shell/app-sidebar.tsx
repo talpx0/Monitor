@@ -1,6 +1,6 @@
 "use client"
 
-import { Sidebar, SidebarContent, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarRail } from "@/components/ui/sidebar"
+import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarRail, SidebarTrigger } from "@/components/ui/sidebar"
 import { NAV } from "@/config/nav"
 
 import { Link, usePathname } from "../framework"
@@ -8,7 +8,7 @@ import { useCustomizer } from "../customizer/customizer-provider"
 import { isActive } from "./nav-active"
 import type { ShellConfig } from "./types"
 
-export function AppSidebar({ badges: _badges }: { config: ShellConfig; badges: Record<string, number> }) {
+export function AppSidebar({ badges: _badges, footer }: { config: ShellConfig; badges: Record<string, number>; footer?: React.ReactNode }) {
   const variant = useCustomizer((state) => state.sidebarVariant)
   const collapsible = useCustomizer((state) => state.sidebarCollapsible)
   const direction = useCustomizer((state) => state.direction)
@@ -17,6 +17,9 @@ export function AppSidebar({ badges: _badges }: { config: ShellConfig; badges: R
 
   return (
     <Sidebar variant={variant} collapsible={collapsible} side={direction === "rtl" ? "right" : "left"}>
+      <SidebarHeader className="flex-row items-center justify-end group-data-[collapsible=icon]:justify-center">
+        <SidebarTrigger />
+      </SidebarHeader>
       <SidebarContent>
         <nav aria-label="Markets" className="flex min-h-0 flex-1 flex-col">
           <div className="flex min-h-0 flex-1 flex-col p-2">
@@ -36,6 +39,7 @@ export function AppSidebar({ badges: _badges }: { config: ShellConfig; badges: R
           </div>
         </nav>
       </SidebarContent>
+      {footer && <SidebarFooter className="mt-auto border-t py-2">{footer}</SidebarFooter>}
       <SidebarRail />
     </Sidebar>
   )

@@ -1,6 +1,6 @@
 "use client"
 
-import { ExpandIcon, RefreshCwIcon, RotateCcwIcon } from "lucide-react"
+import { RefreshCwIcon, RotateCcwIcon } from "lucide-react"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import type * as echarts from "echarts"
 
@@ -18,8 +18,8 @@ import {
 } from "@/lib/rates"
 
 type WindowKey =
-  "1M" | "3M" | "6M" | "YTD" | "1Y" | "3Y" | "5Y" | "MAX" | "CUSTOM"
-const WINDOWS: WindowKey[] = ["1M", "3M", "6M", "YTD", "1Y", "3Y", "5Y", "MAX"]
+  "1M" | "3M" | "6M" | "YTD" | "1Y" | "5Y" | "MAX" | "CUSTOM"
+const WINDOWS: WindowKey[] = ["1M", "3M", "6M", "YTD", "1Y", "5Y", "MAX"]
 const POLICY_IDS = RATE_SERIES.filter(
   (series) => series.group === "policy"
 ).map((series) => series.id)
@@ -41,16 +41,31 @@ const COLORS = [
 const chartBase: echarts.EChartsOption = {
   backgroundColor: "transparent",
   textStyle: { fontFamily: "JetBrains Mono, monospace", color: "#9ca3af" },
-  grid: { left: 48, right: 18, top: 26, bottom: 28 },
+  grid: { left: 48, right: 18, top: 76, bottom: 68 },
   tooltip: {
     trigger: "axis",
+    confine: true,
+    position: (point, _params, _dom, _rect, size) => {
+      const [x, y] = point
+      const [viewWidth, viewHeight] = size.viewSize
+      const [tooltipWidth, tooltipHeight] = size.contentSize
+      const plotTop = 76
+      const plotBottom = viewHeight - 68
+      return [
+        Math.max(48, Math.min(x + 12, viewWidth - tooltipWidth - 18)),
+        Math.max(plotTop, Math.min(y + 12, plotBottom - tooltipHeight)),
+      ]
+    },
     backgroundColor: "#252525",
     borderColor: "#454545",
     textStyle: { color: "#ececec" },
   },
   legend: {
-    type: "scroll",
+    type: "plain",
     top: 0,
+    width: "100%",
+    itemGap: 10,
+    selectedMode: true,
     textStyle: { color: "#a8a8a8", fontSize: 10 },
   },
   dataZoom: [
@@ -58,10 +73,10 @@ const chartBase: echarts.EChartsOption = {
     {
       type: "slider",
       height: 14,
-      bottom: 2,
-      borderColor: "transparent",
-      backgroundColor: "#303030",
-      fillerColor: "#536d9c",
+      bottom: 22,
+      handleSize: "70%",
+      showDetail: false,
+      brushSelect: false,
     },
   ],
 }
@@ -79,7 +94,6 @@ function dateFromWindow(windowKey: WindowKey) {
     "3M": 3,
     "6M": 6,
     "1Y": 12,
-    "3Y": 36,
     "5Y": 60,
   }
   if (months[windowKey]) date.setMonth(date.getMonth() - months[windowKey])
@@ -118,6 +132,7 @@ function optionForLines(
     ...chartBase,
     yAxis: {
       type: "value",
+      scale: true,
       axisLabel: {
         color: "#8d949e",
         formatter: (value: number) =>
@@ -284,7 +299,7 @@ function movement(payload: RatePayload, earlier: string) {
   return "Mixed / unchanged"
 }
 function MetricStrip({ payload }: { payload: RatePayload | null }) {
-  const ids = ["EFFR", "SOFR", "IORB", "DGS10", "DGS2", "STLFSI4"]
+  const ids = ["EFFR", "SOFR", "IORB", "DGS10", "DGS2"]
   return (
     <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-border sm:grid-cols-3 lg:grid-cols-6">
       {ids.map((id) => {
@@ -326,9 +341,7 @@ export function AnalyticsPage() {
   const [customEnd, setCustomEnd] = useState(
     new Date().toISOString().slice(0, 10)
   )
-  const [selected, setSelected] = useState<string[]>(POLICY_IDS)
   const [curveCompare, setCurveCompare] = useState("1M")
-  const [fullScreen, setFullScreen] = useState<string | null>(null)
   const refresh = useCallback(async () => {
     setLoading(true)
     try {
@@ -351,8 +364,8 @@ export function AnalyticsPage() {
   const end = range === "CUSTOM" ? customEnd : undefined
   const policyOption = useMemo(
     () =>
-      payload ? optionForLines(payload, selected, start, "percent", end) : {},
-    [payload, selected, start, end]
+      payload ? optionForLines(payload, POLICY_IDS, start, "percent", end) : {},
+    [payload, start, end]
   )
   const treasuryOption = useMemo(
     () =>
@@ -458,7 +471,6 @@ export function AnalyticsPage() {
             Latest Published Data
           </span>
         }
-        description="FRED observations for policy, funding, Treasury, credit and liquidity markets. Displayed in America/New_York."
         actions={
           <Button
             variant="outline"
@@ -518,49 +530,18 @@ export function AnalyticsPage() {
         </span>
       </div>
       <section className="grid gap-4 xl:grid-cols-2">
-        <Widget className={fullScreen === "policy" ? "fixed inset-4 z-50" : ""}>
+        <Widget>
           <WidgetHeader
             title={
               <CardTitle
                 title="Policy & funding rates"
-                caption="Toggle series · percent per annum"
+                caption="Percent per annum"
               />
             }
-            action={
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                aria-label="Fullscreen policy chart"
-                onClick={() =>
-                  setFullScreen(fullScreen === "policy" ? null : "policy")
-                }
-              >
-                <ExpandIcon />
-              </Button>
-            }
           />
-          <div className="flex flex-wrap gap-1 px-5">
-            {POLICY_IDS.map((id) => (
-              <button
-                key={id}
-                onClick={() =>
-                  setSelected((items) =>
-                    items.includes(id)
-                      ? items.filter((item) => item !== id)
-                      : [...items, id]
-                  )
-                }
-                className={`rounded-full border px-2 py-1 font-mono text-[10px] ${selected.includes(id) ? "border-primary/50 bg-primary/15 text-foreground" : "border-border text-muted-foreground"}`}
-              >
-                {RATE_BY_ID[id].label}
-              </button>
-            ))}
-          </div>
-          <RatesChart option={policyOption} className="h-[360px]" />
+          <RatesChart option={policyOption} className="min-h-[410px] flex-1" />
         </Widget>
-        <Widget
-          className={fullScreen === "treasury" ? "fixed inset-4 z-50" : ""}
-        >
+        <Widget>
           <WidgetHeader
             title={
               <CardTitle
@@ -568,20 +549,8 @@ export function AnalyticsPage() {
                 caption="Daily constant maturity rates"
               />
             }
-            action={
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                aria-label="Fullscreen treasury chart"
-                onClick={() =>
-                  setFullScreen(fullScreen === "treasury" ? null : "treasury")
-                }
-              >
-                <ExpandIcon />
-              </Button>
-            }
           />
-          <RatesChart option={treasuryOption} className="h-[410px]" />
+          <RatesChart option={treasuryOption} className="min-h-[410px] flex-1" />
         </Widget>
       </section>
       <section className="grid gap-4 xl:grid-cols-2">
@@ -775,36 +744,6 @@ export function AnalyticsPage() {
                 ))}
               </tbody>
             </table>
-          </div>
-        </Widget>
-        <Widget>
-          <WidgetHeader
-            title={
-              <CardTitle
-                title="Credit & liquidity"
-                caption="Latest observation by unit"
-              />
-            }
-          />
-          <div className="grid grid-cols-2 gap-3 px-5 pb-5">
-            {RATE_SERIES.filter(
-              (item) => item.group === "credit" || item.group === "liquidity"
-            ).map((item) => {
-              const latest = lastValue(payload, item.id)
-              return (
-                <div key={item.id} className="rounded-lg bg-muted p-3">
-                  <div className="text-[10px] leading-4 text-muted-foreground">
-                    {item.label}
-                  </div>
-                  <div className="mt-1 font-mono text-sm tabular-nums">
-                    {formatValue(latest?.value, item.unit)}
-                  </div>
-                  <div className="font-mono text-[9px] text-muted-foreground">
-                    {latest?.date ?? "—"}
-                  </div>
-                </div>
-              )
-            })}
           </div>
         </Widget>
       </section>

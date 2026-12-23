@@ -242,7 +242,11 @@ export function MarketTimeline({ data }: { data: MarketTimelineData }) {
       </div>
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
         <NewsFeedPage embedded todayOnly keywordSource="timeline" />
-        <TimelineSummary events={timelineEvents} resources={data.resources} />
+        <TimelineSummary
+          events={timelineEvents}
+          resources={data.resources}
+          weekStartsOn={data.view.weekStartsOn}
+        />
       </div>
     </div>
   )

@@ -70,11 +70,14 @@ export function CustomizerProvider({ theme, children }: { theme: KitTheme; child
   const [value] = useState(() => ({ store, theme }))
 
   useClientLayoutEffect(() => {
+    const finishHydration = () => {
+      store.setState({ hydrated: true })
+    }
     const rehydration = store.persist.rehydrate()
     if (rehydration && typeof rehydration.then === "function") {
-      void rehydration.then(() => store.setState({ hydrated: true }))
+      void rehydration.then(finishHydration)
     } else {
-      store.setState({ hydrated: true })
+      finishHydration()
     }
   }, [store])
 

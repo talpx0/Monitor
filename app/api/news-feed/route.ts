@@ -1,4 +1,4 @@
-import { readFile, readdir } from "node:fs/promises"
+import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { XMLParser } from "fast-xml-parser"
 import { NextResponse } from "next/server"
@@ -31,6 +31,12 @@ type NewsFeedStreamEvent =
   | { type: "complete"; articles: NewsArticle[]; refreshedAt: string; source: string }
   | { type: "error"; error: string }
 
+const timelineNewsSources = [
+  ["GPT-political-events.json", "Political Events"],
+  ["GPT-conference.json", "Conferences"],
+  ["GPT-market-balance.json", "Market Balance"],
+] as const
+
 const maxConcurrentRssRequests = 5
 const maxRssRequestsPerSecond = 5
 const rssRequestStarts: number[] = []
@@ -50,10 +56,12 @@ export async function GET(request: Request) {
   try {
     const url = new URL(request.url)
     const source = url.searchParams.get("source")
-    const keywords = source === "timeline"
-      ? await readTimelineNewsKeywords(url.searchParams.get("date") ?? "")
-      : await readNewsKeywords()
-    const categories = [...new Set(keywords.map(({ category }) => category))].sort((a, b) => a.localeCompare(b))
+    const timelineData = source === "timeline"
+      ? await readTimelineNewsData(url.searchParams.get("date") ?? "")
+      : null
+    const keywords = timelineData?.keywords ?? await readNewsKeywords()
+    const categories = timelineData?.categories ?? [...new Set(keywords.map(({ category }) => category))]
+      .sort((a, b) => a.localeCompare(b))
     const encoder = new TextEncoder()
     let cancelled = false
     const stream = new ReadableStream<Uint8Array>({
@@ -61,7 +69,7 @@ export async function GET(request: Request) {
         const emit = (event: NewsFeedStreamEvent) => {
           if (!cancelled) controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`))
         }
-        void streamNewsFeed(keywords, categories, emit)
+        void streamNewsFeed(keywords, categories, emit, source === "timeline" ? 60 : 900)
           .catch((error: unknown) => {
             emit({ type: "error", error: error instanceof Error ? error.message : "News could not be loaded." })
           })
@@ -91,60 +99,74 @@ export async function GET(request: Request) {
   }
 }
 
-async function readTimelineNewsKeywords(date: string): Promise<NewsKeyword[]> {
+async function readTimelineNewsData(date: string): Promise<{ keywords: NewsKeyword[]; categories: string[] }> {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     throw new Error("A valid local date is required for timeline news.")
   }
 
   const timelineDirectory = path.join(process.cwd(), "data", "timeline")
-  const names = await readdir(timelineDirectory)
-  const jsonFiles = names.filter((name) => name.endsWith(".json"))
-  const fileResponses = await Promise.all(jsonFiles.map(async (name) => {
+  const fileResponses = await Promise.all(timelineNewsSources.map(async ([name, category]) => {
     const content = await readFile(path.join(timelineDirectory, name), "utf8")
-    return JSON.parse(content) as unknown
+    return { value: JSON.parse(content) as unknown, category }
   }))
 
   const keywords: NewsKeyword[] = []
-  for (const value of fileResponses) {
-    collectTimelineNewsKeywords(value, date, keywords)
+  const categories = new Set<string>()
+  for (const { value, category } of fileResponses) {
+    collectTimelineNewsData(value, date, category, keywords, categories)
   }
   const unique = new Map<string, NewsKeyword>()
   for (const item of keywords) unique.set(`${item.category}\u0000${item.keyword}\u0000${item.region}`, item)
-  return [...unique.values()]
+  return {
+    keywords: [...unique.values()],
+    categories: [...categories].sort((a, b) => a.localeCompare(b)),
+  }
 }
 
-function collectTimelineNewsKeywords(value: unknown, date: string, result: NewsKeyword[]) {
+function collectTimelineNewsData(
+  value: unknown,
+  date: string,
+  category: string,
+  keywords: NewsKeyword[],
+  categories: Set<string>,
+) {
   if (Array.isArray(value)) {
-    for (const item of value) collectTimelineNewsKeywords(item, date, result)
+    for (const item of value) collectTimelineNewsData(item, date, category, keywords, categories)
     return
   }
   if (!value || typeof value !== "object") return
 
   const item = value as Record<string, unknown>
-  if (item.start_date === date) {
-    const rawKeywords = typeof item.news_keywords === "string"
-      ? [item.news_keywords]
-      : Array.isArray(item.news_keywords)
-        ? item.news_keywords.filter((keyword): keyword is string => typeof keyword === "string")
-        : []
-    for (const rawKeyword of rawKeywords) {
-      const keyword = rawKeyword.trim()
-      if (!keyword) continue
-      result.push({
-        category: typeof item.category === "string" && item.category.trim() ? item.category.trim() : "Timeline Events",
-        keyword,
-        region: typeof item.region === "string" ? item.region : "",
-      })
+  const rawKeywords = typeof item.news_keywords === "string"
+    ? [item.news_keywords]
+    : Array.isArray(item.news_keywords)
+      ? item.news_keywords.filter((keyword): keyword is string => typeof keyword === "string")
+      : []
+  const usableKeywords = rawKeywords.map((keyword) => keyword.trim()).filter(Boolean)
+
+  if (usableKeywords.length) {
+    categories.add(category)
+    if (item.start_date === date) {
+      for (const keyword of usableKeywords) {
+        keywords.push({
+          category,
+          keyword,
+          region: typeof item.region === "string" ? item.region : "",
+        })
+      }
     }
   }
 
-  for (const nested of Object.values(item)) collectTimelineNewsKeywords(nested, date, result)
+  for (const nested of Object.values(item)) {
+    collectTimelineNewsData(nested, date, category, keywords, categories)
+  }
 }
 
 async function streamNewsFeed(
   keywords: NewsKeyword[],
   categories: string[],
   emit: (event: NewsFeedStreamEvent) => void,
+  cacheSeconds: number,
 ) {
   emit({ type: "meta", categories, keywords })
   let queueStopped = false
@@ -154,7 +176,7 @@ async function streamNewsFeed(
     if (!allowed || queueStopped) return null
 
     const response = await fetch(googleNewsUrl(item), {
-      next: { revalidate: 900 },
+      next: { revalidate: cacheSeconds },
       headers: { "User-Agent": "Monitor News Feed/1.0" },
     })
     if (response.status === 429 || response.status === 403) {

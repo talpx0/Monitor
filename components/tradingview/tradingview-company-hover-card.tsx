@@ -27,7 +27,6 @@ export function TradingViewCompanyHoverCard({
 }: TradingViewCompanyHoverCardProps) {
   const { resolvedTheme } = useTheme()
   const theme = themeOverride ?? (resolvedTheme === "light" ? "light" : "dark")
-  const backgroundColor = theme === "dark" ? "#131313" : "#ffffff"
 
   return (
     <HoverCard>
@@ -44,8 +43,7 @@ export function TradingViewCompanyHoverCard({
       <HoverCardContent
         side="right"
         align="start"
-        style={{ backgroundColor }}
-        className="h-[min(80vh,720px)] max-h-[min(80vh,720px)] w-[min(940px,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] overflow-y-auto overflow-x-visible rounded-xl border-0 bg-popover p-0 shadow-none ring-0"
+        className="h-[min(70vh,480px)] max-h-[calc(100vh-2rem)] w-[min(680px,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border-0 bg-popover p-0 shadow-none ring-0"
       >
         <TradingViewCompanyCard ticker={ticker} exchange={exchange} theme={theme} />
       </HoverCardContent>
@@ -70,7 +68,7 @@ export function TradingViewCompanyCard({ ticker, exchange, theme: themeOverride,
       ticker={ticker}
       exchange={exchange}
       theme={theme}
-      className={className ?? "grid h-full min-h-0 grid-cols-1 gap-2 rounded-xl bg-popover p-2 md:grid-cols-[minmax(0,1fr)_300px] md:grid-rows-[280px_minmax(340px,1fr)]"}
+      className={className ?? "grid h-full min-h-0 min-w-0 grid-cols-1 grid-rows-2 gap-2 overflow-hidden rounded-xl bg-transparent p-2 md:grid-cols-[minmax(0,1fr)_280px] md:grid-rows-1"}
     />
   )
 }

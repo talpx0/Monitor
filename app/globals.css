@@ -3,6 +3,56 @@
 @import "shadcn/tailwind.css";
 @import "../kit/kit.css";
 
+@plugin "@tailwindcss/typography";
+
+.sec-filing-prose {
+  --tw-prose-body: var(--popover-foreground);
+  --tw-prose-headings: var(--popover-foreground);
+  --tw-prose-lead: var(--muted-foreground);
+  --tw-prose-links: var(--primary);
+  --tw-prose-bold: var(--popover-foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--muted-foreground);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--popover-foreground);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--popover-foreground);
+  --tw-prose-pre-code: var(--popover-foreground);
+  --tw-prose-pre-bg: var(--muted);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+}
+
+.sec-filing-prose summary {
+  cursor: pointer;
+}
+
+.sec-filing-prose [data-sec-checkbox] {
+  display: inline-block;
+  padding-inline: 0.18em;
+  border-radius: 0.25em;
+  color: var(--popover-foreground);
+  font-family: system-ui, sans-serif;
+  font-size: 1.25em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sec-filing-prose [data-sec-checkbox="checked"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.sec-filing-prose summary > :is(h1, h2, h3, h4, h5, h6) {
+  display: inline;
+}
+
+.sec-filing-prose [data-active-item] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -180,6 +230,47 @@
 @utility num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.chart-panel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.chart-panel-scroll::-webkit-scrollbar {
+  width: 3px;
+}
+
+.chart-panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chart-panel-scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: transparent;
+}
+
+.chart-panel-scroll:hover {
+  scrollbar-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent) transparent;
+}
+
+.chart-panel-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+}
+
+.chart-panel-scroll:hover::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
 }
 
 .news-feed-panel-scroll {

@@ -1,4 +1,4 @@
-import { BarChart3Icon, CalendarDaysIcon, Clock3Icon, DollarSignIcon, Grid2X2Icon, ListPlusIcon, NewspaperIcon } from "lucide-react"
+import { BarChart3Icon, CalendarDaysIcon, Clock3Icon, DollarSignIcon, FileTextIcon, Grid2X2Icon, ListPlusIcon, NewspaperIcon } from "lucide-react"
 
 import type { NavGroup, NavLink } from "@/kit/shell/types"
 
@@ -12,6 +12,7 @@ export const NAV: NavGroup[] = [
       { title: "Treemap", href: "/treemap", icon: Grid2X2Icon, shortcut: "t" },
       { title: "Watchlist", href: "/watchlist", icon: ListPlusIcon, shortcut: "w" },
       { title: "News Feed", href: "/news-feed", icon: NewspaperIcon, shortcut: "n" },
+      { title: "SEC", href: "/sec", icon: FileTextIcon, shortcut: "s" },
       { title: "Rates", href: "/analytics", icon: BarChart3Icon, shortcut: "r" },
     ],
   },

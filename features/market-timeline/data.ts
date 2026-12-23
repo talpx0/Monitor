@@ -188,6 +188,7 @@ const TIMELINE_FILES: Record<string, string> = {
   macro: "macroeconomic.json",
   political: "GPT-political-events.json",
   corporate: "GPT-market-balance.json",
+  "corporate-events": "corporate-events.json",
 }
 
 async function readGitHubJson(fileName: string): Promise<unknown> {

@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Skeleton } from "@/components/ui/skeleton"
 import { NewsFeedToolbar } from "@/features/news-feed/news-feed-toolbar"
 import { isAllowedNewsPublisher } from "@/lib/news-feed-publishers"
 
@@ -33,6 +34,7 @@ type NewsFeedStreamEvent =
 const PAGE_SIZE = 12
 const ALL_CATEGORIES = "All categories"
 const AUTO_REFRESH_INTERVAL = 900_000
+const TIMELINE_REFRESH_INTERVAL = 60_000
 const NEWS_CACHE_DB = "monitor-news-feed"
 const NEWS_CACHE_STORE = "cache"
 const NEWS_CACHE_KEY = "latest-whitelist-v1"
@@ -42,6 +44,7 @@ type CachedNewsPayload = { key: string; cachedAt: number; payload: NewsPayload }
 
 export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSource = "sheet" }: { todayOnly?: boolean; embedded?: boolean; keywordSource?: "sheet" | "timeline" } = {}) {
   const pageSize = embedded ? 5 : PAGE_SIZE
+  const refreshInterval = keywordSource === "timeline" ? TIMELINE_REFRESH_INTERVAL : AUTO_REFRESH_INTERVAL
   const [payload, setPayload] = useState<NewsPayload | null>(null)
   const [category, setCategory] = useState(ALL_CATEGORIES)
   const [selectedKeyword, setSelectedKeyword] = useState("")
@@ -159,9 +162,9 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
     })
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") void refresh()
-    }, AUTO_REFRESH_INTERVAL)
+    }, refreshInterval)
     const refreshWhenVisible = () => {
-      if (document.visibilityState === "visible" && Date.now() - lastRefreshStartedAt.current >= AUTO_REFRESH_INTERVAL) {
+      if (document.visibilityState === "visible" && Date.now() - lastRefreshStartedAt.current >= refreshInterval) {
         void refresh()
       }
     }
@@ -171,7 +174,7 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
       window.clearInterval(timer)
       document.removeEventListener("visibilitychange", refreshWhenVisible)
     }
-  }, [keywordSource, refresh])
+  }, [keywordSource, refresh, refreshInterval])
 
   useEffect(() => {
     if (keywordSource !== "timeline") return
@@ -214,6 +217,7 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
     return sortOrder === "newest" ? rightTime - leftTime : leftTime - rightTime
   }), [payload, sortOrder])
   const visibleArticles = (isLoading ? articles : sortedArticles).slice(0, visibleCount)
+  const showInitialSkeleton = loading && !payload?.articles.length
   const articleListClass = embedded
     ? "min-w-0 divide-y divide-border"
     : "news-feed-panel-scroll -me-4 min-h-0 flex-1 divide-y divide-border overflow-y-auto pe-4 sm:-me-5 sm:pe-5"
@@ -242,42 +246,75 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
       <Card className={embedded
         ? "h-auto min-h-128 min-w-0 gap-0 p-4 sm:p-5"
         : "min-h-0 min-w-0 gap-0 p-4 sm:p-5 md:sticky md:top-14 md:h-[calc(100dvh-7.5rem)]"}>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3">
-          <label className="flex items-center gap-2 text-sm text-muted-foreground">
-            <span>Category</span>
-            <Select value={category} onValueChange={(value) => { if (value) { setCategory(value); setSelectedKeyword(""); setVisibleCount(pageSize) } }}>
-              <SelectTrigger className="min-w-44" aria-label="Filter news by category"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ALL_CATEGORIES}>{ALL_CATEGORIES}</SelectItem>
-                {(payload?.categories ?? []).map((item) => <SelectItem key={item} value={item}>{item}</SelectItem>)}
-              </SelectContent>
-            </Select>
-          </label>
-          <div className="flex items-center gap-3 text-xs text-muted-foreground">
-            {payload?.refreshedAt && <span>Updated <LiveRelativeTime value={payload.refreshedAt} /></span>}
-            <Button variant="ghost" size="icon-sm" aria-label="Refresh news" title="Refresh news" disabled={refreshing} onClick={() => void refresh()}>
-              <RefreshCwIcon className={refreshing ? "animate-spin" : undefined} />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label={`Sort ${sortOrder === "newest" ? "oldest" : "newest"} first`}
-              title={`Sort ${sortOrder === "newest" ? "oldest" : "newest"} first`}
-              aria-pressed={sortOrder === "oldest"}
-              disabled={isLoading}
-              onClick={() => setSortOrder((current) => current === "newest" ? "oldest" : "newest")}
-            >
-              {isLoading
-                ? <LoaderCircleIcon className="animate-spin" />
-                : sortOrder === "newest" ? <ArrowDownWideNarrowIcon /> : <ArrowUpWideNarrowIcon />}
-            </Button>
+        {showInitialSkeleton ? (
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3" aria-hidden="true">
+            <div className="flex items-center gap-2">
+              <Skeleton className="h-4 w-14" />
+              <Skeleton className="h-8 w-44 rounded-lg" />
+            </div>
+            <div className="flex items-center gap-3">
+              <Skeleton className="h-4 w-32" />
+              <Skeleton className="size-7 rounded-md" />
+              <Skeleton className="size-7 rounded-md" />
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3">
+            <label className="flex items-center gap-2 text-sm text-muted-foreground">
+              <span>Category</span>
+              <Select value={category} onValueChange={(value) => { if (value) { setCategory(value); setSelectedKeyword(""); setVisibleCount(pageSize) } }}>
+                <SelectTrigger className="min-w-44" aria-label="Filter news by category"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={ALL_CATEGORIES}>{ALL_CATEGORIES}</SelectItem>
+                  {(payload?.categories ?? []).map((item) => <SelectItem key={item} value={item}>{item}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </label>
+            <div className="flex items-center gap-3 text-xs text-muted-foreground">
+              {payload?.refreshedAt && <span>Updated <LiveRelativeTime value={payload.refreshedAt} /></span>}
+              <Button variant="ghost" size="icon-sm" aria-label="Refresh news" title="Refresh news" disabled={refreshing} onClick={() => void refresh()}>
+                <RefreshCwIcon className={refreshing ? "animate-spin" : undefined} />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label={`Sort ${sortOrder === "newest" ? "oldest" : "newest"} first`}
+                title={`Sort ${sortOrder === "newest" ? "oldest" : "newest"} first`}
+                aria-pressed={sortOrder === "oldest"}
+                disabled={isLoading}
+                onClick={() => setSortOrder((current) => current === "newest" ? "oldest" : "newest")}
+              >
+                {isLoading
+                  ? <LoaderCircleIcon className="animate-spin" />
+                  : sortOrder === "newest" ? <ArrowDownWideNarrowIcon /> : <ArrowUpWideNarrowIcon />}
+              </Button>
+            </div>
+          </div>
+        )}
 
         {error && <p role="status" className="pt-3 text-sm text-destructive">{payload ? "Refresh failed; showing the last loaded articles." : error}</p>}
-        {loading && !payload?.articles.length ? (
-          <div className={loadingListClass} aria-label="Loading news">
-            {Array.from({ length: 5 }, (_, index) => <div key={index} className="h-24 animate-pulse bg-muted/40" />)}
+        {showInitialSkeleton ? (
+          <div className={loadingListClass} aria-label="Loading news" aria-busy="true">
+            {Array.from({ length: 2 }, (_, index) => (
+              <article key={index} className="flex min-w-0 flex-col gap-2 py-4" aria-hidden="true">
+                <div className="mb-1 flex items-center gap-3">
+                  <Skeleton className="h-5 w-20 rounded-full" />
+                  <Skeleton className="h-4 w-28" />
+                </div>
+                <div className="space-y-2">
+                  <Skeleton className="h-5 w-4/5" />
+                  <Skeleton className="h-5 w-3/5" />
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-2/3" />
+                </div>
+                <div className="flex items-center gap-3 pt-1">
+                  <Skeleton className="size-6 rounded-full" />
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-4 w-16" />
+                  <Skeleton className="ms-auto h-4 w-28" />
+                </div>
+              </article>
+            ))}
           </div>
         ) : visibleArticles.length ? (
           <div className={articleListClass} aria-label="News articles">
@@ -306,16 +343,29 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
           <div className="grid grid-cols-2 gap-2">
             <div className="rounded-lg bg-muted/60 p-3">
               <p className="text-xs text-muted-foreground">Articles</p>
-              <p className="mt-1 font-mono text-xl tabular-nums">{payload?.articles.length ?? "—"}</p>
+              {showInitialSkeleton ? <Skeleton className="mt-2 h-7 w-14" /> : <p className="mt-1 font-mono text-xl tabular-nums">{payload?.articles.length ?? "—"}</p>}
             </div>
             <div className="rounded-lg bg-muted/60 p-3">
               <p className="text-xs text-muted-foreground">Keywords</p>
-              <p className="mt-1 font-mono text-xl tabular-nums">{payload?.keywords.length ?? "—"}</p>
+              {showInitialSkeleton ? <Skeleton className="mt-2 h-7 w-10" /> : <p className="mt-1 font-mono text-xl tabular-nums">{payload?.keywords.length ?? "—"}</p>}
             </div>
           </div>
           <div className="flex min-h-0 flex-1 flex-col border-t pt-3">
             <div className="news-feed-panel-scroll -me-4 min-h-0 flex-1 space-y-4 overflow-y-auto pe-4">
-              {keywordGroups.map(([group, items], index) => (
+              {showInitialSkeleton ? (
+                <div className="space-y-5" aria-label="Loading keywords" aria-busy="true">
+                  {Array.from({ length: 3 }, (_, groupIndex) => (
+                    <section key={groupIndex} aria-hidden="true">
+                      <Skeleton className="mb-2 h-4 w-24" />
+                      <div className="flex flex-wrap gap-2">
+                        <Skeleton className="h-9 w-40 rounded-md" />
+                        <Skeleton className="h-9 w-32 rounded-md" />
+                        {groupIndex === 0 && <Skeleton className="h-9 w-36 rounded-md" />}
+                      </div>
+                    </section>
+                  ))}
+                </div>
+              ) : keywordGroups.map(([group, items], index) => (
                 <section key={group}>
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <h3 className="text-sm font-medium text-muted-foreground">{group}</h3>

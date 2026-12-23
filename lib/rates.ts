@@ -3,7 +3,7 @@ export type RateUnit = "percent" | "basis_points" | "dollars" | "index"
 export type RateSeriesConfig = {
   id: string
   label: string
-  group: "policy" | "treasury" | "credit" | "liquidity"
+  group: "policy" | "treasury"
   unit: RateUnit
 }
 
@@ -30,17 +30,6 @@ export const RATE_SERIES: RateSeriesConfig[] = [
   ["DGS10", "10Y", "treasury", "percent"],
   ["DGS20", "20Y", "treasury", "percent"],
   ["DGS30", "30Y", "treasury", "percent"],
-  ["BAMLC0A0CM", "Investment-grade OAS", "credit", "basis_points"],
-  ["BAMLH0A0HYM2", "High-yield OAS", "credit", "basis_points"],
-  ["DFII10", "10Y real yield", "credit", "percent"],
-  ["T10YIE", "10Y breakeven inflation", "credit", "percent"],
-  ["THREEFYTP10", "10Y term premium", "credit", "percent"],
-  ["WALCL", "Federal Reserve total assets", "liquidity", "dollars"],
-  ["WRESBAL", "Bank reserve balances", "liquidity", "dollars"],
-  ["RRPONTSYD", "Overnight reverse repo balance", "liquidity", "dollars"],
-  ["WTREGEN", "Treasury General Account", "liquidity", "dollars"],
-  ["DPRIME", "Bank prime rate", "liquidity", "percent"],
-  ["STLFSI4", "Financial stress index", "liquidity", "index"],
 ].map(([id, label, group, unit]) => ({ id, label, group, unit } as RateSeriesConfig))
 
 export const RATE_BY_ID = Object.fromEntries(RATE_SERIES.map((series) => [series.id, series])) as Record<string, RateSeriesConfig>

@@ -19,6 +19,12 @@
       "fixed": false
     },
     {
+      "id": "corporate-events",
+      "title": "Corporate Events",
+      "color": "#f472b6",
+      "fixed": false
+    },
+    {
       "id": "conferences",
       "title": "Conferences",
       "color": "#c084fc",
@@ -28,6 +34,6 @@
   "view": {
     "scale": "week",
     "weekStartsOn": 0,
-    "selectedResourceIds": ["macro", "political", "corporate", "conferences"]
+    "selectedResourceIds": ["macro", "political", "corporate", "corporate-events", "conferences"]
   }
 }

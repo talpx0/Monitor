@@ -14,14 +14,14 @@ import { useCustomizer } from "./customizer-provider"
 const loadBody = () => import("./customizer-panel-body")
 const CustomizerPanelBody = lazy(loadBody)
 
-export function CustomizerPanel() {
+export function CustomizerPanel({ compact = false }: { compact?: boolean }) {
   const open = useCustomizer((state) => state.panelOpen)
   const setOpen = useCustomizer((state) => state.setPanelOpen)
   useEffect(() => whenIdle(() => void loadBody()), [])
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <Tooltip>
-        <TooltipTrigger render={<PopoverTrigger render={<Button variant="ghost" size="icon" aria-label="Customize theme" />} />}>
+        <TooltipTrigger render={<PopoverTrigger render={<Button variant="ghost" size={compact ? "icon-sm" : "icon"} aria-label="Customize theme" />} />}>
           <PaletteIcon />
         </TooltipTrigger>
         <TooltipContent>Customize</TooltipContent>

@@ -1,19 +1,17 @@
 "use client"
 
 import { MenuIcon } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useEffect, useLayoutEffect, useState } from "react"
 
 import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { cn } from "@/lib/utils"
 
-import { Link, usePathname } from "../framework"
+import { Link } from "../framework"
 import { useCustomizer } from "../customizer/customizer-provider"
 import { CustomizerPanel } from "../customizer/customizer-panel"
 import { AppSidebar } from "./app-sidebar"
-import { BreadcrumbLabelProvider, Breadcrumbs, titleFor } from "./breadcrumbs"
 import { ModeToggle } from "./mode-toggle"
 import { TopNav } from "./top-nav"
 import type { ShellConfig } from "./types"
@@ -23,8 +21,6 @@ export interface AppShellProps {
   badges: Record<string, number>
   /** Panels rendered beside the content, e.g. an assistant side panel. */
   aside?: React.ReactNode
-  /** Breadcrumb title of the home route ("/"). Default: the nav entry for "/", else "Overview". */
-  home?: string
   children: React.ReactNode
 }
 
@@ -54,27 +50,28 @@ function TodayDateLabel() {
     return () => window.clearInterval(interval)
   }, [])
 
-  return today ? (
-    <time dateTime={today.dateTime} className="text-muted-foreground hidden px-2 text-sm whitespace-nowrap sm:inline">
-      {today.label}
-    </time>
-  ) : null
+  if (!today) return null
+  return <time dateTime={today.dateTime} className="text-muted-foreground hidden px-2 text-sm whitespace-nowrap sm:inline">{today.label}</time>
 }
 
 /**
  * The frame every dashboard page sits in. Layout, sidebar style and content
  * width come from the customizer; navigation comes from `config`.
  */
-export function AppShell({ config, badges, aside, home: homeTitle, children }: AppShellProps) {
-  const pathname = usePathname()
-  const hasPageToolbar = pathname === "/news-feed"
+export function AppShell({ config, badges, aside, children }: AppShellProps) {
   const layout = useCustomizer((state) => state.layout)
+  const customizerHydrated = useCustomizer((state) => state.hydrated)
   const contentWidth = useCustomizer((state) => state.contentWidth)
   const Brand = config.brand.logo
   const links = [...config.nav.flatMap((group) => group.items), ...config.secondary]
-  const home = { title: homeTitle ?? titleFor("/", links) ?? "Overview", href: "/" }
   // The shell stays mounted across routes, so the mobile menu closes itself when a link is followed.
   const [menuOpen, setMenuOpen] = useState(false)
+
+  useLayoutEffect(() => {
+    if (!customizerHydrated) return
+    document.documentElement.removeAttribute("data-kit-layout-pending")
+    document.getElementById("kit-customizer-layout-boot")?.remove()
+  }, [customizerHydrated, layout])
 
   // The sidebar layout's SidebarInset is already the page's <main>, so the content there is a <div>.
   const Content = layout === "top" ? "main" : "div"
@@ -91,12 +88,17 @@ export function AppShell({ config, badges, aside, home: homeTitle, children }: A
       <CustomizerPanel />
     </div>
   )
+  const sidebarToolbar = (
+    <div className="flex items-center justify-center gap-1 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-1">
+      <ModeToggle compact />
+      <CustomizerPanel compact />
+    </div>
+  )
 
   if (layout === "top") {
     return (
-      <BreadcrumbLabelProvider>
-        <div className="flex min-h-svh flex-col">
-          <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/80 md:px-6">
+      <div data-app-shell className="flex min-h-svh flex-col">
+          <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur supports-backdrop-filter:bg-background/80 md:px-6">
             <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
               <SheetTrigger render={<Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open navigation" />}>
                 <MenuIcon />
@@ -123,33 +125,21 @@ export function AppShell({ config, badges, aside, home: homeTitle, children }: A
             {toolbar}
           </header>
           <div className={cn("flex w-full min-w-0 flex-1 flex-col", contentWidth === "contained" && "mx-auto max-w-7xl")}>
-            {!hasPageToolbar && <div className="px-4 pt-4 md:px-6">
-              <Breadcrumbs links={links} home={home} />
-            </div>}
             {main}
           </div>
           {aside}
-        </div>
-      </BreadcrumbLabelProvider>
+      </div>
     )
   }
 
   return (
-    <BreadcrumbLabelProvider>
-      <SidebarProvider>
-        <AppSidebar config={config} badges={badges} />
+    <SidebarProvider data-app-shell>
+        <AppSidebar config={config} badges={badges} footer={sidebarToolbar} />
         {/* min-w-0 lets wide tables scroll inside their card instead of widening the page. */}
         <SidebarInset className="min-w-0">
-          <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/80 md:rounded-t-xl">
-            <SidebarTrigger className="-ms-1" />
-            <Separator orientation="vertical" className="me-1 data-vertical:h-4 data-vertical:self-center" />
-            {!hasPageToolbar && <Breadcrumbs links={links} home={home} />}
-            {toolbar}
-          </header>
           {main}
         </SidebarInset>
         {aside}
-      </SidebarProvider>
-    </BreadcrumbLabelProvider>
+    </SidebarProvider>
   )
 }
