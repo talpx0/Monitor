@@ -1,5 +1,20 @@
 [
   {
+    "id": "conf-2027-jefferies-latam",
+    "title": "Jefferies Latin America C-Suite Virtual Conference",
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-15",
+    "category": "Multi-Sector",
+    "region": "Latin America",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Jefferies Latin America C-Suite Virtual Conference\" OR \"Jefferies Latin America C-Suite Virtual Conference 2027\"",
+    "description": "Management presentations on Latin American corporate outlooks.",
+    "source_urls": [
+      "https://www.jefferies.com/wp-content/uploads/sites/4/2026/11/11_10_26_Jefferies_2026_Conference_Summit_Calendar.pdf"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-crefc-miami",
     "title": "CREFC Miami",
     "start_date": "2027-01-05",
@@ -71,6 +86,21 @@
     "description": "Retail executive outlooks, consumer trends and retail technology.",
     "source_urls": [
       "https://nrf.com/blog/explore-the-biggest-retail-topics-and-speakers-at-nrf-2027-retails-big-show"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-icr",
+    "title": "ICR Conference",
+    "start_date": "2027-01-11",
+    "end_date": "2027-01-13",
+    "category": "Consumer",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"ICR Conference\" OR \"ICR Conference 2027\"",
+    "description": "Consumer demand and management outlooks; public-company presentations January 11–12.",
+    "source_urls": [
+      "https://icrconference.com/faqs/"
     ],
     "market_impact": "high"
   },
@@ -147,6 +177,21 @@
     "description": "Defense technology, energy and procurement discussions.",
     "source_urls": [
       "https://www.tevcon.com/event/tevcon-2027"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-jefferies-transport",
+    "title": "Jefferies Transportation, Aerospace and Shipping Conference",
+    "start_date": "2027-01-20",
+    "end_date": "2027-01-21",
+    "category": "Industrials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Jefferies Transportation, Aerospace and Shipping Conference\" OR \"Jefferies Transportation, Aerospace and Shipping Conference 2027\"",
+    "description": "Sector panels on transport demand, aerospace and shipping.",
+    "source_urls": [
+      "https://www.jefferies.com/wp-content/uploads/sites/4/2026/11/11_10_26_Jefferies_2026_Conference_Summit_Calendar.pdf"
     ],
     "market_impact": "medium"
   },
@@ -781,6 +826,21 @@
     "market_impact": "high"
   },
   {
+    "id": "conf-2027-davidson-financial",
+    "title": "D.A. Davidson Financial Institutions Conference",
+    "start_date": "2027-05-03",
+    "end_date": "2027-05-05",
+    "category": "Financials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"D.A. Davidson Financial Institutions Conference\" OR \"D.A. Davidson Financial Institutions Conference 2027\"",
+    "description": "Bank management discussions on credit, deposits and profitability.",
+    "source_urls": [
+      "https://www.dadavidson.com/Corporations-Institutions/Equity-Capital-Markets/Institutional-Equities/Conferences-Events"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-automate-show-and-conference",
     "title": "Automate Show and Conference",
     "start_date": "2027-05-10",
@@ -1047,6 +1107,21 @@
     "description": "Defense procurement, aerospace production and supplier outlooks.",
     "source_urls": [
       "https://gabelli.com/insights/gabelli-events/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-davidson-industrials",
+    "title": "D.A. Davidson Diversified Industrials & Services Conference",
+    "start_date": "2027-09-13",
+    "end_date": "2027-09-15",
+    "category": "Industrials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"D.A. Davidson Diversified Industrials & Services Conference\" OR \"D.A. Davidson Diversified Industrials & Services Conference 2027\"",
+    "description": "Industrial management discussions on demand, margins and capital allocation.",
+    "source_urls": [
+      "https://www.dadavidson.com/Corporations-Institutions/Equity-Capital-Markets/Institutional-Equities/Conferences-Events"
     ],
     "market_impact": "medium"
   },

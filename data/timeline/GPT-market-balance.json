@@ -450,6 +450,21 @@
     "market_impact": "high"
   },
   {
+    "id": "index-2027-03-19-sp",
+    "title": "S&P quarterly rebalance",
+    "start_date": "2027-03-19",
+    "end_date": "2027-03-19",
+    "category": "Index Reconstitution",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"S&P quarterly rebalance\" OR \"S&P 500 rebalance\" OR \"S&P 600 rebalance\"",
+    "description": "Date listed in 24X exchange Federal Register filing; index-provider detailed schedule and constituent changes pending. Potential closing-auction passive flows, not confirmed amounts.",
+    "source_urls": [
+      "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23549.htm"
+    ],
+    "market_impact": "high"
+  },
+  {
     "id": "msci-2027-may-announcement",
     "title": "MSCI May index review announcement",
     "start_date": "2027-05-10",
@@ -511,6 +526,36 @@
     "market_impact": "high"
   },
   {
+    "id": "index-2027-06-18-sp",
+    "title": "S&P quarterly rebalance",
+    "start_date": "2027-06-18",
+    "end_date": "2027-06-18",
+    "category": "Index Reconstitution",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"S&P quarterly rebalance\" OR \"S&P 500 rebalance\" OR \"S&P 600 rebalance\"",
+    "description": "Date listed in 24X exchange Federal Register filing; index-provider detailed schedule and constituent changes pending. Potential closing-auction passive flows, not confirmed amounts.",
+    "source_urls": [
+      "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23549.htm"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "index-2027-06-25-russell",
+    "title": "Russell index reconstitution",
+    "start_date": "2027-06-25",
+    "end_date": "2027-06-25",
+    "category": "Index Reconstitution",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Russell reconstitution\" OR \"Russell index rebalance\"",
+    "description": "Date listed in 24X exchange Federal Register filing; index-provider detailed schedule and constituent changes pending. Potential closing-auction passive flows, not confirmed amounts.",
+    "source_urls": [
+      "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23549.htm"
+    ],
+    "market_impact": "high"
+  },
+  {
     "id": "msci-2027-august-announcement",
     "title": "MSCI August index review announcement",
     "start_date": "2027-08-12",
@@ -541,6 +586,21 @@
     "market_impact": "high"
   },
   {
+    "id": "index-2027-09-17-sp",
+    "title": "S&P quarterly rebalance",
+    "start_date": "2027-09-17",
+    "end_date": "2027-09-17",
+    "category": "Index Reconstitution",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"S&P quarterly rebalance\" OR \"S&P 500 rebalance\" OR \"S&P 600 rebalance\"",
+    "description": "Date listed in 24X exchange Federal Register filing; index-provider detailed schedule and constituent changes pending. Potential closing-auction passive flows, not confirmed amounts.",
+    "source_urls": [
+      "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23549.htm"
+    ],
+    "market_impact": "high"
+  },
+  {
     "id": "msci-2027-november-announcement",
     "title": "MSCI November index review announcement",
     "start_date": "2027-11-11",
@@ -567,6 +627,36 @@
     "description": "Scheduled implementation of index changes; actual flows depend on constituents and tracking assets.",
     "source_urls": [
       "https://www.msci.com/eqb/pressreleases/archive/ir_dates.pdf#page=1"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "index-2027-12-10-russell",
+    "title": "Russell index reconstitution",
+    "start_date": "2027-12-10",
+    "end_date": "2027-12-10",
+    "category": "Index Reconstitution",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Russell reconstitution\" OR \"Russell index rebalance\"",
+    "description": "Date listed in 24X exchange Federal Register filing; index-provider detailed schedule and constituent changes pending. Potential closing-auction passive flows, not confirmed amounts.",
+    "source_urls": [
+      "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23549.htm"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "index-2027-12-17-sp",
+    "title": "S&P quarterly rebalance",
+    "start_date": "2027-12-17",
+    "end_date": "2027-12-17",
+    "category": "Index Reconstitution",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"S&P quarterly rebalance\" OR \"S&P 500 rebalance\" OR \"S&P 600 rebalance\"",
+    "description": "Date listed in 24X exchange Federal Register filing; index-provider detailed schedule and constituent changes pending. Potential closing-auction passive flows, not confirmed amounts.",
+    "source_urls": [
+      "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23549.htm"
     ],
     "market_impact": "high"
   }
