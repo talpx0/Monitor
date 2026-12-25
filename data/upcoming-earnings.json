@@ -1,20 +1,6 @@
 {
-  "fetchedAt": "2026-12-24T19:28:37.636291244Z",
+  "fetchedAt": "2026-12-25T19:15:59.314184774Z",
   "rows": [
-    {
-      "company_name": "Ennis",
-      "confirmed": false,
-      "earnings_date": "2026-12-28",
-      "eps_actual": null,
-      "eps_estimate": null,
-      "exchange": "NYSE",
-      "fiscal_period_end": "2026-11-30",
-      "market_cap": null,
-      "revenue_actual": null,
-      "revenue_estimate": null,
-      "session": "unknown",
-      "ticker": "EBF"
-    },
     {
       "company_name": "Dogness",
       "confirmed": false,
@@ -56,6 +42,20 @@
       "revenue_estimate": null,
       "session": "after_close",
       "ticker": "AVXL"
+    },
+    {
+      "company_name": "Ennis",
+      "confirmed": false,
+      "earnings_date": "2026-12-28",
+      "eps_actual": null,
+      "eps_estimate": null,
+      "exchange": "NYSE",
+      "fiscal_period_end": "2026-11-30",
+      "market_cap": null,
+      "revenue_actual": null,
+      "revenue_estimate": null,
+      "session": "unknown",
+      "ticker": "EBF"
     }
   ],
   "source": "Tradytics"
