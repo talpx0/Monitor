@@ -1,20 +1,6 @@
 {
-  "fetchedAt": "2026-12-25T19:15:59.314184774Z",
+  "fetchedAt": "2026-12-26T17:59:13.954326805Z",
   "rows": [
-    {
-      "company_name": "Dogness",
-      "confirmed": false,
-      "earnings_date": "2026-12-30",
-      "eps_actual": null,
-      "eps_estimate": null,
-      "exchange": "NASDAQ",
-      "fiscal_period_end": "2026-09-30",
-      "market_cap": null,
-      "revenue_actual": null,
-      "revenue_estimate": null,
-      "session": "unknown",
-      "ticker": "DOGZ"
-    },
     {
       "company_name": "ChronoScale",
       "confirmed": false,
@@ -30,18 +16,32 @@
       "ticker": "CHRN"
     },
     {
-      "company_name": "Anavex Life Sciences",
-      "confirmed": true,
-      "earnings_date": "2026-12-29",
+      "company_name": "Dogness",
+      "confirmed": false,
+      "earnings_date": "2026-12-30",
       "eps_actual": null,
-      "eps_estimate": -0.11,
+      "eps_estimate": null,
       "exchange": "NASDAQ",
       "fiscal_period_end": "2026-09-30",
       "market_cap": null,
       "revenue_actual": null,
       "revenue_estimate": null,
-      "session": "after_close",
-      "ticker": "AVXL"
+      "session": "unknown",
+      "ticker": "DOGZ"
+    },
+    {
+      "company_name": "Driven Brands",
+      "confirmed": false,
+      "earnings_date": "2026-12-28",
+      "eps_actual": null,
+      "eps_estimate": 0.2766,
+      "exchange": "NASDAQ",
+      "fiscal_period_end": "2026-09-27",
+      "market_cap": null,
+      "revenue_actual": null,
+      "revenue_estimate": 516727400,
+      "session": "before_open",
+      "ticker": "DRVN"
     },
     {
       "company_name": "Ennis",
@@ -56,6 +56,20 @@
       "revenue_estimate": null,
       "session": "unknown",
       "ticker": "EBF"
+    },
+    {
+      "company_name": "Anavex Life Sciences",
+      "confirmed": true,
+      "earnings_date": "2026-12-29",
+      "eps_actual": null,
+      "eps_estimate": -0.11,
+      "exchange": "NASDAQ",
+      "fiscal_period_end": "2026-09-30",
+      "market_cap": null,
+      "revenue_actual": null,
+      "revenue_estimate": null,
+      "session": "after_close",
+      "ticker": "AVXL"
     }
   ],
   "source": "Tradytics"
