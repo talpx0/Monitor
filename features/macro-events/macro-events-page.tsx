@@ -7,6 +7,7 @@ import type * as echarts from "echarts"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { RatesChart } from "@/components/rates/rates-chart"
+import { getDateTimeFormatter, getNumberFormatter } from "@/lib/intl-formatters"
 import { PageHeader } from "@/kit/ui-patterns/page-header"
 import { Widget, WidgetHeader } from "@/kit/widgets/widget"
 import {
@@ -103,7 +104,7 @@ function formatValue(value: number | null | undefined, unit: RateUnit) {
   if (value === null || value === undefined || !Number.isFinite(value))
     return "—"
   if (unit === "dollars")
-    return `$${(value / 1_000_000).toLocaleString("en-US", { maximumFractionDigits: 1 })}M`
+    return `$${getNumberFormatter("en-US", { maximumFractionDigits: 1 }).format(value / 1_000_000)}M`
   return `${value.toFixed(unit === "index" ? 2 : 3)}${unit === "basis_points" ? " bp" : unit === "percent" ? "%" : ""}`
 }
 function seriesPoints(
@@ -333,7 +334,7 @@ function CardTitle({ title, caption }: { title: string; caption?: string }) {
   )
 }
 
-export function AnalyticsPage() {
+export function MacroEventsPage() {
   const [payload, setPayload] = useState<RatePayload | null>(null)
   const [loading, setLoading] = useState(true)
   const [range, setRange] = useState<WindowKey>("1Y")
@@ -345,7 +346,7 @@ export function AnalyticsPage() {
   const refresh = useCallback(async () => {
     setLoading(true)
     try {
-      const response = await fetch("/api/rates", { cache: "no-store" })
+      const response = await fetch("/api/macro-events", { cache: "no-store" })
       if (!response.ok) throw new Error("Unable to load FRED data")
       setPayload(await response.json())
     } finally {
@@ -465,7 +466,7 @@ export function AnalyticsPage() {
   return (
     <div className="flex flex-col gap-6 p-4 sm:p-6 lg:p-8">
       <PageHeader
-        title="U.S. Rates & Liquidity"
+        title="Macro Events"
         meta={
           <span className="rounded-full bg-primary/15 px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-primary">
             Latest Published Data
@@ -523,9 +524,9 @@ export function AnalyticsPage() {
         <span className="ml-auto font-mono text-[10px] text-muted-foreground">
           Auto-refresh 15m · Last successful refresh{" "}
           {payload
-            ? new Date(payload.refreshedAt).toLocaleTimeString("en-US", {
+            ? getDateTimeFormatter("en-US", {
                 timeZone: "America/New_York",
-              })
+              }).format(new Date(payload.refreshedAt))
             : "—"}
         </span>
       </div>

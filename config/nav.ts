@@ -22,7 +22,7 @@ export const NAV: NavGroup[] = [
       { title: "News Feed", href: "/news-feed", icon: NewspaperIcon, shortcut: "n" },
       { title: "SEC Filing", href: "/sec", icon: FileTextIcon, shortcut: "s" },
       { title: "Gmail", href: "/gmail", icon: InboxIcon },
-      { title: "Rates", href: "/analytics", icon: BarChart3Icon, shortcut: "r" },
+      { title: "Macro Events", href: "/macro-events", icon: BarChart3Icon, shortcut: "r" },
     ],
   },
 ]
