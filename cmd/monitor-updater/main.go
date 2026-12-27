@@ -35,12 +35,13 @@ func main() {
 	var err error
 	et, err = time.LoadLocation("America/New_York")
 	if err != nil { fatal(err) }
-	if len(os.Args) < 2 { fatal(errors.New("usage: monitor-updater <earnings|prices|timeline|sec-tickers>")) }
+	if len(os.Args) < 2 { fatal(errors.New("usage: monitor-updater <earnings|prices|timeline|sec-tickers|gmail>")) }
 	switch os.Args[1] {
 	case "sec-tickers": err = runSecTickers()
 	case "timeline": err = runTimeline()
 	case "prices": err = runPrices(os.Args[2:])
 	case "earnings": err = runEarnings(os.Args[2:])
+	case "gmail": err = runGmail(os.Args[2:])
 	default: err = fmt.Errorf("unknown updater: %s", os.Args[1])
 	}
 	if err != nil { fatal(err) }
