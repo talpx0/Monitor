@@ -45,6 +45,21 @@
     "market_impact": "high"
   },
   {
+    "id": "conf-2027-keybanc-storage",
+    "title": "KeyBanc Self-Storage Investor Forum",
+    "start_date": "2027-01-06",
+    "end_date": "2027-01-07",
+    "category": "Real Estate & Infrastructure",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"KeyBanc Self-Storage Investor Forum\" OR \"KeyBanc Self-Storage Investor Forum 2027\"",
+    "description": "REIT occupancy, rents and acquisition outlooks.",
+    "source_urls": [
+      "https://www.key.com/businesses-institutions/solutions/capital-markets/keybanc-capital-markets-conferences.html"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-cjs-new-ideas",
     "title": "CJS Securities New Ideas for the New Year",
     "start_date": "2027-01-07",
@@ -241,6 +256,21 @@
     "market_impact": "medium"
   },
   {
+    "id": "conf-2027-planet-invitational",
+    "title": "Planet MicroCap Invitational",
+    "start_date": "2027-01-27",
+    "end_date": "2027-01-27",
+    "category": "Multi-Sector",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Planet MicroCap Invitational\" OR \"Planet MicroCap Invitational 2027\"",
+    "description": "Microcap management presentations and investor questions.",
+    "source_urls": [
+      "https://planetmicrocap.com/planet-microcap-2027-event-schedule/"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-photonics-west",
     "title": "SPIE Photonics West",
     "start_date": "2027-01-30",
@@ -406,6 +436,21 @@
     "market_impact": "high"
   },
   {
+    "id": "conf-2027-jefferies-power",
+    "title": "Jefferies Power, Energy, Utilities, Clean & Pipes Conference",
+    "start_date": "2027-03-01",
+    "end_date": "2027-03-03",
+    "category": "Energy & Materials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Jefferies Power, Energy, Utilities, Clean & Pipes Conference\" OR \"Jefferies Power, Energy, Utilities, Clean & Pipes Conference 2027\"",
+    "description": "Power demand, utility investment and energy infrastructure outlooks.",
+    "source_urls": [
+      "https://www.jefferies.com/events/power-energy-utilities-clean-pipes-conference/"
+    ],
+    "market_impact": "high"
+  },
+  {
     "id": "conf-2027-gabelli-pump",
     "title": "Gabelli Pump, Valve and Water Symposium",
     "start_date": "2027-03-02",
@@ -526,6 +571,21 @@
     "market_impact": "medium"
   },
   {
+    "id": "conf-2027-jefferies-biotech",
+    "title": "Jefferies Biotech on the Beach Summit",
+    "start_date": "2027-03-09",
+    "end_date": "2027-03-10",
+    "category": "Healthcare",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Jefferies Biotech on the Beach Summit\" OR \"Jefferies Biotech on the Beach Summit 2027\"",
+    "description": "Biotechnology pipelines and financing outlooks.",
+    "source_urls": [
+      "https://www.jefferies.com/wp-content/uploads/sites/4/2026/11/11_10_26_Jefferies_2026_Conference_Summit_Calendar.pdf"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-deutsche-bank-shipping-summit",
     "title": "Deutsche Bank Shipping Summit",
     "start_date": "2027-03-11",
@@ -537,6 +597,21 @@
     "description": "Virtual investor meetings covering maritime freight and tanker markets.",
     "source_urls": [
       "https://conferences.db.com/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-ici-imc",
+    "title": "ICI Investment Management Conference",
+    "start_date": "2027-03-14",
+    "end_date": "2027-03-17",
+    "category": "Financials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"ICI Investment Management Conference\" OR \"ICI Investment Management Conference 2027\"",
+    "description": "Asset manager regulation and business outlooks.",
+    "source_urls": [
+      "https://www.ici.org/events/events-calendar"
     ],
     "market_impact": "medium"
   },
@@ -554,6 +629,21 @@
       "https://www.nvidia.com/GTC/"
     ],
     "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-keybanc-health",
+    "title": "KeyBanc Healthcare Forum",
+    "start_date": "2027-03-16",
+    "end_date": "2027-03-17",
+    "category": "Healthcare",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"KeyBanc Healthcare Forum\" OR \"KeyBanc Healthcare Forum 2027\"",
+    "description": "Healthcare company operating outlooks and financing.",
+    "source_urls": [
+      "https://www.key.com/businesses-institutions/solutions/capital-markets/keybanc-capital-markets-conferences.html"
+    ],
+    "market_impact": "medium"
   },
   {
     "id": "conf-2027-mipim",
@@ -629,6 +719,21 @@
       "https://www.semiconwest.org/"
     ],
     "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-cain-aspen",
+    "title": "Cain Brothers Aspen CEO Summit Healthcare & Life Sciences",
+    "start_date": "2027-03-31",
+    "end_date": "2027-04-02",
+    "category": "Healthcare",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Cain Brothers Aspen CEO Summit Healthcare & Life Sciences\" OR \"Cain Brothers Aspen CEO Summit Healthcare & Life Sciences 2027\"",
+    "description": "Healthcare capital allocation and acquisition trends.",
+    "source_urls": [
+      "https://www.key.com/businesses-institutions/solutions/capital-markets/keybanc-capital-markets-conferences.html"
+    ],
+    "market_impact": "medium"
   },
   {
     "id": "conf-2027-deutsche-bank-healthcare-reit-summit",
@@ -886,6 +991,36 @@
     "market_impact": "medium"
   },
   {
+    "id": "conf-2027-jefferies-pharma",
+    "title": "Jefferies Pharma Services & Technology Conference",
+    "start_date": "2027-05-19",
+    "end_date": "2027-05-21",
+    "category": "Healthcare",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Jefferies Pharma Services & Technology Conference\" OR \"Jefferies Pharma Services & Technology Conference 2027\"",
+    "description": "Pharma outsourcing demand and technology investment.",
+    "source_urls": [
+      "https://www.jefferies.com/events/pharma-services-technology-conference-2/?type=249"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-jefferies-energy",
+    "title": "Jefferies Energy Conference",
+    "start_date": "2027-05-24",
+    "end_date": "2027-05-26",
+    "category": "Energy & Materials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Jefferies Energy Conference\" OR \"Jefferies Energy Conference 2027\"",
+    "description": "Energy company investment and production outlooks.",
+    "source_urls": [
+      "https://www.jefferies.com/events/energy-conference/?type=522"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-deutsche-bank-global-consumer-conference",
     "title": "Deutsche Bank Global Consumer Conference",
     "start_date": "2027-05-25",
@@ -961,6 +1096,21 @@
     "market_impact": "medium"
   },
   {
+    "id": "conf-2027-ici-etf",
+    "title": "ICI ETF Conference",
+    "start_date": "2027-06-07",
+    "end_date": "2027-06-09",
+    "category": "Financials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"ICI ETF Conference\" OR \"ICI ETF Conference 2027\"",
+    "description": "ETF competition, products and asset flows.",
+    "source_urls": [
+      "https://www.ici.org/events/events-calendar"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-nareit-reitweek-investor-conference",
     "title": "Nareit REITweek Investor Conference",
     "start_date": "2027-06-07",
@@ -1032,6 +1182,36 @@
     "description": "Aerospace and defense products, commercial orders and industry developments.",
     "source_urls": [
       "https://www.siae.fr/en/useful-info/"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "conf-2027-planet-vegas",
+    "title": "Planet MicroCap Las Vegas",
+    "start_date": "2027-06-15",
+    "end_date": "2027-06-17",
+    "category": "Multi-Sector",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Planet MicroCap Las Vegas\" OR \"Planet MicroCap Las Vegas 2027\"",
+    "description": "Small public company presentations and management outlooks.",
+    "source_urls": [
+      "https://planetmicrocap.com/planet-microcap-2027-event-schedule/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-hot-chips",
+    "title": "Hot Chips",
+    "start_date": "2027-08-22",
+    "end_date": "2027-08-24",
+    "category": "TMT",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Hot Chips\" OR \"Hot Chips 2027\"",
+    "description": "Processor, AI accelerator, memory and optical interconnect roadmaps.",
+    "source_urls": [
+      "https://hotchips.org/"
     ],
     "market_impact": "high"
   },
@@ -1197,6 +1377,21 @@
     "description": "Payments, fintech and financial services technology.",
     "source_urls": [
       "https://us.money2020.com/"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-planet-toronto",
+    "title": "Planet MicroCap Toronto",
+    "start_date": "2027-10-26",
+    "end_date": "2027-10-28",
+    "category": "Multi-Sector",
+    "region": "Canada",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Planet MicroCap Toronto\" OR \"Planet MicroCap Toronto 2027\"",
+    "description": "US and Canadian microcap company presentations.",
+    "source_urls": [
+      "https://planetmicrocap.com/"
     ],
     "market_impact": "medium"
   },
