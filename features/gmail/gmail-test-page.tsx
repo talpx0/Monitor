@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { PanelScrollArea } from "@/components/ui/panel-scroll-area"
+import { getDateTimeFormatter } from "@/lib/intl-formatters"
 import type { GmailDisplayMessage } from "./gmail-archive"
 
 export function GmailTestPage({ archive }: {
@@ -20,6 +21,14 @@ export function GmailTestPage({ archive }: {
   const [after, setAfter] = useState("")
   const [before, setBefore] = useState("")
   const [query, setQuery] = useState("")
+  const localDateTimeFormatter = getDateTimeFormatter(undefined, {
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+    second: "numeric",
+  })
 
   const senders = useMemo(() => [...new Set(archive.messages.map((message) => message.sender).filter(Boolean))].sort(), [archive.messages])
   const messages = useMemo(() => {
@@ -41,7 +50,7 @@ export function GmailTestPage({ archive }: {
           <div className="min-w-0">
             <h1 className="font-heading text-2xl font-semibold">Gmail archive</h1>
             <p className="truncate text-sm text-muted-foreground">
-              {archive.emailAddress || "Stored Gmail JSON"}{archive.updatedAt ? ` · Synced ${new Date(archive.updatedAt).toLocaleString()}` : " · No GitHub Actions archive yet"}
+              {archive.emailAddress || "Stored Gmail JSON"}{archive.updatedAt ? ` · Synced ${localDateTimeFormatter.format(new Date(archive.updatedAt))}` : " · No GitHub Actions archive yet"}
             </p>
           </div>
         </div>
@@ -95,8 +104,8 @@ export function GmailTestPage({ archive }: {
                     {message.recipient && <p className="break-all text-xs text-muted-foreground">To: {message.recipient}</p>}
                   </div>
                   <div className="shrink-0 text-end text-xs text-muted-foreground">
-                    {message.sentAt && <time dateTime={message.sentAt}>Sent {new Date(message.sentAt).toLocaleString()}</time>}
-                    {message.receivedAt && <time className="block" dateTime={message.receivedAt}>Received {new Date(message.receivedAt).toLocaleString()}</time>}
+                    {message.sentAt && <time dateTime={message.sentAt}>Sent {localDateTimeFormatter.format(new Date(message.sentAt))}</time>}
+                    {message.receivedAt && <time className="block" dateTime={message.receivedAt}>Received {localDateTimeFormatter.format(new Date(message.receivedAt))}</time>}
                   </div>
                 </div>
 

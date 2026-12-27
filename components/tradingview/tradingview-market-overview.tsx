@@ -32,10 +32,9 @@ export function TradingViewMarketOverview({ sections, className = "block min-h-8
       const widget = document.createElement("tv-market-overview")
       widget.setAttribute("symbol-sectors", sectionsJson)
       widget.setAttribute("time-frame", "1D")
-      widget.setAttribute("item-size", "compact")
+      widget.setAttribute("hide-market-status", "")
+      widget.setAttribute("chart-size", "compact")
       widget.setAttribute("transparent", "")
-      widget.style.display = "block"
-      widget.style.width = "100%"
       rootRef.current.replaceChildren(widget)
     }).catch(() => {
       if (!cancelled && rootRef.current) rootRef.current.replaceChildren()

@@ -4,7 +4,7 @@ from pathlib import Path
 from datetime import date, timedelta
 
 ROOT = Path(__file__).resolve().parent.parent
-OUTPUT = ROOT / "data" / "market-calendars.json"
+OUTPUT = ROOT / "data" / "market-session" / "market-calendars.json"
 
 START = date.today() - timedelta(days=30)
 END = date.today() + timedelta(days=365)

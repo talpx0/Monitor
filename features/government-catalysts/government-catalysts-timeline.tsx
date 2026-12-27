@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { getDateTimeFormatter } from "@/lib/intl-formatters"
 import type { GovernmentAnnouncement } from "@/features/government-catalysts/dod-data"
 
 interface DodSource {
@@ -39,7 +40,7 @@ const GROUP_COLORS = ["#60a5fa", "#34d399", "#fbbf24", "#fb7185", "#a78bfa", "#2
 const WEEK_STARTS_ON = 0 as const
 
 function dateInNewYork(value: string): string {
-  const parts = new Intl.DateTimeFormat("en-CA", {
+  const parts = getDateTimeFormatter("en-CA", {
     timeZone: "America/New_York",
     year: "numeric",
     month: "2-digit",
@@ -60,7 +61,7 @@ function nextDate(value: string): string {
 }
 
 function formatDate(value: string): string {
-  return new Intl.DateTimeFormat("en-US", {
+  return getDateTimeFormatter("en-US", {
     dateStyle: "medium",
     timeStyle: "short",
     timeZone: "America/New_York",

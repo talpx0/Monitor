@@ -1,4 +1,4 @@
-export const MARKET_PERIODS = ["1D", "1W", "1M", "3M", "YTD"] as const
+export const MARKET_PERIODS = ["1D", "1W", "1M", "3M"] as const
 export type MarketPeriod = (typeof MARKET_PERIODS)[number]
 
 export type WatchlistStock = {

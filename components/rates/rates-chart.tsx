@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import * as echarts from "echarts"
 import { resolveCssColor, watchTheme } from "@/kit/shader/colour"
+import { getDateTimeFormatter } from "@/lib/intl-formatters"
 
 export function RatesChart({ option, className = "h-80" }: { option: echarts.EChartsOption; className?: string }) {
   const root = useRef<HTMLDivElement>(null)
@@ -110,12 +111,12 @@ export function RatesChart({ option, className = "h-80" }: { option: echarts.ECh
         min + ((max - min) * Number(slider.end ?? 100)) / 100
       )
       const formatDate = (value: number) =>
-        new Date(value).toLocaleDateString("en-US", {
+        getDateTimeFormatter("en-US", {
           timeZone: "America/New_York",
           month: "short",
           day: "numeric",
           year: "numeric",
-        })
+        }).format(new Date(value))
 
       setZoomLabel(`${formatDate(start)} – ${formatDate(end)}`)
       if (labelTimeout.current) clearTimeout(labelTimeout.current)

@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Skeleton } from "@/components/ui/skeleton"
 import { NewsFeedToolbar } from "@/features/news-feed/news-feed-toolbar"
 import { isAllowedNewsPublisher } from "@/lib/news-feed-publishers"
+import { getDateTimeFormatter } from "@/lib/intl-formatters"
 
 type NewsKeyword = { category: string; keyword: string; region: string }
 type NewsArticle = {
@@ -417,7 +418,7 @@ function NewsArticleRow({ article, compact = false }: { article: NewsArticle; co
   const publishedTime = article.publishedAt ? new Date(article.publishedAt) : null
   const validTime = publishedTime && !Number.isNaN(publishedTime.getTime())
   const absoluteTime = validTime
-    ? new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(publishedTime)
+    ? getDateTimeFormatter(undefined, { dateStyle: "medium", timeStyle: "short" }).format(publishedTime)
     : "Publication time unavailable"
 
   return (

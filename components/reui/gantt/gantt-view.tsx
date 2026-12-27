@@ -57,6 +57,7 @@ import type {
   GanttSegment,
 } from "@/components/reui/gantt/gantt-types"
 import { mergeProps } from "@base-ui/react/merge-props"
+import { getDateTimeFormatter } from "@/lib/intl-formatters"
 // Base UI's ScrollArea re-measures its thumb + overflow on mount, viewport
 // resize and scroll, but NOT on a content-size change unless the content sits
 // in a ScrollArea.Content (which carries the content ResizeObserver). ReUI's
@@ -3117,7 +3118,7 @@ function GanttNowDot({
 function GanttNowLabel() {
   const now = useNow(60_000)
   if (now === null) return null
-  const timeLabel = new Intl.DateTimeFormat(undefined, {
+  const timeLabel = getDateTimeFormatter(undefined, {
     hour: "2-digit",
     minute: "2-digit",
     hourCycle: "h23",

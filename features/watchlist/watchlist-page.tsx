@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { resolveTradingViewSymbol } from "@/components/tradingview/ticker-exchanges"
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import {
   TradingViewMarketOverview,
   type TradingViewMarketOverviewSection,
@@ -79,27 +80,27 @@ export function WatchlistPage() {
           {error}
         </p>
       )}
-      <div className="flex justify-end">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => void refresh()}
-          disabled={refreshing}
-        >
-          <RefreshCwIcon className={refreshing ? "animate-spin" : ""} />
-          Refresh
-        </Button>
-      </div>
+      <Button
+        variant="outline"
+        size="icon-sm"
+        onClick={() => void refresh()}
+        disabled={refreshing}
+        aria-label={refreshing ? "Refreshing watchlist" : "Refresh watchlist"}
+        title={refreshing ? "Refreshing watchlist" : "Refresh watchlist"}
+        className="fixed right-4 top-4 z-50 bg-background shadow-lg"
+      >
+        <RefreshCwIcon className={refreshing ? "animate-spin" : ""} />
+      </Button>
       {loading && !data ? (
         <div className="grid min-h-48 place-items-center text-sm text-muted-foreground">
           Loading watchlist groups…
         </div>
       ) : watchlistGroups.length > 0 ? (
-        <div
+        <ScrollArea
           aria-label="Watchlist groups"
-          className="min-h-0 min-w-0 overflow-x-auto overflow-y-hidden overscroll-x-contain pb-1"
+          className="h-[calc(100dvh-4rem)] min-h-0 min-w-0 *:data-[orientation=vertical]:hidden"
         >
-          <div className="flex w-max items-stretch gap-4">
+          <div className="flex h-full w-max items-stretch gap-4">
             {watchlistGroups.map((group) => (
               <WatchlistGroupCard
                 key={group.name}
@@ -115,7 +116,8 @@ export function WatchlistPage() {
               />
             ))}
           </div>
-        </div>
+          <ScrollBar orientation="horizontal" />
+        </ScrollArea>
       ) : (
         <div className="grid min-h-48 place-items-center text-sm text-muted-foreground">
           No watchlist groups found.
@@ -141,16 +143,16 @@ function WatchlistGroupCard({
     sections[0]
 
   return (
-    <Card className="w-[min(88vw,360px)] shrink-0 overflow-hidden">
-      <CardHeader className="pb-3">
-        <CardTitle>{name}</CardTitle>
+    <Card className="flex h-full w-[min(88vw,360px)] shrink-0 flex-col overflow-hidden">
+      <CardHeader className="shrink-0 pb-2">
+        <CardTitle className="text-base">{name}</CardTitle>
       </CardHeader>
-      <CardContent className="min-w-0 space-y-2 px-2 pb-2">
+      <CardContent className="flex min-h-0 min-w-0 flex-1 flex-col space-y-1.5 overflow-hidden px-2 pb-2">
         {sections.length > 0 ? (
           <>
             <div
               aria-label={`${name} watchlists`}
-              className="flex min-w-0 flex-wrap gap-1 pb-1"
+              className="flex min-w-0 flex-wrap gap-1 overflow-hidden pb-1"
             >
               {sections.map((section) => {
                 const sectionAverageReturn = averageReturn(section.stocks)
@@ -166,7 +168,7 @@ function WatchlistGroupCard({
                   aria-pressed={
                     section.sectionName === activeSection?.sectionName
                   }
-                  className="h-auto min-h-8 max-w-full gap-1.5 whitespace-normal px-2 py-1 text-left text-xs"
+                  className="h-auto min-h-6 max-w-full gap-1 whitespace-normal px-1.5 py-0.5 text-left text-[10px]"
                   onClick={() => onSelectSection(section.sectionName)}
                 >
                   <span>{section.sectionName}</span>
@@ -180,16 +182,16 @@ function WatchlistGroupCard({
               <TradingViewMarketOverview
                 key={`${name}-${activeSection.sectionName}`}
                 sections={[{ sectionName: activeSection.sectionName, symbols: activeSection.symbols }]}
-                className="block h-[min(58vh,560px)] min-h-[min(360px,48vh)] w-full"
+                className="min-h-0 min-w-0 flex-1"
               />
             ) : (
-              <div className="grid h-[min(58vh,560px)] min-h-[min(360px,48vh)] place-items-center text-sm text-muted-foreground">
+              <div className="grid min-h-0 flex-1 place-items-center text-xs text-muted-foreground">
                 No tickers in this watchlist.
               </div>
             )}
           </>
         ) : (
-          <div className="grid h-[min(58vh,560px)] min-h-[min(360px,48vh)] place-items-center text-sm text-muted-foreground">
+          <div className="grid min-h-0 flex-1 place-items-center text-xs text-muted-foreground">
             No subsectors or tickers in this watchlist group.
           </div>
         )}

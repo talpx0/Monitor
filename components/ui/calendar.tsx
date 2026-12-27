@@ -11,6 +11,7 @@ import {
 
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from "lucide-react"
+import { getDateTimeFormatter } from "@/lib/intl-formatters"
 
 function Calendar({
   className,
@@ -40,7 +41,7 @@ function Calendar({
       locale={locale}
       formatters={{
         formatMonthDropdown: (date) =>
-          date.toLocaleString(locale?.code, { month: "short" }),
+          getDateTimeFormatter(locale?.code, { month: "short" }).format(date),
         ...formatters,
       }}
       classNames={{
@@ -198,7 +199,7 @@ function CalendarDayButton({
     <Button
       variant="ghost"
       size="icon"
-      data-day={day.date.toLocaleDateString(locale?.code)}
+      data-day={getDateTimeFormatter(locale?.code, { year: "numeric", month: "numeric", day: "numeric" }).format(day.date)}
       data-selected-single={
         modifiers.selected &&
         !modifiers.range_start &&

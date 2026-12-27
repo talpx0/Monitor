@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Input } from "@/components/ui/input"
+import { getDateTimeFormatter } from "@/lib/intl-formatters"
 import {
   Sheet,
   SheetContent,
@@ -823,7 +824,7 @@ function LiveRelativeTime({ value }: { value: number }) {
 function formatEastern(value: string) {
   const date = new Date(value)
   if (!Number.isFinite(date.getTime())) return "Time unavailable"
-  return new Intl.DateTimeFormat("en-US", {
+  return getDateTimeFormatter("en-US", {
     month: "short",
     day: "numeric",
     hour: "numeric",

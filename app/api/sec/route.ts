@@ -1,7 +1,7 @@
 import { XMLParser } from "fast-xml-parser"
 import { NextResponse } from "next/server"
 
-import tickerData from "@/data/json/sec-tickers.json"
+import tickerData from "@/data/sec/sec-tickers.json"
 import apiConfig from "./sec-api.json"
 import type { SecFiling, SecFilingsPayload } from "@/features/sec-filings/types"
 

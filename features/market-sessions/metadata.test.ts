@@ -1,4 +1,4 @@
-import calendars from "@/data/market-calendars.json"
+import calendars from "@/data/market-session/market-calendars.json"
 import { describe, expect, it } from "vitest"
 
 import { MARKET_METADATA, MARKET_REGIONS } from "./metadata"

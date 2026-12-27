@@ -4,7 +4,7 @@ import { AlertTriangleIcon, ArrowDownIcon, ArrowUpIcon, FileTextIcon, RefreshCwI
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardHeader, CardTitle } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -171,25 +171,26 @@ export function BankruptcyPage() {
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4">
       <Card className="gap-4">
-        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
+        <CardHeader className="flex flex-row flex-wrap items-center gap-3">
           <div>
             <CardTitle className="font-heading text-xl">Nationwide Bankruptcy Dockets</CardTitle>
-            <p className="mt-1 text-sm text-muted-foreground">Public CM/ECF RSS entries from bankruptcy courts. Docket and document links may require PACER; documents are not downloaded.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Public CM/ECF RSS entries from bankruptcy courts.</p>
           </div>
-          <Button variant="outline" size="sm" disabled={refreshing} onClick={() => void load(false, true)}>
-            <RefreshCwIcon className={refreshing ? "animate-spin" : undefined} />
-            {refreshing ? "Refreshing…" : "Refresh"}
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Metric label="Feeds online" value={payload ? `${payload.metadata.successfulFeeds}/${payload.metadata.totalConfiguredFeeds}` : "—"} />
+            <Metric label="Docket entries" value={payload ? String(payload.metadata.totalRecords) : "—"} />
+          </div>
+          <div className="ms-auto flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
+            <Button variant="outline" size="icon-sm" disabled={refreshing} onClick={() => void load(false, true)} aria-label={refreshing ? "Refreshing bankruptcy feeds" : "Refresh bankruptcy feeds"} title={refreshing ? "Refreshing bankruptcy feeds" : "Refresh bankruptcy feeds"}>
+              <RefreshCwIcon className={refreshing ? "animate-spin" : undefined} />
+            </Button>
+            {payload?.metadata.lastSuccessfulRefresh && (
+              <span aria-live="polite" title={formatDate(payload.metadata.lastSuccessfulRefresh)}>
+                <BankruptcyRelativeTime value={Date.parse(payload.metadata.lastSuccessfulRefresh)} />
+              </span>
+            )}
+          </div>
         </CardHeader>
-        <CardContent className="flex flex-wrap items-center gap-3">
-          <Metric label="Feeds online" value={payload ? `${payload.metadata.successfulFeeds}/${payload.metadata.totalConfiguredFeeds}` : "—"} />
-          <Metric label="Docket entries" value={payload ? String(payload.metadata.totalRecords) : "—"} />
-          <p className="ms-auto text-xs text-muted-foreground">
-            {payload?.metadata.lastSuccessfulRefresh
-              ? `Last successful feed refresh ${formatDate(payload.metadata.lastSuccessfulRefresh)}`
-              : loading ? "Loading court feeds…" : "No successful refresh yet"}
-          </p>
-        </CardContent>
       </Card>
 
       <Card className="min-h-0 gap-0 rounded-2xl border py-4 ring-0">
@@ -217,7 +218,7 @@ export function BankruptcyPage() {
             {Array.from({ length: 5 }, (_, index) => <Skeleton key={index} className="mt-2 h-12 w-full" />)}
           </div>
         ) : records.length ? (
-          <PanelScrollArea className="max-h-[calc(100dvh-21rem)] min-h-56 overflow-auto">
+          <PanelScrollArea className="max-h-[calc(100dvh-15rem)] min-h-72 overflow-auto">
             <Table>
               <TableHeader className="sticky top-0 z-10 bg-card">
                 <TableRow>
@@ -312,6 +313,25 @@ function formatDate(value: string) {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return "Time unavailable"
   return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(date)
+}
+
+function BankruptcyRelativeTime({ value }: { value: number }) {
+  const [now, setNow] = useState(() => Date.now())
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 1_000)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  if (!Number.isFinite(value)) return <>Time unavailable</>
+  const seconds = Math.max(0, Math.floor((now - value) / 1_000))
+  if (seconds < 60) return <>{seconds}s ago</>
+  if (seconds < 3_600) return <>{Math.floor(seconds / 60)}m ago</>
+  if (seconds < 86_400) return <>{Math.floor(seconds / 3_600)}h ago</>
+  if (seconds < 604_800) return <>{Math.floor(seconds / 86_400)}d ago</>
+  if (seconds < 2_592_000) return <>{Math.floor(seconds / 604_800)}w ago</>
+  if (seconds < 31_536_000) return <>{Math.floor(seconds / 2_592_000)}mo ago</>
+  return <>{Math.floor(seconds / 31_536_000)}y ago</>
 }
 
 function chapterColor(chapter: string | null) {

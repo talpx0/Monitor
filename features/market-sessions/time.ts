@@ -1,6 +1,7 @@
 import { TZDate } from "@date-fns/tz"
 
-import calendars from "@/data/market-calendars.json"
+import calendars from "@/data/market-session/market-calendars.json"
+import { getDateTimeFormatter } from "@/lib/intl-formatters"
 
 import { MARKET_METADATA, type MarketCalendarId } from "./metadata"
 
@@ -25,7 +26,7 @@ export type VisibleSession = {
 export type LocalDayWindow = { start: number; end: number; duration: number }
 
 export function dateInTimeZone(instant: number | Date, timeZone: string): string {
-  const parts = new Intl.DateTimeFormat("en-CA", {
+  const parts = getDateTimeFormatter("en-CA", {
     timeZone,
     year: "numeric",
     month: "2-digit",
@@ -43,7 +44,7 @@ export function localDayWindow(date: string, timeZone: string): LocalDayWindow {
 }
 
 export function formatClock(instant: number, timeZone: string, withZone = false): string {
-  return new Intl.DateTimeFormat("en-GB", {
+  return getDateTimeFormatter("en-GB", {
     timeZone,
     hour: "2-digit",
     minute: "2-digit",
@@ -55,7 +56,7 @@ export function formatClock(instant: number, timeZone: string, withZone = false)
 export function formatDay(date: string, timeZone: string): string {
   const [year, month, day] = date.split("-").map(Number)
   const instant = TZDate.tz(timeZone, year, month - 1, day, 12).getTime()
-  return new Intl.DateTimeFormat("en-US", {
+  return getDateTimeFormatter("en-US", {
     timeZone,
     weekday: "long",
     month: "long",

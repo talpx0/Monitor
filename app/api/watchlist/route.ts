@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 
 import { MARKET_PERIODS, type MarketPeriod, type WatchlistStock } from "@/features/watchlist/types"
+import { getDateTimeFormatter } from "@/lib/intl-formatters"
 
 export const dynamic = "force-dynamic"
 export const revalidate = 0
@@ -89,7 +90,6 @@ async function readWatchlist(spreadsheetId: string): Promise<SheetRecord[]> {
         "1W": 14,
         "1M": 15,
         "3M": 16,
-        YTD: 17,
       }[period]]),
     ])) as Record<MarketPeriod, number | null>
 
@@ -157,7 +157,7 @@ type WallTime = { year: number; month: number; day: number; hour: number; minute
 
 function wallTimeInTimezoneToIso(wallTime: WallTime, timezone: string): string {
   const targetUtc = Date.UTC(wallTime.year, wallTime.month - 1, wallTime.day, wallTime.hour, wallTime.minute, wallTime.second)
-  const formatter = new Intl.DateTimeFormat("en-CA", {
+  const formatter = getDateTimeFormatter("en-CA", {
     timeZone: timezone,
     year: "numeric", month: "2-digit", day: "2-digit",
     hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",

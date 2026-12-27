@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 
 import reverseEarnings from "@/data/reverse-earnings.json"
 import upcomingEarnings from "@/data/upcoming-earnings.json"
+import { getDateTimeFormatter } from "@/lib/intl-formatters"
 
 type EarningsRecord = {
   earnings_date?: unknown
@@ -124,7 +125,7 @@ const repository = "talpx0/Monitor"
 const branch = "main"
 const workflow = "prices.yml"
 const freshnessMs = 15 * 60 * 1000
-const marketTime = new Intl.DateTimeFormat("en-US", {
+const marketTime = getDateTimeFormatter("en-US", {
   timeZone: "America/New_York",
   weekday: "short",
   hour: "2-digit",
@@ -232,7 +233,7 @@ function numberOrNull(value: unknown) {
 }
 
 function newYorkDate() {
-  const parts = new Intl.DateTimeFormat("en-US", {
+  const parts = getDateTimeFormatter("en-US", {
     timeZone: "America/New_York",
     year: "numeric",
     month: "2-digit",

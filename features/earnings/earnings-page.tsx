@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
+import { getDateTimeFormatter } from "@/lib/intl-formatters"
 import {
   Select,
   SelectContent,
@@ -90,11 +91,11 @@ export function EarningsPage() {
   )
   const month = new Date(`${data.today}T12:00:00Z`)
   month.setUTCMonth(month.getUTCMonth() + monthOffset)
-  const monthLabel = month.toLocaleDateString("en-US", {
+  const monthLabel = getDateTimeFormatter("en-US", {
     month: "long",
     year: "numeric",
     timeZone: "UTC",
-  })
+  }).format(month)
   const calendarDays = getCalendarDays(month, days, mode, week)
 
   const loadEarnings = useCallback(async () => {
@@ -172,15 +173,8 @@ export function EarningsPage() {
     setQuery("")
     setFilter("all")
     if (nextMode === "earnings") {
-      const combinedDays = combineEarningsDays(data.days, data.upcoming ?? [])
-      const [minMonth, maxMonth] = availableMonthRange(combinedDays, data.today)
-      const initialMonth = Math.min(maxMonth, Math.max(minMonth, 0))
-      const targetMonth = new Date(`${data.today}T12:00:00Z`)
-      targetMonth.setUTCMonth(targetMonth.getUTCMonth() + initialMonth)
-      const monthStart = new Date(Date.UTC(targetMonth.getUTCFullYear(), targetMonth.getUTCMonth(), 1)).toISOString().slice(0, 10)
-      const monthEnd = new Date(Date.UTC(targetMonth.getUTCFullYear(), targetMonth.getUTCMonth() + 1, 0)).toISOString().slice(0, 10)
-      setMonthOffset(initialMonth)
-      setSelected(combinedDays.find((day) => day.date >= monthStart && day.date <= monthEnd)?.date ?? monthStart)
+      setMonthOffset(0)
+      setSelected(data.today)
     } else {
       setMonthOffset(0)
       setSelected(data.today)
@@ -254,7 +248,7 @@ export function EarningsPage() {
             <Tabs value={mode} onValueChange={changeMode} className="pt-3">
               <TabsList>
                 <TabsTrigger value="reverse">Reverse earnings</TabsTrigger>
-                <TabsTrigger value="earnings">Earning</TabsTrigger>
+                <TabsTrigger value="earnings">Now &amp; Upcoming</TabsTrigger>
               </TabsList>
             </Tabs>
           </CardHeader>
@@ -766,13 +760,13 @@ function availableMonthRange(days: EarningsDay[], today: string): [number, numbe
 }
 
 function formatDate(value: string) {
-  return new Date(`${value}T12:00:00Z`).toLocaleDateString("en-US", {
+  return getDateTimeFormatter("en-US", {
     weekday: "long",
     month: "long",
     day: "numeric",
     year: "numeric",
     timeZone: "UTC",
-  })
+  }).format(new Date(`${value}T12:00:00Z`))
 }
 function formatCap(value: number | null) {
   return value == null

@@ -1,6 +1,6 @@
 /**
  * Human-facing exchange details for the calendars present in
- * data/market-calendars.json. Calendar IDs are kept as the stable join key.
+ * data/market-session/market-calendars.json. Calendar IDs are kept as the stable join key.
  * Aliases are not represented in that source file, so this mapping contains
  * only the source's canonical IDs.
  */

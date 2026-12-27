@@ -3,12 +3,13 @@
 import { ArrowLeftIcon, ArrowRightIcon, CalendarDaysIcon } from "lucide-react"
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react"
 
-import calendars from "@/data/market-calendars.json"
+import calendars from "@/data/market-session/market-calendars.json"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
+import { getDateTimeFormatter } from "@/lib/intl-formatters"
 
 import { MARKET_METADATA, MARKET_REGIONS, type MarketCalendarId, type MarketRegion } from "./metadata"
 import { dateInTimeZone, formatClock, formatDay, localDayWindow, scheduledStatus, sessionsForLocalDay, shiftLocalDate, type VisibleSession } from "./time"
@@ -71,8 +72,9 @@ function relativeTime(target: number, now: number) {
 
 function sessionTitle(session: VisibleSession, timeZone: string) {
   const metadata = MARKET_METADATA[session.calendarId]
-  const open = new Intl.DateTimeFormat("en-US", { timeZone, month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZoneName: "short" }).format(session.open)
-  const close = new Intl.DateTimeFormat("en-US", { timeZone, month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZoneName: "short" }).format(session.close)
+  const formatter = getDateTimeFormatter("en-US", { timeZone, month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZoneName: "short" })
+  const open = formatter.format(session.open)
+  const close = formatter.format(session.close)
   return `${metadata.fullName} · scheduled regular session\n${open} – ${close}${session.sourceDate !== dateInTimeZone(session.open, metadata.timeZone) ? `\nExchange session date: ${session.sourceDate}` : ""}`
 }
 

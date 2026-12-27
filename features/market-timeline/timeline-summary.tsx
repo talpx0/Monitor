@@ -5,6 +5,7 @@ import { CalendarDaysIcon } from "lucide-react"
 
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Skeleton } from "@/components/ui/skeleton"
+import { getDateTimeFormatter } from "@/lib/intl-formatters"
 import type { TimelineEvent, TimelineResource, TimelineView } from "@/features/market-timeline/data"
 
 function getEventDate(event: TimelineEvent): Date {
@@ -71,9 +72,9 @@ function isUpcomingEvent(event: TimelineEvent, now: Date): boolean {
 
 function formatEventTime(event: TimelineEvent): string {
   const date = getEventDate(event)
-  const weekday = new Intl.DateTimeFormat(undefined, { weekday: "short" }).format(date)
+  const weekday = getDateTimeFormatter(undefined, { weekday: "short" }).format(date)
   if (event.allDay) return `${weekday} · All day`
-  const time = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(date)
+  const time = getDateTimeFormatter(undefined, { hour: "numeric", minute: "2-digit" }).format(date)
   return `${weekday} · ${time}`
 }
 
