@@ -1,0 +1,2298 @@
+{
+  "version": 2,
+  "groups": [
+    {
+      "id": "dod",
+      "label": "Department of Defense",
+      "items": [
+        {
+          "id": "dod-dod-dow",
+          "label": "Department of Defense (DOD) / Department of War (DOW)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · Defense Department",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=defense-department&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "unverifiedSources": [
+            {
+              "label": "DoD / DoW contract announcements",
+              "url": "https://www.war.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=400&Site=945&max=10",
+              "type": "rss_endpoint_candidate",
+              "enabled": false,
+              "reason": "HTTP 403 during testing"
+            },
+            {
+              "label": "DoD / DoW releases",
+              "url": "https://www.war.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
+              "type": "rss_endpoint_candidate",
+              "enabled": false,
+              "reason": "HTTP 403 during testing"
+            }
+          ],
+          "coverage": "regulatory_only",
+          "coverageNote": "Federal Register notices only. The existing contract RSS candidate remains disabled and is excluded from polling."
+        },
+        {
+          "id": "dod-osc",
+          "label": "Office of Strategic Capital (OSC)",
+          "methods": [
+            "json",
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · \"Office of Strategic Capital\" · Defense Department",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Office+of+Strategic+Capital%22&conditions%5Bagencies%5D%5B%5D=defense-department&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            },
+            {
+              "label": "Research and Engineering · OSC mentions",
+              "url": "https://www.cto.mil/feed/",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "shared",
+              "filterAny": [
+                "Office of Strategic Capital",
+                "OSC financing",
+                "OSC loan"
+              ]
+            }
+          ],
+          "coverageNote": "The Register query finds mentions in defense documents. The parent feed may miss individual loan commitments.",
+          "coverage": "limited"
+        },
+        {
+          "id": "dod-darpa",
+          "label": "Defense Advanced Research Projects Agency (DARPA)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "DARPA news",
+              "url": "https://www.darpa.mil/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "dod-diu",
+          "label": "Defense Innovation Unit (DIU)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "DVIDS · Defense Innovation Unit",
+              "url": "https://www.dvidshub.net/rss/unit/7732",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "media"
+            }
+          ],
+          "coverageNote": "Unit media only. Open solicitations can be absent.",
+          "coverage": "limited"
+        },
+        {
+          "id": "dod-cdao",
+          "label": "Chief Digital and Artificial Intelligence Office (CDAO)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "DVIDS · Department of War Super Intelligence Office",
+              "url": "https://www.dvidshub.net/rss/unit/8077",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "media"
+            }
+          ],
+          "coverageNote": "The DVIDS channel includes CDAO material under the Super Intelligence Office name.",
+          "coverage": "limited"
+        },
+        {
+          "id": "dod-sco",
+          "label": "Strategic Capabilities Office (SCO)",
+          "methods": [
+            "json",
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · \"Strategic Capabilities Office\" · Defense Department",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Strategic+Capabilities+Office%22&conditions%5Bagencies%5D%5B%5D=defense-department&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            },
+            {
+              "label": "Research and Engineering · SCO mentions",
+              "url": "https://www.cto.mil/feed/",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "shared",
+              "filterAny": [
+                "Strategic Capabilities Office"
+              ]
+            }
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "dod-sda",
+          "label": "Space Development Agency (SDA)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Space Development Agency · Posts",
+              "url": "https://www.sda.mil/wp-json/wp/v2/posts",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "news",
+              "recordsPath": "$"
+            }
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "dod-ssc",
+          "label": "Space Systems Command (SSC)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "DVIDS · Space Systems Command",
+              "url": "https://www.dvidshub.net/rss/unit/2942",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "media"
+            }
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "dod-afwerx",
+          "label": "AFWERX",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "AFWERX · News",
+              "url": "https://afwerx.com/wp-json/wp/v2/news",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "news",
+              "recordsPath": "$"
+            },
+            {
+              "label": "AFWERX · Funding opportunities",
+              "url": "https://afwerx.com/wp-json/wp/v2/v2-open-funding-opp",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "funding",
+              "recordsPath": "$"
+            }
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "dod-spacewerx",
+          "label": "SpaceWERX",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "SpaceWERX · In the news",
+              "url": "https://spacewerx.us/wp-json/wp/v2/in-the-news",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "news",
+              "recordsPath": "$"
+            },
+            {
+              "label": "SpaceWERX · Funding opportunities",
+              "url": "https://spacewerx.us/wp-json/wp/v2/v2-open-funding-opp",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "funding",
+              "recordsPath": "$"
+            }
+          ],
+          "coverageNote": "Check opportunity deadlines before marking entries open.",
+          "coverage": "news"
+        },
+        {
+          "id": "dod-dpa-title-iii",
+          "label": "Defense Production Act Title III (DPA Title III)",
+          "methods": [
+            "rss",
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "DOE · Defense Production Act mentions",
+              "url": "https://www.energy.gov/rss/energygov/2193718",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "shared",
+              "filterAny": [
+                "Defense Production Act",
+                "DPA Title III",
+                "Title III"
+              ]
+            },
+            {
+              "label": "Federal Register · \"Defense Production Act\" · Defense Department",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Defense+Production+Act%22&conditions%5Bagencies%5D%5B%5D=defense-department&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "relatedSourceIds": [
+            "dod-dod-dow"
+          ],
+          "coverageNote": "Includes DOE announcements and defense notices. Check for Title III in the text before tagging an award.",
+          "coverage": "limited"
+        },
+        {
+          "id": "dod-mda",
+          "label": "Missile Defense Agency (MDA)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "DVIDS · Missile Defense Agency",
+              "url": "https://www.dvidshub.net/rss/unit/549",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "media"
+            }
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "dod-dla",
+          "label": "Defense Logistics Agency (DLA)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "DVIDS · Defense Logistics Agency",
+              "url": "https://www.dvidshub.net/rss/unit/824",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "media"
+            }
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "dod-acc",
+          "label": "U.S. Army Contracting Command (ACC)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "DVIDS · U.S. Army Contracting Command",
+              "url": "https://www.dvidshub.net/rss/unit/1418",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "media"
+            }
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "dod-navair",
+          "label": "Naval Air Systems Command (NAVAIR)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "NAVAIR News",
+              "url": "https://www.navair.navy.mil/navair-news.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news",
+              "preprocess": "Strip XML 1.0 prohibited C0 characters except tab, LF and CR before parsing. Use the first anchor in the item description if the link contains encoded markup."
+            }
+          ],
+          "coverageNote": "The XML sample required control-character cleanup. The large feed also contains malformed article links.",
+          "coverage": "news"
+        },
+        {
+          "id": "dod-navsea",
+          "label": "Naval Sea Systems Command (NAVSEA)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "DVIDS · Naval Sea Systems Command (NAVSEA)",
+              "url": "https://www.dvidshub.net/rss/unit/3193",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "media"
+            }
+          ],
+          "coverage": "limited"
+        }
+      ]
+    },
+    {
+      "id": "doe",
+      "label": "Department of Energy",
+      "items": [
+        {
+          "id": "doe-doe",
+          "label": "Department of Energy (DOE)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "Energy News",
+              "url": "https://www.energy.gov/rss/energygov/2193718",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "doe-edf",
+          "label": "Office of Energy Dominance Financing (EDF)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "Energy Dominance Financing · EDF News",
+              "url": "https://www.energy.gov/rss/edf/4820721",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "relatedSourceIds": [
+            "doe-doe"
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "doe-cmei",
+          "label": "Office of Critical Minerals and Energy Innovation (CMEI)",
+          "methods": [
+            "rss",
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "DOE · Critical minerals and energy innovation",
+              "url": "https://www.energy.gov/rss/energygov/2193718",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "shared",
+              "filterAny": [
+                "critical mineral",
+                "critical material",
+                "CMEI",
+                "battery",
+                "batteries",
+                "rare earth",
+                "energy innovation"
+              ]
+            },
+            {
+              "label": "Advanced Materials and Manufacturing Technologies Office news",
+              "url": "https://www.energy.gov/rss/cmei-ammto/4828455",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "program"
+            },
+            {
+              "label": "Office of Clean Energy Demonstrations news",
+              "url": "https://www.energy.gov/rss/cmei-oced/4820508",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "program"
+            },
+            {
+              "label": "Federal Register · \"Critical Minerals\" · Energy Department",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Critical+Minerals%22&conditions%5Bagencies%5D%5B%5D=energy-department&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "relatedSourceIds": [
+            "doe-doe"
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "doe-ne",
+          "label": "Office of Nuclear Energy (NE)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "Nuclear Energy · Press releases",
+              "url": "https://www.energy.gov/rss/ne/2282917",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "doe-ne-funding",
+          "label": "Office of Nuclear Energy (NE) — Funding",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "Nuclear Energy · Funding mentions",
+              "url": "https://www.energy.gov/rss/ne/2282917",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "shared",
+              "filterAny": [
+                "funding",
+                "award",
+                "grant",
+                "million",
+                "billion",
+                "solicitation",
+                "opportunity",
+                "opportunities",
+                "applications"
+              ]
+            }
+          ],
+          "coverageNote": "The dedicated funding feed ended in 2018 in the sample. Filter current nuclear press releases for funding announcements.",
+          "coverage": "limited"
+        },
+        {
+          "id": "doe-oe",
+          "label": "Office of Electricity (OE)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "Office of Electricity · News and Highlights",
+              "url": "https://www.energy.gov/rss/oe/4639501",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "relatedSourceIds": [
+            "doe-doe"
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "doe-arpa-e",
+          "label": "Advanced Research Projects Agency–Energy (ARPA-E)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "DOE · ARPA-E mentions",
+              "url": "https://www.energy.gov/rss/energygov/2193718",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "shared",
+              "filterAny": [
+                "ARPA-E",
+                "Advanced Research Projects Agency-Energy",
+                "Advanced Research Projects Agency – Energy"
+              ]
+            }
+          ],
+          "coverageNote": "Selected DOE announcements mentioning ARPA-E. Funding calls can be absent.",
+          "coverage": "limited"
+        },
+        {
+          "id": "doe-fusion",
+          "label": "Fusion",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "DOE · Fusion mentions",
+              "url": "https://www.energy.gov/rss/energygov/2193718",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "shared",
+              "filterAny": [
+                "fusion",
+                "tokamak",
+                "stellarator"
+              ]
+            }
+          ],
+          "relatedSourceIds": [
+            "doe-doe"
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "doe-ai-quantum",
+          "label": "Artificial Intelligence (AI) & Quantum",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "DOE · AI and quantum mentions",
+              "url": "https://www.energy.gov/rss/energygov/2193718",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "shared",
+              "filterAny": [
+                "artificial intelligence",
+                " AI ",
+                "quantum",
+                "data center",
+                "Genesis Mission",
+                "super intelligence"
+              ]
+            }
+          ],
+          "relatedSourceIds": [
+            "doe-doe"
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "doe-nnsa",
+          "label": "National Nuclear Security Administration (NNSA)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "NNSA news",
+              "url": "https://www.energy.gov/rss/nnsa/2892342",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "doe-spr",
+          "label": "Strategic Petroleum Reserve (SPR)",
+          "methods": [
+            "rss",
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Hydrocarbons and Geothermal Energy · Reserve mentions",
+              "url": "https://www.energy.gov/rss/hgeo/2282977",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "shared",
+              "filterAny": [
+                "Strategic Petroleum Reserve",
+                "SPR",
+                "crude oil reserve"
+              ]
+            },
+            {
+              "label": "Federal Register · \"Strategic Petroleum Reserve\" · Energy Department",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Strategic+Petroleum+Reserve%22&conditions%5Bagencies%5D%5B%5D=energy-department&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "relatedSourceIds": [
+            "doe-doe"
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "doe-otc",
+          "label": "Office of Technology Commercialization (OTC)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "Technology Commercialization · Press releases",
+              "url": "https://www.energy.gov/rss/technologycommercialization/1539436",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "relatedSourceIds": [
+            "doe-doe"
+          ],
+          "coverage": "news"
+        }
+      ]
+    },
+    {
+      "id": "doc",
+      "label": "Department of Commerce",
+      "items": [
+        {
+          "id": "doc-doc",
+          "label": "Department of Commerce (DOC)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Commerce · Consolidated Screening List",
+              "url": "https://data.trade.gov/downloadable_consolidated_screening_list/v1/consolidated.json",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "data",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "doc-chips-program",
+          "label": "Creating Helpful Incentives to Produce Semiconductors (CHIPS) Program",
+          "methods": [
+            "rss",
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "NIST · Electronics news and events",
+              "url": "https://www.nist.gov/news-events/electronics/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "shared",
+              "filterAny": [
+                "CHIPS Program",
+                "CHIPS for America",
+                "CHIPS Act",
+                "CHIPS incentives",
+                "CHIPS award",
+                "CHIPS funding"
+              ]
+            },
+            {
+              "label": "NIST · Manufacturing news and events",
+              "url": "https://www.nist.gov/news-events/manufacturing/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "shared",
+              "filterAny": [
+                "CHIPS Program",
+                "CHIPS for America",
+                "CHIPS Act",
+                "CHIPS incentives",
+                "CHIPS award",
+                "CHIPS funding"
+              ]
+            },
+            {
+              "label": "Federal Register · \"CHIPS\" · National Institute of Standards and Technology",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22CHIPS%22&conditions%5Bagencies%5D%5B%5D=national-institute-of-standards-and-technology&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverageNote": "The NIST feeds overlap. Decode entities before matching and deduplicate by article URL. The Register search covers CHIPS generally.",
+          "coverage": "limited"
+        },
+        {
+          "id": "doc-chips-r-d",
+          "label": "Creating Helpful Incentives to Produce Semiconductors (CHIPS) Research and Development (R&D)",
+          "methods": [
+            "rss",
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "NIST · Electronics news and events",
+              "url": "https://www.nist.gov/news-events/electronics/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "shared",
+              "filterAny": [
+                "CHIPS R&D",
+                "CHIPS Research",
+                "National Semiconductor Technology Center",
+                "NSTC",
+                "NAPMP",
+                "National Advanced Packaging",
+                "CHIPS for America R&D"
+              ]
+            },
+            {
+              "label": "NIST · Manufacturing news and events",
+              "url": "https://www.nist.gov/news-events/manufacturing/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "shared",
+              "filterAny": [
+                "CHIPS R&D",
+                "CHIPS Research",
+                "National Semiconductor Technology Center",
+                "NSTC",
+                "NAPMP",
+                "National Advanced Packaging",
+                "CHIPS for America R&D"
+              ]
+            },
+            {
+              "label": "Federal Register · \"CHIPS\" · National Institute of Standards and Technology",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22CHIPS%22&conditions%5Bagencies%5D%5B%5D=national-institute-of-standards-and-technology&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverageNote": "The NIST feeds overlap. Decode entities before matching and deduplicate by article URL. The Register search covers CHIPS generally.",
+          "coverage": "limited"
+        },
+        {
+          "id": "doc-bis",
+          "label": "Bureau of Industry and Security (BIS)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Commerce · Consolidated Screening List · Bureau of Industry and Security",
+              "url": "https://data.trade.gov/downloadable_consolidated_screening_list/v1/consolidated.json",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "data",
+              "recordsPath": "$.results",
+              "filterField": "source",
+              "filterAny": [
+                "Bureau of Industry and Security"
+              ]
+            },
+            {
+              "label": "Federal Register · Industry and Security Bureau",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverageNote": "Filter the shared list by source. Compare snapshots by source and id to detect changes.",
+          "coverage": "limited"
+        },
+        {
+          "id": "doc-ita",
+          "label": "International Trade Administration (ITA)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Commerce · Consolidated Screening List",
+              "url": "https://data.trade.gov/downloadable_consolidated_screening_list/v1/consolidated.json",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "data",
+              "recordsPath": "$.results"
+            },
+            {
+              "label": "Federal Register · International Trade Administration",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=international-trade-administration&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "doc-ntia",
+          "label": "National Telecommunications and Information Administration (NTIA)",
+          "methods": [
+            "rss",
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "NTIA · New publications, reports and updates",
+              "url": "https://www.ntia.gov/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "program"
+            },
+            {
+              "label": "Federal Register · National Telecommunications and Information Administration",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=national-telecommunications-and-information-administration&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "doc-eda",
+          "label": "Economic Development Administration (EDA)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · Economic Development Administration",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=economic-development-administration&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "regulatory_only"
+        }
+      ]
+    },
+    {
+      "id": "hhs",
+      "label": "Health and Human Services",
+      "items": [
+        {
+          "id": "hhs-hhs",
+          "label": "Department of Health and Human Services (HHS)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "HHS · Latest news",
+              "url": "https://www.hhs.gov/rss/news.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "hhs-fda",
+          "label": "Food and Drug Administration (FDA)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "FDA press releases",
+              "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            },
+            {
+              "label": "FDA recalls, withdrawals and safety alerts",
+              "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/recalls/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "safety"
+            },
+            {
+              "label": "MedWatch safety alerts",
+              "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/medwatch/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "safety"
+            }
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "hhs-cder",
+          "label": "Center for Drug Evaluation and Research (CDER)",
+          "methods": [
+            "rss",
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "FDA · What’s New in Drugs",
+              "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/drugs/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            },
+            {
+              "label": "Drugs@FDA · Applications by latest submission status date",
+              "url": "https://api.fda.gov/drug/drugsfda.json?sort=submissions.submission_status_date:desc&limit=20",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "data",
+              "recordsPath": "$.results"
+            },
+            {
+              "label": "openFDA · Drug recall enforcement reports",
+              "url": "https://api.fda.gov/drug/enforcement.json?sort=report_date:desc&limit=20",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "safety",
+              "recordsPath": "$.results"
+            }
+          ],
+          "relatedSourceIds": [
+            "hhs-fda"
+          ],
+          "coverageNote": "A submission update can involve an existing application. Check the submission type and status before tagging an approval.",
+          "coverage": "news"
+        },
+        {
+          "id": "hhs-cber",
+          "label": "Center for Biologics Evaluation and Research (CBER)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "FDA · What’s New in Vaccines, Blood and Biologics",
+              "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/biologics/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "relatedSourceIds": [
+            "hhs-fda"
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "hhs-cdrh",
+          "label": "Center for Devices and Radiological Health (CDRH)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "openFDA · 510(k) decisions",
+              "url": "https://api.fda.gov/device/510k.json?sort=decision_date:desc&limit=20",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "data",
+              "recordsPath": "$.results"
+            },
+            {
+              "label": "openFDA · Premarket approval decisions",
+              "url": "https://api.fda.gov/device/pma.json?sort=decision_date:desc&limit=20",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "data",
+              "recordsPath": "$.results"
+            },
+            {
+              "label": "openFDA · Device recall enforcement reports",
+              "url": "https://api.fda.gov/device/enforcement.json?sort=report_date:desc&limit=20",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "safety",
+              "recordsPath": "$.results"
+            }
+          ],
+          "relatedSourceIds": [
+            "hhs-fda"
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "hhs-barda",
+          "label": "Biomedical Advanced Research and Development Authority (BARDA)",
+          "methods": [
+            "rss",
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "HHS · BARDA mentions",
+              "url": "https://www.hhs.gov/rss/news.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "shared",
+              "filterAny": [
+                "BARDA",
+                "Biomedical Advanced Research and Development Authority"
+              ]
+            },
+            {
+              "label": "Federal Register · \"BARDA\" · Health and Human Services Department",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22BARDA%22&conditions%5Bagencies%5D%5B%5D=health-and-human-services-department&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "hhs-nih",
+          "label": "National Institutes of Health (NIH)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "NIH Guide · Funding opportunities and notices",
+              "url": "https://grants.nih.gov/grants/guide/newsfeed/fundingopps.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "funding"
+            }
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "hhs-cms",
+          "label": "Centers for Medicare & Medicaid Services (CMS)",
+          "methods": [
+            "json",
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · Centers for Medicare & Medicaid Services",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=centers-for-medicare-medicaid-services&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            },
+            {
+              "label": "HHS · CMS mentions",
+              "url": "https://www.hhs.gov/rss/news.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "shared",
+              "filterAny": [
+                "Medicare",
+                "Medicaid",
+                "CMS"
+              ]
+            }
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "hhs-arpa-h",
+          "label": "Advanced Research Projects Agency for Health (ARPA-H)",
+          "methods": [
+            "rss",
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "HHS · ARPA-H mentions",
+              "url": "https://www.hhs.gov/rss/news.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "shared",
+              "filterAny": [
+                "ARPA-H",
+                "Advanced Research Projects Agency for Health"
+              ]
+            },
+            {
+              "label": "ARPA-H · Selected research projects",
+              "url": "https://arpa-h.gov/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "research"
+            },
+            {
+              "label": "Federal Register · \"ARPA-H\" · Health and Human Services Department",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22ARPA-H%22&conditions%5Bagencies%5D%5B%5D=health-and-human-services-department&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "limited"
+        }
+      ]
+    },
+    {
+      "id": "treasury",
+      "label": "Department of the Treasury",
+      "items": [
+        {
+          "id": "treasury-treasury",
+          "label": "Department of the Treasury (Treasury)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "TreasuryDirect · Announced securities",
+              "url": "https://www.treasurydirect.gov/TA_WS/securities/announced",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "data",
+              "recordsPath": "$"
+            },
+            {
+              "label": "TreasuryDirect · Auction results",
+              "url": "https://www.treasurydirect.gov/TA_WS/securities/auctioned",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "data",
+              "recordsPath": "$"
+            }
+          ],
+          "coverageNote": "Covers Treasury auction announcements and results.",
+          "coverage": "limited"
+        },
+        {
+          "id": "treasury-ofac",
+          "label": "Office of Foreign Assets Control (OFAC)",
+          "methods": [
+            "xml",
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "OFAC · Specially Designated Nationals list",
+              "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML",
+              "type": "xml_endpoint",
+              "format": "xml",
+              "coverage": "data",
+              "recordsPath": "/sdnList/sdnEntry"
+            },
+            {
+              "label": "OFAC · Consolidated non-SDN lists",
+              "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONSOLIDATED.XML",
+              "type": "xml_endpoint",
+              "format": "xml",
+              "coverage": "data",
+              "recordsPath": "/sdnList/sdnEntry"
+            },
+            {
+              "label": "Federal Register · Foreign Assets Control Office",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=foreign-assets-control-office&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverageNote": "Compare snapshots by uid within each list. Follow redirects from the stable URL. These exports omit general licenses and other non-list actions.",
+          "coverage": "limited"
+        },
+        {
+          "id": "treasury-fincen",
+          "label": "Financial Crimes Enforcement Network (FinCEN)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · \"FinCEN\" · Treasury Department",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22FinCEN%22&conditions%5Bagencies%5D%5B%5D=treasury-department&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "regulatory_only"
+        },
+        {
+          "id": "treasury-cfius",
+          "label": "Committee on Foreign Investment in the United States (CFIUS)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · \"CFIUS\" · Treasury Department",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22CFIUS%22&conditions%5Bagencies%5D%5B%5D=treasury-department&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "regulatory_only"
+        },
+        {
+          "id": "treasury-occ",
+          "label": "Office of the Comptroller of the Currency (OCC)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "OCC news",
+              "url": "https://occ.gov/rss/occ_news.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            },
+            {
+              "label": "OCC bulletins",
+              "url": "https://occ.gov/rss/occ_bulletins.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "coverage": "news"
+        }
+      ]
+    },
+    {
+      "id": "doi",
+      "label": "Department of the Interior",
+      "items": [
+        {
+          "id": "doi-usgs-mineral-resources",
+          "label": "U.S. Geological Survey (USGS) — Mineral Resources Program",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · \"Mineral Resources Program\" · Geological Survey",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Mineral+Resources+Program%22&conditions%5Bagencies%5D%5B%5D=geological-survey&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            },
+            {
+              "label": "Federal Register · \"Critical Minerals\" · Geological Survey",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Critical+Minerals%22&conditions%5Bagencies%5D%5B%5D=geological-survey&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "regulatory_only"
+        },
+        {
+          "id": "doi-blm",
+          "label": "Bureau of Land Management (BLM)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "BLM · National Office press releases",
+              "url": "https://www.blm.gov/press-release/national-office/rss",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "coverageNote": "National Office releases only. Separate state feeds cover regional announcements.",
+          "coverage": "news"
+        },
+        {
+          "id": "doi-boem",
+          "label": "Bureau of Ocean Energy Management (BOEM)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "Bureau of Ocean Energy Management news",
+              "url": "https://www.boem.gov/webteam/rss/boem-rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "doi-bsee",
+          "label": "Bureau of Safety and Environmental Enforcement (BSEE)",
+          "methods": [
+            "rss",
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "BSEE · Offshore activity, project updates and releases",
+              "url": "https://www.bsee.gov/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "program"
+            },
+            {
+              "label": "Federal Register · Safety and Environmental Enforcement Bureau",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=safety-and-environmental-enforcement-bureau&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "limited"
+        }
+      ]
+    },
+    {
+      "id": "dhs",
+      "label": "Department of Homeland Security",
+      "items": [
+        {
+          "id": "dhs-cisa",
+          "label": "Cybersecurity and Infrastructure Security Agency (CISA)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · \"Cybersecurity and Infrastructure Security Agency\" · Homeland Security Department",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Cybersecurity+and+Infrastructure+Security+Agency%22&conditions%5Bagencies%5D%5B%5D=homeland-security-department&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverageNote": "Federal Register notices mentioning CISA only. The advisory and catalog candidates remain disabled.",
+          "unverifiedSources": [
+            {
+              "label": "CISA · All cybersecurity advisories",
+              "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+              "type": "rss_endpoint_candidate",
+              "enabled": false,
+              "reason": "HTTP 403 during testing"
+            },
+            {
+              "label": "CISA · Primary KEV catalog",
+              "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+              "type": "json_endpoint_candidate",
+              "enabled": false,
+              "reason": "HTTP 403 during testing"
+            }
+          ],
+          "coverage": "regulatory_only"
+        },
+        {
+          "id": "dhs-s-t-directorate",
+          "label": "Science and Technology Directorate (S&T Directorate)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · \"Science and Technology Directorate\" · Homeland Security Department",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Science+and+Technology+Directorate%22&conditions%5Bagencies%5D%5B%5D=homeland-security-department&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "regulatory_only"
+        },
+        {
+          "id": "dhs-cbp",
+          "label": "U.S. Customs and Border Protection (CBP)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · U.S. Customs and Border Protection",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=u-s-customs-and-border-protection&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "unverifiedSources": [
+            {
+              "label": "CBP · Forced labor",
+              "url": "https://www.cbp.gov/rss/trade/forced-labor",
+              "type": "rss_endpoint_candidate",
+              "enabled": false,
+              "reason": "HTTP 403 during testing"
+            }
+          ],
+          "coverage": "regulatory_only"
+        }
+      ]
+    },
+    {
+      "id": "dot",
+      "label": "Department of Transportation",
+      "items": [
+        {
+          "id": "dot-faa",
+          "label": "Federal Aviation Administration (FAA)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "FAA press releases",
+              "url": "https://www.faa.gov/newsroom/press_releases/rss",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "dot-marad",
+          "label": "Maritime Administration (MARAD)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · Maritime Administration",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=maritime-administration&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "regulatory_only"
+        },
+        {
+          "id": "dot-fra",
+          "label": "Federal Railroad Administration (FRA)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · Federal Railroad Administration",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=federal-railroad-administration&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "regulatory_only"
+        },
+        {
+          "id": "dot-fhwa",
+          "label": "Federal Highway Administration (FHWA)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · Federal Highway Administration",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=federal-highway-administration&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "regulatory_only"
+        },
+        {
+          "id": "dot-build-america-bureau",
+          "label": "Build America Bureau",
+          "methods": [
+            "rss",
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Build America Bureau · Project profiles",
+              "url": "https://www.transportation.gov/buildamerica/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "program"
+            },
+            {
+              "label": "Federal Register · \"Build America Bureau\" · Transportation Department",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Build+America+Bureau%22&conditions%5Bagencies%5D%5B%5D=transportation-department&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "limited"
+        }
+      ]
+    },
+    {
+      "id": "doj",
+      "label": "Department of Justice",
+      "items": [
+        {
+          "id": "doj-antitrust-division",
+          "label": "Antitrust Division",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "DOJ · Antitrust Division press releases",
+              "url": "https://www.justice.gov/news/rss?type%5B0%5D=press_release&field_component=376&search_api_language=en&show_public_archived=0&require_all=0",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "coverage": "news"
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "label": "Department of State",
+      "items": [
+        {
+          "id": "state-foreign-military-sales",
+          "label": "Foreign Military Sales",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · \"Arms Sales Notification\" · Defense Department",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Arms+Sales+Notification%22&conditions%5Bagencies%5D%5B%5D=defense-department&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverageNote": "Published arms sale notifications can follow congressional notification by weeks. They do not confirm a completed sale.",
+          "coverage": "regulatory_only"
+        },
+        {
+          "id": "state-ddtc",
+          "label": "Directorate of Defense Trade Controls (DDTC)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Commerce · Consolidated Screening List · ITAR Debarred (DTC) - State Department",
+              "url": "https://data.trade.gov/downloadable_consolidated_screening_list/v1/consolidated.json",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "data",
+              "recordsPath": "$.results",
+              "filterField": "source",
+              "filterAny": [
+                "ITAR Debarred (DTC) - State Department"
+              ]
+            },
+            {
+              "label": "Federal Register · \"Directorate of Defense Trade Controls\" · State Department",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Directorate+of+Defense+Trade+Controls%22&conditions%5Bagencies%5D%5B%5D=state-department&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverageNote": "Filter the shared list by source. Compare snapshots by source and id to detect changes.",
+          "coverage": "limited"
+        }
+      ]
+    },
+    {
+      "id": "usda",
+      "label": "Department of Agriculture",
+      "items": [
+        {
+          "id": "usda-rural-development",
+          "label": "Rural Development",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "USDA Rural Development · Latest news",
+              "url": "https://www.rd.usda.gov/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "usda-rural-utilities-service",
+          "label": "Rural Utilities Service",
+          "methods": [
+            "rss",
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Rural Development · Utility mentions",
+              "url": "https://www.rd.usda.gov/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "shared",
+              "filterAny": [
+                "Rural Utilities Service",
+                "broadband",
+                "ReConnect",
+                "electric cooperative",
+                "water and waste",
+                "rural electric"
+              ]
+            },
+            {
+              "label": "Federal Register · Rural Utilities Service",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=rural-utilities-service&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "relatedSourceIds": [
+            "usda-rural-development"
+          ],
+          "coverage": "limited"
+        }
+      ]
+    },
+    {
+      "id": "independent",
+      "label": "Independent agencies and other organizations",
+      "items": [
+        {
+          "id": "independent-exim",
+          "label": "Export-Import Bank of the United States (EXIM)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · Export-Import Bank",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=export-import-bank&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "regulatory_only"
+        },
+        {
+          "id": "independent-dfc",
+          "label": "U.S. International Development Finance Corporation (DFC)",
+          "methods": [
+            "rss",
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "DFC · Investment announcements and news",
+              "url": "https://www.dfc.gov/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            },
+            {
+              "label": "Federal Register · U.S. International Development Finance Corporation",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=u-s-international-development-finance-corporation&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "independent-nrc",
+          "label": "Nuclear Regulatory Commission (NRC)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · Nuclear Regulatory Commission",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=nuclear-regulatory-commission&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "regulatory_only"
+        },
+        {
+          "id": "independent-ferc",
+          "label": "Federal Energy Regulatory Commission (FERC)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · Federal Energy Regulatory Commission",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=federal-energy-regulatory-commission&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "regulatory_only"
+        },
+        {
+          "id": "independent-fcc",
+          "label": "Federal Communications Commission (FCC)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · Federal Communications Commission",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=federal-communications-commission&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "regulatory_only"
+        },
+        {
+          "id": "independent-ftc",
+          "label": "Federal Trade Commission (FTC)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "FTC press releases",
+              "url": "https://www.ftc.gov/feeds/press-release.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            },
+            {
+              "label": "FTC · HSR early termination notices",
+              "url": "https://www.ftc.gov/feeds/hsr-early-termination-notices.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "regulatory"
+            }
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "independent-nasa",
+          "label": "National Aeronautics and Space Administration (NASA)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "NASA · Press releases",
+              "url": "https://www.nasa.gov/wp-json/wp/v2/press-release",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "news",
+              "recordsPath": "$"
+            }
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "independent-nsf",
+          "label": "National Science Foundation (NSF)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "NSF · Award search",
+              "url": "https://api.nsf.gov/services/v1/awards.json?agency=NSF",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "funding",
+              "recordsPath": "$.response.award"
+            }
+          ],
+          "coverageNote": "Award search results may be out of chronological order. Use award IDs and amendment dates to track changes.",
+          "coverage": "limited"
+        },
+        {
+          "id": "independent-epa",
+          "label": "Environmental Protection Agency (EPA)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · Environmental Protection Agency",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=environmental-protection-agency&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "regulatory_only"
+        },
+        {
+          "id": "independent-usitc",
+          "label": "U.S. International Trade Commission (USITC)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "USITC · Current Harmonized Tariff Schedule revision",
+              "url": "https://hts.usitc.gov/reststop/currentRelease",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "data",
+              "recordsPath": "$"
+            },
+            {
+              "label": "Federal Register · International Trade Commission",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=international-trade-commission&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverageNote": "Monitor the release name for a revision. The response identifies the current version without listing individual tariff changes.",
+          "coverage": "limited"
+        },
+        {
+          "id": "independent-gsa",
+          "label": "General Services Administration (GSA)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "Federal Register · General Services Administration",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=general-services-administration&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "regulatory_only"
+        },
+        {
+          "id": "independent-sec",
+          "label": "Securities and Exchange Commission (SEC)",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "SEC press releases",
+              "url": "https://www.sec.gov/news/pressreleases.rss",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            },
+            {
+              "label": "SEC trading suspensions",
+              "url": "https://www.sec.gov/enforcement-litigation/trading-suspensions/rss",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "regulatory"
+            },
+            {
+              "label": "SEC litigation releases",
+              "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/rss",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "regulatory"
+            },
+            {
+              "label": "EDGAR · Filings with tagged financial statements",
+              "url": "https://www.sec.gov/Archives/edgar/usgaap.rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "filings"
+            }
+          ],
+          "coverageNote": "The tagged financial statements feed covers a subset of EDGAR.",
+          "coverage": "news"
+        },
+        {
+          "id": "independent-fdic",
+          "label": "Federal Deposit Insurance Corporation (FDIC)",
+          "methods": [
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "FDIC · Latest bank failures",
+              "url": "https://api.fdic.gov/banks/failures?sort_by=FAILDATE&sort_order=DESC&limit=10&format=json",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "data",
+              "recordsPath": "$.data"
+            },
+            {
+              "label": "Federal Register · Federal Deposit Insurance Corporation",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=federal-deposit-insurance-corporation&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "independent-federal-reserve",
+          "label": "Federal Reserve",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "Federal Reserve · All press releases",
+              "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "coverage": "news"
+        }
+      ]
+    },
+    {
+      "id": "executive-legislative",
+      "label": "Executive Office and legislative branch",
+      "items": [
+        {
+          "id": "executive-legislative-white-house",
+          "label": "White House",
+          "methods": [
+            "rss",
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "White House · Presidential actions",
+              "url": "https://www.whitehouse.gov/presidential-actions/feed/",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            },
+            {
+              "label": "White House · Fact sheets",
+              "url": "https://www.whitehouse.gov/fact-sheets/feed/",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            },
+            {
+              "label": "Federal Register · Presidential Document",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Btype%5D%5B%5D=PRESDOCU&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "executive-legislative-ustr",
+          "label": "Office of the United States Trade Representative (USTR)",
+          "methods": [
+            "rss",
+            "json"
+          ],
+          "sources": [
+            {
+              "label": "USTR · Press releases, statements and fact sheets",
+              "url": "https://ustr.gov/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            },
+            {
+              "label": "Federal Register · Trade Representative, Office of United States",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=trade-representative-office-of-united-states&order=newest",
+              "type": "json_endpoint",
+              "format": "json",
+              "coverage": "regulatory",
+              "recordsPath": "$.results"
+            }
+          ],
+          "coverageNote": "An older item appears first. Check all records before sorting by publication date.",
+          "coverage": "news"
+        },
+        {
+          "id": "executive-legislative-congress",
+          "label": "Congress",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "Congress · Bills presented to the President",
+              "url": "https://www.congress.gov/rss/presented-to-president.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "legislation"
+            }
+          ],
+          "coverage": "limited"
+        },
+        {
+          "id": "executive-legislative-house-appropriations-committee",
+          "label": "House Appropriations Committee",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "House Appropriations · Majority news",
+              "url": "https://appropriations.house.gov/rss.xml",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "executive-legislative-senate-appropriations-committee",
+          "label": "Senate Appropriations Committee",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "Senate Appropriations · News",
+              "url": "https://www.appropriations.senate.gov/rss/news/",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "coverage": "news"
+        },
+        {
+          "id": "executive-legislative-house-armed-services-committee",
+          "label": "House Armed Services Committee",
+          "methods": [
+            "rss"
+          ],
+          "sources": [
+            {
+              "label": "House Armed Services · Majority news",
+              "url": "https://armedservices.house.gov/news/rss.aspx",
+              "type": "rss_endpoint",
+              "format": "xml",
+              "coverage": "news"
+            }
+          ],
+          "coverage": "news"
+        }
+      ]
+    }
+  ],
+  "implementationPriorities": [
+    {
+      "id": "rss",
+      "label": "RSS feeds in XML",
+      "organizations": [
+        "OSC",
+        "DARPA",
+        "DIU",
+        "CDAO",
+        "SCO",
+        "SSC",
+        "DPA Title III",
+        "MDA",
+        "DLA",
+        "ACC",
+        "NAVAIR",
+        "NAVSEA",
+        "DOE",
+        "EDF",
+        "CMEI",
+        "NE",
+        "NE — Funding",
+        "OE",
+        "ARPA-E",
+        "Fusion",
+        "AI & Quantum",
+        "NNSA",
+        "SPR",
+        "OTC",
+        "CHIPS Program",
+        "CHIPS R&D",
+        "NTIA",
+        "HHS",
+        "FDA",
+        "CDER",
+        "CBER",
+        "BARDA",
+        "NIH",
+        "CMS",
+        "ARPA-H",
+        "OCC",
+        "BLM",
+        "BOEM",
+        "BSEE",
+        "FAA",
+        "Build America Bureau",
+        "Antitrust Division",
+        "Rural Development",
+        "Rural Utilities Service",
+        "DFC",
+        "FTC",
+        "SEC",
+        "Federal Reserve",
+        "White House",
+        "USTR",
+        "Congress",
+        "House Appropriations Committee",
+        "Senate Appropriations Committee",
+        "House Armed Services Committee"
+      ]
+    },
+    {
+      "id": "json",
+      "label": "JSON feeds and APIs",
+      "organizations": [
+        "DoD / DoW",
+        "OSC",
+        "SCO",
+        "SDA",
+        "AFWERX",
+        "SpaceWERX",
+        "DPA Title III",
+        "CMEI",
+        "SPR",
+        "DOC",
+        "CHIPS Program",
+        "CHIPS R&D",
+        "BIS",
+        "ITA",
+        "NTIA",
+        "EDA",
+        "CDER",
+        "CDRH",
+        "BARDA",
+        "CMS",
+        "ARPA-H",
+        "Treasury",
+        "OFAC",
+        "FinCEN",
+        "CFIUS",
+        "USGS Mineral Resources",
+        "BSEE",
+        "CISA",
+        "S&T Directorate",
+        "CBP",
+        "MARAD",
+        "FRA",
+        "FHWA",
+        "Build America Bureau",
+        "Foreign Military Sales",
+        "DDTC",
+        "Rural Utilities Service",
+        "EXIM",
+        "DFC",
+        "NRC",
+        "FERC",
+        "FCC",
+        "NASA",
+        "NSF",
+        "EPA",
+        "USITC",
+        "GSA",
+        "FDIC",
+        "White House",
+        "USTR"
+      ]
+    },
+    {
+      "id": "xml",
+      "label": "Other XML datasets",
+      "organizations": [
+        "OFAC"
+      ]
+    }
+  ],
+  "notes": [
+    "Only entries in sources are active. The checkedOn date refers to the original endpoint checks. No API keys are embedded. Access and freshness can change.",
+    "Methods match the parser. RSS uses XML channel items. Other XML recordsPath values use local names without namespaces. JSON recordsPath uses JSONPath with $ for the root.",
+    "Use GET and follow redirects. Cache each distinct URL once per cycle, then route its records to matching entries. Deduplicate by source record ID or canonical article URL. Follow pagination when provided.",
+    "For filterAny, use filterField when specified. Otherwise decode entities and match any listed phrase case-insensitively in the title, summary and relevant fields. Treat acronyms as whole words. These keyword filters are approximate.",
+    "The news category indicates at least one news source. The limited category includes parent feeds, program updates, media or datasets. The regulatory_only category means the only active sources are Federal Register queries. They may lag an announcement or omit it entirely.",
+    "RelatedSourceIds are cross-references only. Entries under unverifiedSources are disabled and excluded from methods. Test them separately before use.",
+    "For SEC requests, identify the application and contact in the User-Agent and follow SEC fair access guidance."
+  ],
+  "checkedOn": "2026-12-26"
+}

@@ -237,7 +237,7 @@ export function WatchlistTreemap() {
 
         <HoverCard open={Boolean(activeTheme)} onOpenChange={(open) => { if (!open) closePopup() }}>
           <HoverCardTrigger render={<button type="button" tabIndex={-1} aria-hidden="true" className="pointer-events-none absolute size-px opacity-0" style={{ left: activeTheme?.x ?? -1, top: activeTheme?.y ?? -1 }} />} />
-          {activeTheme && <HoverCardContent side="right" align="start" sideOffset={10} className="news-feed-panel-scroll max-h-[min(70vh,520px)] w-[min(360px,calc(100vw-2rem))] overflow-y-auto rounded-xl p-3 motion-safe:duration-200 motion-safe:ease-out" onPointerEnter={() => { insidePopupRef.current = true; clearTimer(closeTimerRef.current ?? undefined) }} onPointerLeave={() => { insidePopupRef.current = false; scheduleClose() }}>
+          {activeTheme && <HoverCardContent side="right" align="start" sideOffset={10} className="panel-scroll-area max-h-[min(70vh,520px)] w-[min(360px,calc(100vw-2rem))] overflow-y-auto rounded-xl p-3 motion-safe:duration-200 motion-safe:ease-out" onPointerEnter={() => { insidePopupRef.current = true; clearTimer(closeTimerRef.current ?? undefined) }} onPointerLeave={() => { insidePopupRef.current = false; scheduleClose() }}>
             <div className="mb-2 flex items-baseline justify-between gap-3 border-b pb-2">
               <h3 className="truncate text-sm font-semibold">{activeTheme.theme.name}</h3>
               <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">

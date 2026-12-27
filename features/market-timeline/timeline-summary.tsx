@@ -155,7 +155,7 @@ export function TimelineSummary({
             </div>
           </div>
         ) : summaryEvents.length ? (
-          <ul className="news-feed-panel-scroll max-h-128 space-y-1 overflow-y-auto">
+          <ul className="panel-scroll-area max-h-128 space-y-1 overflow-y-auto">
             {summaryEvents.map((event) => (
               <li key={event.id} className="flex min-w-0 gap-2 rounded-lg px-2 py-2 hover:bg-muted/50">
                 <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full" style={{ backgroundColor: event.color }} />

@@ -31,9 +31,10 @@ export function TradingViewHoverChart({ ticker, exchange, theme = "dark", classN
 
         const chart = document.createElement("tv-symbol-overview-chart")
         chart.setAttribute("symbol", symbol)
-        chart.setAttribute("sections", "header,chart,key-stats")
+        chart.setAttribute("sections", "header,chart,key-stats,performance")
         chart.setAttribute("hide-section-titles", "")
         chart.setAttribute("chart-type", "candles")
+        chart.setAttribute("time-frame", "1M")
         chart.setAttribute("transparent", "")
         chart.setAttribute("data-theme", theme)
         chart.style.display = "block"

@@ -77,7 +77,7 @@ export function NewsFeedToolbar({ publishers, excludedPublishers, onTogglePublis
                 <PopoverTitle>Publishers</PopoverTitle>
               </PopoverHeader>
               {publishers.length ? (
-                <div className="news-feed-panel-scroll min-h-0 flex-1 overflow-y-auto">
+                <div className="panel-scroll-area min-h-0 flex-1 overflow-y-auto">
                   <div className="flex flex-col gap-1">
                     {publishers.map((publisher, index) => {
                       const id = `news-publisher-${index}`

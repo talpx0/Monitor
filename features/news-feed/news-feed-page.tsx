@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { PanelScrollArea } from "@/components/ui/panel-scroll-area"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
 import { NewsFeedToolbar } from "@/features/news-feed/news-feed-toolbar"
@@ -220,10 +221,10 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
   const showInitialSkeleton = loading && !payload?.articles.length
   const articleListClass = embedded
     ? "min-w-0 divide-y divide-border"
-    : "news-feed-panel-scroll -me-4 min-h-0 flex-1 divide-y divide-border overflow-y-auto pe-4 sm:-me-5 sm:pe-5"
+    : "panel-scroll-area -me-4 min-h-0 flex-1 divide-y divide-border overflow-y-auto pe-4 sm:-me-5 sm:pe-5"
   const loadingListClass = embedded
     ? "divide-y divide-border"
-    : "news-feed-panel-scroll -me-4 min-h-0 flex-1 divide-y divide-border overflow-y-auto pe-4 sm:-me-5 sm:pe-5"
+    : "panel-scroll-area -me-4 min-h-0 flex-1 divide-y divide-border overflow-y-auto pe-4 sm:-me-5 sm:pe-5"
 
   function togglePublisher(publisher: string, checked: boolean) {
     setExcludedPublishers((current) => checked
@@ -271,10 +272,10 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
               </Select>
             </label>
             <div className="flex items-center gap-3 text-xs text-muted-foreground">
-              {payload?.refreshedAt && <span>Updated <LiveRelativeTime value={payload.refreshedAt} /></span>}
               <Button variant="ghost" size="icon-sm" aria-label="Refresh news" title="Refresh news" disabled={refreshing} onClick={() => void refresh()}>
                 <RefreshCwIcon className={refreshing ? "animate-spin" : undefined} />
               </Button>
+              {payload?.refreshedAt && <LiveRelativeTime value={payload.refreshedAt} />}
               <Button
                 variant="ghost"
                 size="icon-sm"
@@ -351,7 +352,7 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
             </div>
           </div>
           <div className="flex min-h-0 flex-1 flex-col border-t pt-3">
-            <div className="news-feed-panel-scroll -me-4 min-h-0 flex-1 space-y-4 overflow-y-auto pe-4">
+            <PanelScrollArea className="-me-4 flex-1 space-y-4 pe-4">
               {showInitialSkeleton ? (
                 <div className="space-y-5" aria-label="Loading keywords" aria-busy="true">
                   {Array.from({ length: 3 }, (_, groupIndex) => (
@@ -388,7 +389,7 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
                 </section>
               ))}
               {!visibleKeywords.length && !loading && <p className="px-2 py-3 text-xs text-muted-foreground">No active keywords for this category.</p>}
-            </div>
+            </PanelScrollArea>
           </div>
         </Card>
       </aside>}
@@ -458,7 +459,20 @@ function LiveRelativeTime({ value }: { value: string }) {
     return () => window.clearInterval(timer)
   }, [])
 
-  return <span>{formatRelativeTime(value, now)}</span>
+  return <span aria-live="polite">{formatCompactRelativeTime(value, now)}</span>
+}
+
+function formatCompactRelativeTime(value: string, now: number) {
+  const timestamp = Date.parse(value)
+  if (!Number.isFinite(timestamp)) return ""
+  const age = Math.abs(Math.round((timestamp - now) / 1000))
+  if (age < 60) return `${age}s ago`
+  if (age < 3_600) return `${Math.floor(age / 60)}m ago`
+  if (age < 86_400) return `${Math.floor(age / 3_600)}h ago`
+  if (age < 604_800) return `${Math.floor(age / 86_400)}d ago`
+  if (age < 2_592_000) return `${Math.floor(age / 604_800)}w ago`
+  if (age < 31_536_000) return `${Math.floor(age / 2_592_000)}mo ago`
+  return `${Math.floor(age / 31_536_000)}y ago`
 }
 
 function faviconUrl(article: NewsArticle) {

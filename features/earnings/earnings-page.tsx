@@ -9,7 +9,6 @@ import {
   RefreshCwIcon,
 } from "lucide-react"
 import { useCallback, useEffect, useMemo, useState } from "react"
-import Script from "next/script"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -20,6 +19,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { Skeleton } from "@/components/ui/skeleton"
 import {
   Select,
   SelectContent,
@@ -38,6 +38,7 @@ import {
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 import {
+  combineEarningsDays,
   fallbackEarnings,
   normalizeEarningsResponse,
   type EarningsDay,
@@ -58,7 +59,7 @@ type SortKey =
 const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 
 export function EarningsPage() {
-  const [mode, setMode] = useState<EarningsMode>("reverse")
+  const [mode, setMode] = useState<EarningsMode>("earnings")
   const [week, setWeek] = useState(4)
   const [selected, setSelected] = useState(fallbackEarnings.today)
   const [query, setQuery] = useState("")
@@ -69,8 +70,12 @@ export function EarningsPage() {
   const [monthOffset, setMonthOffset] = useState(0)
   const [sortKey, setSortKey] = useState<SortKey>("marketCap")
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc")
+  const [economicCalendarLoaded, setEconomicCalendarLoaded] = useState(false)
 
-  const days = mode === "upcoming" ? (data.upcoming ?? []) : data.days
+  const days = mode === "earnings"
+    ? combineEarningsDays(data.days, data.upcoming ?? [])
+    : data.days
+  const [minAvailableMonth, maxAvailableMonth] = availableMonthRange(days, data.today)
   const selectedDay = days.find(
     (day) => day.date === sourceDate(selected, mode, week)
   )
@@ -164,21 +169,32 @@ export function EarningsPage() {
   function changeMode(value: string) {
     const nextMode = value as EarningsMode
     setMode(nextMode)
-    setMonthOffset(0)
     setQuery("")
     setFilter("all")
-    setSelected(data.today)
+    if (nextMode === "earnings") {
+      const combinedDays = combineEarningsDays(data.days, data.upcoming ?? [])
+      const [minMonth, maxMonth] = availableMonthRange(combinedDays, data.today)
+      const initialMonth = Math.min(maxMonth, Math.max(minMonth, 0))
+      const targetMonth = new Date(`${data.today}T12:00:00Z`)
+      targetMonth.setUTCMonth(targetMonth.getUTCMonth() + initialMonth)
+      const monthStart = new Date(Date.UTC(targetMonth.getUTCFullYear(), targetMonth.getUTCMonth(), 1)).toISOString().slice(0, 10)
+      const monthEnd = new Date(Date.UTC(targetMonth.getUTCFullYear(), targetMonth.getUTCMonth() + 1, 0)).toISOString().slice(0, 10)
+      setMonthOffset(initialMonth)
+      setSelected(combinedDays.find((day) => day.date >= monthStart && day.date <= monthEnd)?.date ?? monthStart)
+    } else {
+      setMonthOffset(0)
+      setSelected(data.today)
+    }
   }
 
   function changeMonth(direction: -1 | 1) {
-    const nextOffset =
-      mode === "upcoming"
-        ? Math.min(1, Math.max(0, monthOffset + direction))
-        : monthOffset + direction
+    const nextOffset = mode === "earnings"
+      ? Math.min(maxAvailableMonth, Math.max(minAvailableMonth, monthOffset + direction))
+      : monthOffset + direction
     if (nextOffset === monthOffset) return
 
     setMonthOffset(nextOffset)
-    if (mode === "upcoming") {
+    if (mode === "earnings") {
       const targetMonth = new Date(`${data.today}T12:00:00Z`)
       targetMonth.setUTCMonth(targetMonth.getUTCMonth() + nextOffset)
       const monthStart = new Date(
@@ -191,10 +207,10 @@ export function EarningsPage() {
       )
         .toISOString()
         .slice(0, 10)
-      const firstScheduledDate = data.upcoming?.find(
+      const firstEarningsDate = days.find(
         (day) => day.date >= monthStart && day.date <= monthEnd
       )?.date
-      setSelected(firstScheduledDate ?? monthStart)
+      setSelected(firstEarningsDate ?? monthStart)
     }
   }
 
@@ -238,7 +254,7 @@ export function EarningsPage() {
             <Tabs value={mode} onValueChange={changeMode} className="pt-3">
               <TabsList>
                 <TabsTrigger value="reverse">Reverse earnings</TabsTrigger>
-                <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
+                <TabsTrigger value="earnings">Earning</TabsTrigger>
               </TabsList>
             </Tabs>
           </CardHeader>
@@ -266,7 +282,7 @@ export function EarningsPage() {
                 variant="outline"
                 size="icon-sm"
                 aria-label="Previous month"
-                disabled={mode === "upcoming" && monthOffset === 0}
+                disabled={mode === "earnings" && monthOffset <= minAvailableMonth}
                 onClick={() => changeMonth(-1)}
               >
                 <ChevronLeftIcon />
@@ -276,7 +292,7 @@ export function EarningsPage() {
                 variant="outline"
                 size="icon-sm"
                 aria-label="Next month"
-                disabled={mode === "upcoming" && monthOffset === 1}
+                disabled={mode === "earnings" && monthOffset >= maxAvailableMonth}
                 onClick={() => changeMonth(1)}
               >
                 <ChevronRightIcon />
@@ -321,30 +337,44 @@ export function EarningsPage() {
         </Card>
         <Card className="min-w-0 gap-0 overflow-hidden py-0">
           <CardContent className="p-0">
-            <div className="min-h-150 w-full overflow-hidden">
-              <div
-                className="traderwaves-widget"
-                data-widget="economic-calendar"
-                data-theme="dark"
-                data-transparent="true"
-                data-period="today"
-                data-countries="US"
-                data-impacts="high,medium"
-              >
-                Economic calendar by{" "}
-                <a
-                  href="https://traderwaves.com/?utm_source=widget&utm_medium=embed&utm_campaign=economic-calendar"
-                  rel="noopener"
-                  target="_blank"
-                >
-                  TraderWaves
-                </a>
-              </div>
-              <Script
-                id="traderwaves-economic-calendar"
-                src="https://traderwaves.com/app/embed/v1/loader.js"
-                strategy="afterInteractive"
+            <div className="relative h-150 w-full overflow-hidden">
+              <iframe
+                title="Myfxbook Economic Calendar"
+                src="https://widget.mfbcdn.net/widget/calendar.html?lang=en&impacts=2,3&countries=Australia,Belgium,Canada,China,France,Germany,Italy,Japan,Mexico,New%20Zealand,South%20Africa,Spain,Switzerland,United%20Kingdom,United%20States"
+                className={`h-[calc(100%-30px)] w-full border-0 mix-blend-multiply transition-opacity duration-300 dark:invert dark:mix-blend-screen ${economicCalendarLoaded ? "opacity-100" : "opacity-0"}`}
+                loading="lazy"
+                onLoad={() => {
+                  window.setTimeout(() => setEconomicCalendarLoaded(true), 350)
+                }}
               />
+              {!economicCalendarLoaded && (
+                <div
+                  className="absolute inset-0 z-10 space-y-4 bg-card p-4"
+                  role="status"
+                  aria-label="Loading economic calendar"
+                >
+                  <div className="flex items-center justify-between border-b border-border/60 pb-3">
+                    <Skeleton className="h-5 w-44" />
+                    <Skeleton className="h-8 w-28 rounded-md" />
+                  </div>
+                  <div className="flex gap-3">
+                    <Skeleton className="h-8 w-20 rounded-md" />
+                    <Skeleton className="h-8 w-24 rounded-md" />
+                    <Skeleton className="h-8 w-16 rounded-md" />
+                  </div>
+                  {Array.from({ length: 7 }, (_, index) => (
+                    <div
+                      key={index}
+                      className="flex h-12 items-center gap-3 border-b border-border/40"
+                    >
+                      <Skeleton className="h-4 w-12 shrink-0" />
+                      <Skeleton className="size-4 shrink-0 rounded-full" />
+                      <Skeleton className="h-4 flex-1" />
+                      <Skeleton className="h-4 w-16 shrink-0" />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </CardContent>
         </Card>
@@ -361,7 +391,7 @@ export function EarningsPage() {
             <span className="text-muted-foreground">
               {mode === "reverse"
                 ? `Reported results ${week} weeks earlier`
-                : "Upcoming earnings"}
+                : "Reported and upcoming earnings"}
             </span>
             <span className="text-muted-foreground">
               {selectedDay?.rows.length ?? 0} companies
@@ -716,10 +746,23 @@ function getCalendarDays(
 }
 
 function sourceDate(value: string, mode: EarningsMode, week: number) {
-  if (mode === "upcoming") return value
+  if (mode === "earnings") return value
   const date = new Date(`${value}T12:00:00Z`)
   date.setUTCDate(date.getUTCDate() - week * 7)
   return date.toISOString().slice(0, 10)
+}
+
+function monthOffsetFromToday(value: string, today: string) {
+  const date = new Date(`${value}T12:00:00Z`)
+  const current = new Date(`${today}T12:00:00Z`)
+  return (date.getUTCFullYear() - current.getUTCFullYear()) * 12
+    + date.getUTCMonth() - current.getUTCMonth()
+}
+
+function availableMonthRange(days: EarningsDay[], today: string): [number, number] {
+  if (!days.length) return [0, 0]
+  const offsets = days.map((day) => monthOffsetFromToday(day.date, today))
+  return [Math.min(...offsets), Math.max(...offsets)]
 }
 
 function formatDate(value: string) {

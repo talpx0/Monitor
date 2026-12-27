@@ -301,7 +301,7 @@ function movement(payload: RatePayload, earlier: string) {
 function MetricStrip({ payload }: { payload: RatePayload | null }) {
   const ids = ["EFFR", "SOFR", "IORB", "DGS10", "DGS2"]
   return (
-    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-border sm:grid-cols-3 lg:grid-cols-6">
+    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-border sm:grid-cols-3 lg:grid-cols-5">
       {ids.map((id) => {
         const item = RATE_BY_ID[id]
         const latest = lastValue(payload, id)

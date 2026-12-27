@@ -1,4 +1,4 @@
-export type EarningsMode = "reverse" | "upcoming"
+export type EarningsMode = "reverse" | "earnings"
 
 export type EarningsRow = {
   ticker: string
@@ -21,6 +21,47 @@ export type EarningsDay = {
   date: string
   rows: EarningsRow[]
   complete?: boolean
+}
+
+export function combineEarningsDays(history: EarningsDay[], upcoming: EarningsDay[] = []) {
+  const byDate = new Map<string, Map<string, EarningsRow>>()
+
+  for (const day of [...history, ...upcoming]) {
+    const rowsByTicker = byDate.get(day.date) ?? new Map<string, EarningsRow>()
+    for (const row of day.rows) {
+      const key = row.ticker.toUpperCase()
+      const previous = rowsByTicker.get(key)
+      if (!previous) {
+        rowsByTicker.set(key, row)
+        continue
+      }
+
+      const hasReportedResult = row.eps != null || row.revenue != null
+      const previousHasReportedResult = previous.eps != null || previous.revenue != null
+      rowsByTicker.set(key, {
+        ...previous,
+        ...row,
+        exchange: row.exchange ?? previous.exchange,
+        name: row.name || previous.name,
+        session: row.session === "Unspecified" ? previous.session : row.session,
+        eps: row.eps ?? previous.eps,
+        epsEstimate: row.epsEstimate ?? previous.epsEstimate,
+        revenue: row.revenue ?? previous.revenue,
+        revenueEstimate: row.revenueEstimate ?? previous.revenueEstimate,
+        marketCap: row.marketCap ?? previous.marketCap,
+        epsSurprise: row.epsSurprise ?? previous.epsSurprise,
+        revenueSurprise: row.revenueSurprise ?? previous.revenueSurprise,
+        priceChangeSinceEarnings: row.priceChangeSinceEarnings ?? previous.priceChangeSinceEarnings,
+        result: hasReportedResult || !previousHasReportedResult ? row.result : previous.result,
+        confirmed: row.confirmed ?? previous.confirmed,
+      })
+    }
+    byDate.set(day.date, rowsByTicker)
+  }
+
+  return [...byDate.entries()]
+    .map(([date, rows]) => ({ date, complete: [...history, ...upcoming].find((day) => day.date === date)?.complete, rows: [...rows.values()] }))
+    .sort((left, right) => left.date.localeCompare(right.date))
 }
 
 export type EarningsResponse = {

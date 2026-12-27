@@ -1,6 +1,6 @@
 "use client"
 
-import type { ReactNode } from "react"
+import type { MouseEventHandler, ReactNode } from "react"
 import { useTheme } from "next-themes"
 
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
@@ -16,6 +16,7 @@ type TradingViewCompanyHoverCardProps = {
   children?: ReactNode
   theme?: TradingViewTheme
   triggerClassName?: string
+  onClick?: MouseEventHandler<HTMLAnchorElement>
 }
 
 export function TradingViewCompanyHoverCard({
@@ -24,6 +25,7 @@ export function TradingViewCompanyHoverCard({
   children,
   theme: themeOverride,
   triggerClassName = "font-semibold text-primary underline-offset-4 hover:underline",
+  onClick,
 }: TradingViewCompanyHoverCardProps) {
   const { resolvedTheme } = useTheme()
   const theme = themeOverride ?? (resolvedTheme === "light" ? "light" : "dark")
@@ -37,13 +39,14 @@ export function TradingViewCompanyHoverCard({
         delay={250}
         closeDelay={200}
         className={triggerClassName}
+        onClick={onClick}
       >
         {children ?? ticker}
       </HoverCardTrigger>
       <HoverCardContent
         side="right"
         align="start"
-        className="h-[min(70vh,480px)] max-h-[calc(100vh-2rem)] w-[min(680px,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border-0 bg-popover p-0 shadow-none ring-0"
+        className="h-[min(600px,calc(100vh-2rem))] max-h-[calc(100vh-2rem)] w-[min(760px,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border-0 bg-popover p-0 shadow-lg ring-1 ring-foreground/10"
       >
         <TradingViewCompanyCard ticker={ticker} exchange={exchange} theme={theme} />
       </HoverCardContent>
@@ -68,7 +71,7 @@ export function TradingViewCompanyCard({ ticker, exchange, theme: themeOverride,
       ticker={ticker}
       exchange={exchange}
       theme={theme}
-      className={className ?? "grid h-full min-h-0 min-w-0 grid-cols-1 grid-rows-2 gap-2 overflow-hidden rounded-xl bg-transparent p-2 md:grid-cols-[minmax(0,1fr)_280px] md:grid-rows-1"}
+      className={className ?? "grid h-full min-h-0 min-w-0 grid-cols-1 gap-2 overflow-hidden rounded-xl bg-transparent p-2 md:grid-cols-[minmax(0,1fr)_280px]"}
     />
   )
 }

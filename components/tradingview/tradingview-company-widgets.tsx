@@ -65,10 +65,10 @@ export function TradingViewCompanyWidgets({
       className={`${className ?? ""} bg-transparent`}
       data-tradingview-ticker={normalizedTicker}
     >
-      <div className="chart-panel-scroll min-h-0 min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain md:col-start-1 md:row-start-1">
-        <TradingViewHoverChart ticker={ticker} exchange={exchange ?? null} theme={theme} className="h-full min-h-110 w-full" />
+      <div className="min-h-0 min-w-0 overflow-x-hidden md:col-start-1 md:row-start-1">
+        <TradingViewHoverChart ticker={ticker} exchange={exchange ?? null} theme={theme} className="h-full min-h-0 w-full" />
       </div>
-      <div className="news-feed-panel-scroll min-h-0 min-w-0 overflow-y-auto overscroll-contain md:col-start-2 md:row-start-1">
+      <div className="panel-scroll-area min-h-0 min-w-0 overflow-y-auto overscroll-contain md:col-start-2 md:row-start-1">
         <div ref={widgetsRef} />
       </div>
     </div>
