@@ -15,6 +15,7 @@ import { motion, useSpring, useTransform, type MotionValue } from "motion/react"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { Badge } from "@/components/ui/badge"
+import { RelativeTime } from "@/components/chronicle/relative-time"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
@@ -543,7 +544,7 @@ export function SecFilingsPage() {
               <Button variant="outline" size="icon-sm" onClick={retryCurrentSearch} disabled={refreshDisabled} aria-label={currentLoading ? "Loading filings" : refreshing ? "Refreshing filings" : "Refresh filings"} title={currentLoading ? "Loading filings" : refreshing ? "Refreshing filings" : "Refresh filings"}>
                 <RefreshCwIcon className={currentLoading || refreshing ? "animate-spin" : undefined} />
               </Button>
-              {lastFetchedAt > 0 && <span aria-live="polite"><LiveRelativeTime value={lastFetchedAt} /></span>}
+              {lastFetchedAt > 0 && <RelativeTime value={lastFetchedAt} announce />}
             </div>
           </div>
           {!tickerQuery.trim() && <Tabs value={selectedQuery} onValueChange={changeQuery} className="min-w-0">
@@ -800,25 +801,6 @@ function itemDefinition(form: string, code: string) {
 function filingEvent(filing: SecFiling) {
   const descriptions = filing.items.map((item) => itemDefinition(filing.form, item)).filter((value): value is string => Boolean(value))
   return [...new Set(descriptions)].join(" / ") || groupForForm(filing.form)?.tooltip || "SEC filing"
-}
-
-function LiveRelativeTime({ value }: { value: number }) {
-  const [now, setNow] = useState(() => Date.now())
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setNow(Date.now()), 1_000)
-    return () => window.clearInterval(timer)
-  }, [])
-
-  const seconds = Math.round((value - now) / 1000)
-  const age = Math.abs(seconds)
-  if (age < 60) return <>{age}s ago</>
-  if (age < 3_600) return <>{Math.floor(age / 60)}m ago</>
-  if (age < 86_400) return <>{Math.floor(age / 3_600)}h ago</>
-  if (age < 604_800) return <>{Math.floor(age / 86_400)}d ago</>
-  if (age < 2_592_000) return <>{Math.floor(age / 604_800)}w ago</>
-  if (age < 31_536_000) return <>{Math.floor(age / 2_592_000)}mo ago</>
-  return <>{Math.floor(age / 31_536_000)}y ago</>
 }
 
 function formatEastern(value: string) {

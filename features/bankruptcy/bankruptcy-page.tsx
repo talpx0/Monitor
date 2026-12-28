@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Skeleton } from "@/components/ui/skeleton"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { PanelScrollArea } from "@/components/ui/panel-scroll-area"
+import { RelativeTime } from "@/components/chronicle/relative-time"
 import { getDateTimeFormatter } from "@/lib/intl-formatters"
 
 type BankruptcyRecord = {
@@ -186,7 +187,7 @@ export function BankruptcyPage() {
             </Button>
             {payload?.metadata.lastSuccessfulRefresh && (
               <span aria-live="polite" title={formatDate(payload.metadata.lastSuccessfulRefresh)}>
-                <BankruptcyRelativeTime value={Date.parse(payload.metadata.lastSuccessfulRefresh)} />
+                <RelativeTime value={Date.parse(payload.metadata.lastSuccessfulRefresh)} />
               </span>
             )}
           </div>
@@ -313,25 +314,6 @@ function formatDate(value: string) {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return "Time unavailable"
   return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(date)
-}
-
-function BankruptcyRelativeTime({ value }: { value: number }) {
-  const [now, setNow] = useState(() => Date.now())
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setNow(Date.now()), 1_000)
-    return () => window.clearInterval(timer)
-  }, [])
-
-  if (!Number.isFinite(value)) return <>Time unavailable</>
-  const seconds = Math.max(0, Math.floor((now - value) / 1_000))
-  if (seconds < 60) return <>{seconds}s ago</>
-  if (seconds < 3_600) return <>{Math.floor(seconds / 60)}m ago</>
-  if (seconds < 86_400) return <>{Math.floor(seconds / 3_600)}h ago</>
-  if (seconds < 604_800) return <>{Math.floor(seconds / 86_400)}d ago</>
-  if (seconds < 2_592_000) return <>{Math.floor(seconds / 604_800)}w ago</>
-  if (seconds < 31_536_000) return <>{Math.floor(seconds / 2_592_000)}mo ago</>
-  return <>{Math.floor(seconds / 31_536_000)}y ago</>
 }
 
 function chapterColor(chapter: string | null) {

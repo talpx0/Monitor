@@ -51,17 +51,28 @@ const courtNames: Record<string, string> = {
   wyb: "District of Wyoming",
 }
 
+type KnownBankruptcyCourtCode = (typeof fullCourtCodes)[number] | (typeof partialCourtCodes)[number]
+
+export const BANKRUPTCY_COURT_STATUS_CODES = {
+  active: [
+    "njb", "txnb", "flmb", "cacb", "flsb", "ganb", "deb", "nysb", "laeb", "ilnb",
+    "canb", "txwb", "cob", "mdb", "caeb", "wawb", "paeb", "mab", "tnmb", "nvb",
+    "pawb", "txeb", "vaeb", "mieb", "ksb", "prb", "flnb", "dcb", "insb", "casb",
+    "ncwb", "waeb", "areb", "arwb", "alnb", "meb", "orb", "mnb", "nynb", "gamb",
+    "ohnb", "ohsb", "lawb", "tnwb", "okwb", "mssb", "neb", "tneb", "alsb", "utb",
+    "mowb", "scb", "nywb", "wieb", "moeb", "innb", "almb", "wvnb", "msnb", "kywb",
+    "ncmb", "wiwb", "mtb", "lamb", "gasb", "ilsb", "ctb", "nhb", "vawb", "idb",
+  ],
+  inactive: [
+    "akb", "gub", "hib", "ilcb", "ianb", "iasb", "kyeb", "nmb", "ndb", "nmib",
+    "okeb", "oknb", "rib", "sdb", "vib", "vtb", "wvsb", "wyb",
+  ],
+  failed: ["nyeb", "txsb"],
+} as const satisfies Record<"active" | "inactive" | "failed", readonly KnownBankruptcyCourtCode[]>
+
 const defaultRefreshMs = positiveInteger(process.env.BANKRUPTCY_COURT_REFRESH_MS, 120_000)
 const courtRefreshOverrides = parseRefreshOverrides(process.env.BANKRUPTCY_COURT_REFRESH_OVERRIDES)
-const activeCourtCodes = new Set([
-  "njb", "txnb", "flmb", "cacb", "flsb", "ganb", "deb", "nysb", "laeb", "ilnb",
-  "canb", "txwb", "cob", "mdb", "caeb", "wawb", "paeb", "mab", "tnmb", "nvb",
-  "pawb", "txeb", "vaeb", "mieb", "ksb", "prb", "flnb", "dcb", "insb", "casb",
-  "ncwb", "waeb", "areb", "arwb", "alnb", "meb", "orb", "mnb", "nynb", "gamb",
-  "ohnb", "ohsb", "lawb", "tnwb", "okwb", "mssb", "neb", "tneb", "alsb", "utb",
-  "mowb", "scb", "nywb", "wieb", "moeb", "innb", "almb", "wvnb", "msnb", "kywb",
-  "ncmb", "wiwb", "mtb", "lamb", "gasb", "ilsb", "ctb", "nhb", "vawb", "idb",
-])
+const activeCourtCodes = new Set<string>(BANKRUPTCY_COURT_STATUS_CODES.active)
 
 export const BANKRUPTCY_COURTS: BankruptcyCourt[] = [...fullCourtCodes.map((code) => [code, "full"] as const), ...partialCourtCodes.map((code) => [code, "partial"] as const)]
   .filter(([code]) => activeCourtCodes.has(code))

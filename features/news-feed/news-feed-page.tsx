@@ -4,6 +4,7 @@ import { ArrowDownWideNarrowIcon, ArrowRightIcon, ArrowUpWideNarrowIcon, Chevron
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { Badge } from "@/components/ui/badge"
+import { RelativeTime } from "@/components/chronicle/relative-time"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { PanelScrollArea } from "@/components/ui/panel-scroll-area"
@@ -276,7 +277,7 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
               <Button variant="ghost" size="icon-sm" aria-label="Refresh news" title="Refresh news" disabled={refreshing} onClick={() => void refresh()}>
                 <RefreshCwIcon className={refreshing ? "animate-spin" : undefined} />
               </Button>
-              {payload?.refreshedAt && <LiveRelativeTime value={payload.refreshedAt} />}
+              {payload?.refreshedAt && <RelativeTime value={payload.refreshedAt} announce />}
               <Button
                 variant="ghost"
                 size="icon-sm"
@@ -442,7 +443,9 @@ function NewsArticleRow({ article, compact = false }: { article: NewsArticle; co
         </span>
         <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
           <Clock3Icon className="size-4" aria-hidden="true" />
-          <time dateTime={article.publishedAt ?? undefined} title={absoluteTime}>{validTime ? formatRelativeTime(article.publishedAt!) : "Time unavailable"}</time>
+          <time dateTime={article.publishedAt ?? undefined} title={absoluteTime}>
+            {validTime ? <RelativeTime value={article.publishedAt!} /> : "Time unavailable"}
+          </time>
         </span>
         <a href={article.link} target="_blank" rel="noreferrer" className="ms-auto inline-flex items-center gap-3 py-1 text-sm font-medium hover:text-muted-foreground">
           Continue Reading <ArrowRightIcon className="size-4" aria-hidden="true" />
@@ -450,30 +453,6 @@ function NewsArticleRow({ article, compact = false }: { article: NewsArticle; co
       </div>
     </article>
   )
-}
-
-function LiveRelativeTime({ value }: { value: string }) {
-  const [now, setNow] = useState(() => Date.now())
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setNow(Date.now()), 1_000)
-    return () => window.clearInterval(timer)
-  }, [])
-
-  return <span aria-live="polite">{formatCompactRelativeTime(value, now)}</span>
-}
-
-function formatCompactRelativeTime(value: string, now: number) {
-  const timestamp = Date.parse(value)
-  if (!Number.isFinite(timestamp)) return ""
-  const age = Math.abs(Math.round((timestamp - now) / 1000))
-  if (age < 60) return `${age}s ago`
-  if (age < 3_600) return `${Math.floor(age / 60)}m ago`
-  if (age < 86_400) return `${Math.floor(age / 3_600)}h ago`
-  if (age < 604_800) return `${Math.floor(age / 86_400)}d ago`
-  if (age < 2_592_000) return `${Math.floor(age / 604_800)}w ago`
-  if (age < 31_536_000) return `${Math.floor(age / 2_592_000)}mo ago`
-  return `${Math.floor(age / 31_536_000)}y ago`
 }
 
 function faviconUrl(article: NewsArticle) {
@@ -572,14 +551,3 @@ function formatKeywordLabel(keyword: string) {
   return alternatives.length > 1 ? `${first} ...` : first.replaceAll('"', "")
 }
 
-function formatRelativeTime(value: string, now = Date.now()) {
-  const timestamp = Date.parse(value)
-  if (!Number.isFinite(timestamp)) return ""
-  const seconds = Math.round((timestamp - now) / 1000)
-  const units: Array<[Intl.RelativeTimeFormatUnit, number]> = [["year", 31_536_000], ["month", 2_592_000], ["week", 604_800], ["day", 86_400], ["hour", 3_600], ["minute", 60]]
-  const formatter = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" })
-  for (const [unit, divisor] of units) {
-    if (Math.abs(seconds) >= divisor) return formatter.format(Math.round(seconds / divisor), unit)
-  }
-  return formatter.format(seconds, "second")
-}
