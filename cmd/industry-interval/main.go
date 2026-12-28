@@ -21,8 +21,8 @@ import (
 
 const (
 	narrativeRetentionDays         = 180
-	narrativeMaxRequestsPerSecond  = 2
-	narrativeMaxConcurrentRequests = 2
+	narrativeMaxRequestsPerSecond  = 5
+	narrativeMaxConcurrentRequests = 5
 )
 
 func main() {
@@ -300,6 +300,22 @@ func parseNarrativeRetryAfter(value string, now time.Time) time.Duration {
 		return retryAt.Sub(now)
 	}
 	return 0
+}
+
+func atomicJSON(path string, value any) error {
+	encoded, err := json.MarshalIndent(value, "", "  ")
+	if err != nil {
+		return err
+	}
+	encoded = append(encoded, '\n')
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	temporaryPath := path + ".tmp"
+	if err := os.WriteFile(temporaryPath, encoded, 0o644); err != nil {
+		return err
+	}
+	return os.Rename(temporaryPath, path)
 }
 
 func countNarrativeRSSItems(items []narrativeRSSItem, sampledAt time.Time) int {
