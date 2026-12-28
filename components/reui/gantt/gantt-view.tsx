@@ -4354,10 +4354,7 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
                   rowColor={row.resource.color}
                   groupCount={groupSegments.length}
                   groupedOccurrences={groupSegments.map((groupSegment) => groupSegment.occurrence)}
-                  className={cn(
-                    "h-full",
-                    translucentGroupKeys.has(groupKey) && "opacity-60"
-                  )}
+                  className="h-full"
                 />
                 {!milestone && placement !== "inside" && (
                   <span
