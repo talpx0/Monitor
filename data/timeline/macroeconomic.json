@@ -118,15 +118,15 @@
       }
     },
     "warnings": [
-      "fomc: upstream has published dates only through 2027-12-08, 50 days short of the window end 2028-01-27. Treat later months as incomplete, not empty.",
-      "macro_releases: upstream has published dates only through 2026-12-31, 392 days short of the window end 2028-01-27. Treat later months as incomplete, not empty.",
-      "treasury_auctions: upstream has published dates only through 2027-01-05, 387 days short of the window end 2028-01-27. Treat later months as incomplete, not empty.",
+      "fomc: upstream has published dates only through 2027-12-08, 51 days short of the window end 2028-01-28. Treat later months as incomplete, not empty.",
+      "macro_releases: upstream has published dates only through 2026-12-31, 393 days short of the window end 2028-01-28. Treat later months as incomplete, not empty.",
+      "treasury_auctions: upstream has published dates only through 2027-01-05, 388 days short of the window end 2028-01-28. Treat later months as incomplete, not empty.",
       "macro_releases: jobless claims dates continue through 2028-01-27, computed from the weekly Thursday pattern (holiday weeks flagged approximate).",
       "macro_releases: retail sales dates continue through 2027-12-15 from the published Census schedule (census.gov/retail/release_schedule.html).",
       "macro_releases: gdp, pce dates continue through 2027-12-22 from the published BEA schedule (bea.gov/news/schedule).",
       "macro_releases: cpi, employment situation, ppi dates continue through 2027-12-15 from the published BLS schedule (data/bls_schedule.json); releases without a published schedule stop where FRED does."
     ],
-    "window_end": "2028-01-27"
+    "window_end": "2028-01-28"
   },
   "disclaimer": "For informational and educational purposes only. Not investment advice. Times are subject to change; verify against official sources before trading.",
   "events": [
@@ -7927,7 +7927,7 @@
       }
     }
   ],
-  "generated_at_utc": "2026-12-27T16:21:12Z",
+  "generated_at_utc": "2026-12-28T20:10:32Z",
   "market_hours": {
     "equities": {
       "afterhours_close": "20:00",
@@ -8020,7 +8020,7 @@
     "vix_source": "Cboe daily VIX history (cboe.com), used for the vol-crush measure."
   },
   "window": {
-    "end": "2028-01-27",
-    "start": "2026-12-27"
+    "end": "2028-01-28",
+    "start": "2026-12-28"
   }
 }
