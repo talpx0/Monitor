@@ -1,6 +1,6 @@
 "use client"
 
-import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarRail, SidebarTrigger } from "@/components/ui/sidebar"
+import { Sidebar, SidebarContent, SidebarFooter, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarRail, useSidebar } from "@/components/ui/sidebar"
 import { NAV } from "@/config/nav"
 
 import { Link, usePathname } from "../framework"
@@ -12,14 +12,12 @@ export function AppSidebar({ badges: _badges, footer }: { config: ShellConfig; b
   const variant = useCustomizer((state) => state.sidebarVariant)
   const collapsible = useCustomizer((state) => state.sidebarCollapsible)
   const direction = useCustomizer((state) => state.direction)
+  const { setOpenMobile } = useSidebar()
   const pathname = usePathname()
   const links = NAV[0]?.items ?? []
 
   return (
     <Sidebar variant={variant} collapsible={collapsible} side={direction === "rtl" ? "right" : "left"}>
-      <SidebarHeader className="flex-row items-center justify-end group-data-[collapsible=icon]:justify-center">
-        <SidebarTrigger />
-      </SidebarHeader>
       <SidebarContent>
         <nav aria-label="Markets" className="flex min-h-0 flex-1 flex-col">
           <div className="flex min-h-0 flex-1 flex-col p-2">
@@ -28,7 +26,7 @@ export function AppSidebar({ badges: _badges, footer }: { config: ShellConfig; b
                 const Icon = link.icon
                 return (
                   <SidebarMenuItem key={link.href}>
-                    <SidebarMenuButton className="group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:[&>span]:hidden" size="lg" tooltip={link.title} isActive={isActive(pathname, link.href)} render={<Link href={link.href} />}>
+                    <SidebarMenuButton className="group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:[&>span]:hidden" size="lg" tooltip={link.title} isActive={isActive(pathname, link.href)} render={<Link href={link.href} onClick={() => setOpenMobile(false)} />}>
                       {Icon && <Icon />}
                       <span>{link.title}</span>
                     </SidebarMenuButton>

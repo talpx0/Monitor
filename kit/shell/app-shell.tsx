@@ -5,15 +5,17 @@ import { useEffect, useLayoutEffect, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Separator } from "@/components/ui/separator"
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { cn } from "@/lib/utils"
 
-import { Link } from "../framework"
+import { Link, usePathname } from "../framework"
 import { useCustomizer } from "../customizer/customizer-provider"
 import { CustomizerPanel } from "../customizer/customizer-panel"
 import { AppSidebar } from "./app-sidebar"
 import { ModeToggle } from "./mode-toggle"
 import { TopNav } from "./top-nav"
+import { activeHref } from "./nav-active"
 import type { ShellConfig } from "./types"
 
 export interface AppShellProps {
@@ -64,8 +66,11 @@ export function AppShell({ config, badges, aside, children }: AppShellProps) {
   const contentWidth = useCustomizer((state) => state.contentWidth)
   const sidebarOpen = useCustomizer((state) => state.sidebarOpen)
   const setCustomizer = useCustomizer((state) => state.set)
+  const pathname = usePathname()
   const Brand = config.brand.logo
   const links = [...config.nav.flatMap((group) => group.items), ...config.secondary]
+  const currentHref = activeHref(pathname, links)
+  const currentTitle = currentHref ? findNavTitle(links, currentHref) : null
   // The shell stays mounted across routes, so the mobile menu closes itself when a link is followed.
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -143,12 +148,26 @@ export function AppShell({ config, badges, aside, children }: AppShellProps) {
         <AppSidebar config={config} badges={badges} footer={sidebarToolbar} />
         {/* min-w-0 lets wide tables scroll inside their card instead of widening the page. */}
         <SidebarInset className="min-w-0">
-          <div className="flex md:hidden">
-            <SidebarTrigger aria-label="Open navigation" />
-          </div>
+          <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur supports-backdrop-filter:bg-background/80 md:rounded-t-xl">
+            <SidebarTrigger className="-ms-1" aria-label="Toggle navigation" />
+            <Separator orientation="vertical" className="me-1 data-vertical:h-4 data-vertical:self-center" />
+            <span className="min-w-0 truncate text-sm font-medium">{currentTitle ?? config.brand.name}</span>
+            {toolbar}
+          </header>
           {main}
         </SidebarInset>
         {aside}
     </SidebarProvider>
   )
+}
+
+function findNavTitle(links: ShellConfig["nav"][number]["items"], href: string): string | null {
+  for (const link of links) {
+    if (link.href === href) return link.title
+    if (link.items) {
+      const nestedTitle = findNavTitle(link.items, href)
+      if (nestedTitle) return nestedTitle
+    }
+  }
+  return null
 }
