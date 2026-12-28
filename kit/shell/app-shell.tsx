@@ -19,7 +19,6 @@ import type { ShellConfig } from "./types"
 export interface AppShellProps {
   config: ShellConfig
   badges: Record<string, number>
-  defaultSidebarOpen?: boolean
   /** Panels rendered beside the content, e.g. an assistant side panel. */
   aside?: React.ReactNode
   children: React.ReactNode
@@ -59,10 +58,12 @@ function TodayDateLabel() {
  * The frame every dashboard page sits in. Layout, sidebar style and content
  * width come from the customizer; navigation comes from `config`.
  */
-export function AppShell({ config, badges, defaultSidebarOpen = false, aside, children }: AppShellProps) {
+export function AppShell({ config, badges, aside, children }: AppShellProps) {
   const layout = useCustomizer((state) => state.layout)
   const customizerHydrated = useCustomizer((state) => state.hydrated)
   const contentWidth = useCustomizer((state) => state.contentWidth)
+  const sidebarOpen = useCustomizer((state) => state.sidebarOpen)
+  const setCustomizer = useCustomizer((state) => state.set)
   const Brand = config.brand.logo
   const links = [...config.nav.flatMap((group) => group.items), ...config.secondary]
   // The shell stays mounted across routes, so the mobile menu closes itself when a link is followed.
@@ -134,7 +135,11 @@ export function AppShell({ config, badges, defaultSidebarOpen = false, aside, ch
   }
 
   return (
-    <SidebarProvider defaultOpen={defaultSidebarOpen} data-app-shell>
+    <SidebarProvider
+      open={sidebarOpen}
+      onOpenChange={(open) => setCustomizer({ sidebarOpen: open })}
+      data-app-shell
+    >
         <AppSidebar config={config} badges={badges} footer={sidebarToolbar} />
         {/* min-w-0 lets wide tables scroll inside their card instead of widening the page. */}
         <SidebarInset className="min-w-0">

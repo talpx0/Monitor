@@ -51,6 +51,7 @@ function createCustomizerStore(defaults: CustomizerSettings) {
           contentWidth: state.contentWidth,
           sidebarVariant: state.sidebarVariant,
           sidebarCollapsible: state.sidebarCollapsible,
+          sidebarOpen: state.sidebarOpen,
           layout: state.layout,
           direction: state.direction,
         }),

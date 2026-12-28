@@ -19,6 +19,7 @@ export interface CustomizerSettings {
   contentWidth: ContentWidth
   sidebarVariant: SidebarVariant
   sidebarCollapsible: SidebarCollapsible
+  sidebarOpen: boolean
   layout: Layout
   direction: Direction
 }
