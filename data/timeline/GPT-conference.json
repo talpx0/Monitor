@@ -1036,6 +1036,21 @@
     "market_impact": "high"
   },
   {
+    "id": "conf-2027-keybanc-industrials",
+    "title": "KeyBanc Industrials & Basic Materials Conference",
+    "start_date": "2027-06-01",
+    "end_date": "2027-06-03",
+    "category": "Industrials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"KeyBanc Industrials & Basic Materials Conference\" OR \"KeyBanc Industrials and Basic Materials Conference\"",
+    "description": "Potential management updates on industrial demand, materials pricing, margins and capital expenditure.",
+    "source_urls": [
+      "https://www.key.com/businesses-institutions/solutions/capital-markets/keybanc-capital-markets-conferences.html"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-deutsche-bank-global-financial-services-conference",
     "title": "Deutsche Bank Global Financial Services Conference",
     "start_date": "2027-06-02",
