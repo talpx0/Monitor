@@ -19,6 +19,7 @@ import type { ShellConfig } from "./types"
 export interface AppShellProps {
   config: ShellConfig
   badges: Record<string, number>
+  defaultSidebarOpen?: boolean
   /** Panels rendered beside the content, e.g. an assistant side panel. */
   aside?: React.ReactNode
   children: React.ReactNode
@@ -58,7 +59,7 @@ function TodayDateLabel() {
  * The frame every dashboard page sits in. Layout, sidebar style and content
  * width come from the customizer; navigation comes from `config`.
  */
-export function AppShell({ config, badges, aside, children }: AppShellProps) {
+export function AppShell({ config, badges, defaultSidebarOpen = false, aside, children }: AppShellProps) {
   const layout = useCustomizer((state) => state.layout)
   const customizerHydrated = useCustomizer((state) => state.hydrated)
   const contentWidth = useCustomizer((state) => state.contentWidth)
@@ -133,7 +134,7 @@ export function AppShell({ config, badges, aside, children }: AppShellProps) {
   }
 
   return (
-    <SidebarProvider data-app-shell>
+    <SidebarProvider defaultOpen={defaultSidebarOpen} data-app-shell>
         <AppSidebar config={config} badges={badges} footer={sidebarToolbar} />
         {/* min-w-0 lets wide tables scroll inside their card instead of widening the page. */}
         <SidebarInset className="min-w-0">

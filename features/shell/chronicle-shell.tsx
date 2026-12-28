@@ -6,11 +6,11 @@ import { AppShell } from "@/kit/shell/app-shell"
 import { ShortcutsProvider } from "@/kit/shortcuts/shortcuts"
 const LINKS = [...NAV.flatMap((group) => group.items), ...SECONDARY_NAV]
 
-function Frame({ children }: { children: React.ReactNode }) {
-  return <AppShell config={SITE} badges={{}}>{children}</AppShell>
+function Frame({ children, defaultSidebarOpen }: { children: React.ReactNode; defaultSidebarOpen: boolean }) {
+  return <AppShell config={SITE} badges={{}} defaultSidebarOpen={defaultSidebarOpen}>{children}</AppShell>
 }
 
-export function ChronicleShell({ children }: { children: React.ReactNode }) {
+export function ChronicleShell({ children, defaultSidebarOpen = false }: { children: React.ReactNode; defaultSidebarOpen?: boolean }) {
   return (
     <ShortcutsProvider
       links={LINKS}
@@ -20,7 +20,7 @@ export function ChronicleShell({ children }: { children: React.ReactNode }) {
         { keys: ["?"], label: "Show these shortcuts" },
       ]}
     >
-      <Frame>{children}</Frame>
+      <Frame defaultSidebarOpen={defaultSidebarOpen}>{children}</Frame>
     </ShortcutsProvider>
   )
 }
