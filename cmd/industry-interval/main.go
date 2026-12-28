@@ -23,6 +23,7 @@ const (
 	narrativeRetentionDays         = 180
 	narrativeMaxRequestsPerSecond  = 5
 	narrativeMaxConcurrentRequests = 5
+	narrativeMaxAttempts           = 5
 )
 
 func main() {
@@ -242,7 +243,7 @@ func fetchNarrativeFrequency(query string, sampledAt time.Time, limiter *narrati
 	endpoint.RawQuery = params.Encode()
 
 	var lastErr error
-	for attempt := 0; attempt < 3; attempt++ {
+	for attempt := 0; attempt < narrativeMaxAttempts; attempt++ {
 		retryDelay := time.Duration(1<<attempt) * 2 * time.Second
 		limiter.wait()
 		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
@@ -278,9 +279,9 @@ func fetchNarrativeFrequency(query string, sampledAt time.Time, limiter *narrati
 			}
 		}
 		cancel()
-		if attempt < 2 {
-			if retryDelay > 30*time.Second {
-				retryDelay = 30 * time.Second
+		if attempt+1 < narrativeMaxAttempts {
+			if retryDelay > time.Minute {
+				retryDelay = time.Minute
 			}
 			time.Sleep(retryDelay)
 		}
