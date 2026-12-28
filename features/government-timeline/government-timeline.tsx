@@ -2,18 +2,26 @@
 
 import { useMemo, useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
-import { ExternalLinkIcon, RefreshCwIcon } from "lucide-react"
+import { ArrowDownWideNarrowIcon, ArrowUpWideNarrowIcon, CalendarDaysIcon, ExternalLinkIcon, RefreshCwIcon } from "lucide-react"
+import type { DateRange } from "react-day-picker"
 
 import { Gantt } from "@/components/reui/gantt/gantt"
 import type { GanttEvent, GanttResource } from "@/components/reui/gantt/gantt-types"
 import { GanttNav } from "@/components/reui/gantt/gantt-nav"
 import { GanttView } from "@/components/reui/gantt/gantt-view"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Calendar } from "@/components/ui/calendar"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { getDateTimeFormatter } from "@/lib/intl-formatters"
-import type { GovernmentAnnouncement } from "@/features/government-catalysts/dod-data"
+import type { GovernmentAnnouncement } from "@/features/government-timeline/government-timeline-data"
+
+interface GovernmentPageOption {
+  slug: string
+  label: string
+  href: string
+}
 
 interface DodSource {
   label: string
@@ -54,6 +62,22 @@ function todayInNewYork(): string {
   return dateInNewYork(new Date().toISOString())
 }
 
+function dateFromCalendarKey(value: string): Date {
+  const [year, month, day] = value.split("-").map(Number)
+  return new Date(year, month - 1, day)
+}
+
+function calendarKeyFromDate(value: Date): string {
+  const year = value.getFullYear()
+  const month = String(value.getMonth() + 1).padStart(2, "0")
+  const day = String(value.getDate()).padStart(2, "0")
+  return `${year}-${month}-${day}`
+}
+
+function formatCalendarDate(value: Date): string {
+  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(value)
+}
+
 function nextDate(value: string): string {
   const date = new Date(`${value}T00:00:00.000Z`)
   date.setUTCDate(date.getUTCDate() + 1)
@@ -74,35 +98,59 @@ interface AnnouncementEventData {
   sourceLabel: string
 }
 
-export function GovernmentCatalystsTimeline({
+export function GovernmentTimeline({
   groups,
   announcements,
+  currentPageSlug,
+  pages,
 }: {
   groups: DodGroup[]
   announcements: GovernmentAnnouncement[]
+  currentPageSlug: string
+  pages: GovernmentPageOption[]
 }) {
   const router = useRouter()
   const [isRefreshing, startRefresh] = useTransition()
   const [selectedGroupId, setSelectedGroupId] = useState("all")
+  const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest")
+  const currentPage = pages.find((page) => page.slug === currentPageSlug)
+  const [calendarOpen, setCalendarOpen] = useState(false)
+  const [dateRange, setDateRange] = useState<DateRange>(() => {
+    const today = dateFromCalendarKey(todayInNewYork())
+    const monthStart = new Date(today.getFullYear(), today.getMonth(), 1)
+    return { from: monthStart, to: today }
+  })
   // The group selector below filters only the news feed; keep the Gantt's
   // resource tree and event set stable when the feed filter changes.
   const visibleGroups = groups
-  const todaysAnnouncements = announcements.filter((announcement) => dateInNewYork(announcement.date) === todayInNewYork())
+  const rangeStart = dateRange.from ? calendarKeyFromDate(dateRange.from) : undefined
+  const rangeEnd = dateRange.to ? calendarKeyFromDate(dateRange.to) : rangeStart
+  const rangeAnnouncements = announcements.filter((announcement) => {
+    const day = dateInNewYork(announcement.date)
+    return (!rangeStart || day >= rangeStart) && (!rangeEnd || day <= rangeEnd)
+  })
   const visibleAnnouncements = selectedGroupId === "all"
-    ? todaysAnnouncements
-    : todaysAnnouncements.filter((announcement) => announcement.groupId === selectedGroupId)
+    ? rangeAnnouncements
+    : rangeAnnouncements.filter((announcement) => announcement.groupId === selectedGroupId)
+  const sortedAnnouncements = [...visibleAnnouncements].sort((left, right) =>
+    sortOrder === "newest"
+      ? right.date.localeCompare(left.date)
+      : left.date.localeCompare(right.date)
+  )
+  const rangeLabel = rangeStart && rangeEnd
+    ? rangeStart === rangeEnd
+      ? rangeStart === todayInNewYork() ? "Today" : formatCalendarDate(dateFromCalendarKey(rangeStart))
+      : `${formatCalendarDate(dateFromCalendarKey(rangeStart))} – ${formatCalendarDate(dateFromCalendarKey(rangeEnd))}`
+    : "Choose date range"
   const items = visibleGroups.flatMap((group) => group.items)
 
-  const resources = useMemo<GanttResource[]>(() => groups.map((group, groupIndex) => ({
-    id: group.id,
-    title: group.label,
-    color: GROUP_COLORS[groupIndex % GROUP_COLORS.length],
-    children: group.items.map((item) => ({
+  const resources = useMemo<GanttResource[]>(() => groups.flatMap((group, groupIndex) =>
+    group.items.map((item) => ({
       id: item.id,
       title: item.label,
       color: GROUP_COLORS[groupIndex % GROUP_COLORS.length],
-    })),
-  })), [groups])
+    }))
+  ), [groups])
 
   const events: GanttEvent<AnnouncementEventData>[] = announcements.map((announcement) => {
     const start = dateInNewYork(announcement.date)
@@ -113,8 +161,7 @@ export function GovernmentCatalystsTimeline({
       end: new Date(`${nextDate(start)}T00:00:00`),
       allDay: true,
       resourceId: announcement.sourceId,
-      color: announcement.priority >= 2 ? "#f59e0b" : GROUP_COLORS[visibleGroups.findIndex((group) => group.id === announcement.groupId) % GROUP_COLORS.length],
-      priority: announcement.priority,
+      color: GROUP_COLORS[visibleGroups.findIndex((group) => group.id === announcement.groupId) % GROUP_COLORS.length],
       readOnly: true,
       data: {
         url: announcement.url,
@@ -130,6 +177,23 @@ export function GovernmentCatalystsTimeline({
 
   return (
     <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <span className="text-sm text-muted-foreground">Government page</span>
+        <Select
+          value={currentPageSlug}
+          onValueChange={(value) => {
+            const page = pages.find((option) => option.slug === value)
+            if (page && page.slug !== currentPageSlug) router.push(page.href)
+          }}
+        >
+          <SelectTrigger className="h-8 min-w-60 max-w-full" aria-label="Choose government page">
+            <SelectValue>{currentPage?.label ?? "Choose government page"}</SelectValue>
+          </SelectTrigger>
+          <SelectContent alignItemWithTrigger={false} className="w-max min-w-60 max-w-[calc(100vw-2rem)]">
+            {pages.map((page) => <SelectItem key={page.slug} value={page.slug}>{page.label}</SelectItem>)}
+          </SelectContent>
+        </Select>
+      </div>
       <div className="min-w-0">
         <Gantt
           aria-label="Government announcements timeline"
@@ -140,7 +204,6 @@ export function GovernmentCatalystsTimeline({
           defaultScale="week"
           defaultZoom={1}
           weekStartsOn={WEEK_STARTS_ON}
-          defaultCollapsedGroups={groups.map((group) => group.id)}
           nowIndicator
           offDays
           offscreenIndicators
@@ -177,24 +240,57 @@ export function GovernmentCatalystsTimeline({
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
         <Card className="h-auto min-h-128 min-w-0 gap-0 p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3">
-            <label className="flex items-center gap-2 text-sm text-muted-foreground">
-              <span>Group</span>
-              <Select value={selectedGroupId} onValueChange={(value) => { if (value) setSelectedGroupId(value) }}>
-                <SelectTrigger className="h-8 min-w-56 max-w-[calc(100vw-8rem)]" aria-label="Filter announcements by government group">
-                  <SelectValue>
-                    {selectedGroupId === "all"
-                      ? "All groups"
-                      : groups.find((group) => group.id === selectedGroupId)?.label ?? "All groups"}
-                  </SelectValue>
-                </SelectTrigger>
-                <SelectContent alignItemWithTrigger={false} className="w-max min-w-56 max-w-[calc(100vw-2rem)]">
-                  <SelectItem value="all">All groups</SelectItem>
-                  {groups.map((group) => <SelectItem key={group.id} value={group.id}>{group.label}</SelectItem>)}
-                </SelectContent>
-              </Select>
-            </label>
-            <div className="flex items-center gap-3 text-xs text-muted-foreground">
-              <span>Today · {visibleAnnouncements.length} {visibleAnnouncements.length === 1 ? "item" : "items"}</span>
+            {groups.length > 1 && (
+              <label className="flex items-center gap-2 text-sm text-muted-foreground">
+                <span>Group</span>
+                <Select value={selectedGroupId} onValueChange={(value) => { if (value) setSelectedGroupId(value) }}>
+                  <SelectTrigger className="h-8 min-w-56 max-w-[calc(100vw-8rem)]" aria-label="Filter announcements by government group">
+                    <SelectValue>
+                      {selectedGroupId === "all"
+                        ? "All groups"
+                        : groups.find((group) => group.id === selectedGroupId)?.label ?? "All groups"}
+                    </SelectValue>
+                  </SelectTrigger>
+                  <SelectContent alignItemWithTrigger={false} className="w-max min-w-56 max-w-[calc(100vw-2rem)]">
+                    <SelectItem value="all">All groups</SelectItem>
+                    {groups.map((group) => <SelectItem key={group.id} value={group.id}>{group.label}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </label>
+            )}
+            <div className="ms-auto flex flex-wrap items-center justify-end gap-2 text-xs text-muted-foreground">
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                aria-label={`Sort ${sortOrder === "newest" ? "oldest" : "newest"} first`}
+                title={`Sort ${sortOrder === "newest" ? "oldest" : "newest"} first`}
+                aria-pressed={sortOrder === "oldest"}
+                onClick={() => setSortOrder((current) => current === "newest" ? "oldest" : "newest")}
+              >
+                {sortOrder === "newest" ? <ArrowDownWideNarrowIcon /> : <ArrowUpWideNarrowIcon />}
+              </Button>
+              <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
+                <PopoverTrigger render={
+                  <Button type="button" variant="outline" size="sm" aria-label={`Choose announcement date range, ${rangeLabel}`} className="h-8 gap-2 px-2 text-xs font-normal text-muted-foreground" />
+                }>
+                  <CalendarDaysIcon className="size-3.5" />
+                  <span>{rangeLabel} · {visibleAnnouncements.length} {visibleAnnouncements.length === 1 ? "item" : "items"}</span>
+                </PopoverTrigger>
+                <PopoverContent align="end" className="w-auto p-2.5">
+                  <Calendar
+                    mode="range"
+                    numberOfMonths={1}
+                    selected={dateRange}
+                    defaultMonth={dateRange.from}
+                    onSelect={(nextRange) => {
+                      if (!nextRange) return
+                      setDateRange(nextRange)
+                      if (nextRange.from && nextRange.to) setCalendarOpen(false)
+                    }}
+                  />
+                </PopoverContent>
+              </Popover>
               <Button
                 type="button"
                 variant="ghost"
@@ -210,15 +306,14 @@ export function GovernmentCatalystsTimeline({
           </div>
           <div className="min-h-0 pt-2">
             {visibleAnnouncements.length === 0 ? (
-              <div className="px-4 py-12 text-center text-sm text-muted-foreground">No government announcements for today in this group.</div>
+              <div className="px-4 py-12 text-center text-sm text-muted-foreground">No government announcements for this date range in this group.</div>
             ) : (
               <ul className="panel-scroll-area max-h-128 divide-y divide-border overflow-y-auto">
-                {visibleAnnouncements.map((announcement) => (
+                {sortedAnnouncements.map((announcement) => (
                   <li key={announcement.id} className="flex min-w-0 flex-col gap-2 px-2 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                     <div className="min-w-0 flex-1">
                       <div className="mb-1 flex flex-wrap items-center gap-2">
                         <span className="text-xs font-medium text-muted-foreground">{itemsById.get(announcement.sourceId)?.label ?? announcement.sourceLabel} · {announcement.groupLabel}</span>
-                        {announcement.priority > 0 && <Badge variant={announcement.priority >= 2 ? "default" : "outline"} className="h-5 px-1.5 text-[10px]">Potential catalyst</Badge>}
                       </div>
                       <h2 className="font-medium leading-snug">{announcement.title}</h2>
                       {announcement.summary && <p className="mt-1 line-clamp-3 text-sm text-muted-foreground">{announcement.summary}</p>}
@@ -238,17 +333,17 @@ export function GovernmentCatalystsTimeline({
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Group coverage</CardTitle>
-            <CardDescription>Configured organizations and announcements currently parsed.</CardDescription>
+            <CardTitle className="text-base">Subcategory coverage</CardTitle>
+            <CardDescription>Configured subcategories and announcements currently parsed.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-2">
-            {groups.map((group, index) => (
-              <div key={group.id} className="flex items-center gap-2 text-sm">
-                <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: GROUP_COLORS[index % GROUP_COLORS.length] }} />
-                <span className="min-w-0 flex-1 truncate" title={group.label}>{group.label}</span>
-                <span className="tabular-nums text-xs text-muted-foreground">{announcements.filter((item) => item.groupId === group.id).length}</span>
+            {groups.flatMap((group, groupIndex) => group.items.map((item) => (
+              <div key={item.id} className="flex items-center gap-2 text-sm">
+                <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: GROUP_COLORS[groupIndex % GROUP_COLORS.length] }} />
+                <span className="min-w-0 flex-1 truncate" title={item.label}>{item.label}</span>
+                <span className="tabular-nums text-xs text-muted-foreground">{itemCounts.get(item.id) ?? 0}</span>
               </div>
-            ))}
+            )))}
           </CardContent>
         </Card>
       </div>

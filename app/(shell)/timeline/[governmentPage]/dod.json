@@ -1,0 +1,336 @@
+{
+  "id": "dod",
+  "label": "Department of Defense",
+  "items": [
+    {
+      "id": "dod-dod-dow",
+      "label": "Department of Defense (DOD) / Department of War (DOW)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "DoD / DoW releases",
+          "url": "https://www.war.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        }
+      ],
+      "coverage": "news",
+      "coverageNote": "DoD / DoW releases."
+    },
+    {
+      "id": "dod-osc",
+      "label": "Office of Strategic Capital (OSC)",
+      "methods": [
+        "json",
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "Federal Register · \"Office of Strategic Capital\" · Defense Department",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Office+of+Strategic+Capital%22&conditions%5Bagencies%5D%5B%5D=defense-department&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        },
+        {
+          "label": "Research and Engineering · OSC mentions",
+          "url": "https://www.cto.mil/feed/",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "shared"
+        }
+      ],
+      "coverageNote": "The Register query finds mentions in defense documents. The parent feed may miss individual loan commitments.",
+      "coverage": "limited"
+    },
+    {
+      "id": "dod-darpa",
+      "label": "Defense Advanced Research Projects Agency (DARPA)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "DARPA news",
+          "url": "https://www.darpa.mil/rss.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        }
+      ],
+      "coverage": "news"
+    },
+    {
+      "id": "dod-diu",
+      "label": "Defense Innovation Unit (DIU)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "DVIDS · Defense Innovation Unit",
+          "url": "https://www.dvidshub.net/rss/unit/7732",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "media"
+        }
+      ],
+      "coverageNote": "Unit media only. Open solicitations can be absent.",
+      "coverage": "limited"
+    },
+    {
+      "id": "dod-cdao",
+      "label": "Chief Digital and Artificial Intelligence Office (CDAO)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "DVIDS · Department of War Super Intelligence Office",
+          "url": "https://www.dvidshub.net/rss/unit/8077",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "media"
+        }
+      ],
+      "coverageNote": "The DVIDS channel includes CDAO material under the Super Intelligence Office name.",
+      "coverage": "limited"
+    },
+    {
+      "id": "dod-sco",
+      "label": "Strategic Capabilities Office (SCO)",
+      "methods": [
+        "json",
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "Federal Register · \"Strategic Capabilities Office\" · Defense Department",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Strategic+Capabilities+Office%22&conditions%5Bagencies%5D%5B%5D=defense-department&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        },
+        {
+          "label": "Research and Engineering · SCO mentions",
+          "url": "https://www.cto.mil/feed/",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "shared"
+        }
+      ],
+      "coverage": "limited"
+    },
+    {
+      "id": "dod-sda",
+      "label": "Space Development Agency (SDA)",
+      "methods": [
+        "rss",
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "Space Development Agency · Posts",
+          "url": "https://www.sda.mil/wp-json/wp/v2/posts",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "news",
+          "recordsPath": "$"
+        }
+      ],
+      "coverage": "news"
+    },
+    {
+      "id": "dod-ssc",
+      "label": "Space Systems Command (SSC)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "DVIDS · Space Systems Command",
+          "url": "https://www.dvidshub.net/rss/unit/2942",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "media"
+        }
+      ],
+      "coverage": "limited"
+    },
+    {
+      "id": "dod-afwerx",
+      "label": "AFWERX",
+      "methods": [
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "AFWERX · News",
+          "url": "https://afwerx.com/wp-json/wp/v2/news",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "news",
+          "recordsPath": "$"
+        },
+        {
+          "label": "AFWERX · Funding opportunities",
+          "url": "https://afwerx.com/wp-json/wp/v2/v2-open-funding-opp",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "funding",
+          "recordsPath": "$"
+        }
+      ],
+      "coverage": "news"
+    },
+    {
+      "id": "dod-spacewerx",
+      "label": "SpaceWERX",
+      "methods": [
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "SpaceWERX · In the news",
+          "url": "https://spacewerx.us/wp-json/wp/v2/in-the-news",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "news",
+          "recordsPath": "$"
+        },
+        {
+          "label": "SpaceWERX · Funding opportunities",
+          "url": "https://spacewerx.us/wp-json/wp/v2/v2-open-funding-opp",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "funding",
+          "recordsPath": "$"
+        }
+      ],
+      "coverageNote": "Check opportunity deadlines before marking entries open.",
+      "coverage": "news"
+    },
+    {
+      "id": "dod-dpa-title-iii",
+      "label": "Defense Production Act Title III (DPA Title III)",
+      "methods": [
+        "rss",
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "DOE · Defense Production Act mentions",
+          "url": "https://www.energy.gov/rss/energygov/2193718",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "shared"
+        },
+        {
+          "label": "Federal Register · \"Defense Production Act\" · Defense Department",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Defense+Production+Act%22&conditions%5Bagencies%5D%5B%5D=defense-department&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "relatedSourceIds": [
+        "dod-dod-dow"
+      ],
+      "coverageNote": "Includes DOE announcements and defense notices. Check for Title III in the text before tagging an award.",
+      "coverage": "limited"
+    },
+    {
+      "id": "dod-mda",
+      "label": "Missile Defense Agency (MDA)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "DVIDS · Missile Defense Agency",
+          "url": "https://www.dvidshub.net/rss/unit/549",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "media"
+        }
+      ],
+      "coverage": "limited"
+    },
+    {
+      "id": "dod-dla",
+      "label": "Defense Logistics Agency (DLA)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "DVIDS · Defense Logistics Agency",
+          "url": "https://www.dvidshub.net/rss/unit/824",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "media"
+        }
+      ],
+      "coverage": "limited"
+    },
+    {
+      "id": "dod-acc",
+      "label": "U.S. Army Contracting Command (ACC)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "DVIDS · U.S. Army Contracting Command",
+          "url": "https://www.dvidshub.net/rss/unit/1418",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "media"
+        }
+      ],
+      "coverage": "limited"
+    },
+    {
+      "id": "dod-navair",
+      "label": "Naval Air Systems Command (NAVAIR)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "NAVAIR News",
+          "url": "https://www.navair.navy.mil/navair-news.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news",
+          "preprocess": "Strip XML 1.0 prohibited C0 characters except tab, LF and CR before parsing. Use the first anchor in the item description if the link contains encoded markup."
+        }
+      ],
+      "coverageNote": "The XML sample required control-character cleanup. The large feed also contains malformed article links.",
+      "coverage": "news"
+    },
+    {
+      "id": "dod-navsea",
+      "label": "Naval Sea Systems Command (NAVSEA)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "DVIDS · Naval Sea Systems Command (NAVSEA)",
+          "url": "https://www.dvidshub.net/rss/unit/3193",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "media"
+        }
+      ],
+      "coverage": "limited"
+    }
+  ]
+}

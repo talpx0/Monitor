@@ -1,10 +1,10 @@
 import "server-only"
 
 import { XMLParser } from "fast-xml-parser"
-import sourceCatalog from "@/app/(shell)/timeline/government-catalysts/government-sources.json"
+import { governmentSourceCatalog } from "@/features/government-timeline/government-timeline-source-catalog"
 
 type JsonRecord = Record<string, unknown>
-type GovernmentGroup = (typeof sourceCatalog.groups)[number]
+type GovernmentGroup = (typeof governmentSourceCatalog.groups)[number]
 type GovernmentItem = GovernmentGroup["items"][number]
 type GovernmentSource = GovernmentItem["sources"][number]
 
@@ -18,11 +18,10 @@ export interface GovernmentAnnouncement {
   date: string
   url: string
   summary: string
-  priority: number
 }
 
 const CACHE_TTL_MS = 5 * 60_000
-const CACHE_VERSION = "government-groups-history-v3"
+const CACHE_VERSION = "government-groups-history-v6"
 const MAX_ANNOUNCEMENTS = 1_000
 const xmlParser = new XMLParser({
   ignoreAttributes: false,
@@ -73,19 +72,6 @@ function arrayOf(value: unknown): unknown[] {
   return value === undefined || value === null ? [] : [value]
 }
 
-function priorityFor(value: string): number {
-  const normalized = value.toLowerCase()
-  const terms = [
-    "contract", "award", "awarded", "funding", "investment", "loan", "grant", "selected",
-    "production", "procurement", "agreement", "delivery order", "idiq", "sbir", "sttr",
-    "prototype", "task order", "appropriation", "authorization", "approval", "approved",
-    "sanction", "entity list", "export control", "trade restriction", "acquisition", "merger",
-    "enforcement", "recall", "clearance", "license", "licence", "rate case", "certificate",
-    "financial assistance", "cooperative agreement", "subsidy", "investment decision",
-  ]
-  return terms.reduce((score, term) => score + (normalized.includes(term) ? 1 : 0), 0)
-}
-
 function parseDate(value: unknown): string | null {
   const raw = text(value)
   if (!raw) return null
@@ -119,7 +105,6 @@ function announcement(input: {
       date,
       url: absoluteUrl,
       summary,
-      priority: priorityFor(`${title} ${summary}`),
     }
   } catch {
     return null
@@ -161,19 +146,22 @@ function firstValue(record: JsonRecord, keys: string[]): unknown {
 
 function parseJson(payload: unknown, group: GovernmentGroup, item: GovernmentItem, source: GovernmentSource): GovernmentAnnouncement[] {
   const root = isRecord(payload) ? payload : {}
-  const records = Array.isArray(payload) ? payload : arrayOf(root.results ?? root.data ?? root.items ?? root.award)
+  const records = Array.isArray(payload) ? payload : arrayOf(root.results ?? root.data ?? root.items ?? root.award ?? root.vulnerabilities)
 
   return records.flatMap((entry) => {
     if (!isRecord(entry)) return []
-    const title = firstValue(entry, ["title", "name", "device_name", "product_description", "award_title", "project_title"])
+    const title = firstValue(entry, ["title", "name", "cveID", "device_name", "product_description", "award_title", "project_title"])
     const link = firstValue(entry, ["html_url", "url", "link", "packageLink", "web_link", "permalink"])
     const date = firstValue(entry, [
-      "publication_date", "publicationDate", "date", "dateIssued", "published", "date_gmt", "decision_date",
+      "publication_date", "publicationDate", "date", "dateIssued", "published", "date_gmt", "decision_date", "dateAdded",
       "effective_date", "effectiveDate", "report_date", "action_date", "startDate", "start_date", "award_date",
       "submission_status_date", "FAILDATE", "auctionDate",
     ])
-    const summary = firstValue(entry, ["abstract", "summary", "description", "excerpt", "content", "abstractText", "awardeeName"])
+    const summary = firstValue(entry, ["abstract", "summary", "description", "shortDescription", "excerpt", "content", "abstractText", "awardeeName"])
     let normalizedLink = link
+    if (!normalizedLink && typeof entry.cveID === "string") {
+      normalizedLink = `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(entry.cveID)}`
+    }
     if (!normalizedLink && source.url.includes("api.fda.gov")) {
       const identifier = firstValue(entry, ["k_number", "pma_number", "recall_number", "application_number"])
       if (identifier) normalizedLink = source.url
@@ -232,7 +220,7 @@ async function mapWithConcurrency<T, R>(values: T[], concurrency: number, task: 
 
 async function collectAnnouncements(): Promise<GovernmentAnnouncement[]> {
   const uniqueSources = new Map<string, { group: GovernmentGroup; item: GovernmentItem; source: GovernmentSource }>()
-  for (const group of sourceCatalog.groups) {
+  for (const group of governmentSourceCatalog.groups) {
     for (const item of group.items) {
       for (const source of item.sources) {
         if (!["rss_endpoint", "json_endpoint", "xml_endpoint"].includes(source.type)) continue
@@ -248,8 +236,7 @@ async function collectAnnouncements(): Promise<GovernmentAnnouncement[]> {
     if (result.status !== "fulfilled") continue
     for (const record of result.value) {
       const canonicalUrl = record.url.split("#")[0].replace(/\/$/, "").toLowerCase()
-      const current = deduped.get(canonicalUrl)
-      if (!current || record.priority > current.priority) deduped.set(canonicalUrl, record)
+      if (!deduped.has(canonicalUrl)) deduped.set(canonicalUrl, record)
     }
   }
 

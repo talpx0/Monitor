@@ -540,7 +540,7 @@ export function MacroEventsPage() {
               />
             }
           />
-          <RatesChart option={policyOption} className="min-h-[410px] flex-1" />
+          <RatesChart option={policyOption} className="min-h-102.5 flex-1" />
         </Widget>
         <Widget>
           <WidgetHeader
@@ -551,7 +551,7 @@ export function MacroEventsPage() {
               />
             }
           />
-          <RatesChart option={treasuryOption} className="min-h-[410px] flex-1" />
+          <RatesChart option={treasuryOption} className="min-h-102.5 flex-1" />
         </Widget>
       </section>
       <section className="grid gap-4 xl:grid-cols-2">
@@ -608,7 +608,7 @@ export function MacroEventsPage() {
               option={
                 payload ? curveOption(payload, curveDate, compareDate) : {}
               }
-              className="h-[370px]"
+              className="h-92.5"
             />
           </Widget>
           <Card className="p-5">

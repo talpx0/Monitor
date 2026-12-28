@@ -1,6 +1,6 @@
 name: Gmail Archive Sync
 
-on:
+"on":
   workflow_dispatch:
     inputs:
       full_sync:

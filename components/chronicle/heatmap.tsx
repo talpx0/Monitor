@@ -71,7 +71,7 @@ export function Heatmap({
         </table>
       </div>
       <div
-        className="grid items-center gap-[3px]"
+        className="grid items-center gap-0.75"
         style={{ gridTemplateColumns: `2.25rem repeat(${n}, minmax(0, 1fr))` }}
         aria-hidden
       >
@@ -87,7 +87,7 @@ export function Heatmap({
                 title={`${rows[y]} ${columns[x]}: ${format(value)}`}
               >
                 <span
-                  className="aspect-square w-full max-w-8 rounded-[4px]"
+                  className="aspect-square w-full max-w-8 rounded"
                   style={{
                     backgroundColor:
                       value === 0

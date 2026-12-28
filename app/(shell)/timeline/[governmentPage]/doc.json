@@ -1,0 +1,189 @@
+{
+  "id": "doc",
+  "label": "Department of Commerce",
+  "items": [
+    {
+      "id": "doc-doc",
+      "label": "Department of Commerce (DOC)",
+      "methods": [
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "Commerce · Consolidated Screening List",
+          "url": "https://data.trade.gov/downloadable_consolidated_screening_list/v1/consolidated.json",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "data",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverage": "limited"
+    },
+    {
+      "id": "doc-chips-program",
+      "label": "Creating Helpful Incentives to Produce Semiconductors (CHIPS) Program",
+      "methods": [
+        "rss",
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "NIST · Electronics news and events",
+          "url": "https://www.nist.gov/news-events/electronics/rss.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "shared"
+        },
+        {
+          "label": "NIST · Manufacturing news and events",
+          "url": "https://www.nist.gov/news-events/manufacturing/rss.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "shared"
+        },
+        {
+          "label": "Federal Register · \"CHIPS\" · National Institute of Standards and Technology",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22CHIPS%22&conditions%5Bagencies%5D%5B%5D=national-institute-of-standards-and-technology&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverageNote": "The NIST feeds overlap. Deduplicate by article URL. The Register search covers CHIPS generally.",
+      "coverage": "limited"
+    },
+    {
+      "id": "doc-chips-r-d",
+      "label": "Creating Helpful Incentives to Produce Semiconductors (CHIPS) Research and Development (R&D)",
+      "methods": [
+        "rss",
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "NIST · Electronics news and events",
+          "url": "https://www.nist.gov/news-events/electronics/rss.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "shared"
+        },
+        {
+          "label": "NIST · Manufacturing news and events",
+          "url": "https://www.nist.gov/news-events/manufacturing/rss.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "shared"
+        },
+        {
+          "label": "Federal Register · \"CHIPS\" · National Institute of Standards and Technology",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22CHIPS%22&conditions%5Bagencies%5D%5B%5D=national-institute-of-standards-and-technology&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverageNote": "The NIST feeds overlap. Deduplicate by article URL. The Register search covers CHIPS generally.",
+      "coverage": "limited"
+    },
+    {
+      "id": "doc-bis",
+      "label": "Bureau of Industry and Security (BIS)",
+      "methods": [
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "Commerce · Consolidated Screening List · Bureau of Industry and Security",
+          "url": "https://data.trade.gov/downloadable_consolidated_screening_list/v1/consolidated.json",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "data",
+          "recordsPath": "$.results"
+        },
+        {
+          "label": "Federal Register · Industry and Security Bureau",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverageNote": "The full screening list covers multiple agencies. Compare snapshots by source and id to detect changes.",
+      "coverage": "limited"
+    },
+    {
+      "id": "doc-ita",
+      "label": "International Trade Administration (ITA)",
+      "methods": [
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "Commerce · Consolidated Screening List",
+          "url": "https://data.trade.gov/downloadable_consolidated_screening_list/v1/consolidated.json",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "data",
+          "recordsPath": "$.results"
+        },
+        {
+          "label": "Federal Register · International Trade Administration",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=international-trade-administration&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverage": "limited"
+    },
+    {
+      "id": "doc-ntia",
+      "label": "National Telecommunications and Information Administration (NTIA)",
+      "methods": [
+        "rss",
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "NTIA · New publications, reports and updates",
+          "url": "https://www.ntia.gov/rss.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "program"
+        },
+        {
+          "label": "Federal Register · National Telecommunications and Information Administration",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=national-telecommunications-and-information-administration&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverage": "limited"
+    },
+    {
+      "id": "doc-eda",
+      "label": "Economic Development Administration (EDA)",
+      "methods": [
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "Federal Register · Economic Development Administration",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=economic-development-administration&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverage": "regulatory_only"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "dhs",
+  "label": "Department of Homeland Security",
+  "items": [
+    {
+      "id": "dhs-cisa",
+      "label": "Cybersecurity and Infrastructure Security Agency (CISA)",
+      "methods": [
+        "rss",
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "Federal Register · \"Cybersecurity and Infrastructure Security Agency\" · Homeland Security Department",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Cybersecurity+and+Infrastructure+Security+Agency%22&conditions%5Bagencies%5D%5B%5D=homeland-security-department&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        },
+        {
+          "label": "CISA · All cybersecurity advisories",
+          "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        },
+        {
+          "label": "CISA · Primary KEV catalog",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "news"
+        }
+      ],
+      "coverageNote": "Federal Register notices, CISA cybersecurity advisories, and dated additions to the CISA Known Exploited Vulnerabilities catalog.",
+      "coverage": "news"
+    },
+    {
+      "id": "dhs-s-t-directorate",
+      "label": "Science and Technology Directorate (S&T Directorate)",
+      "methods": [
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "Federal Register · \"Science and Technology Directorate\" · Homeland Security Department",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Science+and+Technology+Directorate%22&conditions%5Bagencies%5D%5B%5D=homeland-security-department&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverage": "regulatory_only"
+    },
+    {
+      "id": "dhs-cbp",
+      "label": "U.S. Customs and Border Protection (CBP)",
+      "methods": [
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "Federal Register · U.S. Customs and Border Protection",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=u-s-customs-and-border-protection&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverage": "regulatory_only"
+    }
+  ]
+}

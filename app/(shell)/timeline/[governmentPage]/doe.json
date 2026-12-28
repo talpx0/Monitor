@@ -1,0 +1,265 @@
+{
+  "id": "doe",
+  "label": "Department of Energy",
+  "items": [
+    {
+      "id": "doe-doe",
+      "label": "Department of Energy (DOE)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "Energy News",
+          "url": "https://www.energy.gov/rss/energygov/2193718",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        }
+      ],
+      "coverage": "news"
+    },
+    {
+      "id": "doe-edf",
+      "label": "Office of Energy Dominance Financing (EDF)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "Energy Dominance Financing · EDF News",
+          "url": "https://www.energy.gov/rss/edf/4820721",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        }
+      ],
+      "relatedSourceIds": [
+        "doe-doe"
+      ],
+      "coverage": "news"
+    },
+    {
+      "id": "doe-cmei",
+      "label": "Office of Critical Minerals and Energy Innovation (CMEI)",
+      "methods": [
+        "rss",
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "DOE · Critical minerals and energy innovation",
+          "url": "https://www.energy.gov/rss/energygov/2193718",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "shared"
+        },
+        {
+          "label": "Advanced Materials and Manufacturing Technologies Office news",
+          "url": "https://www.energy.gov/rss/cmei-ammto/4828455",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "program"
+        },
+        {
+          "label": "Office of Clean Energy Demonstrations news",
+          "url": "https://www.energy.gov/rss/cmei-oced/4820508",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "program"
+        },
+        {
+          "label": "Federal Register · \"Critical Minerals\" · Energy Department",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Critical+Minerals%22&conditions%5Bagencies%5D%5B%5D=energy-department&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "relatedSourceIds": [
+        "doe-doe"
+      ],
+      "coverage": "limited"
+    },
+    {
+      "id": "doe-ne",
+      "label": "Office of Nuclear Energy (NE)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "Nuclear Energy · Press releases",
+          "url": "https://www.energy.gov/rss/ne/2282917",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        }
+      ],
+      "coverage": "news"
+    },
+    {
+      "id": "doe-ne-funding",
+      "label": "Office of Nuclear Energy (NE) — Funding",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "Nuclear Energy · Funding mentions",
+          "url": "https://www.energy.gov/rss/ne/2282917",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "shared"
+        }
+      ],
+      "coverageNote": "The dedicated funding feed ended in 2018 in the sample. The current nuclear press feed includes all topics.",
+      "coverage": "limited"
+    },
+    {
+      "id": "doe-oe",
+      "label": "Office of Electricity (OE)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "Office of Electricity · News and Highlights",
+          "url": "https://www.energy.gov/rss/oe/4639501",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        }
+      ],
+      "relatedSourceIds": [
+        "doe-doe"
+      ],
+      "coverage": "news"
+    },
+    {
+      "id": "doe-arpa-e",
+      "label": "Advanced Research Projects Agency–Energy (ARPA-E)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "DOE · ARPA-E mentions",
+          "url": "https://www.energy.gov/rss/energygov/2193718",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "shared"
+        }
+      ],
+      "coverageNote": "The shared DOE feed includes all topics and may omit ARPA-E funding calls.",
+      "coverage": "limited"
+    },
+    {
+      "id": "doe-fusion",
+      "label": "Fusion",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "DOE · Fusion mentions",
+          "url": "https://www.energy.gov/rss/energygov/2193718",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "shared"
+        }
+      ],
+      "relatedSourceIds": [
+        "doe-doe"
+      ],
+      "coverage": "limited"
+    },
+    {
+      "id": "doe-ai-quantum",
+      "label": "Artificial Intelligence (AI) & Quantum",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "DOE · AI and quantum mentions",
+          "url": "https://www.energy.gov/rss/energygov/2193718",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "shared"
+        }
+      ],
+      "relatedSourceIds": [
+        "doe-doe"
+      ],
+      "coverage": "limited"
+    },
+    {
+      "id": "doe-nnsa",
+      "label": "National Nuclear Security Administration (NNSA)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "NNSA news",
+          "url": "https://www.energy.gov/rss/nnsa/2892342",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        }
+      ],
+      "coverage": "news"
+    },
+    {
+      "id": "doe-spr",
+      "label": "Strategic Petroleum Reserve (SPR)",
+      "methods": [
+        "rss",
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "Hydrocarbons and Geothermal Energy · Reserve mentions",
+          "url": "https://www.energy.gov/rss/hgeo/2282977",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "shared"
+        },
+        {
+          "label": "Federal Register · \"Strategic Petroleum Reserve\" · Energy Department",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Strategic+Petroleum+Reserve%22&conditions%5Bagencies%5D%5B%5D=energy-department&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "relatedSourceIds": [
+        "doe-doe"
+      ],
+      "coverage": "limited"
+    },
+    {
+      "id": "doe-otc",
+      "label": "Office of Technology Commercialization (OTC)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "Technology Commercialization · Press releases",
+          "url": "https://www.energy.gov/rss/technologycommercialization/1539436",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        }
+      ],
+      "relatedSourceIds": [
+        "doe-doe"
+      ],
+      "coverage": "news"
+    }
+  ]
+}

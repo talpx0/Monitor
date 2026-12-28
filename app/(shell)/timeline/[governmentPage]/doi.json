@@ -1,0 +1,93 @@
+{
+  "id": "doi",
+  "label": "Department of the Interior",
+  "items": [
+    {
+      "id": "doi-usgs-mineral-resources",
+      "label": "U.S. Geological Survey (USGS) — Mineral Resources Program",
+      "methods": [
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "Federal Register · \"Mineral Resources Program\" · Geological Survey",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Mineral+Resources+Program%22&conditions%5Bagencies%5D%5B%5D=geological-survey&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        },
+        {
+          "label": "Federal Register · \"Critical Minerals\" · Geological Survey",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Critical+Minerals%22&conditions%5Bagencies%5D%5B%5D=geological-survey&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverage": "regulatory_only"
+    },
+    {
+      "id": "doi-blm",
+      "label": "Bureau of Land Management (BLM)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "BLM · National Office press releases",
+          "url": "https://www.blm.gov/press-release/national-office/rss",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        }
+      ],
+      "coverageNote": "National Office releases only. Separate state feeds cover regional announcements.",
+      "coverage": "news"
+    },
+    {
+      "id": "doi-boem",
+      "label": "Bureau of Ocean Energy Management (BOEM)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "Bureau of Ocean Energy Management news",
+          "url": "https://www.boem.gov/webteam/rss/boem-rss.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        }
+      ],
+      "coverage": "news"
+    },
+    {
+      "id": "doi-bsee",
+      "label": "Bureau of Safety and Environmental Enforcement (BSEE)",
+      "methods": [
+        "rss",
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "BSEE · Offshore activity, project updates and releases",
+          "url": "https://www.bsee.gov/rss.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "program"
+        },
+        {
+          "label": "Federal Register · Safety and Environmental Enforcement Bureau",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=safety-and-environmental-enforcement-bureau&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverage": "limited"
+    }
+  ]
+}

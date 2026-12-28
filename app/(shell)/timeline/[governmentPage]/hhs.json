@@ -1,0 +1,251 @@
+{
+  "id": "hhs",
+  "label": "Health and Human Services",
+  "items": [
+    {
+      "id": "hhs-hhs",
+      "label": "Department of Health and Human Services (HHS)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "HHS · Latest news",
+          "url": "https://www.hhs.gov/rss/news.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        }
+      ],
+      "coverage": "news"
+    },
+    {
+      "id": "hhs-fda",
+      "label": "Food and Drug Administration (FDA)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "FDA press releases",
+          "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        },
+        {
+          "label": "FDA recalls, withdrawals and safety alerts",
+          "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/recalls/rss.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "safety"
+        },
+        {
+          "label": "MedWatch safety alerts",
+          "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/medwatch/rss.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "safety"
+        }
+      ],
+      "coverage": "news"
+    },
+    {
+      "id": "hhs-cder",
+      "label": "Center for Drug Evaluation and Research (CDER)",
+      "methods": [
+        "rss",
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "FDA · What’s New in Drugs",
+          "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/drugs/rss.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        },
+        {
+          "label": "Drugs@FDA · Applications by latest submission status date",
+          "url": "https://api.fda.gov/drug/drugsfda.json?sort=submissions.submission_status_date:desc&limit=20",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "data",
+          "recordsPath": "$.results"
+        },
+        {
+          "label": "openFDA · Drug recall enforcement reports",
+          "url": "https://api.fda.gov/drug/enforcement.json?sort=report_date:desc&limit=20",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "safety",
+          "recordsPath": "$.results"
+        }
+      ],
+      "relatedSourceIds": [
+        "hhs-fda"
+      ],
+      "coverageNote": "A submission update can involve an existing application. Check the submission type and status before tagging an approval.",
+      "coverage": "news"
+    },
+    {
+      "id": "hhs-cber",
+      "label": "Center for Biologics Evaluation and Research (CBER)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "FDA · What’s New in Vaccines, Blood and Biologics",
+          "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/biologics/rss.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        }
+      ],
+      "relatedSourceIds": [
+        "hhs-fda"
+      ],
+      "coverage": "news"
+    },
+    {
+      "id": "hhs-cdrh",
+      "label": "Center for Devices and Radiological Health (CDRH)",
+      "methods": [
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "openFDA · 510(k) decisions",
+          "url": "https://api.fda.gov/device/510k.json?sort=decision_date:desc&limit=20",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "data",
+          "recordsPath": "$.results"
+        },
+        {
+          "label": "openFDA · Premarket approval decisions",
+          "url": "https://api.fda.gov/device/pma.json?sort=decision_date:desc&limit=20",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "data",
+          "recordsPath": "$.results"
+        },
+        {
+          "label": "openFDA · Device recall enforcement reports",
+          "url": "https://api.fda.gov/device/enforcement.json?sort=report_date:desc&limit=20",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "safety",
+          "recordsPath": "$.results"
+        }
+      ],
+      "relatedSourceIds": [
+        "hhs-fda"
+      ],
+      "coverage": "limited"
+    },
+    {
+      "id": "hhs-barda",
+      "label": "Biomedical Advanced Research and Development Authority (BARDA)",
+      "methods": [
+        "rss",
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "HHS · BARDA mentions",
+          "url": "https://www.hhs.gov/rss/news.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "shared"
+        },
+        {
+          "label": "Federal Register · \"BARDA\" · Health and Human Services Department",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22BARDA%22&conditions%5Bagencies%5D%5B%5D=health-and-human-services-department&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverage": "limited"
+    },
+    {
+      "id": "hhs-nih",
+      "label": "National Institutes of Health (NIH)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "NIH Guide · Funding opportunities and notices",
+          "url": "https://grants.nih.gov/grants/guide/newsfeed/fundingopps.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "funding"
+        }
+      ],
+      "coverage": "limited"
+    },
+    {
+      "id": "hhs-cms",
+      "label": "Centers for Medicare & Medicaid Services (CMS)",
+      "methods": [
+        "json",
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "Federal Register · Centers for Medicare & Medicaid Services",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=centers-for-medicare-medicaid-services&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        },
+        {
+          "label": "HHS · CMS mentions",
+          "url": "https://www.hhs.gov/rss/news.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "shared"
+        }
+      ],
+      "coverage": "limited"
+    },
+    {
+      "id": "hhs-arpa-h",
+      "label": "Advanced Research Projects Agency for Health (ARPA-H)",
+      "methods": [
+        "rss",
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "HHS · ARPA-H mentions",
+          "url": "https://www.hhs.gov/rss/news.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "shared"
+        },
+        {
+          "label": "ARPA-H · Selected research projects",
+          "url": "https://arpa-h.gov/rss.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "research"
+        },
+        {
+          "label": "Federal Register · \"ARPA-H\" · Health and Human Services Department",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22ARPA-H%22&conditions%5Bagencies%5D%5B%5D=health-and-human-services-department&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverage": "limited"
+    }
+  ]
+}

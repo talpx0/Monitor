@@ -1,0 +1,521 @@
+[
+  {
+    "id": "doj",
+    "label": "Department of Justice",
+    "items": [
+      {
+        "id": "doj-antitrust-division",
+        "label": "Antitrust Division",
+        "methods": [
+          "rss"
+        ],
+        "sources": [
+          {
+            "label": "DOJ · Antitrust Division press releases",
+            "url": "https://www.justice.gov/news/rss?type%5B0%5D=press_release&field_component=376&search_api_language=en&show_public_archived=0&require_all=0",
+            "type": "rss_endpoint",
+            "format": "xml",
+            "coverage": "news"
+          }
+        ],
+        "coverage": "news"
+      }
+    ]
+  },
+  {
+    "id": "state",
+    "label": "Department of State",
+    "items": [
+      {
+        "id": "state-foreign-military-sales",
+        "label": "Foreign Military Sales",
+        "methods": [
+          "json"
+        ],
+        "sources": [
+          {
+            "label": "Federal Register · \"Arms Sales Notification\" · Defense Department",
+            "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Arms+Sales+Notification%22&conditions%5Bagencies%5D%5B%5D=defense-department&order=newest",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "regulatory",
+            "recordsPath": "$.results"
+          }
+        ],
+        "coverageNote": "Published arms sale notifications can follow congressional notification by weeks. They do not confirm a completed sale.",
+        "coverage": "regulatory_only"
+      },
+      {
+        "id": "state-ddtc",
+        "label": "Directorate of Defense Trade Controls (DDTC)",
+        "methods": [
+          "json"
+        ],
+        "sources": [
+          {
+            "label": "Commerce · Consolidated Screening List · ITAR Debarred (DTC) - State Department",
+            "url": "https://data.trade.gov/downloadable_consolidated_screening_list/v1/consolidated.json",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "data",
+            "recordsPath": "$.results"
+          },
+          {
+            "label": "Federal Register · \"Directorate of Defense Trade Controls\" · State Department",
+            "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Directorate+of+Defense+Trade+Controls%22&conditions%5Bagencies%5D%5B%5D=state-department&order=newest",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "regulatory",
+            "recordsPath": "$.results"
+          }
+        ],
+        "coverageNote": "The full screening list covers multiple agencies. Compare snapshots by source and id to detect changes.",
+        "coverage": "limited"
+      }
+    ]
+  },
+  {
+    "id": "independent",
+    "label": "Independent agencies and other organizations",
+    "items": [
+      {
+        "id": "independent-exim",
+        "label": "Export-Import Bank of the United States (EXIM)",
+        "methods": [
+          "json"
+        ],
+        "sources": [
+          {
+            "label": "Federal Register · Export-Import Bank",
+            "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=export-import-bank&order=newest",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "regulatory",
+            "recordsPath": "$.results"
+          }
+        ],
+        "coverage": "regulatory_only"
+      },
+      {
+        "id": "independent-dfc",
+        "label": "U.S. International Development Finance Corporation (DFC)",
+        "methods": [
+          "rss",
+          "json"
+        ],
+        "sources": [
+          {
+            "label": "DFC · Investment announcements and news",
+            "url": "https://www.dfc.gov/rss.xml",
+            "type": "rss_endpoint",
+            "format": "xml",
+            "coverage": "news"
+          },
+          {
+            "label": "Federal Register · U.S. International Development Finance Corporation",
+            "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=u-s-international-development-finance-corporation&order=newest",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "regulatory",
+            "recordsPath": "$.results"
+          }
+        ],
+        "coverage": "news"
+      },
+      {
+        "id": "independent-nrc",
+        "label": "Nuclear Regulatory Commission (NRC)",
+        "methods": [
+          "json"
+        ],
+        "sources": [
+          {
+            "label": "Federal Register · Nuclear Regulatory Commission",
+            "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=nuclear-regulatory-commission&order=newest",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "regulatory",
+            "recordsPath": "$.results"
+          }
+        ],
+        "coverage": "regulatory_only"
+      },
+      {
+        "id": "independent-ferc",
+        "label": "Federal Energy Regulatory Commission (FERC)",
+        "methods": [
+          "json"
+        ],
+        "sources": [
+          {
+            "label": "Federal Register · Federal Energy Regulatory Commission",
+            "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=federal-energy-regulatory-commission&order=newest",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "regulatory",
+            "recordsPath": "$.results"
+          }
+        ],
+        "coverage": "regulatory_only"
+      },
+      {
+        "id": "independent-fcc",
+        "label": "Federal Communications Commission (FCC)",
+        "methods": [
+          "json"
+        ],
+        "sources": [
+          {
+            "label": "Federal Register · Federal Communications Commission",
+            "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=federal-communications-commission&order=newest",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "regulatory",
+            "recordsPath": "$.results"
+          }
+        ],
+        "coverage": "regulatory_only"
+      },
+      {
+        "id": "independent-ftc",
+        "label": "Federal Trade Commission (FTC)",
+        "methods": [
+          "rss"
+        ],
+        "sources": [
+          {
+            "label": "FTC press releases",
+            "url": "https://www.ftc.gov/feeds/press-release.xml",
+            "type": "rss_endpoint",
+            "format": "xml",
+            "coverage": "news"
+          },
+          {
+            "label": "FTC · HSR early termination notices",
+            "url": "https://www.ftc.gov/feeds/hsr-early-termination-notices.xml",
+            "type": "rss_endpoint",
+            "format": "xml",
+            "coverage": "regulatory"
+          }
+        ],
+        "coverage": "news"
+      },
+      {
+        "id": "independent-nasa",
+        "label": "National Aeronautics and Space Administration (NASA)",
+        "methods": [
+          "json"
+        ],
+        "sources": [
+          {
+            "label": "NASA · Press releases",
+            "url": "https://www.nasa.gov/wp-json/wp/v2/press-release",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "news",
+            "recordsPath": "$"
+          }
+        ],
+        "coverage": "news"
+      },
+      {
+        "id": "independent-nsf",
+        "label": "National Science Foundation (NSF)",
+        "methods": [
+          "json"
+        ],
+        "sources": [
+          {
+            "label": "NSF · Award search",
+            "url": "https://api.nsf.gov/services/v1/awards.json?agency=NSF",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "funding",
+            "recordsPath": "$.response.award"
+          }
+        ],
+        "coverageNote": "Award search results may be out of chronological order. Use award IDs and amendment dates to track changes.",
+        "coverage": "limited"
+      },
+      {
+        "id": "independent-epa",
+        "label": "Environmental Protection Agency (EPA)",
+        "methods": [
+          "json"
+        ],
+        "sources": [
+          {
+            "label": "Federal Register · Environmental Protection Agency",
+            "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=environmental-protection-agency&order=newest",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "regulatory",
+            "recordsPath": "$.results"
+          }
+        ],
+        "coverage": "regulatory_only"
+      },
+      {
+        "id": "independent-usitc",
+        "label": "U.S. International Trade Commission (USITC)",
+        "methods": [
+          "json"
+        ],
+        "sources": [
+          {
+            "label": "USITC · Current Harmonized Tariff Schedule revision",
+            "url": "https://hts.usitc.gov/reststop/currentRelease",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "data",
+            "recordsPath": "$"
+          },
+          {
+            "label": "Federal Register · International Trade Commission",
+            "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=international-trade-commission&order=newest",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "regulatory",
+            "recordsPath": "$.results"
+          }
+        ],
+        "coverageNote": "Monitor the release name for a revision. The response identifies the current version without listing individual tariff changes.",
+        "coverage": "limited"
+      },
+      {
+        "id": "independent-gsa",
+        "label": "General Services Administration (GSA)",
+        "methods": [
+          "json"
+        ],
+        "sources": [
+          {
+            "label": "Federal Register · General Services Administration",
+            "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=general-services-administration&order=newest",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "regulatory",
+            "recordsPath": "$.results"
+          }
+        ],
+        "coverage": "regulatory_only"
+      },
+      {
+        "id": "independent-sec",
+        "label": "Securities and Exchange Commission (SEC)",
+        "methods": [
+          "rss"
+        ],
+        "sources": [
+          {
+            "label": "SEC press releases",
+            "url": "https://www.sec.gov/news/pressreleases.rss",
+            "type": "rss_endpoint",
+            "format": "xml",
+            "coverage": "news"
+          },
+          {
+            "label": "SEC trading suspensions",
+            "url": "https://www.sec.gov/enforcement-litigation/trading-suspensions/rss",
+            "type": "rss_endpoint",
+            "format": "xml",
+            "coverage": "regulatory"
+          },
+          {
+            "label": "SEC litigation releases",
+            "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/rss",
+            "type": "rss_endpoint",
+            "format": "xml",
+            "coverage": "regulatory"
+          },
+          {
+            "label": "EDGAR · Filings with tagged financial statements",
+            "url": "https://www.sec.gov/Archives/edgar/usgaap.rss.xml",
+            "type": "rss_endpoint",
+            "format": "xml",
+            "coverage": "filings"
+          }
+        ],
+        "coverageNote": "The tagged financial statements feed covers a subset of EDGAR.",
+        "coverage": "news"
+      },
+      {
+        "id": "independent-fdic",
+        "label": "Federal Deposit Insurance Corporation (FDIC)",
+        "methods": [
+          "json"
+        ],
+        "sources": [
+          {
+            "label": "FDIC · Latest bank failures",
+            "url": "https://api.fdic.gov/banks/failures?sort_by=FAILDATE&sort_order=DESC&limit=10&format=json",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "data",
+            "recordsPath": "$.data"
+          },
+          {
+            "label": "Federal Register · Federal Deposit Insurance Corporation",
+            "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=federal-deposit-insurance-corporation&order=newest",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "regulatory",
+            "recordsPath": "$.results"
+          }
+        ],
+        "coverage": "limited"
+      },
+      {
+        "id": "independent-federal-reserve",
+        "label": "Federal Reserve",
+        "methods": [
+          "rss"
+        ],
+        "sources": [
+          {
+            "label": "Federal Reserve · All press releases",
+            "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+            "type": "rss_endpoint",
+            "format": "xml",
+            "coverage": "news"
+          }
+        ],
+        "coverage": "news"
+      }
+    ]
+  },
+  {
+    "id": "executive-legislative",
+    "label": "Executive Office and legislative branch",
+    "items": [
+      {
+        "id": "executive-legislative-white-house",
+        "label": "White House",
+        "methods": [
+          "rss",
+          "json"
+        ],
+        "sources": [
+          {
+            "label": "White House · Presidential actions",
+            "url": "https://www.whitehouse.gov/presidential-actions/feed/",
+            "type": "rss_endpoint",
+            "format": "xml",
+            "coverage": "news"
+          },
+          {
+            "label": "White House · Fact sheets",
+            "url": "https://www.whitehouse.gov/fact-sheets/feed/",
+            "type": "rss_endpoint",
+            "format": "xml",
+            "coverage": "news"
+          },
+          {
+            "label": "Federal Register · Presidential Document",
+            "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Btype%5D%5B%5D=PRESDOCU&order=newest",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "regulatory",
+            "recordsPath": "$.results"
+          }
+        ],
+        "coverage": "news"
+      },
+      {
+        "id": "executive-legislative-ustr",
+        "label": "Office of the United States Trade Representative (USTR)",
+        "methods": [
+          "rss",
+          "json"
+        ],
+        "sources": [
+          {
+            "label": "USTR · Press releases, statements and fact sheets",
+            "url": "https://ustr.gov/rss.xml",
+            "type": "rss_endpoint",
+            "format": "xml",
+            "coverage": "news"
+          },
+          {
+            "label": "Federal Register · Trade Representative, Office of United States",
+            "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=trade-representative-office-of-united-states&order=newest",
+            "type": "json_endpoint",
+            "format": "json",
+            "coverage": "regulatory",
+            "recordsPath": "$.results"
+          }
+        ],
+        "coverageNote": "An older item appears first. Check all records before sorting by publication date.",
+        "coverage": "news"
+      },
+      {
+        "id": "executive-legislative-congress",
+        "label": "Congress",
+        "methods": [
+          "rss"
+        ],
+        "sources": [
+          {
+            "label": "Congress · Bills presented to the President",
+            "url": "https://www.congress.gov/rss/presented-to-president.xml",
+            "type": "rss_endpoint",
+            "format": "xml",
+            "coverage": "legislation"
+          }
+        ],
+        "coverage": "limited"
+      },
+      {
+        "id": "executive-legislative-house-appropriations-committee",
+        "label": "House Appropriations Committee",
+        "methods": [
+          "rss"
+        ],
+        "sources": [
+          {
+            "label": "House Appropriations · Majority news",
+            "url": "https://appropriations.house.gov/rss.xml",
+            "type": "rss_endpoint",
+            "format": "xml",
+            "coverage": "news"
+          }
+        ],
+        "coverage": "news"
+      },
+      {
+        "id": "executive-legislative-senate-appropriations-committee",
+        "label": "Senate Appropriations Committee",
+        "methods": [
+          "rss"
+        ],
+        "sources": [
+          {
+            "label": "Senate Appropriations · News",
+            "url": "https://www.appropriations.senate.gov/rss/news/",
+            "type": "rss_endpoint",
+            "format": "xml",
+            "coverage": "news"
+          }
+        ],
+        "coverage": "news"
+      },
+      {
+        "id": "executive-legislative-house-armed-services-committee",
+        "label": "House Armed Services Committee",
+        "methods": [
+          "rss"
+        ],
+        "sources": [
+          {
+            "label": "House Armed Services · Majority news",
+            "url": "https://armedservices.house.gov/news/rss.aspx",
+            "type": "rss_endpoint",
+            "format": "xml",
+            "coverage": "news"
+          }
+        ],
+        "coverage": "news"
+      }
+    ]
+  }
+]

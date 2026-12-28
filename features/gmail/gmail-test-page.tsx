@@ -87,7 +87,7 @@ export function GmailTestPage({ archive }: {
             <label className="flex flex-col gap-1 text-xs text-muted-foreground">
               Keyword search
               <span className="relative">
-                <SearchIcon className="pointer-events-none absolute start-3 top-2.5 size-4 text-muted-foreground" aria-hidden="true" />
+                <SearchIcon className="pointer-events-none absolute inset-s-3 top-2.5 size-4 text-muted-foreground" aria-hidden="true" />
                 <Input className="ps-9" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Subject, sender, or message text" />
               </span>
             </label>
@@ -99,7 +99,7 @@ export function GmailTestPage({ archive }: {
               <article key={message.id} className="space-y-3 px-4 py-4 sm:px-6">
                 <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
                   <div className="min-w-0">
-                    <h2 className="break-words font-medium">{message.subject}</h2>
+                    <h2 className="wrap-break-word font-medium">{message.subject}</h2>
                     <p className="mt-1 break-all text-sm text-muted-foreground">From: {message.sender}</p>
                     {message.recipient && <p className="break-all text-xs text-muted-foreground">To: {message.recipient}</p>}
                   </div>
@@ -112,7 +112,7 @@ export function GmailTestPage({ archive }: {
                 {message.sanitizedHtml ? (
                   <div className="gmail-message-html max-w-none overflow-hidden text-sm [&_a]:text-primary [&_a]:underline [&_img]:max-h-96 [&_img]:max-w-full [&_img]:object-contain [&_table]:max-w-full [&_table]:overflow-auto" dangerouslySetInnerHTML={{ __html: message.sanitizedHtml }} />
                 ) : message.plainText ? (
-                  <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{message.plainText}</p>
+                  <p className="whitespace-pre-wrap wrap-break-word text-sm leading-relaxed">{message.plainText}</p>
                 ) : <p className="text-sm italic text-muted-foreground">No readable message body.</p>}
 
                 {message.links.length > 0 && (

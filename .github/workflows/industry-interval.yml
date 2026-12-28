@@ -1,6 +1,6 @@
 name: Industry Narrative Intervals
 
-on:
+"on":
   schedule:
     - cron: "0 22 * * *"
       timezone: "America/New_York"

@@ -1,0 +1,129 @@
+{
+  "id": "treasury",
+  "label": "Department of the Treasury",
+  "items": [
+    {
+      "id": "treasury-treasury",
+      "label": "Department of the Treasury (Treasury)",
+      "methods": [
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "TreasuryDirect · Announced securities",
+          "url": "https://www.treasurydirect.gov/TA_WS/securities/announced",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "data",
+          "recordsPath": "$"
+        },
+        {
+          "label": "TreasuryDirect · Auction results",
+          "url": "https://www.treasurydirect.gov/TA_WS/securities/auctioned",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "data",
+          "recordsPath": "$"
+        }
+      ],
+      "coverageNote": "Covers Treasury auction announcements and results.",
+      "coverage": "limited"
+    },
+    {
+      "id": "treasury-ofac",
+      "label": "Office of Foreign Assets Control (OFAC)",
+      "methods": [
+        "xml",
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "OFAC · Specially Designated Nationals list",
+          "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML",
+          "type": "xml_endpoint",
+          "format": "xml",
+          "coverage": "data",
+          "recordsPath": "/sdnList/sdnEntry"
+        },
+        {
+          "label": "OFAC · Consolidated non-SDN lists",
+          "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONSOLIDATED.XML",
+          "type": "xml_endpoint",
+          "format": "xml",
+          "coverage": "data",
+          "recordsPath": "/sdnList/sdnEntry"
+        },
+        {
+          "label": "Federal Register · Foreign Assets Control Office",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=foreign-assets-control-office&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverageNote": "Compare snapshots by uid within each list. Follow redirects from the stable URL. These exports omit general licenses and other non-list actions.",
+      "coverage": "limited"
+    },
+    {
+      "id": "treasury-fincen",
+      "label": "Financial Crimes Enforcement Network (FinCEN)",
+      "methods": [
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "Federal Register · \"FinCEN\" · Treasury Department",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22FinCEN%22&conditions%5Bagencies%5D%5B%5D=treasury-department&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverage": "regulatory_only"
+    },
+    {
+      "id": "treasury-cfius",
+      "label": "Committee on Foreign Investment in the United States (CFIUS)",
+      "methods": [
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "Federal Register · \"CFIUS\" · Treasury Department",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22CFIUS%22&conditions%5Bagencies%5D%5B%5D=treasury-department&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverage": "regulatory_only"
+    },
+    {
+      "id": "treasury-occ",
+      "label": "Office of the Comptroller of the Currency (OCC)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "OCC news",
+          "url": "https://occ.gov/rss/occ_news.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        },
+        {
+          "label": "OCC bulletins",
+          "url": "https://occ.gov/rss/occ_bulletins.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        }
+      ],
+      "coverage": "news"
+    }
+  ]
+}

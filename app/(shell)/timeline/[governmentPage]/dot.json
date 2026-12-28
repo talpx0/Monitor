@@ -1,0 +1,103 @@
+{
+  "id": "dot",
+  "label": "Department of Transportation",
+  "items": [
+    {
+      "id": "dot-faa",
+      "label": "Federal Aviation Administration (FAA)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "FAA press releases",
+          "url": "https://www.faa.gov/newsroom/press_releases/rss",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        }
+      ],
+      "coverage": "news"
+    },
+    {
+      "id": "dot-marad",
+      "label": "Maritime Administration (MARAD)",
+      "methods": [
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "Federal Register · Maritime Administration",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=maritime-administration&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverage": "regulatory_only"
+    },
+    {
+      "id": "dot-fra",
+      "label": "Federal Railroad Administration (FRA)",
+      "methods": [
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "Federal Register · Federal Railroad Administration",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=federal-railroad-administration&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverage": "regulatory_only"
+    },
+    {
+      "id": "dot-fhwa",
+      "label": "Federal Highway Administration (FHWA)",
+      "methods": [
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "Federal Register · Federal Highway Administration",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=federal-highway-administration&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverage": "regulatory_only"
+    },
+    {
+      "id": "dot-build-america-bureau",
+      "label": "Build America Bureau",
+      "methods": [
+        "rss",
+        "json"
+      ],
+      "sources": [
+        {
+          "label": "Build America Bureau · Project profiles",
+          "url": "https://www.transportation.gov/buildamerica/rss.xml",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "program"
+        },
+        {
+          "label": "Federal Register · \"Build America Bureau\" · Transportation Department",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Build+America+Bureau%22&conditions%5Bagencies%5D%5B%5D=transportation-department&order=newest",
+          "type": "json_endpoint",
+          "format": "json",
+          "coverage": "regulatory",
+          "recordsPath": "$.results"
+        }
+      ],
+      "coverage": "limited"
+    }
+  ]
+}
