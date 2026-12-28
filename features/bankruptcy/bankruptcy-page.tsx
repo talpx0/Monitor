@@ -175,7 +175,6 @@ export function BankruptcyPage() {
         <CardHeader className="flex flex-row flex-wrap items-center gap-3">
           <div>
             <CardTitle className="font-heading text-xl">Nationwide Bankruptcy Dockets</CardTitle>
-            <p className="mt-1 text-sm text-muted-foreground">Public CM/ECF RSS entries from bankruptcy courts.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Metric label="Feeds online" value={payload ? `${payload.metadata.successfulFeeds}/${payload.metadata.totalConfiguredFeeds}` : "—"} />
