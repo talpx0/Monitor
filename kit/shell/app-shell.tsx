@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
+import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { cn } from "@/lib/utils"
 
 import { Link } from "../framework"
@@ -143,6 +143,9 @@ export function AppShell({ config, badges, aside, children }: AppShellProps) {
         <AppSidebar config={config} badges={badges} footer={sidebarToolbar} />
         {/* min-w-0 lets wide tables scroll inside their card instead of widening the page. */}
         <SidebarInset className="min-w-0">
+          <div className="flex md:hidden">
+            <SidebarTrigger aria-label="Open navigation" />
+          </div>
           {main}
         </SidebarInset>
         {aside}
