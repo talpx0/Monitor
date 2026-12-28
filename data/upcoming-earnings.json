@@ -1,6 +1,20 @@
 {
-  "fetchedAt": "2026-12-27T18:26:04.143587052Z",
+  "fetchedAt": "2026-12-28T23:18:42.994853241Z",
   "rows": [
+    {
+      "company_name": "Netcapital",
+      "confirmed": false,
+      "earnings_date": "2026-12-28",
+      "eps_actual": null,
+      "eps_estimate": null,
+      "exchange": "NASDAQ",
+      "fiscal_period_end": "2026-10-31",
+      "market_cap": null,
+      "revenue_actual": null,
+      "revenue_estimate": null,
+      "session": "unknown",
+      "ticker": "NCPL"
+    },
     {
       "company_name": "Ennis",
       "confirmed": false,
@@ -40,22 +54,22 @@
       "market_cap": null,
       "revenue_actual": null,
       "revenue_estimate": 516727400,
-      "session": "before_open",
+      "session": "unknown",
       "ticker": "DRVN"
     },
     {
-      "company_name": "ChronoScale",
+      "company_name": "Bright Minds Biosciences",
       "confirmed": false,
-      "earnings_date": "2026-12-29",
+      "earnings_date": "2026-12-28",
       "eps_actual": null,
-      "eps_estimate": -0.11667,
+      "eps_estimate": -1.07,
       "exchange": "NASDAQ",
-      "fiscal_period_end": "2026-11-30",
+      "fiscal_period_end": "2026-12-30",
       "market_cap": null,
       "revenue_actual": null,
-      "revenue_estimate": 18700000,
-      "session": "after_close",
-      "ticker": "CHRN"
+      "revenue_estimate": null,
+      "session": "before_open",
+      "ticker": "DRUG"
     },
     {
       "company_name": "Dogness",
@@ -70,6 +84,20 @@
       "revenue_estimate": null,
       "session": "unknown",
       "ticker": "DOGZ"
+    },
+    {
+      "company_name": "ChronoScale",
+      "confirmed": false,
+      "earnings_date": "2026-12-29",
+      "eps_actual": null,
+      "eps_estimate": -0.11667,
+      "exchange": "NASDAQ",
+      "fiscal_period_end": "2026-11-30",
+      "market_cap": null,
+      "revenue_actual": null,
+      "revenue_estimate": 18700000,
+      "session": "after_close",
+      "ticker": "CHRN"
     }
   ],
   "source": "Tradytics"
