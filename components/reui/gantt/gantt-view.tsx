@@ -3760,24 +3760,6 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
   const segments = bars?.segments ?? []
   // Render exactly the same unified interval groups used by row packing.
   const intervalGroups = bars?.intervalGroups ?? []
-  const translucentGroupKeys = useMemo(() => {
-    const translucent = new Set<string>()
-    // Groups are sorted by start time, so the next group's start is the
-    // earliest possible later overlap. A single forward scan replaces the
-    // former all-pairs comparison while preserving the same underlay rule.
-    for (let index = 0; index < intervalGroups.length - 1; index++) {
-      const current = intervalGroups[index]
-      const next = intervalGroups[index + 1]
-      const currentEvent = current.segment.occurrence
-      const nextEvent = next.segment.occurrence
-      if (nextEvent.start < currentEvent.end) {
-        // The earlier event (or longer event at an equal start) is the
-        // translucent underlay; the contained/later event stays on top.
-        translucent.add(current.key)
-      }
-    }
-    return translucent
-  }, [intervalGroups])
   // parents aggregate their subtree; they take no direct scheduling gestures
   const schedulable = !row.isGroup || viewConfig.parentScheduling
   const heightRem = bars?.heightRem ?? minRowRem
@@ -4326,8 +4308,7 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
                 data-lane-count={laneCount}
                 className={cn(
                   "group/gantt-seg pointer-events-auto absolute data-[drag-kind=move]:opacity-0",
-                  "px-px",
-                  translucentGroupKeys.has(groupKey) && "opacity-60"
+                  "px-px"
                 )}
                 style={{
                 /* a milestone wrapper is a lane-height square centered on the
