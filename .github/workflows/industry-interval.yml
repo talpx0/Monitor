@@ -24,7 +24,7 @@ jobs:
           go-version-file: go.mod
           cache: false
       - name: Update narrative interval frequencies
-        run: go run ./cmd/monitor-updater narratives
+        run: go run ./cmd/industry-interval
       - name: Commit the daily frequency snapshot
         run: |
           git config user.name 'github-actions[bot]'

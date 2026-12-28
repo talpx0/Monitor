@@ -20,10 +20,22 @@ import (
 )
 
 const (
-	narrativeRetentionDays        = 180
-	narrativeMaxRequestsPerSecond = 8
-	narrativeMaxConcurrentRequests = 8
+	narrativeRetentionDays         = 180
+	narrativeMaxRequestsPerSecond  = 2
+	narrativeMaxConcurrentRequests = 2
 )
+
+func main() {
+	eastern, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	if err := runNarratives(eastern); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}
 
 type narrativeDefinitionGroup struct {
 	Category   string `json:"category"`
@@ -85,7 +97,7 @@ func (limiter *narrativeRateLimiter) wait() {
 	}
 }
 
-func runNarratives() error {
+func runNarratives(eastern *time.Location) error {
 	dataDirectory := filepath.Join("data", "industry-interval")
 	narrativesPath := filepath.Join(dataDirectory, "industry-narratives.json")
 	intervalsPath := filepath.Join(dataDirectory, "industry-narratives-interval.json")
@@ -124,7 +136,7 @@ func runNarratives() error {
 	}
 
 	now := time.Now()
-	today := now.In(et).Format("2006-01-02")
+	today := now.In(eastern).Format("2006-01-02")
 	for _, snapshot := range history {
 		if snapshot.Date == today {
 			fmt.Printf("Narrative intervals already have a %s snapshot; no second fetch was made.\n", today)
@@ -231,6 +243,7 @@ func fetchNarrativeFrequency(query string, sampledAt time.Time, limiter *narrati
 
 	var lastErr error
 	for attempt := 0; attempt < 3; attempt++ {
+		retryDelay := time.Duration(1<<attempt) * 2 * time.Second
 		limiter.wait()
 		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 		req, requestErr := http.NewRequestWithContext(ctx, http.MethodGet, endpoint.String(), nil)
@@ -243,6 +256,11 @@ func fetchNarrativeFrequency(query string, sampledAt time.Time, limiter *narrati
 		if requestErr != nil {
 			lastErr = requestErr
 		} else {
+			if response.StatusCode == http.StatusTooManyRequests || response.StatusCode == http.StatusServiceUnavailable {
+				if serverDelay := parseNarrativeRetryAfter(response.Header.Get("Retry-After"), time.Now()); serverDelay > retryDelay {
+					retryDelay = serverDelay
+				}
+			}
 			body, readErr := io.ReadAll(response.Body)
 			response.Body.Close()
 			if readErr != nil {
@@ -261,10 +279,27 @@ func fetchNarrativeFrequency(query string, sampledAt time.Time, limiter *narrati
 		}
 		cancel()
 		if attempt < 2 {
-			time.Sleep(time.Duration(attempt+1) * 500 * time.Millisecond)
+			if retryDelay > 30*time.Second {
+				retryDelay = 30 * time.Second
+			}
+			time.Sleep(retryDelay)
 		}
 	}
 	return 0, lastErr
+}
+
+func parseNarrativeRetryAfter(value string, now time.Time) time.Duration {
+	value = strings.TrimSpace(value)
+	if value == "" {
+		return 0
+	}
+	if seconds, err := time.ParseDuration(value + "s"); err == nil && seconds > 0 {
+		return seconds
+	}
+	if retryAt, err := http.ParseTime(value); err == nil && retryAt.After(now) {
+		return retryAt.Sub(now)
+	}
+	return 0
 }
 
 func countNarrativeRSSItems(items []narrativeRSSItem, sampledAt time.Time) int {
