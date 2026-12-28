@@ -4270,7 +4270,7 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
           )
         })}
         {intervalGroups.map((group, segmentIndex) => {
-          const { segment, groupKey, segments: groupSegments } = group
+          const { segment, key: groupKey, segments: groupSegments } = group
           const lane = segment.column ?? 0
           const from = fractionOf(
             rangeStartMs + (segment.startMin ?? 0) * 60000

@@ -4,7 +4,7 @@ import * as echarts from "echarts/core"
 import { TreemapChart } from "echarts/charts"
 import { TooltipComponent } from "echarts/components"
 import { CanvasRenderer } from "echarts/renderers"
-import type { EChartsOption, EChartsType } from "echarts/core"
+import type { EChartsCoreOption, EChartsType, ECElementEvent } from "echarts/core"
 import { RefreshCwIcon } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from "react"
 
@@ -100,16 +100,16 @@ export function WatchlistTreemap() {
     chartRef.current = chart
     const resizeObserver = new ResizeObserver(() => chart.resize())
     resizeObserver.observe(element)
-    const handleThemeHover = (event: { data?: ThemeTile }) => {
-      const theme = event.data
+    const handleThemeHover = (event: ECElementEvent) => {
+      const theme = event.data as ThemeTile | undefined
       if (!theme?.stocks?.length) return
       clearTimer(closeTimerRef.current ?? undefined)
       activeRef.current = { theme, ...pointerRef.current }
       clearTimer(showTimerRef.current ?? undefined)
       showTimerRef.current = setTimeout(() => setActiveTheme(activeRef.current), 120)
     }
-    const handleCategoryClick = (event: { data?: { name?: string; value?: number; children?: Array<{ stocks?: WatchlistStock[] }> } }) => {
-      const category = event.data
+    const handleCategoryClick = (event: ECElementEvent) => {
+      const category = event.data as ThemeGroup | undefined
       if (category?.name && category.children?.some((child) => "stocks" in child)) {
         closePopup()
         setDrilledCategory(category as ThemeGroup)
@@ -322,7 +322,7 @@ function buildCategoryDetailTree(category: ThemeGroup, period: MarketPeriod, wei
   })
 }
 
-function buildDetailOption(data: ThemeStockGroup[], dark: boolean, surfaceColor: string): EChartsOption {
+function buildDetailOption(data: ThemeStockGroup[], dark: boolean, surfaceColor: string): EChartsCoreOption {
   const foreground = dark ? "#f1f3f4" : "#202124"
   const muted = dark ? "rgba(255,255,255,0.68)" : "#5f6368"
   return {
@@ -372,7 +372,7 @@ function buildDetailOption(data: ThemeStockGroup[], dark: boolean, surfaceColor:
   }
 }
 
-function buildOption(data: ReturnType<typeof buildTree>, dark: boolean, surfaceColor: string): EChartsOption {
+function buildOption(data: ReturnType<typeof buildTree>, dark: boolean, surfaceColor: string): EChartsCoreOption {
   const foreground = dark ? "#f1f3f4" : "#202124"
   const muted = dark ? "rgba(255,255,255,0.68)" : "#5f6368"
   const border = surfaceColor

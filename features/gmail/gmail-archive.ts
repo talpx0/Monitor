@@ -7,6 +7,7 @@ import { unified } from "unified"
 import rehypeParse from "rehype-parse"
 import rehypeSanitize from "rehype-sanitize"
 import rehypeStringify from "rehype-stringify"
+import type { Element, Root } from "hast"
 
 type GmailRawAttachment = { id: string; data?: string; size?: number }
 type GmailRawMessage = {
@@ -144,14 +145,15 @@ function displayMessage(raw: Omit<GmailRawMessage, "attachments">, attachmentRes
   }
 }
 
-type HtmlNode = { tagName?: string; children?: HtmlNode[] }
-
 function removeRemoteImageElements() {
-  return (tree: HtmlNode) => {
-    const strip = (node: HtmlNode) => {
-      if (!node.children) return
-      node.children = node.children.filter((child) => child.tagName?.toLowerCase() !== "img")
-      node.children.forEach(strip)
+  return (tree: Root) => {
+    const strip = (node: Root | Element) => {
+      node.children = node.children.filter(
+        (child) => child.type !== "element" || child.tagName.toLowerCase() !== "img"
+      )
+      for (const child of node.children) {
+        if (child.type === "element") strip(child)
+      }
     }
     strip(tree)
   }
@@ -175,9 +177,11 @@ function decodeHeader(value: string) {
 }
 
 function archivePath(relative: string) {
-  const fullPath = path.resolve(root, relative)
-  const archiveRoot = path.resolve(root, "data/gmail") + path.sep
-  if (!fullPath.startsWith(archiveRoot)) throw new Error("Invalid Gmail archive path")
+  const archiveRoot = path.join(root, "data/gmail")
+  const fullPath = path.join(archiveRoot, relative)
+  if (fullPath !== archiveRoot && !fullPath.startsWith(archiveRoot + path.sep)) {
+    throw new Error("Invalid Gmail archive path")
+  }
   return fullPath
 }
 
