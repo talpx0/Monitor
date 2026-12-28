@@ -1,8 +1,7 @@
-import { readFile } from "node:fs/promises"
-import path from "node:path"
 import { XMLParser } from "fast-xml-parser"
 import { NextResponse } from "next/server"
-import { isAllowedNewsPublisher } from "@/lib/news-feed-publishers"
+import { isAllowedNewsPublisher, normalizeNewsPublisherAllowlist } from "@/lib/news-feed-publishers"
+import { readPublishedJson } from "@/lib/published-data"
 
 const rssEndpoint = "https://news.google.com/rss/search"
 const parser = new XMLParser({
@@ -60,6 +59,9 @@ export async function GET(request: Request) {
       ? await readTimelineNewsData(url.searchParams.get("date") ?? "")
       : null
     const keywords = timelineData?.keywords ?? await readNewsKeywords()
+    const allowedPublishers = normalizeNewsPublisherAllowlist(
+      await readPublishedJson<unknown>("news-feed/publishers.json")
+    )
     const categories = timelineData?.categories ?? [...new Set(keywords.map(({ category }) => category))]
       .sort((a, b) => a.localeCompare(b))
     const encoder = new TextEncoder()
@@ -69,7 +71,7 @@ export async function GET(request: Request) {
         const emit = (event: NewsFeedStreamEvent) => {
           if (!cancelled) controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`))
         }
-        void streamNewsFeed(keywords, categories, emit, source === "timeline" ? 60 : 900)
+        void streamNewsFeed(keywords, categories, emit, source === "timeline" ? 60 : 900, allowedPublishers)
           .catch((error: unknown) => {
             emit({ type: "error", error: error instanceof Error ? error.message : "News could not be loaded." })
           })
@@ -104,10 +106,9 @@ async function readTimelineNewsData(date: string): Promise<{ keywords: NewsKeywo
     throw new Error("A valid local date is required for timeline news.")
   }
 
-  const timelineDirectory = path.join(process.cwd(), "data", "timeline")
   const fileResponses = await Promise.all(timelineNewsSources.map(async ([name, category]) => {
-    const content = await readFile(path.join(timelineDirectory, name), "utf8")
-    return { value: JSON.parse(content) as unknown, category }
+    const value = await readPublishedJson<unknown>(`timeline/${name}`)
+    return { value, category }
   }))
 
   const keywords: NewsKeyword[] = []
@@ -167,6 +168,7 @@ async function streamNewsFeed(
   categories: string[],
   emit: (event: NewsFeedStreamEvent) => void,
   cacheSeconds: number,
+  allowedPublishers: ReadonlySet<string>,
 ) {
   emit({ type: "meta", categories, keywords })
   let queueStopped = false
@@ -184,7 +186,7 @@ async function streamNewsFeed(
       return null
     }
     if (!response.ok) return null
-    return parseFeed(await response.text(), item)
+    return parseFeed(await response.text(), item, allowedPublishers)
   }, () => queueStopped, (feed, completed) => {
     if (feed) {
       for (const article of feed) {
@@ -210,8 +212,7 @@ function sortedArticles(unique: Map<string, NewsArticle>) {
 }
 
 async function readNewsKeywords(): Promise<NewsKeyword[]> {
-  const filePath = path.join(process.cwd(), "data", "news-feed", "keywords.json")
-  const value: unknown = JSON.parse(await readFile(filePath, "utf8"))
+  const value: unknown = await readPublishedJson<unknown>("news-feed/keywords.json")
   if (!Array.isArray(value)) throw new Error("News keywords JSON must contain an array.")
 
   return value.flatMap((entry): NewsKeyword[] => {
@@ -303,7 +304,7 @@ async function waitForRssRequestSlot(shouldStop: () => boolean): Promise<boolean
   return false
 }
 
-function parseFeed(xml: string, keyword: NewsKeyword): NewsArticle[] {
+function parseFeed(xml: string, keyword: NewsKeyword, allowedPublishers: ReadonlySet<string>): NewsArticle[] {
   const items = parser.parse(xml)?.rss?.channel?.item
   return asArray(items).flatMap((item) => {
     const title = xmlText(item.title)
@@ -311,7 +312,7 @@ function parseFeed(xml: string, keyword: NewsKeyword): NewsArticle[] {
     if (!title || !link) return []
     const source = item.source
     const publisher = xmlText(source)
-    if (!isAllowedNewsPublisher(publisher)) return []
+    if (!isAllowedNewsPublisher(publisher, allowedPublishers)) return []
     const publisherUrl = source && typeof source === "object" ? stringOrNull(source["@_url"]) : null
     const timestamp = Date.parse(xmlText(item.pubDate))
     const description = meaningfulDescription(xmlText(item.description), title, publisher)

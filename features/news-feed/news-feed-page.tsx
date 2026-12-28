@@ -11,7 +11,6 @@ import { PanelScrollArea } from "@/components/ui/panel-scroll-area"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
 import { NewsFeedToolbar } from "@/features/news-feed/news-feed-toolbar"
-import { isAllowedNewsPublisher } from "@/lib/news-feed-publishers"
 import { getDateTimeFormatter } from "@/lib/intl-formatters"
 
 type NewsKeyword = { category: string; keyword: string; region: string }
@@ -98,14 +97,14 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
           setPayload((current) => ({
             categories: current?.categories ?? [],
             keywords: current?.keywords ?? [],
-            articles: mergeArticles(current?.articles ?? [], event.articles.filter((article) => isAllowedNewsPublisher(article.publisher))),
+            articles: mergeArticles(current?.articles ?? [], event.articles),
             refreshedAt: current?.refreshedAt ?? "",
           }))
         } else if (event.type === "complete") {
           const completedPayload: NewsPayload = {
             categories,
             keywords,
-            articles: event.articles.filter((article) => isAllowedNewsPublisher(article.publisher)),
+            articles: event.articles,
             refreshedAt: event.refreshedAt,
           }
           setPayload(completedPayload)
@@ -510,7 +509,7 @@ async function readNewsFeedCache(): Promise<{ payload: NewsPayload; cachedAt: nu
     if (!record || !isNewsPayload(record.payload) || !Number.isFinite(record.cachedAt)) return null
     const age = Date.now() - record.cachedAt
     return age >= 0 && age < NEWS_CACHE_TTL
-      ? { payload: { ...record.payload, articles: record.payload.articles.filter((article) => isAllowedNewsPublisher(article.publisher)) }, cachedAt: record.cachedAt }
+      ? { payload: record.payload, cachedAt: record.cachedAt }
       : null
   } finally {
     database.close()

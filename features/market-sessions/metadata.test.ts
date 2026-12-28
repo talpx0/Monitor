@@ -23,7 +23,9 @@ describe("market calendar metadata", () => {
         expect(session.market_open).toMatch(/Z$/)
         expect(session.market_close).toMatch(/Z$/)
         expect(Date.parse(session.market_open)).toBeLessThan(Date.parse(session.market_close))
-        expect(session.break_start === undefined).toBe(session.break_end === undefined)
+        const breakStart = "break_start" in session ? session.break_start : undefined
+        const breakEnd = "break_end" in session ? session.break_end : undefined
+        expect(breakStart === undefined).toBe(breakEnd === undefined)
       }
     }
   })

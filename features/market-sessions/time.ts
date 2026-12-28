@@ -1,11 +1,9 @@
 import { TZDate } from "@date-fns/tz"
 
-import calendars from "@/data/market-session/market-calendars.json"
 import { getDateTimeFormatter } from "@/lib/intl-formatters"
 
 import { MARKET_METADATA, type MarketCalendarId } from "./metadata"
 
-type CalendarRecord = (typeof calendars)[MarketCalendarId]
 type SourceSession = {
   date: string
   market_open: string
@@ -13,6 +11,7 @@ type SourceSession = {
   break_start?: string
   break_end?: string
 }
+export type MarketCalendarData = Record<MarketCalendarId, { timezone: string; sessions: SourceSession[] }>
 
 export type SessionSegment = { kind: "regular" | "break"; start: number; end: number }
 export type VisibleSession = {
@@ -91,11 +90,11 @@ function segmentsFor(session: SourceSession, start: number, end: number): Sessio
 
 /** Selects sessions by UTC overlap with the requested local civil day. This
  * naturally brings in previous/next exchange dates and handles overnight rows. */
-export function sessionsForLocalDay(date: string, timeZone: string): VisibleSession[] {
+export function sessionsForLocalDay(date: string, timeZone: string, calendars: MarketCalendarData): VisibleSession[] {
   const window = localDayWindow(date, timeZone)
   const result: VisibleSession[] = []
 
-  for (const [calendarId, calendar] of Object.entries(calendars) as [MarketCalendarId, CalendarRecord][]) {
+  for (const [calendarId, calendar] of Object.entries(calendars) as [MarketCalendarId, MarketCalendarData[MarketCalendarId]][]) {
     for (const session of calendar.sessions) {
       const open = Date.parse(session.market_open)
       const close = Date.parse(session.market_close)

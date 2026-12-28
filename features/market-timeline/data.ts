@@ -1,6 +1,7 @@
 import "server-only"
 
 import timelineConfig from "@/features/market-timeline/config.json"
+import { readPublishedJson } from "@/lib/published-data"
 
 export interface TimelineResource {
   id: string
@@ -191,23 +192,16 @@ const TIMELINE_FILES: Record<string, string> = {
   "corporate-events": "corporate-events.json",
 }
 
-async function readGitHubJson(fileName: string): Promise<unknown> {
-  const url = `https://raw.githubusercontent.com/talpx0/Monitor/main/data/timeline/${fileName}`
-  const response = await fetch(url, { cache: "no-store" })
-  if (!response.ok) throw new Error(`Could not load ${fileName} from GitHub (${response.status}).`)
-  return response.json()
-}
-
 export async function loadMarketTimelineData(): Promise<MarketTimelineData> {
   const { resources: resourceConfig, view } = timelineConfig as TimelineConfig
   const dataByResource = await Promise.all(resourceConfig.map(async (resource) => {
     if (resource.id === "conferences") {
-      const file = await readGitHubJson("GPT-conference.json")
+      const file = await readPublishedJson<unknown>("timeline/GPT-conference.json")
       return { resource, events: mapConferenceEvents([file], resource) }
     }
     const fileName = TIMELINE_FILES[resource.id]
     if (!fileName) throw new Error(`No GitHub timeline JSON is configured for resource ${resource.id}.`)
-    const file = await readGitHubJson(fileName)
+    const file = await readPublishedJson<unknown>(`timeline/${fileName}`)
     const events = resource.id === "macro"
       ? mapMacroeconomicEvents(file, resource)
       : resource.id === "political"

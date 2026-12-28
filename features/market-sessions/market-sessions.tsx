@@ -3,7 +3,6 @@
 import { ArrowLeftIcon, ArrowRightIcon, CalendarDaysIcon } from "lucide-react"
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react"
 
-import calendars from "@/data/market-session/market-calendars.json"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -12,7 +11,7 @@ import { cn } from "@/lib/utils"
 import { getDateTimeFormatter } from "@/lib/intl-formatters"
 
 import { MARKET_METADATA, MARKET_REGIONS, type MarketCalendarId, type MarketRegion } from "./metadata"
-import { dateInTimeZone, formatClock, formatDay, localDayWindow, scheduledStatus, sessionsForLocalDay, shiftLocalDate, type VisibleSession } from "./time"
+import { dateInTimeZone, formatClock, formatDay, localDayWindow, scheduledStatus, sessionsForLocalDay, shiftLocalDate, type MarketCalendarData, type VisibleSession } from "./time"
 
 let clockSnapshot = 0
 const clockListeners = new Set<() => void>()
@@ -167,7 +166,20 @@ export function MarketSessions() {
   const [date, setDate] = useState("")
   const [calendarOpen, setCalendarOpen] = useState(false)
   const [region, setRegion] = useState<MarketRegion | "All regions">("All regions")
+  const [calendars, setCalendars] = useState<MarketCalendarData | null>(null)
   const timeZone = localTimeZone
+
+  useEffect(() => {
+    let cancelled = false
+    void fetch("/api/published-data?path=market-session%2Fmarket-calendars.json", { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Market calendars could not be loaded.")
+        return response.json() as Promise<MarketCalendarData>
+      })
+      .then((value) => { if (!cancelled) setCalendars(value) })
+      .catch(() => { if (!cancelled) setCalendars(null) })
+    return () => { cancelled = true }
+  }, [])
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
@@ -181,20 +193,20 @@ export function MarketSessions() {
     return () => window.clearTimeout(timeout)
   }, [])
 
-  const sessions = useMemo(() => mounted && date && timeZone ? sessionsForLocalDay(date, timeZone) : [], [date, mounted, timeZone])
+  const sessions = useMemo(() => mounted && date && timeZone && calendars ? sessionsForLocalDay(date, timeZone, calendars) : [], [calendars, date, mounted, timeZone])
   const dayWindow = useMemo(() => mounted && date && timeZone ? localDayWindow(date, timeZone) : null, [date, mounted, timeZone])
   const ids = useMemo(() => (Object.keys(MARKET_METADATA) as MarketCalendarId[]).filter((id) => region === "All regions" || MARKET_METADATA[id].region === region), [region])
   const hours = dayWindow ? Math.round(dayWindow.duration / 3_600_000) : 24
   const ticks = Array.from({ length: hours }, (_, index) => index)
   const coverage = useMemo(() => {
-    const all = Object.values(calendars).flatMap((calendar) => calendar.sessions.map((session) => session.date)).sort()
+    const all = Object.values(calendars ?? {}).flatMap((calendar) => calendar.sessions.map((session) => session.date)).sort()
     return all.length ? `${all[0]} – ${all[all.length - 1]}` : ""
-  }, [])
+  }, [calendars])
 
   const changeDay = (offset: number) => setDate((current) => current ? shiftLocalDate(current, offset) : current)
   const goNow = () => localTimeZone && setDate(dateForZone(Date.now(), localTimeZone))
 
-  if (!mounted || !date || !timeZone || !dayWindow) {
+  if (!mounted || !date || !timeZone || !dayWindow || !calendars) {
     return <section className="h-64 animate-pulse rounded-xl bg-muted" aria-label="Loading market sessions" />
   }
 

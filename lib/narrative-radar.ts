@@ -1,13 +1,7 @@
-import { readFile } from "node:fs/promises"
-import path from "node:path"
-
 import type { NarrativeIntervalSnapshot, NarrativeRadarData, NarrativeTopic } from "@/lib/narrative-radar-types"
+import { readPublishedJson } from "@/lib/published-data"
 
 type NarrativeDefinition = { category: string; industries: { industry: string; narrative: string }[] }
-
-const dataDirectory = path.join(process.cwd(), "data", "industry-interval")
-const narrativesPath = path.join(dataDirectory, "industry-narratives.json")
-const historyPath = path.join(dataDirectory, "industry-narratives-interval.json")
 
 function easternDate(date: Date) {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -30,7 +24,7 @@ function topicId(category: string, industry: string) {
 }
 
 async function readTopics(): Promise<NarrativeTopic[]> {
-  const value = JSON.parse(await readFile(narrativesPath, "utf8")) as NarrativeDefinition[]
+  const value = await readPublishedJson<NarrativeDefinition[]>("industry-interval/industry-narratives.json")
   return value.flatMap((group) => group.industries.map((entry) => ({
     id: topicId(group.category, entry.industry),
     category: group.category,
@@ -41,13 +35,13 @@ async function readTopics(): Promise<NarrativeTopic[]> {
 
 async function readHistory(): Promise<NarrativeIntervalSnapshot[]> {
   try {
-    const value: unknown = JSON.parse(await readFile(historyPath, "utf8"))
+    const value: unknown = await readPublishedJson<unknown>("industry-interval/industry-narratives-interval.json")
     if (!Array.isArray(value)) throw new Error("Narrative interval history must be an array.")
     return value.filter((entry): entry is NarrativeIntervalSnapshot =>
       Boolean(entry && typeof entry === "object" && /^\d{4}-\d{2}-\d{2}$/.test(entry.date) && entry.frequencies && typeof entry.frequencies === "object"),
     )
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return []
+    if (error instanceof Error && error.message.includes("(404).")) return []
     throw error
   }
 }

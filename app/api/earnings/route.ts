@@ -3,6 +3,7 @@ import { NextResponse } from "next/server"
 import reverseEarnings from "@/data/reverse-earnings.json"
 import upcomingEarnings from "@/data/upcoming-earnings.json"
 import { getDateTimeFormatter } from "@/lib/intl-formatters"
+import { readPublishedJson } from "@/lib/published-data"
 
 type EarningsRecord = {
   earnings_date?: unknown
@@ -213,12 +214,7 @@ async function githubRequest(token: string, path: string, init: RequestInit = {}
 
 async function readPublishedFile(name: string, fallback: EarningsFile): Promise<EarningsFile> {
   try {
-    const response = await fetch(
-      `https://raw.githubusercontent.com/talpx0/Monitor/main/data/${name}?v=${Date.now()}`,
-      { cache: "no-store" }
-    )
-    if (!response.ok) return fallback
-    const value: unknown = await response.json()
+    const value: unknown = await readPublishedJson(name)
     if (!value || typeof value !== "object" || !Array.isArray((value as EarningsFile).rows)) return fallback
     return value as EarningsFile
   } catch {

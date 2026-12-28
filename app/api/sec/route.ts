@@ -1,9 +1,9 @@
 import { XMLParser } from "fast-xml-parser"
 import { NextResponse } from "next/server"
 
-import tickerData from "@/data/sec/sec-tickers.json"
 import apiConfig from "./sec-api.json"
 import type { SecFiling, SecFilingsPayload } from "@/features/sec-filings/types"
+import { readPublishedJson } from "@/lib/published-data"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -18,8 +18,6 @@ const secApiConfig = apiConfig as {
 }
 const allowedForms = new Set(secApiConfig.filing_groups.flatMap((group) => group.forms.map((form) => form.toUpperCase())))
 const amendmentSuffix = secApiConfig.amendment_suffix ?? "/A"
-const mappingRows = (tickerData as unknown as { data: Array<[number, string, string, string]> }).data
-
 const cachedPayloads = new Map<string, { payload: SecFilingsPayload; cachedAt: number }>()
 const refreshPromises = new Map<string, Promise<SecFilingsPayload>>()
 
@@ -63,7 +61,8 @@ export async function GET(request: Request) {
   try {
     let pending = refreshPromises.get(cacheKey)
     if (!pending) {
-      pending = ticker ? loadTickerFilings(ticker) : loadFilings(query)
+      pending = readPublishedJson<{ data: Array<[number, string, string, string]> }>("sec/sec-tickers.json")
+        .then(({ data }) => ticker ? loadTickerFilings(ticker, data) : loadFilings(query, data))
       refreshPromises.set(cacheKey, pending)
     }
     const payload = await pending
@@ -77,7 +76,7 @@ export async function GET(request: Request) {
   }
 }
 
-async function loadTickerFilings(ticker: string): Promise<SecFilingsPayload> {
+async function loadTickerFilings(ticker: string, mappingRows: Array<[number, string, string, string]>): Promise<SecFilingsPayload> {
   if (!SEC_USER_AGENT.includes("@")) throw new Error("SEC_USER_AGENT must identify TALPX Monitor and include a contact email.")
   const row = mappingRows.find((candidate) => String(candidate[2]).trim().toUpperCase() === ticker)
   if (!row) throw new Error("No SEC company mapping was found for ticker " + ticker + ".")
@@ -129,7 +128,7 @@ async function loadTickerFilings(ticker: string): Promise<SecFilingsPayload> {
   return { filings, fetchedAt: Date.now(), source: "SEC EDGAR" }
 }
 
-async function loadFilings(query: string): Promise<SecFilingsPayload> {
+async function loadFilings(query: string, mappingRows: Array<[number, string, string, string]>): Promise<SecFilingsPayload> {
   if (!SEC_USER_AGENT.includes("@")) throw new Error("SEC_USER_AGENT must identify TALPX Monitor and include a contact email.")
   const url = new URL(SEC_FEED_URL)
   if (query) url.searchParams.set("type", query)
@@ -140,7 +139,7 @@ async function loadFilings(query: string): Promise<SecFilingsPayload> {
   const entries = (Array.isArray(rawEntries) ? rawEntries : rawEntries ? [rawEntries] : [])
     .map(parseEntry)
     .filter((entry): entry is ParsedEntry => entry !== null && isAllowedForm(entry.form))
-  const tickersByCik = buildTickerIndex()
+  const tickersByCik = buildTickerIndex(mappingRows)
   const knownCIKs = [...new Set(entries
     .filter((entry) => isInsiderForm(entry.form) || (isItemForm(entry.form) && entry.items.length === 0))
     .map((entry) => entry.cik))]
@@ -214,7 +213,7 @@ function summaryText(value: AtomEntry["summary"]) {
     .replace(/&amp;/gi, "&").replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">")
 }
 
-function buildTickerIndex() {
+function buildTickerIndex(mappingRows: Array<[number, string, string, string]>) {
   const index = new Map<string, string>()
   for (const row of mappingRows) {
     if (!Array.isArray(row) || row.length < 3) continue
