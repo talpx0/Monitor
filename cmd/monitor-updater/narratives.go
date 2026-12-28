@@ -1,0 +1,296 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"encoding/xml"
+	"errors"
+	"fmt"
+	"io"
+	"net/http"
+	"net/url"
+	"os"
+	"path/filepath"
+	"strings"
+	"sync"
+	"time"
+	"unicode"
+
+	"golang.org/x/text/unicode/norm"
+)
+
+const (
+	narrativeRetentionDays        = 180
+	narrativeMaxRequestsPerSecond = 8
+	narrativeMaxConcurrentRequests = 8
+)
+
+type narrativeDefinitionGroup struct {
+	Category   string `json:"category"`
+	Industries []struct {
+		Industry  string `json:"industry"`
+		Narrative string `json:"narrative"`
+	} `json:"industries"`
+}
+
+type narrativeTopic struct {
+	ID    string
+	Query string
+}
+
+type narrativeSnapshot struct {
+	Date        string         `json:"date"`
+	Frequencies map[string]int `json:"frequencies"`
+}
+
+type narrativeRSSItem struct {
+	GUID    string `xml:"guid"`
+	Link    string `xml:"link"`
+	Title   string `xml:"title"`
+	PubDate string `xml:"pubDate"`
+}
+
+type narrativeRSS struct {
+	Channel struct {
+		Items []narrativeRSSItem `xml:"item"`
+	} `xml:"channel"`
+}
+
+type narrativeRateLimiter struct {
+	mu     sync.Mutex
+	starts []time.Time
+}
+
+func (limiter *narrativeRateLimiter) wait() {
+	for {
+		now := time.Now()
+		limiter.mu.Lock()
+		cutoff := now.Add(-time.Second)
+		first := 0
+		for first < len(limiter.starts) && !limiter.starts[first].After(cutoff) {
+			first++
+		}
+		limiter.starts = limiter.starts[first:]
+		if len(limiter.starts) < narrativeMaxRequestsPerSecond {
+			limiter.starts = append(limiter.starts, now)
+			limiter.mu.Unlock()
+			return
+		}
+		waitFor := time.Until(limiter.starts[0].Add(time.Second))
+		limiter.mu.Unlock()
+		if waitFor < 20*time.Millisecond {
+			waitFor = 20 * time.Millisecond
+		}
+		time.Sleep(waitFor)
+	}
+}
+
+func runNarratives() error {
+	dataDirectory := filepath.Join("data", "industry-interval")
+	narrativesPath := filepath.Join(dataDirectory, "industry-narratives.json")
+	intervalsPath := filepath.Join(dataDirectory, "industry-narratives-interval.json")
+
+	definitionsBytes, err := os.ReadFile(narrativesPath)
+	if err != nil {
+		return fmt.Errorf("read narrative definitions: %w", err)
+	}
+	var groups []narrativeDefinitionGroup
+	if err := json.Unmarshal(definitionsBytes, &groups); err != nil {
+		return fmt.Errorf("parse narrative definitions: %w", err)
+	}
+	topics := make([]narrativeTopic, 0)
+	for _, group := range groups {
+		for _, industry := range group.Industries {
+			if strings.TrimSpace(industry.Narrative) == "" {
+				continue
+			}
+			topics = append(topics, narrativeTopic{
+				ID:    narrativeTopicID(group.Category, industry.Industry),
+				Query: industry.Narrative,
+			})
+		}
+	}
+	if len(topics) == 0 {
+		return errors.New("no narrative queries found")
+	}
+
+	var history []narrativeSnapshot
+	if historyBytes, readErr := os.ReadFile(intervalsPath); readErr == nil {
+		if err := json.Unmarshal(historyBytes, &history); err != nil {
+			return fmt.Errorf("parse narrative interval history: %w", err)
+		}
+	} else if !errors.Is(readErr, os.ErrNotExist) {
+		return fmt.Errorf("read narrative interval history: %w", readErr)
+	}
+
+	now := time.Now()
+	today := now.In(et).Format("2006-01-02")
+	for _, snapshot := range history {
+		if snapshot.Date == today {
+			fmt.Printf("Narrative intervals already have a %s snapshot; no second fetch was made.\n", today)
+			return nil
+		}
+	}
+	fmt.Printf("Fetching %d Google News RSS narrative frequencies for %s.\n", len(topics), today)
+
+	limiter := &narrativeRateLimiter{}
+	type result struct {
+		id    string
+		count int
+		err   error
+	}
+	jobs := make(chan narrativeTopic)
+	results := make(chan result, len(topics))
+	workerCount := narrativeMaxConcurrentRequests
+	if workerCount > len(topics) {
+		workerCount = len(topics)
+	}
+	var workers sync.WaitGroup
+	for range workerCount {
+		workers.Add(1)
+		go func() {
+			defer workers.Done()
+			for topic := range jobs {
+				count, err := fetchNarrativeFrequency(topic.Query, now, limiter)
+				results <- result{id: topic.ID, count: count, err: err}
+			}
+		}()
+	}
+	go func() {
+		for _, topic := range topics {
+			jobs <- topic
+		}
+		close(jobs)
+		workers.Wait()
+		close(results)
+	}()
+
+	frequencies := make(map[string]int, len(topics))
+	var fetchErrors []string
+	for result := range results {
+		if result.err != nil {
+			fetchErrors = append(fetchErrors, fmt.Sprintf("%s: %v", result.id, result.err))
+			continue
+		}
+		frequencies[result.id] = result.count
+	}
+	if len(fetchErrors) > 0 {
+		return fmt.Errorf("%d narrative RSS requests failed: %s", len(fetchErrors), strings.Join(fetchErrors, "; "))
+	}
+
+	updated := make([]narrativeSnapshot, 0, len(history)+1)
+	for _, snapshot := range history {
+		if snapshot.Date != today {
+			updated = append(updated, snapshot)
+		}
+	}
+	updated = append(updated, narrativeSnapshot{Date: today, Frequencies: frequencies})
+	if len(updated) > narrativeRetentionDays {
+		updated = updated[len(updated)-narrativeRetentionDays:]
+	}
+	if err := atomicJSON(intervalsPath, updated); err != nil {
+		return err
+	}
+	fmt.Printf("Saved %d frequency counts; no article content was stored.\n", len(frequencies))
+	return nil
+}
+
+func narrativeTopicID(category, industry string) string {
+	value := norm.NFKD.String(category + "-" + industry)
+	var out strings.Builder
+	separator := false
+	for _, character := range value {
+		if unicode.Is(unicode.Mn, character) {
+			continue
+		}
+		character = unicode.ToLower(character)
+		if character >= 'a' && character <= 'z' || character >= '0' && character <= '9' {
+			if separator && out.Len() > 0 {
+				out.WriteByte('-')
+			}
+			out.WriteRune(character)
+			separator = false
+		} else {
+			separator = true
+		}
+	}
+	return strings.Trim(out.String(), "-")
+}
+
+func fetchNarrativeFrequency(query string, sampledAt time.Time, limiter *narrativeRateLimiter) (int, error) {
+	endpoint, err := url.Parse("https://news.google.com/rss/search")
+	if err != nil {
+		return 0, err
+	}
+	params := endpoint.Query()
+	params.Set("q", "("+query+") when:1d")
+	params.Set("hl", "en-US")
+	params.Set("gl", "US")
+	params.Set("ceid", "US:en")
+	endpoint.RawQuery = params.Encode()
+
+	var lastErr error
+	for attempt := 0; attempt < 3; attempt++ {
+		limiter.wait()
+		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+		req, requestErr := http.NewRequestWithContext(ctx, http.MethodGet, endpoint.String(), nil)
+		if requestErr != nil {
+			cancel()
+			return 0, requestErr
+		}
+		req.Header.Set("User-Agent", "Monitor Narrative Radar/1.0")
+		response, requestErr := http.DefaultClient.Do(req)
+		if requestErr != nil {
+			lastErr = requestErr
+		} else {
+			body, readErr := io.ReadAll(response.Body)
+			response.Body.Close()
+			if readErr != nil {
+				lastErr = readErr
+			} else if response.StatusCode < 200 || response.StatusCode >= 300 {
+				lastErr = fmt.Errorf("Google News RSS returned %d", response.StatusCode)
+			} else {
+				var feed narrativeRSS
+				if err := xml.Unmarshal(body, &feed); err != nil {
+					lastErr = fmt.Errorf("parse Google News RSS: %w", err)
+				} else {
+					cancel()
+					return countNarrativeRSSItems(feed.Channel.Items, sampledAt), nil
+				}
+			}
+		}
+		cancel()
+		if attempt < 2 {
+			time.Sleep(time.Duration(attempt+1) * 500 * time.Millisecond)
+		}
+	}
+	return 0, lastErr
+}
+
+func countNarrativeRSSItems(items []narrativeRSSItem, sampledAt time.Time) int {
+	cutoff := sampledAt.Add(-24 * time.Hour)
+	seen := make(map[string]struct{}, len(items))
+	for _, item := range items {
+		publishedAt, err := parseNarrativeDate(item.PubDate)
+		if err != nil || publishedAt.Before(cutoff) || publishedAt.After(sampledAt.Add(5*time.Minute)) {
+			continue
+		}
+		for _, candidate := range []string{item.GUID, item.Link, item.Title} {
+			if candidate = strings.TrimSpace(candidate); candidate != "" {
+				seen[candidate] = struct{}{}
+				break
+			}
+		}
+	}
+	return len(seen)
+}
+
+func parseNarrativeDate(value string) (time.Time, error) {
+	for _, layout := range []string{time.RFC1123Z, time.RFC1123, time.RFC822Z, time.RFC822, time.RFC3339} {
+		if parsed, err := time.Parse(layout, value); err == nil {
+			return parsed, nil
+		}
+	}
+	return time.Time{}, fmt.Errorf("invalid RSS publication date %q", value)
+}
+
