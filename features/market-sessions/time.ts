@@ -104,7 +104,9 @@ export function sessionsForLocalDay(date: string, timeZone: string, calendars: M
         sourceDate: session.date,
         open,
         close,
-        segments: segmentsFor(session, window.start, window.end),
+        // Keep the full source session. ReUI clips it to the visible timeline,
+        // so overnight sessions can continue naturally past midnight.
+        segments: segmentsFor(session, open, close),
       })
     }
   }
@@ -117,19 +119,30 @@ export function sessionsForLocalDay(date: string, timeZone: string, calendars: M
 
 export type ScheduledStatus = { label: string; detail: string; state: "open" | "break" | "upcoming" | "closed"; nextChangeAt: number | null }
 
+function formatTransitionTime(instant: number, now: number, timeZone: string): string {
+  const currentDate = dateInTimeZone(now, timeZone)
+  const transitionDate = dateInTimeZone(instant, timeZone)
+  if (transitionDate === shiftLocalDate(currentDate, 1)) return `tmr ${formatClock(instant, timeZone)}`
+  if (transitionDate !== currentDate) {
+    const weekday = getDateTimeFormatter("en-US", { timeZone, weekday: "short" }).format(instant)
+    return `${weekday} ${formatClock(instant, timeZone)}`
+  }
+  return formatClock(instant, timeZone)
+}
+
 export function scheduledStatus(sessions: VisibleSession[], now: number, timeZone: string): ScheduledStatus {
   const allSegments = sessions.flatMap((session) => session.segments).sort((a, b) => a.start - b.start)
   const current = allSegments.find((segment) => now >= segment.start && now < segment.end)
   if (current?.kind === "regular") {
-    return { label: "Open", detail: `Closes ${formatClock(current.end, timeZone)}`, state: "open", nextChangeAt: current.end }
+    return { label: "Open", detail: `Closes ${formatTransitionTime(current.end, now, timeZone)}`, state: "open", nextChangeAt: current.end }
   }
   if (current?.kind === "break") {
-    return { label: "Break", detail: `Resumes ${formatClock(current.end, timeZone)}`, state: "break", nextChangeAt: current.end }
+    return { label: "Break", detail: `Resumes ${formatTransitionTime(current.end, now, timeZone)}`, state: "break", nextChangeAt: current.end }
   }
 
   const nextOpen = allSegments.find((segment) => segment.kind === "regular" && segment.start > now)
   if (nextOpen) {
-    return { label: "Upcoming", detail: `Opens ${formatClock(nextOpen.start, timeZone)}`, state: "upcoming", nextChangeAt: nextOpen.start }
+    return { label: "Upcoming", detail: `Opens ${formatTransitionTime(nextOpen.start, now, timeZone)}`, state: "upcoming", nextChangeAt: nextOpen.start }
   }
   return { label: "Closed", detail: "No scheduled session", state: "closed", nextChangeAt: null }
 }

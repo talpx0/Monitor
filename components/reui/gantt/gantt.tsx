@@ -1118,6 +1118,12 @@ interface GanttClassNames {
   toolbar?: string
   /** The gantt body (tree + track). */
   view?: string
+  /** Resource/tree pane content surface. */
+  treePane?: string
+  /** Timeline pane content surface. */
+  timelinePane?: string
+  /** Bottom scrollbar and rail surfaces. */
+  scrollbarRail?: string
   event?: string
   /** The planned-window (baseline) ghost drawn behind a bar. */
   baseline?: string
@@ -1289,6 +1295,8 @@ interface GanttTreePanelConfig {
   resizable?: boolean
   /** Width of the sticky name column in px. Default 208. */
   nameColumnWidth?: number
+  /** Horizontal inset for resource labels. Default true. */
+  nameCellPadding?: boolean
   /** Fires after any user resize (drag release, keyboard, double-click reset). */
   onWidthChange?: (width: number) => void
 }
@@ -1325,13 +1333,14 @@ interface GanttViewConfig<TData = unknown> {
   /**
    * Where the viewport opens. `"now"` (default) centres the current instant
    * when the anchor period contains it and falls back to the anchor; `"anchor"`
-   * always centres the anchor; a Date centres that instant.
+   * always centres the anchor; `"start"` aligns the active period's start to
+   * the viewport's leading edge; a Date centres that instant.
    *
    * Only `"now"` follows the wall clock - which is right for a live board and
    * wrong for a demo or a report, whose opening composition must not depend on
    * the hour it is viewed at. Those pass an explicit instant.
    */
-  initialCenter: "now" | "anchor" | Date
+  initialCenter: "now" | "anchor" | "start" | Date
   /**
    * Empty-track presses on schedulable rows start a drag-create gesture that
    * commits through onSelectSlot. Default off: the whole panel drags-to-pan
@@ -1378,6 +1387,8 @@ interface GanttViewConfig<TData = unknown> {
   treePanel?: GanttTreePanelConfig
   /** Size the view to its rows instead of introducing an inner vertical scroll area. */
   autoHeight?: boolean
+  /** Render a non-interactive blank row beneath the final resource row. */
+  bottomSpacer?: boolean
   /**
    * Timeline gridlines. The object form controls the two axes independently
    * and gives each its own stroke: `{ vertical: "dashed", horizontal: true }`.
@@ -1565,6 +1576,7 @@ const DEFAULT_VIEW_CONFIG: GanttViewConfig = {
   overlapDisplay: "overlay",
   rowAlign: "start",
   autoHeight: false,
+  bottomSpacer: false,
 }
 
 const GanttViewConfigContext = createContext<
@@ -1593,6 +1605,7 @@ const VIEW_CONFIG_KEYS: Array<keyof GanttViewConfig> = [
   "columns",
   "columnsMenu",
   "autoHeight",
+  "bottomSpacer",
   "treePanel",
   "metrics",
   "timelineLines",

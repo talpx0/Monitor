@@ -56,6 +56,9 @@ function useNavButtonProps(): {
 
 type NavButtonProps = Omit<useRender.ComponentProps<"button">, "children"> & {
   children?: ReactNode
+  variant?: "ghost" | "outline" | "secondary" | "default"
+  /** Align the day-scale viewport to local midnight when activating Today. */
+  alignStart?: boolean
   /**
    * Tooltip policy (the part that usually goes wrong on clickable elements):
    * tooltips appear ONLY on hover or keyboard focus-visible - a pointer click
@@ -89,9 +92,11 @@ function GanttNavToday({
   render,
   children,
   tooltip,
+  variant,
+  alignStart,
   ...props
 }: NavButtonProps) {
-  const { today, isToday } = useGanttNavigation()
+  const { today, goTo, isToday } = useGanttNavigation()
   const settings = useGanttSettings()
   const nav = useNavButtonProps()
   // zoned: a system-zone new Date() can name a different day than Today opens.
@@ -106,12 +111,20 @@ function GanttNavToday({
   return (
     <NavTooltip content={tooltip === undefined ? defaultTooltip : tooltip}>
       <Button
-        variant={nav.variant}
+        variant={variant ?? nav.variant}
         size={nav.size}
         data-slot="gantt-nav-today"
         data-active={isToday || undefined}
         className={cn(className)}
-        onClick={today}
+        onClick={() => {
+          if (alignStart) {
+            const start = new Date()
+            start.setHours(0, 0, 0, 0)
+            goTo(start)
+          } else {
+            today()
+          }
+        }}
         render={render}
         {...props}
       >
@@ -126,6 +139,7 @@ function GanttNavPrev({
   render,
   children,
   tooltip,
+  variant,
   ...props
 }: NavButtonProps) {
   const { prev } = useGanttNavigation()
@@ -136,7 +150,7 @@ function GanttNavPrev({
       content={tooltip === undefined ? settings.i18n.labels.previous : tooltip}
     >
       <Button
-        variant={nav.variant}
+        variant={variant ?? nav.variant}
         size={nav.iconSize}
         data-slot="gantt-nav-prev"
         aria-label={settings.i18n.labels.previous}
@@ -158,6 +172,7 @@ function GanttNavNext({
   render,
   children,
   tooltip,
+  variant,
   ...props
 }: NavButtonProps) {
   const { next } = useGanttNavigation()
@@ -168,7 +183,7 @@ function GanttNavNext({
       content={tooltip === undefined ? settings.i18n.labels.next : tooltip}
     >
       <Button
-        variant={nav.variant}
+        variant={variant ?? nav.variant}
         size={nav.iconSize}
         data-slot="gantt-nav-next"
         aria-label={settings.i18n.labels.next}
@@ -321,13 +336,14 @@ function GanttScaleSwitcher({
 
 interface GanttDatePickerProps {
   className?: string
+  variant?: "default" | "outline" | "secondary" | "ghost" | "destructive" | "link"
 }
 
 /**
  * Compact go-to-date picker (shadcn Calendar in a popover). No tooltip by
  * design: it opens an overlay (see the NavButtonProps tooltip policy).
  */
-function GanttDatePicker({ className }: GanttDatePickerProps) {
+function GanttDatePicker({ className, variant }: GanttDatePickerProps) {
   const { date, goTo } = useGanttNavigation()
   const settings = useGanttSettings()
   const nav = useNavButtonProps()
@@ -339,7 +355,7 @@ function GanttDatePicker({ className }: GanttDatePickerProps) {
       <PopoverTrigger
         render={
           <Button
-            variant={nav.variant}
+            variant={variant ?? nav.variant}
             size={nav.iconSize}
             data-slot="gantt-date-picker"
             aria-label={settings.i18n.labels.goToDate}

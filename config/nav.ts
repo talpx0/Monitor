@@ -13,9 +13,7 @@ export const NAV: NavGroup[] = [
         href: "/timeline",
         icon: Clock3Icon,
         shortcut: "l",
-        expandOnly: true,
         items: [
-          { title: "Timeline overview", href: "/timeline", icon: Clock3Icon },
           { title: "Government · DoD", href: "/timeline/government-dod", icon: LandmarkIcon },
           { title: "Government · DOE", href: "/timeline/government-doe", icon: LandmarkIcon },
           { title: "Government · Commerce", href: "/timeline/government-doc", icon: LandmarkIcon },

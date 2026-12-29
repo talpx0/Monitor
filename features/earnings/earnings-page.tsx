@@ -17,7 +17,6 @@ import {
   CardContent,
   CardHeader,
 } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
 import { getDateTimeFormatter } from "@/lib/intl-formatters"
 import {
@@ -63,7 +62,6 @@ export function EarningsPage() {
   const [mode, setMode] = useState<EarningsMode>("earnings")
   const [week, setWeek] = useState(4)
   const [selected, setSelected] = useState(fallbackEarnings.today)
-  const [query, setQuery] = useState("")
   const [filter, setFilter] = useState("all")
   const [data, setData] = useState(fallbackEarnings)
   const [loading, setLoading] = useState(false)
@@ -83,11 +81,11 @@ export function EarningsPage() {
   const rows = useMemo(
     () =>
       sortRows(
-        filterRows(selectedDay?.rows ?? [], query, filter),
+        filterRows(selectedDay?.rows ?? [], filter),
         sortKey,
         sortDirection
       ),
-    [filter, query, selectedDay, sortDirection, sortKey]
+    [filter, selectedDay, sortDirection, sortKey]
   )
   const month = new Date(`${data.today}T12:00:00Z`)
   month.setUTCMonth(month.getUTCMonth() + monthOffset)
@@ -170,7 +168,6 @@ export function EarningsPage() {
   function changeMode(value: string) {
     const nextMode = value as EarningsMode
     setMode(nextMode)
-    setQuery("")
     setFilter("all")
     if (nextMode === "earnings") {
       setMonthOffset(0)
@@ -372,43 +369,32 @@ export function EarningsPage() {
       </div>
       <Card>
         <CardHeader>
-          <div
-            aria-label="Selected earnings summary"
-            className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
-          >
-            <span className="font-semibold">
-              {formatDate(selectedDay?.date ?? selected)}
-            </span>
-            <span className="text-muted-foreground">
-              {mode === "reverse"
-                ? `Reported results ${week} weeks earlier`
-                : "Reported and upcoming earnings"}
-            </span>
-            <span className="text-muted-foreground">
-              {selectedDay?.rows.length ?? 0} companies
-            </span>
-            <Badge variant="secondary">
-              {selectedDay?.rows.filter((row) =>
-                row.result.toLowerCase().includes("beat")
-              ).length ?? 0}{" "}
-              beats
-            </Badge>
-            <Badge variant="outline">
-              {selectedDay?.rows.filter((row) =>
-                row.result.toLowerCase().includes("miss")
-              ).length ?? 0}{" "}
-              misses
-            </Badge>
-          </div>
-          <div className="flex flex-row flex-nowrap items-center gap-2 overflow-x-auto pt-2">
-            <Input
-              className="w-64 shrink-0"
-              placeholder="Search ticker or company"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-            />
+          <div className="flex min-w-0 flex-nowrap items-center gap-2 overflow-x-auto">
+            <div
+              aria-label="Selected earnings summary"
+              className="flex shrink-0 flex-nowrap items-center gap-x-3 text-sm"
+            >
+              <span className="font-semibold">
+                {formatDate(selectedDay?.date ?? selected)}
+              </span>
+              <span className="text-muted-foreground">
+                {selectedDay?.rows.length ?? 0} companies
+              </span>
+              <Badge variant="secondary">
+                {selectedDay?.rows.filter((row) =>
+                  row.result.toLowerCase().includes("beat")
+                ).length ?? 0}{" "}
+                beats
+              </Badge>
+              <Badge variant="outline">
+                {selectedDay?.rows.filter((row) =>
+                  row.result.toLowerCase().includes("miss")
+                ).length ?? 0}{" "}
+                misses
+              </Badge>
+            </div>
             <Select value={filter} onValueChange={(value) => { if (value) setFilter(value) }}>
-              <SelectTrigger className="h-9 w-47 shrink-0" aria-label="Filter earnings results">
+              <SelectTrigger className="ms-auto h-9 w-47 shrink-0" aria-label="Filter earnings results">
                 <SelectValue>
                   {filter === "beat"
                     ? "Double beat"
@@ -648,19 +634,15 @@ function surpriseClass(value: number | null) {
     : "text-rose-600 dark:text-rose-400"
 }
 
-function filterRows(rows: EarningsRow[], query: string, filter: string) {
-  const normalized = query.toLowerCase().trim()
+function filterRows(rows: EarningsRow[], filter: string) {
   return rows.filter(
     (row) => {
       const result = row.result.toLowerCase().trim()
-      return (!normalized ||
-        row.ticker.toLowerCase().includes(normalized) ||
-        row.name.toLowerCase().includes(normalized)) &&
-      (filter === "all" ||
+      return filter === "all" ||
         (filter === "beat" && result === "double beat") ||
         (filter === "miss" && result === "double miss") ||
         (filter === "available" &&
-          (row.epsSurprise != null || row.revenueSurprise != null)))
+          (row.epsSurprise != null || row.revenueSurprise != null))
     }
   )
 }
@@ -756,8 +738,8 @@ function availableMonthRange(days: EarningsDay[], today: string): [number, numbe
 
 function formatDate(value: string) {
   return getDateTimeFormatter("en-US", {
-    weekday: "long",
-    month: "long",
+    weekday: "short",
+    month: "short",
     day: "numeric",
     year: "numeric",
     timeZone: "UTC",

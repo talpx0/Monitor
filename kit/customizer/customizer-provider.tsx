@@ -30,13 +30,23 @@ const CustomizerContext = createContext<{ store: StoreApi<CustomizerState>; them
 function createCustomizerStore(defaults: CustomizerSettings) {
   return createStore<CustomizerState>()(
     persist(
-      (set) => ({
+      (set, get) => ({
         ...defaults,
         hydrated: false,
         panelOpen: false,
         setPanelOpen: (panelOpen) => set({ panelOpen }),
-        set: (patch) => set(patch),
-        reset: () => set({ ...defaults }),
+        set: (patch) => {
+          set(patch)
+          writeSidebarPreferenceCookies({
+            sidebarOpen: patch.sidebarOpen ?? get().sidebarOpen,
+            sidebarVariant: patch.sidebarVariant ?? get().sidebarVariant,
+            sidebarCollapsible: patch.sidebarCollapsible ?? get().sidebarCollapsible,
+          })
+        },
+        reset: () => {
+          set({ ...defaults })
+          writeSidebarPreferenceCookies(defaults)
+        },
       }),
       {
         name: STORAGE_KEY,
@@ -53,10 +63,24 @@ function createCustomizerStore(defaults: CustomizerSettings) {
           sidebarOpen: state.sidebarOpen,
           direction: state.direction,
         }),
-        onRehydrateStorage: () => (state) => state?.set({}),
+        onRehydrateStorage: () => (state) => {
+          if (!state) return
+          writeSidebarPreferenceCookies(state)
+          state.set({})
+        },
       }
     )
   )
+}
+
+function writeSidebarPreferenceCookies(
+  settings: Pick<CustomizerSettings, "sidebarOpen" | "sidebarVariant" | "sidebarCollapsible">
+) {
+  if (typeof document === "undefined") return
+  const cookieOptions = "; Path=/; Max-Age=31536000; SameSite=Lax"
+  document.cookie = `kit-sidebar-open=${settings.sidebarOpen}${cookieOptions}`
+  document.cookie = `kit-sidebar-variant=${settings.sidebarVariant}${cookieOptions}`
+  document.cookie = `kit-sidebar-collapsible=${settings.sidebarCollapsible}${cookieOptions}`
 }
 
 /**

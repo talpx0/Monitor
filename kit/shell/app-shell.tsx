@@ -41,11 +41,6 @@ export function AppShell({ config, badges, aside, children }: AppShellProps) {
     return () => window.cancelAnimationFrame(frame)
   }, [customizerHydrated])
 
-  useEffect(() => {
-    if (!customizerHydrated) return
-    document.cookie = `kit-sidebar-open=${sidebarOpen}; Path=/; Max-Age=31536000; SameSite=Lax`
-  }, [customizerHydrated, sidebarOpen])
-
   const pathname = usePathname()
   const links = [...config.nav.flatMap((group) => group.items), ...config.secondary]
   const currentHref = activeHref(pathname, links)
@@ -69,6 +64,7 @@ export function AppShell({ config, badges, aside, children }: AppShellProps) {
       open={sidebarOpen}
       onOpenChange={(open) => {
         document.documentElement.setAttribute("data-sidebar-open", String(open))
+        document.cookie = `kit-sidebar-open=${open}; Path=/; Max-Age=31536000; SameSite=Lax`
         setCustomizer({ sidebarOpen: open })
       }}
       className={cn(

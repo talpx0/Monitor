@@ -289,6 +289,7 @@ const DEFAULT_TREE_PANEL = {
   maxWidth: 640,
   resizable: true,
   nameColumnWidth: 208,
+  nameCellPadding: true,
 }
 const RESOURCE_PIN_COLUMN_WIDTH = 28
 const RESOURCE_LAYOUT_COLUMN_WIDTH = 28
@@ -1708,6 +1709,8 @@ function GanttView({
       let target: number
       if (typeof initialCenter === "number") {
         target = initialCenter
+      } else if (initialCenter === "start") {
+        target = active.start.getTime()
       } else if (initialCenter === "anchor") {
         target = anchorMs
       } else {
@@ -1723,7 +1726,11 @@ function GanttView({
       )
       setScrollStart(
         viewport,
-        Math.max(0, fraction * viewport.scrollWidth - viewport.clientWidth / 2)
+        Math.max(
+          0,
+          fraction * viewport.scrollWidth -
+            (initialCenter === "start" ? 0 : viewport.clientWidth / 2)
+        )
       )
       setInitialPositioned(true)
     }
@@ -2339,17 +2346,21 @@ function GanttView({
   // toggle/checkbox gutter (w-5 + me-1 = 1.5rem) + the reorder grip (0.875rem)
   // when present, so "Resources" lines up with the row titles below it.
   const showTreeGutter = viewConfig.rowCheckboxes || rows.some((row) => row.isGroup)
+  const showResourceLayout = rows.some(
+    (row) => rowBars.get(row.resource.id)?.scheduleMode === "multiple"
+  )
   const namePaddingStart = showTreeGutter
     ? reorderEnabled
-      ? "3.125rem"
-      : "2.25rem"
+      ? treeConfig.nameCellPadding ? "3.125rem" : "2.375rem"
+      : treeConfig.nameCellPadding ? "2.25rem" : "1.5rem"
     : reorderEnabled
-      ? "1.625rem"
-      : "0.75rem"
+      ? treeConfig.nameCellPadding ? "1.625rem" : "0.875rem"
+      : treeConfig.nameCellPadding ? "0.75rem" : "0rem"
   const treeContent = (
     <div
       className={cn(
         "bg-background flex min-h-full w-max min-w-full flex-col",
+        viewConfig.classNames?.treePane,
         // clearance for the pinned horizontal scrollbar strip
         customScrollbars && "pb-2.5"
       )}
@@ -2359,9 +2370,9 @@ function GanttView({
           same header/body boundary as the calendar pane. */}
       <div
         data-slot="gantt-tree-header"
-        className="bg-muted sticky top-0 z-30 box-content h-16 shrink-0 border-b"
+        className="bg-card sticky top-0 z-30 box-content h-16 shrink-0 border-b"
       >
-        <div className="relative flex h-8 border-b">
+        <div className="relative flex h-full">
           <div className="flex h-full min-w-0 flex-1">
             <div
               className="flex h-full min-w-0 flex-1 items-center"
@@ -2370,9 +2381,11 @@ function GanttView({
                 paddingInlineStart: namePaddingStart,
               }}
             >
-              <span className="text-muted-foreground truncate font-medium">
-                {settings.i18n.labels.resources}
-              </span>
+              {settings.i18n.labels.resources ? (
+                <span className="text-muted-foreground truncate font-medium">
+                  {settings.i18n.labels.resources}
+                </span>
+              ) : null}
             </div>
             {columns.map((column) => (
               <div
@@ -2391,14 +2404,18 @@ function GanttView({
               </div>
             ))}
           </div>
-          <div aria-hidden className="shrink-0" style={{ width: RESOURCE_PIN_COLUMN_WIDTH }} />
-          <div aria-hidden className="shrink-0" style={{ width: RESOURCE_LAYOUT_COLUMN_WIDTH }} />
+          {viewConfig.renderResourcePin && (
+            <div aria-hidden className="shrink-0" style={{ width: RESOURCE_PIN_COLUMN_WIDTH }} />
+          )}
+          {showResourceLayout && (
+            <div aria-hidden className="shrink-0" style={{ width: RESOURCE_LAYOUT_COLUMN_WIDTH }} />
+          )}
           {viewConfig.columnsMenu && (
             <div
               data-slot="gantt-columns-menu"
               // gradient lead-in: scrolled column headers dissolve into this
               // sticky control instead of hard-clipping against its background
-              className="bg-muted before:from-muted absolute inset-e-0 top-0 z-10 flex h-full shrink-0 items-center ps-1.5 pe-2.5 before:pointer-events-none before:absolute before:inset-y-0 before:-inset-s-5 before:w-5 before:bg-linear-to-l before:to-transparent rtl:before:bg-linear-to-r"
+              className="bg-card before:from-card absolute inset-e-0 top-0 z-10 flex h-full shrink-0 items-center ps-1.5 pe-2.5 before:pointer-events-none before:absolute before:inset-y-0 before:-inset-s-5 before:w-5 before:bg-linear-to-l before:to-transparent rtl:before:bg-linear-to-r"
             >
               {viewConfig.columnsMenu}
             </div>
@@ -2416,6 +2433,8 @@ function GanttView({
             columns={columns}
             nameWidth={effectiveNameColumnWidth}
             expanded={expandedResourceRows.has(row.resource.id)}
+            showLayoutToggle={rowBars.get(row.resource.id)?.scheduleMode === "multiple"}
+            nameCellPadding={treeConfig.nameCellPadding}
             onToggleLayout={onToggleResourceLayout}
             dimmed={reorder?.resourceId === row.resource.id}
             selected={selectedSet.has(row.resource.id)}
@@ -2424,6 +2443,14 @@ function GanttView({
             onToggle={onToggleRow}
           />
         ))}
+        {viewConfig.bottomSpacer && (
+          <div
+            aria-hidden="true"
+            data-slot="gantt-tree-bottom-spacer"
+            className="shrink-0 border-b"
+            style={{ height: `${minRowRem}rem` }}
+          />
+        )}
         {showCreateTask && (
           <button
             type="button"
@@ -2464,13 +2491,14 @@ function GanttView({
         // pane: the columns then run the full height and the empty space
         // below the last row becomes pannable canvas instead of dead area
         "bg-background relative flex min-h-full w-max min-w-full grow flex-col",
+        viewConfig.classNames?.timelinePane,
         customScrollbars && "pb-2.5"
       )}
     >
       {/* Two-row grouped header; also the drag-to-pan surface */}
       <div
         data-slot="gantt-timeline-header"
-        className="bg-muted sticky top-0 z-30 shrink-0 border-b"
+        className="bg-card sticky top-0 z-30 shrink-0 border-b"
         style={{ minWidth: trackWidth }}
         onPointerDown={beginHeaderPan}
       >
@@ -2687,6 +2715,14 @@ function GanttView({
             dependencySourceIds={dependencySourceIds}
           />
         ))}
+        {viewConfig.bottomSpacer && (
+          <div
+            aria-hidden="true"
+            data-slot="gantt-timeline-bottom-spacer"
+            className="shrink-0 border-b"
+            style={{ height: `${minRowRem}rem`, minWidth: trackWidth }}
+          />
+        )}
         {rows.length === 0 && viewConfig.renderNoResources && (
           <div
             data-slot="gantt-no-resources"
@@ -2714,7 +2750,10 @@ function GanttView({
       // end-0 runs the strip (bg + top border) to the pane's right edge instead
       // of stopping short by the corner width - the vertical scrollbar is inset
       // to end above this strip, so nothing collides in the bottom-right corner.
-      className="bg-background border-t-border! inset-e-0! z-40 h-4! rounded-none py-1"
+      className={cn(
+        "bg-background border-t-border! inset-e-0! z-40 h-4! rounded-none py-1",
+        viewConfig.classNames?.scrollbarRail
+      )}
     />
   )
 
@@ -2790,7 +2829,10 @@ function GanttView({
             <div
               aria-hidden
               data-slot="gantt-tree-scrollbar-rail"
-              className="bg-background border-t-border pointer-events-none absolute inset-x-0 bottom-0 h-4 border-t"
+              className={cn(
+                "bg-background border-t-border pointer-events-none absolute inset-x-0 bottom-0 h-4 border-t",
+                viewConfig.classNames?.scrollbarRail
+              )}
             />
           )}
           {/* Reorder insertion indicator, pinned to the visible pane */}
@@ -2982,7 +3024,7 @@ function GanttView({
               aria-busy="true"
               className="bg-background absolute inset-0 z-30 flex flex-col overflow-hidden"
             >
-              <div className="bg-muted h-16 shrink-0 border-b">
+              <div className="bg-card h-16 shrink-0 border-b">
                 <div className="flex h-8 items-center gap-3 border-b px-3">
                   <Skeleton className="h-4 w-28" />
                   <Skeleton className="h-4 w-24" />
@@ -3030,7 +3072,10 @@ function GanttView({
           {customScrollbars && (
             <div
               data-slot="gantt-timeline-scrollbar-rail"
-              className="bg-background border-t-border pointer-events-none absolute inset-x-0 bottom-0 h-4 border-t"
+              className={cn(
+                "bg-background border-t-border pointer-events-none absolute inset-x-0 bottom-0 h-4 border-t",
+                viewConfig.classNames?.scrollbarRail
+              )}
             />
           )}
           {viewConfig.offscreenIndicators && (
@@ -3378,6 +3423,8 @@ const GanttTreeRow = memo(function GanttTreeRow({
   columns,
   nameWidth,
   expanded,
+  showLayoutToggle,
+  nameCellPadding,
   onToggleLayout,
   dimmed,
   selected,
@@ -3392,6 +3439,8 @@ const GanttTreeRow = memo(function GanttTreeRow({
   columns: GanttColumn[]
   nameWidth: number
   expanded: boolean
+  showLayoutToggle: boolean
+  nameCellPadding: boolean
   onToggleLayout: (resourceId: string) => void
   dimmed: boolean
   selected: boolean
@@ -3455,7 +3504,8 @@ const GanttTreeRow = memo(function GanttTreeRow({
           className={cn(
             // ps-3 keeps the row toggles off the left edge (kept in sync with
             // namePaddingStart above so headers stay aligned with row titles)
-            "min-w-0 flex-1 ps-3 pe-3",
+            "min-w-0 flex-1",
+            nameCellPadding && "ps-3 pe-3",
             alignStart ? "items-start" : "items-center",
             row.isGroup && "font-medium"
           )}
@@ -3563,36 +3613,40 @@ const GanttTreeRow = memo(function GanttTreeRow({
             </div>
           </div>
         ))}
-        <div
-          data-slot="gantt-resource-pin-column"
-          className="flex h-full shrink-0 items-center justify-center"
-          style={{ width: RESOURCE_PIN_COLUMN_WIDTH }}
-        >
-          {viewConfig.renderResourcePin?.(ctx)}
-        </div>
-        <div
-          data-slot="gantt-resource-layout-column"
-          className="flex h-full shrink-0 items-center justify-end pe-1"
-          style={{ width: RESOURCE_LAYOUT_COLUMN_WIDTH }}
-        >
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-xs"
-            aria-expanded={expanded}
-            aria-label={`${expanded ? "Collapse" : "Expand"} ${row.resource.title} event lanes`}
-            className="size-6!"
-            onClick={(event) => {
-              event.stopPropagation()
-              onToggleLayout(row.resource.id)
-            }}
+        {viewConfig.renderResourcePin && (
+          <div
+            data-slot="gantt-resource-pin-column"
+            className="flex h-full shrink-0 items-center justify-center"
+            style={{ width: RESOURCE_PIN_COLUMN_WIDTH }}
           >
-            <ChevronRightIcon
-              className={cn("size-3.5 transition-transform", expanded && "rotate-90")}
-              aria-hidden="true"
-            />
-          </Button>
-        </div>
+            {viewConfig.renderResourcePin(ctx)}
+          </div>
+        )}
+        {showLayoutToggle && (
+          <div
+            data-slot="gantt-resource-layout-column"
+            className="flex h-full shrink-0 items-center justify-end pe-1"
+            style={{ width: RESOURCE_LAYOUT_COLUMN_WIDTH }}
+          >
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-xs"
+              aria-expanded={expanded}
+              aria-label={`${expanded ? "Collapse" : "Expand"} ${row.resource.title} event lanes`}
+              className="size-6!"
+              onClick={(event) => {
+                event.stopPropagation()
+                onToggleLayout(row.resource.id)
+              }}
+            >
+              <ChevronRightIcon
+                className={cn("size-3.5 transition-transform", expanded && "rotate-90")}
+                aria-hidden="true"
+              />
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   )
@@ -3988,7 +4042,9 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
       data-drop-target={dragTarget ?? undefined}
       data-selected={selected || undefined}
       className={cn(
-        "data-hover:bg-muted/30 data-selected:bg-primary/5 data-selected:data-hover:bg-primary/5 relative w-full min-w-0 transition-[height] duration-200 ease-in-out motion-reduce:transition-none",
+        // This is the full-width timeline track; keep it padding-free so
+        // tree-cell spacing never changes the event bars' available geometry.
+        "data-hover:bg-muted/30 data-selected:bg-primary/5 data-selected:data-hover:bg-primary/5 relative w-full min-w-0 p-0 transition-[height] duration-200 ease-in-out motion-reduce:transition-none",
         // The ring is pointer-events-none, so a cursor set on IT can never be
         // reached - the row is the element actually under the pointer, so the
         // cursor belongs here. Gated on the same flag as the ring: wherever the

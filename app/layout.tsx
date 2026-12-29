@@ -34,10 +34,25 @@ export const viewport: Viewport = {
 }
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const sidebarOpen = (await cookies()).get("kit-sidebar-open")?.value
-  const theme = sidebarOpen === "true" || sidebarOpen === "false"
-    ? { ...THEME, defaults: { ...THEME.defaults, sidebarOpen: sidebarOpen === "true" } }
-    : THEME
+  const cookieStore = await cookies()
+  const sidebarOpen = cookieStore.get("kit-sidebar-open")?.value
+  const savedVariant = cookieStore.get("kit-sidebar-variant")?.value
+  const savedCollapsible = cookieStore.get("kit-sidebar-collapsible")?.value
+  const sidebarVariant = savedVariant === "sidebar" || savedVariant === "inset" || savedVariant === "floating"
+    ? savedVariant
+    : undefined
+  const sidebarCollapsible = savedCollapsible === "offcanvas" || savedCollapsible === "icon"
+    ? savedCollapsible
+    : undefined
+  const theme = {
+    ...THEME,
+    defaults: {
+      ...THEME.defaults,
+      ...(sidebarOpen === "true" || sidebarOpen === "false" ? { sidebarOpen: sidebarOpen === "true" } : {}),
+      ...(sidebarVariant ? { sidebarVariant } : {}),
+      ...(sidebarCollapsible ? { sidebarCollapsible } : {}),
+    },
+  }
 
   return (
     <html lang="en" suppressHydrationWarning style={{ backgroundColor: "var(--background)" }} className={cn("antialiased", hanken.variable, mono.variable, "font-sans")}>
