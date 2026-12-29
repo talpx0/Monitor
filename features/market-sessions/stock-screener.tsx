@@ -29,7 +29,7 @@ export function StockScreener() {
     <section
       ref={rootRef}
       aria-label="Stock screener"
-      className="min-w-0 overflow-hidden"
+      className="min-w-0 shrink-0 overflow-hidden"
     />
   )
 }

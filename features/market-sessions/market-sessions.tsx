@@ -283,7 +283,7 @@ export function MarketSessions() {
     <>
       <Gantt
         aria-label="Market sessions timeline"
-        className="flex h-fit min-h-0 w-full flex-col overflow-hidden rounded-xl border bg-card text-sm shadow-(--surface-shadow)"
+        className="flex h-fit min-h-0 w-full shrink-0 flex-col overflow-hidden rounded-xl border bg-card text-sm shadow-(--surface-shadow)"
         date={dateFromCalendarKey(date)}
         onDateChange={(nextDate) => setDate(dateForZone(nextDate.getTime(), timeZone))}
         defaultScale="day"
