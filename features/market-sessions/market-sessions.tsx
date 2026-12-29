@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils"
 import { getDateTimeFormatter } from "@/lib/intl-formatters"
 
 import { MARKET_METADATA, type MarketCalendarId } from "./metadata"
+import { StockScreener } from "./stock-screener"
 import {
   dateInTimeZone,
   formatClock,
@@ -279,71 +280,73 @@ export function MarketSessions() {
   if (!mounted || !date || !timeZone || !calendars) return <MarketSessionsSkeleton />
 
   return (
-    <Gantt
-      aria-label="Market sessions timeline"
-      className="flex h-fit min-h-0 w-full flex-col overflow-hidden rounded-xl border bg-card text-sm shadow-(--surface-shadow)"
-      date={dateFromCalendarKey(date)}
-      onDateChange={(nextDate) => setDate(dateForZone(nextDate.getTime(), timeZone))}
-      defaultScale="day"
-      initialCenter="start"
-      defaultZoom={1}
-      timeZone={timeZone}
-      resources={resources}
-      events={events}
-      interval={120}
-      nowIndicator
-      offDays={false}
-      offscreenIndicators={false}
-      zoomControl={false}
-      wheelZoom={false}
-      scrollbars="custom"
-      infiniteScroll
-      rowCheckboxes={false}
-      autoHeight
-      bottomSpacer
-      treePanel={{ width: 300, minWidth: 220, maxWidth: 520, resizable: true, nameColumnWidth: 220, nameCellPadding: false }}
-      metrics={{ laneHeight: 1.25, minRowHeight: 1.75, rowPadding: 0.25, unitWidths: { day: 2.5 } }}
-      timelineLines={{ vertical: "dashed", horizontal: true }}
-      barLabel="inside"
-      i18n={{ labels: { resources: "" } }}
-      interactions={{ drag: false, resize: false, selectSlot: false }}
-      classNames={{
-        treePane: "bg-card",
-        timelinePane: "bg-card",
-        scrollbarRail: "bg-card",
-        event: "rounded-sm border-0! bg-transparent! p-0! shadow-none!",
-      }}
-      renderResourceLabel={({ resource }) => {
-        if (!(resource.id in MARKET_METADATA)) return null
-        const id = resource.id as MarketCalendarId
-        const metadata = MARKET_METADATA[id]
-        return (
-          <span className="flex min-w-0 flex-1 items-center gap-2 p-2">
-            <span aria-hidden className="shrink-0 text-base leading-none">{flagEmoji(metadata.countryCode)}</span>
-            <span className="min-w-0 truncate text-sm font-medium" title={metadata.fullName}>{metadata.shortName}</span>
-            <MarketStatus calendarId={id} sessions={sessions} date={date} timeZone={timeZone} />
-          </span>
-        )
-      }}
-      renderEvent={({ occurrence }) => {
-        const data = occurrence.event.data
-        return (
-          <div
-            className={cn("h-full w-full rounded-sm", data?.kind === "regular" ? "bg-chart-2" : "bg-muted-foreground/35")}
-            title={data?.title ?? occurrence.event.title}
-            aria-label={data?.kind === "break" ? "Scheduled intraday break" : "Scheduled regular trading session"}
-          />
-        )
-      }}
-    >
-      <GanttNav className="shrink-0">
-        <GanttNavToday variant="outline" alignStart>Today</GanttNavToday>
-        <GanttScaleSwitcher scales={["week", "day"]} />
-        <GanttNavPrev variant="outline" />
-        <GanttNavNext variant="outline" />
-        <GanttTitle className="min-w-48 text-sm font-medium" />
-      </GanttNav>
-      <GanttView className="min-h-0 flex-1" />
-    </Gantt>
+    <>
+      <Gantt
+        aria-label="Market sessions timeline"
+        className="flex h-fit min-h-0 w-full flex-col overflow-hidden rounded-xl border bg-card text-sm shadow-(--surface-shadow)"
+        date={dateFromCalendarKey(date)}
+        onDateChange={(nextDate) => setDate(dateForZone(nextDate.getTime(), timeZone))}
+        defaultScale="day"
+        initialCenter="start"
+        defaultZoom={1}
+        timeZone={timeZone}
+        resources={resources}
+        events={events}
+        interval={120}
+        nowIndicator
+        offDays={false}
+        offscreenIndicators={false}
+        zoomControl={false}
+        wheelZoom={false}
+        scrollbars="custom"
+        infiniteScroll
+        rowCheckboxes={false}
+        autoHeight
+        bottomSpacer
+        treePanel={{ width: 300, minWidth: 220, maxWidth: 520, resizable: true, nameColumnWidth: 220, nameCellPadding: false }}
+        metrics={{ laneHeight: 1.25, minRowHeight: 1.75, rowPadding: 0.25, unitWidths: { day: 2.5 } }}
+        timelineLines={{ vertical: "dashed", horizontal: true }}
+        barLabel="inside"
+        i18n={{ labels: { resources: "" } }}
+        interactions={{ drag: false, resize: false, selectSlot: false }}
+        classNames={{
+          treePane: "bg-card",
+          timelinePane: "bg-card",
+          scrollbarRail: "bg-card",
+          event: "rounded-sm border-0! bg-transparent! p-0! shadow-none!",
+        }}
+        renderResourceLabel={({ resource }) => {
+          if (!(resource.id in MARKET_METADATA)) return null
+          const id = resource.id as MarketCalendarId
+          const metadata = MARKET_METADATA[id]
+          return (
+            <span className="flex min-w-0 flex-1 items-center gap-2 p-2">
+              <span aria-hidden className="shrink-0 text-base leading-none">{flagEmoji(metadata.countryCode)}</span>
+              <span className="min-w-0 truncate text-sm font-medium" title={metadata.fullName}>{metadata.shortName}</span>
+              <MarketStatus calendarId={id} sessions={sessions} date={date} timeZone={timeZone} />
+            </span>
+          )
+        }}
+        renderEvent={({ occurrence }) => {
+          const data = occurrence.event.data
+          return (
+            <div
+              className={cn("h-full w-full rounded-sm", data?.kind === "regular" ? "bg-chart-2" : "bg-muted-foreground/35")}
+              aria-label={data?.kind === "break" ? "Scheduled intraday break" : "Scheduled regular trading session"}
+            />
+          )
+        }}
+      >
+        <GanttNav className="shrink-0">
+          <GanttNavToday variant="outline" alignStart>Today</GanttNavToday>
+          <GanttScaleSwitcher scales={["week", "day"]} />
+          <GanttNavPrev variant="outline" />
+          <GanttNavNext variant="outline" />
+          <GanttTitle className="min-w-48 text-sm font-medium" />
+        </GanttNav>
+        <GanttView className="min-h-0 flex-1" />
+      </Gantt>
+      <StockScreener />
+    </>
   )
 }
