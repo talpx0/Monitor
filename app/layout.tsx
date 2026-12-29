@@ -11,6 +11,7 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import { THEME } from "@/config/theme"
 import { CustomizerProvider } from "@/kit/customizer/customizer-provider"
 import { CustomizerScript } from "@/kit/customizer/customizer-script"
+import type { SidebarCollapsible, SidebarVariant } from "@/kit/customizer/settings"
 import { QueryProvider } from "@/kit/data/query-provider"
 import { cn } from "@/lib/utils"
 
@@ -38,10 +39,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const sidebarOpen = cookieStore.get("kit-sidebar-open")?.value
   const savedVariant = cookieStore.get("kit-sidebar-variant")?.value
   const savedCollapsible = cookieStore.get("kit-sidebar-collapsible")?.value
-  const sidebarVariant = savedVariant === "sidebar" || savedVariant === "inset" || savedVariant === "floating"
+  const sidebarVariant: SidebarVariant | undefined = savedVariant === "sidebar" || savedVariant === "inset" || savedVariant === "floating"
     ? savedVariant
     : undefined
-  const sidebarCollapsible = savedCollapsible === "offcanvas" || savedCollapsible === "icon"
+  const sidebarCollapsible: SidebarCollapsible | undefined = savedCollapsible === "offcanvas" || savedCollapsible === "icon"
     ? savedCollapsible
     : undefined
   const theme = {
