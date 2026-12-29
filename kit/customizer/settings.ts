@@ -6,7 +6,6 @@ export type Scale = "sm" | "md" | "lg"
 export type ContentWidth = "full" | "contained"
 export type SidebarVariant = "sidebar" | "floating" | "inset"
 export type SidebarCollapsible = "offcanvas" | "icon"
-export type Layout = "sidebar" | "top"
 export type Direction = "ltr" | "rtl"
 
 export interface CustomizerSettings {
@@ -20,7 +19,6 @@ export interface CustomizerSettings {
   sidebarVariant: SidebarVariant
   sidebarCollapsible: SidebarCollapsible
   sidebarOpen: boolean
-  layout: Layout
   direction: Direction
 }
 

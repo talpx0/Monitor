@@ -184,45 +184,29 @@ export default function CustomizerPanelBody() {
           />
         </Section>
 
-        <Section label="Layout">
+        <Section label="Sidebar variant">
           <Segmented
-            aria-label="Layout"
-            value={settings.layout}
-            onChange={(layout) => set({ layout })}
+            aria-label="Sidebar variant"
+            value={settings.sidebarVariant}
+            onChange={(sidebarVariant) => set({ sidebarVariant })}
             options={[
-              { value: "sidebar", label: "Sidebar" },
-              { value: "top", label: "Top bar" },
+              { value: "sidebar", label: "Default" },
+              { value: "inset", label: "Inset" },
+              { value: "floating", label: "Floating" },
             ]}
           />
         </Section>
-
-        {settings.layout === "sidebar" && (
-          <>
-            <Section label="Sidebar variant">
-              <Segmented
-                aria-label="Sidebar variant"
-                value={settings.sidebarVariant}
-                onChange={(sidebarVariant) => set({ sidebarVariant })}
-                options={[
-                  { value: "sidebar", label: "Default" },
-                  { value: "inset", label: "Inset" },
-                  { value: "floating", label: "Floating" },
-                ]}
-              />
-            </Section>
-            <Section label="Sidebar collapse">
-              <Segmented
-                aria-label="Sidebar collapse"
-                value={settings.sidebarCollapsible}
-                onChange={(sidebarCollapsible) => set({ sidebarCollapsible })}
-                options={[
-                  { value: "icon", label: "Icons" },
-                  { value: "offcanvas", label: "Hidden" },
-                ]}
-              />
-            </Section>
-          </>
-        )}
+        <Section label="Sidebar collapse">
+          <Segmented
+            aria-label="Sidebar collapse"
+            value={settings.sidebarCollapsible}
+            onChange={(sidebarCollapsible) => set({ sidebarCollapsible })}
+            options={[
+              { value: "icon", label: "Icons" },
+              { value: "offcanvas", label: "Hidden" },
+            ]}
+          />
+        </Section>
 
         <Section label="Direction">
           <Segmented

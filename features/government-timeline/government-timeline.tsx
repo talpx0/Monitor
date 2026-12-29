@@ -17,12 +17,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { getDateTimeFormatter } from "@/lib/intl-formatters"
 import type { GovernmentAnnouncement } from "@/features/government-timeline/government-timeline-data"
 
-interface GovernmentPageOption {
-  slug: string
-  label: string
-  href: string
-}
-
 interface DodSource {
   label: string
   url: string
@@ -101,19 +95,14 @@ interface AnnouncementEventData {
 export function GovernmentTimeline({
   groups,
   announcements,
-  currentPageSlug,
-  pages,
 }: {
   groups: DodGroup[]
   announcements: GovernmentAnnouncement[]
-  currentPageSlug: string
-  pages: GovernmentPageOption[]
 }) {
   const router = useRouter()
   const [isRefreshing, startRefresh] = useTransition()
   const [selectedGroupId, setSelectedGroupId] = useState("all")
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest")
-  const currentPage = pages.find((page) => page.slug === currentPageSlug)
   const [calendarOpen, setCalendarOpen] = useState(false)
   const [dateRange, setDateRange] = useState<DateRange>(() => {
     const today = dateFromCalendarKey(todayInNewYork())
@@ -177,23 +166,6 @@ export function GovernmentTimeline({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="text-sm text-muted-foreground">Government page</span>
-        <Select
-          value={currentPageSlug}
-          onValueChange={(value) => {
-            const page = pages.find((option) => option.slug === value)
-            if (page && page.slug !== currentPageSlug) router.push(page.href)
-          }}
-        >
-          <SelectTrigger className="h-8 min-w-60 max-w-full" aria-label="Choose government page">
-            <SelectValue>{currentPage?.label ?? "Choose government page"}</SelectValue>
-          </SelectTrigger>
-          <SelectContent alignItemWithTrigger={false} className="w-max min-w-60 max-w-[calc(100vw-2rem)]">
-            {pages.map((page) => <SelectItem key={page.slug} value={page.slug}>{page.label}</SelectItem>)}
-          </SelectContent>
-        </Select>
-      </div>
       <div className="min-w-0">
         <Gantt
           aria-label="Government announcements timeline"

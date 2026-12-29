@@ -7,8 +7,8 @@ import type * as echarts from "echarts"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { RatesChart } from "@/components/rates/rates-chart"
+import { HeaderPortal } from "@/kit/shell/header-portal"
 import { getDateTimeFormatter, getNumberFormatter } from "@/lib/intl-formatters"
-import { PageHeader } from "@/kit/ui-patterns/page-header"
 import { Widget, WidgetHeader } from "@/kit/widgets/widget"
 import {
   RATE_BY_ID,
@@ -465,24 +465,16 @@ export function MacroEventsPage() {
     : []
   return (
     <div className="flex flex-col gap-6 p-4 sm:p-6 lg:p-8">
-      <PageHeader
-        title="Macro Events"
-        meta={
-          <span className="rounded-full bg-primary/15 px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-primary">
+      <HeaderPortal>
+        <div className="flex items-center gap-3">
+          <span className="hidden rounded-full bg-primary/15 px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-primary sm:inline">
             Latest Published Data
           </span>
-        }
-        actions={
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={refresh}
-            disabled={loading}
-          >
+          <Button variant="outline" size="sm" onClick={refresh} disabled={loading}>
             <RefreshCwIcon className={loading ? "animate-spin" : ""} /> Refresh
           </Button>
-        }
-      />
+        </div>
+      </HeaderPortal>
       <MetricStrip payload={payload} />
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex flex-wrap gap-1 rounded-lg bg-muted p-1">

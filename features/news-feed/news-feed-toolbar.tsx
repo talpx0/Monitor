@@ -1,13 +1,14 @@
 "use client"
 
 import { useState } from "react"
-import { BookmarkIcon, LayoutGridIcon, ListIcon, NewspaperIcon, SearchIcon } from "lucide-react"
+import { LayoutGridIcon, ListIcon, NewspaperIcon, SearchIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverTrigger } from "@/components/ui/popover"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { HeaderPortal } from "@/kit/shell/header-portal"
 
 type NewsFeedToolbarProps = {
   publishers: string[]
@@ -18,43 +19,32 @@ type NewsFeedToolbarProps = {
 export function NewsFeedToolbar({ publishers, excludedPublishers, onTogglePublisher }: NewsFeedToolbarProps) {
   const [activeTab, setActiveTab] = useState("topics")
   const [searchValue, setSearchValue] = useState("")
-  const [bookmarked, setBookmarked] = useState(false)
   const [layout, setLayout] = useState<"list" | "grid">("list")
 
   return (
-    <section aria-label="News Feed toolbar" className="col-span-full min-w-0">
-      <div className="flex min-w-0 flex-col gap-3 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center lg:flex lg:flex-row lg:items-center">
-        <Tabs value={activeTab} onValueChange={(value) => { if (value) setActiveTab(value) }} className="shrink-0 md:col-start-1 md:row-start-1">
+    <HeaderPortal>
+      <div className="contents" aria-label="News Feed toolbar">
+        <Tabs value={activeTab} onValueChange={(value) => { if (value) setActiveTab(value) }} className="absolute inset-s-28 top-1/2 -translate-y-1/2">
           <TabsList className="h-10 gap-1 rounded-full bg-transparent p-0">
             <TabsTrigger value="topics" className="h-9 flex-none rounded-full px-4 text-sm text-muted-foreground data-active:bg-muted data-active:text-foreground data-active:shadow-none dark:data-active:bg-muted/60">Topics</TabsTrigger>
             <TabsTrigger value="companies" className="h-9 flex-none rounded-full px-4 text-sm text-muted-foreground data-active:bg-muted data-active:text-foreground data-active:shadow-none dark:data-active:bg-muted/60">Companies</TabsTrigger>
           </TabsList>
         </Tabs>
 
-        <div className="flex h-10 min-w-0 flex-1 items-center rounded-xl border border-input bg-background/40 px-1 md:col-span-2 md:row-start-2">
-          <SearchIcon className="ms-2 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-          <Input
-            value={searchValue}
-            onChange={(event) => setSearchValue(event.target.value)}
-            placeholder="Search ticker or company..."
-            aria-label="Search news by ticker or company"
-            className="h-9 min-w-0 border-0 bg-transparent px-2 shadow-none focus-visible:ring-0 dark:bg-transparent"
-          />
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label={bookmarked ? "Remove saved ticker" : "Save ticker"}
-            aria-pressed={bookmarked}
-            title={bookmarked ? "Remove saved ticker" : "Save ticker"}
-            className="size-8 shrink-0"
-            onClick={() => setBookmarked((current) => !current)}
-          >
-            <BookmarkIcon className={bookmarked ? "fill-current" : undefined} />
-          </Button>
+        <div className="absolute inset-s-1/2 top-1/2 flex min-w-0 -translate-x-1/2 -translate-y-1/2 items-center">
+          <div className="flex h-10 w-80 max-w-[40vw] min-w-0 items-center rounded-full border border-input bg-background/40 px-1">
+            <SearchIcon className="ms-2 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <Input
+              value={searchValue}
+              onChange={(event) => setSearchValue(event.target.value)}
+              placeholder="Search ticker or company..."
+              aria-label="Search news by ticker or company"
+              className="h-9 min-w-0 border-0 bg-transparent px-2 shadow-none focus-visible:ring-0 dark:bg-transparent"
+            />
+          </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 md:col-start-2 md:row-start-1 md:ms-auto">
+        <div className="absolute inset-e-4 top-1/2 flex -translate-y-1/2 items-center gap-2">
           <Button
             type="button"
             variant="ghost"
@@ -62,14 +52,14 @@ export function NewsFeedToolbar({ publishers, excludedPublishers, onTogglePublis
             aria-label={`Switch to ${layout === "list" ? "grid" : "list"} layout`}
             aria-pressed={layout === "grid"}
             title={`Switch to ${layout === "list" ? "grid" : "list"} layout`}
-            className="size-10 rounded-lg"
+            className="size-7 rounded-[min(var(--radius-md),12px)]"
             onClick={() => setLayout((current) => current === "list" ? "grid" : "list")}
           >
             {layout === "list" ? <LayoutGridIcon /> : <ListIcon />}
           </Button>
 
           <Popover>
-            <PopoverTrigger render={<Button type="button" variant="ghost" size="icon" className="size-10 rounded-lg" aria-label="Select publishers" title="Select publishers" />}>
+            <PopoverTrigger render={<Button type="button" variant="outline" size="icon-sm" className="size-7 rounded-[min(var(--radius-md),12px)]" aria-label="Select publishers" title="Select publishers" />}>
               <NewspaperIcon />
             </PopoverTrigger>
             <PopoverContent align="end" className="flex max-h-[min(24rem,calc(100dvh-2rem))] flex-col overflow-hidden">
@@ -101,6 +91,6 @@ export function NewsFeedToolbar({ publishers, excludedPublishers, onTogglePublis
           </Popover>
         </div>
       </div>
-    </section>
+    </HeaderPortal>
   )
 }

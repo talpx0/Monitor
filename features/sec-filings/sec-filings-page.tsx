@@ -16,8 +16,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { Badge } from "@/components/ui/badge"
 import { RelativeTime } from "@/components/chronicle/relative-time"
+import { HeaderPortal } from "@/kit/shell/header-portal"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Input } from "@/components/ui/input"
 import { getDateTimeFormatter } from "@/lib/intl-formatters"
@@ -519,34 +520,35 @@ export function SecFilingsPage() {
     else void fetchFilings(true, activeQuery)
   }
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-4">
-      <Card className="min-w-0">
-        <CardHeader className="gap-4 border-b pb-4">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <div className="flex shrink-0 items-center gap-2">
-              {tickerQuery.trim() && (
-                <Button variant="ghost" size="icon-sm" onClick={() => setTickerQuery("")} aria-label="Back to SEC filings">
-                  <ArrowLeftIcon />
-                </Button>
-              )}
-              <CardTitle>SEC Filing</CardTitle>
-            </div>
-            <div className="relative my-1 min-w-0 flex-1 sm:mx-2">
+    <div className="flex min-w-0 flex-none flex-col gap-4">
+      <HeaderPortal>
+        <>
+          <div className="absolute left-1/2 flex min-w-0 -translate-x-1/2 items-center gap-2">
+            {tickerQuery.trim() && (
+              <Button variant="ghost" size="icon-sm" onClick={() => setTickerQuery("")} aria-label="Back to SEC filings">
+                <ArrowLeftIcon />
+              </Button>
+            )}
+            <div className="relative min-w-0 w-40 sm:w-56 md:w-72">
               <SearchIcon className="pointer-events-none absolute inset-s-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-              <Input value={tickerQuery} onChange={(event) => setTickerQuery(event.target.value.toUpperCase())} placeholder="Search ticker…" aria-label="Search by ticker" className="h-10 rounded-full ps-9 pe-10" />
+              <Input value={tickerQuery} onChange={(event) => setTickerQuery(event.target.value.toUpperCase())} placeholder="Search ticker…" aria-label="Search by ticker" className="h-9 rounded-full ps-9 pe-10" />
               {tickerQuery && (
                 <Button variant="ghost" size="icon-sm" onClick={() => setTickerQuery("")} className="absolute inset-e-1 top-1/2 -translate-y-1/2" aria-label="Clear ticker search">
                   <XIcon />
                 </Button>
               )}
             </div>
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Button variant="outline" size="icon-sm" onClick={retryCurrentSearch} disabled={refreshDisabled} aria-label={currentLoading ? "Loading filings" : refreshing ? "Refreshing filings" : "Refresh filings"} title={currentLoading ? "Loading filings" : refreshing ? "Refreshing filings" : "Refresh filings"}>
-                <RefreshCwIcon className={currentLoading || refreshing ? "animate-spin" : undefined} />
-              </Button>
-              {lastFetchedAt > 0 && <RelativeTime value={lastFetchedAt} announce />}
-            </div>
           </div>
+          <div className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
+            <Button variant="outline" size="icon-sm" onClick={retryCurrentSearch} disabled={refreshDisabled} aria-label={currentLoading ? "Loading filings" : refreshing ? "Refreshing filings" : "Refresh filings"} title={currentLoading ? "Loading filings" : refreshing ? "Refreshing filings" : "Refresh filings"}>
+              <RefreshCwIcon className={currentLoading || refreshing ? "animate-spin" : undefined} />
+            </Button>
+            {lastFetchedAt > 0 && <RelativeTime value={lastFetchedAt} announce />}
+          </div>
+        </>
+      </HeaderPortal>
+      <Card className="min-w-0">
+        <CardHeader className="gap-2 border-b pb-2">
           {!tickerQuery.trim() && <Tabs value={selectedQuery} onValueChange={changeQuery} className="min-w-0">
             <TabsList variant="default" className="h-auto! w-full flex flex-wrap items-center justify-start gap-1 bg-transparent">
               <Select
@@ -592,7 +594,7 @@ export function SecFilingsPage() {
             </Tabs>
           )}
         </CardHeader>
-        <CardContent className="flex min-w-0 flex-col gap-4 pt-4">
+        <CardContent className="flex min-w-0 flex-col gap-2 pt-2">
           {!tickerQuery.trim() && itemOptions.length > 0 && (
             <Tabs value={selectedItem} onValueChange={changeItem} className="min-w-0">
               <MotionTabsList

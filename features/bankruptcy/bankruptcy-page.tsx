@@ -4,12 +4,12 @@ import { AlertTriangleIcon, ArrowDownIcon, ArrowUpIcon, FileTextIcon, RefreshCwI
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
-import { Card, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardHeader } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { PanelScrollArea } from "@/components/ui/panel-scroll-area"
-import { RelativeTime } from "@/components/chronicle/relative-time"
+import { DataTablePagination } from "@/kit/data-table/pagination"
+import { HeaderPortal } from "@/kit/shell/header-portal"
 import { getDateTimeFormatter } from "@/lib/intl-formatters"
 
 type BankruptcyRecord = {
@@ -62,7 +62,8 @@ export function BankruptcyPage() {
   const [court, setCourt] = useState(ALL)
   const [chapter, setChapter] = useState(ALL)
   const [petitionType, setPetitionType] = useState(ALL)
-  const [visibleCount, setVisibleCount] = useState(100)
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(100)
   const [timeSort, setTimeSort] = useState<SortDirection>("desc")
   const requestInProgress = useRef(false)
 
@@ -167,47 +168,37 @@ export function BankruptcyPage() {
       return timeSort === "asc" ? leftTime - rightTime : rightTime - leftTime
     })
   }, [chapter, court, petitionType, sourceRecords, timeSort])
-  const visibleRecords = records.slice(0, visibleCount)
+  const pageCount = Math.max(1, Math.ceil(records.length / pageSize))
+  const currentPage = Math.min(page, pageCount)
+  const visibleRecords = records.slice((currentPage - 1) * pageSize, currentPage * pageSize)
 
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4">
-      <Card className="gap-4">
-        <CardHeader className="flex flex-row flex-wrap items-center gap-3">
-          <div>
-            <CardTitle className="font-heading text-xl">Nationwide Bankruptcy Dockets</CardTitle>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Metric label="Feeds online" value={payload ? `${payload.metadata.successfulFeeds}/${payload.metadata.totalConfiguredFeeds}` : "—"} />
-            <Metric label="Docket entries" value={payload ? String(payload.metadata.totalRecords) : "—"} />
-          </div>
-          <div className="ms-auto flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
-            <Button variant="outline" size="icon-sm" disabled={refreshing} onClick={() => void load(false, true)} aria-label={refreshing ? "Refreshing bankruptcy feeds" : "Refresh bankruptcy feeds"} title={refreshing ? "Refreshing bankruptcy feeds" : "Refresh bankruptcy feeds"}>
-              <RefreshCwIcon className={refreshing ? "animate-spin" : undefined} />
-            </Button>
-            {payload?.metadata.lastSuccessfulRefresh && (
-              <span aria-live="polite" title={formatDate(payload.metadata.lastSuccessfulRefresh)}>
-                <RelativeTime value={Date.parse(payload.metadata.lastSuccessfulRefresh)} />
-              </span>
-            )}
-          </div>
-        </CardHeader>
-      </Card>
+    <div className="flex min-w-0 flex-none flex-col gap-4">
+      <HeaderPortal>
+        <div className="flex min-w-0 items-center gap-3 text-xs text-muted-foreground">
+          <span className="whitespace-nowrap">Feeds {payload ? `${payload.metadata.successfulFeeds}/${payload.metadata.totalConfiguredFeeds}` : "—"}</span>
+          <span className="whitespace-nowrap">Entries {payload ? payload.metadata.totalRecords : "—"}</span>
+          <Button variant="outline" size="icon-sm" disabled={refreshing} onClick={() => void load(false, true)} aria-label={refreshing ? "Refreshing bankruptcy feeds" : "Refresh bankruptcy feeds"} title={refreshing ? "Refreshing bankruptcy feeds" : "Refresh bankruptcy feeds"}>
+            <RefreshCwIcon className={refreshing ? "animate-spin" : undefined} />
+          </Button>
+        </div>
+      </HeaderPortal>
 
-      <Card className="min-h-0 gap-0 rounded-2xl border py-4 ring-0">
-        <CardHeader className="gap-4 border-b pb-4">
+      <Card className="w-full gap-0 rounded-2xl border py-4 ring-0">
+        <CardHeader className="gap-2 border-b pb-2">
           <div className="flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-2 text-sm text-muted-foreground">
               <span>Court</span>
-              <Select value={court} onValueChange={(value) => { if (value) { setCourt(value); setVisibleCount(100) } }}>
-                <SelectTrigger className="w-64" aria-label="Filter by court"><SelectValue /></SelectTrigger>
+              <Select value={court} onValueChange={(value) => { if (value) { setCourt(value); setPage(1) } }}>
+              <SelectTrigger className="w-64" aria-label="Filter by court"><SelectValue>{court === ALL ? "All courts" : undefined}</SelectValue></SelectTrigger>
                 <SelectContent>
                   <SelectItem value={ALL}>All courts</SelectItem>
                   {(payload?.metadata.courts ?? []).map((item) => <SelectItem key={item.code} value={item.code}>{item.courtName}</SelectItem>)}
                 </SelectContent>
               </Select>
             </label>
-            <FilterSelect label="Chapter" value={chapter} values={chapters} onChange={(value) => { setChapter(value); setVisibleCount(100) }} />
-            <FilterSelect label="Petition type" value={petitionType} values={petitionTypes} onChange={(value) => { setPetitionType(value); setVisibleCount(100) }} />
+            <FilterSelect label="Chapter" value={chapter} values={chapters} onChange={(value) => { setChapter(value); setPage(1) }} />
+            <FilterSelect label="Petition type" value={petitionType} values={petitionTypes} onChange={(value) => { setPetitionType(value); setPage(1) }} />
           </div>
         </CardHeader>
 
@@ -218,12 +209,12 @@ export function BankruptcyPage() {
             {Array.from({ length: 5 }, (_, index) => <Skeleton key={index} className="mt-2 h-12 w-full" />)}
           </div>
         ) : records.length ? (
-          <PanelScrollArea className="max-h-[calc(100dvh-15rem)] min-h-72 overflow-auto">
+          <div className="w-full">
             <Table>
               <TableHeader className="sticky top-0 z-10 bg-card">
                 <TableRow>
                   <TableHead className="w-36" aria-sort={timeSort === "asc" ? "ascending" : "descending"}>
-                    <button type="button" onClick={() => setTimeSort((current) => current === "asc" ? "desc" : "asc")} className="inline-flex items-center gap-1.5 hover:text-foreground">
+                    <button type="button" onClick={() => { setTimeSort((current) => current === "asc" ? "desc" : "asc"); setPage(1) }} className="inline-flex items-center gap-1.5 hover:text-foreground">
                       Time (ET)
                       {timeSort === "asc" ? <ArrowUpIcon className="size-3.5 text-muted-foreground" aria-hidden="true" /> : <ArrowDownIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />}
                     </button>
@@ -238,12 +229,17 @@ export function BankruptcyPage() {
                 {visibleRecords.map((record) => <BankruptcyRecordRow key={record.id} record={record} />)}
               </TableBody>
             </Table>
-            {visibleRecords.length < records.length && (
-              <div className="flex justify-center border-t p-3">
-                <Button variant="outline" size="sm" onClick={() => setVisibleCount((count) => count + 100)}>Load more entries</Button>
-              </div>
-            )}
-          </PanelScrollArea>
+            <div className="border-t p-3">
+              <DataTablePagination
+                page={currentPage}
+                pageSize={pageSize}
+                total={records.length}
+                pageCount={pageCount}
+                onPageChange={setPage}
+                onPageSizeChange={(size) => { setPageSize(size); setPage(1) }}
+              />
+            </div>
+          </div>
         ) : (
           <div className="flex min-h-52 flex-col items-center justify-center gap-2 p-6 text-center text-muted-foreground">
             {payload?.metadata.successfulFeeds === 0 && !payload.records.length ? <AlertTriangleIcon className="size-5" /> : null}
@@ -287,11 +283,12 @@ function BankruptcyRecordRow({ record }: { record: BankruptcyRecord }) {
 }
 
 function FilterSelect({ label, value, values, onChange }: { label: string; value: string; values: string[]; onChange: (value: string) => void }) {
+  const allLabel = "All"
   return (
     <label className="flex items-center gap-2 text-sm text-muted-foreground">
       <span>{label}</span>
       <Select value={value} onValueChange={(next) => next && onChange(next)}>
-        <SelectTrigger className="min-w-28" aria-label={`Filter by ${label.toLowerCase()}`}><SelectValue /></SelectTrigger>
+        <SelectTrigger className="min-w-28" aria-label={`Filter by ${label.toLowerCase()}`}><SelectValue>{value === ALL ? allLabel : undefined}</SelectValue></SelectTrigger>
         <SelectContent>
           <SelectItem value={ALL}>All</SelectItem>
           {values.map((item) => <SelectItem key={item} value={item}>{item}</SelectItem>)}
@@ -301,18 +298,8 @@ function FilterSelect({ label, value, values, onChange }: { label: string; value
   )
 }
 
-function Metric({ label, value }: { label: string; value: string }) {
-  return <div className="min-w-28 rounded-lg bg-muted/60 px-3 py-2"><p className="text-xs text-muted-foreground">{label}</p><p className="mt-0.5 font-mono text-base tabular-nums">{value}</p></div>
-}
-
 function uniqueSorted(values: Array<string | null | undefined> | undefined) {
   return [...new Set((values ?? []).filter((value): value is string => Boolean(value)))].sort((left, right) => left.localeCompare(right, undefined, { numeric: true }))
-}
-
-function formatDate(value: string) {
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return "Time unavailable"
-  return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(date)
 }
 
 function chapterColor(chapter: string | null) {

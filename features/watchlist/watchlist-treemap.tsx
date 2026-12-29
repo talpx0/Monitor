@@ -9,6 +9,7 @@ import { RefreshCwIcon } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from "react"
 
 import { Button } from "@/components/ui/button"
+import { HeaderPortal } from "@/kit/shell/header-portal"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
@@ -183,7 +184,16 @@ export function WatchlistTreemap() {
 
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-2 overflow-x-clip">
-      <div className="flex min-w-0 flex-nowrap items-center gap-2 overflow-x-auto pb-1">
+      <HeaderPortal>
+        <Tooltip>
+          <TooltipTrigger render={<Button variant="outline" size="icon" aria-label="Refresh watchlist" onClick={() => void refresh()} disabled={refreshing} className="size-7 sm:size-8" />}>
+            <RefreshCwIcon className={refreshing || loading ? "animate-spin" : ""} />
+          </TooltipTrigger>
+          <TooltipContent>Refresh market data</TooltipContent>
+        </Tooltip>
+      </HeaderPortal>
+
+      <div className="flex min-w-0 flex-wrap items-center gap-1 overflow-x-auto pb-1 sm:gap-2">
         {drilledCategory && <>
           <Button type="button" variant="outline" size="sm" className="shrink-0" onClick={() => { closePopup(); setDrilledCategory(null) }}>
             ← Back
@@ -191,43 +201,37 @@ export function WatchlistTreemap() {
           <span className="shrink-0 text-sm font-medium">{drilledCategory.name}</span>
         </>}
 
-        <div className="ms-auto flex shrink-0 items-center gap-2">
+          <div className="ms-auto flex shrink-0 items-center gap-1 sm:gap-2">
         <ToggleGroup
           aria-label="Tile weighting"
           value={[weighting]}
           onValueChange={(value) => value[0] && setWeighting(value[0] as Weighting)}
-          variant="outline"
+          variant="default"
           spacing={0}
-          className="shrink-0 bg-muted p-1"
+          className="shrink-0 bg-muted p-0.75 text-muted-foreground"
         >
-          <ToggleGroupItem value="equal" className="px-2.5 text-xs aria-pressed:bg-secondary aria-pressed:text-secondary-foreground aria-pressed:ring-2 aria-pressed:ring-primary/50 aria-pressed:shadow-sm">Equal</ToggleGroupItem>
-          <ToggleGroupItem value="marketCap" className="px-2.5 text-xs aria-pressed:bg-secondary aria-pressed:text-secondary-foreground aria-pressed:ring-2 aria-pressed:ring-primary/50 aria-pressed:shadow-sm">Market cap</ToggleGroupItem>
-          <ToggleGroupItem value="dollarVolume" className="px-2.5 text-xs aria-pressed:bg-secondary aria-pressed:text-secondary-foreground aria-pressed:ring-2 aria-pressed:ring-primary/50 aria-pressed:shadow-sm">Dollar volume</ToggleGroupItem>
+          <ToggleGroupItem value="equal" className="rounded-md! border-transparent px-1 py-0.5 text-xs text-foreground/60 sm:px-1.5 sm:text-sm aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-sm data-pressed:bg-card data-pressed:text-foreground data-pressed:shadow-sm">Equal</ToggleGroupItem>
+          <ToggleGroupItem value="marketCap" className="rounded-md! border-transparent px-1 py-0.5 text-xs text-foreground/60 sm:px-1.5 sm:text-sm aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-sm data-pressed:bg-card data-pressed:text-foreground data-pressed:shadow-sm">Market cap</ToggleGroupItem>
+          <ToggleGroupItem value="dollarVolume" className="rounded-md! border-transparent px-1 py-0.5 text-xs text-foreground/60 sm:px-1.5 sm:text-sm aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-sm data-pressed:bg-card data-pressed:text-foreground data-pressed:shadow-sm">Dollar volume</ToggleGroupItem>
         </ToggleGroup>
 
         <ToggleGroup
           aria-label="Performance period"
           value={[period]}
           onValueChange={(value) => value[0] && setPeriod(value[0] as MarketPeriod)}
-          variant="outline"
+          variant="default"
           spacing={0}
-          className="shrink-0 bg-muted p-1"
+          className="shrink-0 bg-muted p-0.75 text-muted-foreground"
         >
           {MARKET_PERIODS.map((item) => (
-            <ToggleGroupItem key={item} value={item} disabled={!payload || !supportedPeriods.has(item)} className="px-2.5 text-xs aria-pressed:bg-secondary aria-pressed:text-secondary-foreground aria-pressed:ring-2 aria-pressed:ring-primary/50 aria-pressed:shadow-sm">
+            <ToggleGroupItem key={item} value={item} disabled={!payload || !supportedPeriods.has(item)} className="rounded-md! border-transparent px-1 py-0.5 text-xs text-foreground/60 sm:px-1.5 sm:text-sm aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-sm data-pressed:bg-card data-pressed:text-foreground data-pressed:shadow-sm">
               {item}
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
 
-        <Tooltip>
-          <TooltipTrigger render={<Button variant="outline" size="icon" aria-label="Refresh watchlist" onClick={() => void refresh()} disabled={refreshing} className="size-8" />}>
-            <RefreshCwIcon className={refreshing || loading ? "animate-spin" : ""} />
-          </TooltipTrigger>
-          <TooltipContent>Refresh market data</TooltipContent>
-        </Tooltip>
         <span className={error && payload ? "max-w-64 truncate text-xs text-destructive" : "sr-only"} role="status" aria-live="polite">{error}</span>
-        </div>
+          </div>
       </div>
 
       <div className="relative min-h-[min(72vh,760px)] min-w-0 flex-1 overflow-hidden" onPointerEnter={enterChart} onPointerMove={trackPointer} onPointerLeave={leaveChart}>

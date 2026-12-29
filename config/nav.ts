@@ -6,12 +6,16 @@ import type { NavGroup, NavLink } from "@/kit/shell/types"
 export const NAV: NavGroup[] = [
   {
     items: [
+      { title: "Market Sessions", href: "/market-sessions", icon: CalendarDaysIcon, shortcut: "m" },
+      { title: "Earnings Calendar", href: "/earnings", icon: DollarSignIcon, shortcut: "e" },
       {
         title: "Timeline",
         href: "/timeline",
         icon: Clock3Icon,
         shortcut: "l",
+        expandOnly: true,
         items: [
+          { title: "Timeline overview", href: "/timeline", icon: Clock3Icon },
           { title: "Government · DoD", href: "/timeline/government-dod", icon: LandmarkIcon },
           { title: "Government · DOE", href: "/timeline/government-doe", icon: LandmarkIcon },
           { title: "Government · Commerce", href: "/timeline/government-doc", icon: LandmarkIcon },
@@ -23,9 +27,7 @@ export const NAV: NavGroup[] = [
           { title: "Government · Other Agencies", href: "/timeline/government-other-agencies", icon: LandmarkIcon },
         ],
       },
-      { title: "Market Sessions", href: "/market-sessions", icon: CalendarDaysIcon, shortcut: "m" },
-      { title: "Earnings", href: "/earnings", icon: DollarSignIcon, shortcut: "e" },
-      { title: "Bankruptcy", href: "/bankruptcy", icon: AlertTriangleIcon },
+      { title: "Bankruptcy Docket", href: "/bankruptcy", icon: AlertTriangleIcon },
       { title: "Treemap", href: "/treemap", icon: Grid2X2Icon, shortcut: "t" },
       { title: "Watchlist", href: "/watchlist", icon: ListPlusIcon, shortcut: "w" },
       { title: "News Feed", href: "/news-feed", icon: NewspaperIcon, shortcut: "n" },

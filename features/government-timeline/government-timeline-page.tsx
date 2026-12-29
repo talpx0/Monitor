@@ -13,8 +13,6 @@ export async function GovernmentTimelinePage({ pageSlug = "government-dod" }: { 
     <GovernmentTimeline
       groups={pageGroups}
       announcements={announcements}
-      currentPageSlug={page.slug}
-      pages={governmentPages.map(({ slug, label, href }) => ({ slug, label, href }))}
     />
   )
 }

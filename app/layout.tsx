@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next"
+import { cookies } from "next/headers"
 import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
 
@@ -32,18 +33,23 @@ export const viewport: Viewport = {
   ],
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const sidebarOpen = (await cookies()).get("kit-sidebar-open")?.value
+  const theme = sidebarOpen === "true" || sidebarOpen === "false"
+    ? { ...THEME, defaults: { ...THEME.defaults, sidebarOpen: sidebarOpen === "true" } }
+    : THEME
+
   return (
     <html lang="en" suppressHydrationWarning style={{ backgroundColor: "var(--background)" }} className={cn("antialiased", hanken.variable, mono.variable, "font-sans")}>
       <head>
-        <CustomizerScript theme={THEME} />
+        <CustomizerScript theme={theme} />
       </head>
       <body>
         <ThemeProvider defaultTheme="light">
           <NuqsAdapter>
             <QueryProvider>
               <AppDataProvider>
-                <CustomizerProvider theme={THEME}>
+                <CustomizerProvider theme={theme}>
                   <TooltipProvider>
                     <Toaster>
                       {children}

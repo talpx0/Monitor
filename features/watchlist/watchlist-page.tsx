@@ -4,9 +4,9 @@ import { RefreshCwIcon } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
+import { HeaderPortal } from "@/kit/shell/header-portal"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { resolveTradingViewSymbol } from "@/components/tradingview/ticker-exchanges"
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import {
   TradingViewMarketOverview,
   type TradingViewMarketOverviewSection,
@@ -80,44 +80,39 @@ export function WatchlistPage() {
           {error}
         </p>
       )}
-      <Button
-        variant="outline"
-        size="icon-sm"
-        onClick={() => void refresh()}
-        disabled={refreshing}
-        aria-label={refreshing ? "Refreshing watchlist" : "Refresh watchlist"}
-        title={refreshing ? "Refreshing watchlist" : "Refresh watchlist"}
-        className="fixed right-4 top-4 z-50 bg-background shadow-lg"
-      >
-        <RefreshCwIcon className={refreshing ? "animate-spin" : ""} />
-      </Button>
+      <HeaderPortal>
+        <Button
+          variant="outline"
+          size="icon-sm"
+          onClick={() => void refresh()}
+          disabled={refreshing}
+          aria-label={refreshing ? "Refreshing watchlist" : "Refresh watchlist"}
+          title={refreshing ? "Refreshing watchlist" : "Refresh watchlist"}
+        >
+          <RefreshCwIcon className={refreshing ? "animate-spin" : ""} />
+        </Button>
+      </HeaderPortal>
       {loading && !data ? (
         <div className="grid min-h-48 place-items-center text-sm text-muted-foreground">
           Loading watchlist groups…
         </div>
       ) : watchlistGroups.length > 0 ? (
-        <ScrollArea
-          aria-label="Watchlist groups"
-          className="h-[calc(100dvh-4rem)] min-h-0 min-w-0 *:data-[orientation=vertical]:hidden"
-        >
-          <div className="flex h-full w-max items-stretch gap-4">
-            {watchlistGroups.map((group) => (
-              <WatchlistGroupCard
-                key={group.name}
-                name={group.name}
-                sections={group.sections}
-                selectedSection={subsectorByGroup[group.name]}
-                onSelectSection={(sectionName) =>
-                  setSubsectorByGroup((current) => ({
-                    ...current,
-                    [group.name]: sectionName,
-                  }))
-                }
-              />
-            ))}
-          </div>
-          <ScrollBar orientation="horizontal" />
-        </ScrollArea>
+        <div aria-label="Watchlist groups" className="watchlist-groups-scroll flex min-h-0 min-w-0 flex-1 flex-nowrap items-stretch gap-4 overflow-x-auto overflow-y-hidden">
+          {watchlistGroups.map((group) => (
+            <WatchlistGroupCard
+              key={group.name}
+              name={group.name}
+              sections={group.sections}
+              selectedSection={subsectorByGroup[group.name]}
+              onSelectSection={(sectionName) =>
+                setSubsectorByGroup((current) => ({
+                  ...current,
+                  [group.name]: sectionName,
+                }))
+              }
+            />
+          ))}
+        </div>
       ) : (
         <div className="grid min-h-48 place-items-center text-sm text-muted-foreground">
           No watchlist groups found.
@@ -144,8 +139,8 @@ function WatchlistGroupCard({
 
   return (
     <Card className="flex h-full w-[min(88vw,360px)] shrink-0 flex-col overflow-hidden">
-      <CardHeader className="shrink-0 pb-2">
-        <CardTitle className="text-base">{name}</CardTitle>
+      <CardHeader className="shrink-0 pb-0">
+        <CardTitle className="text-sm">{name}</CardTitle>
       </CardHeader>
       <CardContent className="flex min-h-0 min-w-0 flex-1 flex-col space-y-1.5 overflow-hidden px-2 pb-2">
         {sections.length > 0 ? (

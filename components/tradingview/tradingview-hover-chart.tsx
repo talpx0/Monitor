@@ -34,7 +34,7 @@ export function TradingViewHoverChart({ ticker, exchange, theme = "dark", classN
         chart.setAttribute("sections", "header,chart,key-stats,performance")
         chart.setAttribute("hide-section-titles", "")
         chart.setAttribute("chart-type", "candles")
-        chart.setAttribute("time-frame", "1M")
+        chart.setAttribute("time-frame", "1D")
         chart.setAttribute("transparent", "")
         chart.setAttribute("data-theme", theme)
         chart.style.display = "block"

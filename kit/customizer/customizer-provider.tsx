@@ -18,8 +18,7 @@ const useClientLayoutEffect = typeof window === "undefined" ? useEffect : useLay
 
 interface CustomizerState extends CustomizerSettings {
   hydrated: boolean
-  /** Whether the customizer panel is open. Lives here, not in the panel, so
-   * switching layouts (which remounts the header) does not close it. */
+  /** Whether the customizer panel is open. */
   panelOpen: boolean
   setPanelOpen: (open: boolean) => void
   set: (patch: Partial<CustomizerSettings>) => void
@@ -52,7 +51,6 @@ function createCustomizerStore(defaults: CustomizerSettings) {
           sidebarVariant: state.sidebarVariant,
           sidebarCollapsible: state.sidebarCollapsible,
           sidebarOpen: state.sidebarOpen,
-          layout: state.layout,
           direction: state.direction,
         }),
         onRehydrateStorage: () => (state) => state?.set({}),
@@ -106,7 +104,6 @@ function ThemeStyle({ store, theme }: { store: StoreApi<CustomizerState>; theme:
       return
     }
     document.documentElement.dir = settings.direction
-    document.getElementById("kit-customizer-boot")?.remove()
   }, [settings.hydrated, settings.direction])
 
   return settings.hydrated ? <style id="kit-customizer">{css}</style> : null

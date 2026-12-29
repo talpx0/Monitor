@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import type { NarrativeRadarData } from "@/lib/narrative-radar-types"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { HeaderPortal } from "@/kit/shell/header-portal"
 
 type Period = 7 | 30 | 90
 type SortKey = "industry" | "todayInterval" | "averageInterval"
@@ -170,26 +172,28 @@ export function NewsTrendsPage() {
 
   return (
     <main className="mx-auto flex w-full min-w-0 max-w-screen-2xl flex-col">
-      <section aria-labelledby="narrative-radar-title">
-        <header className="flex flex-col gap-4 pb-5 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <h2 id="narrative-radar-title" className="text-lg font-semibold">Narrative Radar</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Average publication interval · lower indicates higher media attention</p>
-          </div>
-          <div className="flex w-fit items-center rounded-full bg-muted p-1" role="group" aria-label="Interval history period">
-            {PERIODS.map((value) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={period === value}
-                onClick={() => setPeriod(value)}
-                className={`rounded-full px-3 py-1.5 text-sm transition-colors ${period === value ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
-              >
-                {value}D
-              </button>
-            ))}
-          </div>
-        </header>
+      <HeaderPortal>
+        <ToggleGroup
+          aria-label="Interval history period"
+          value={[String(period)]}
+          onValueChange={(value) => {
+            if (value[0]) setPeriod(Number(value[0]) as Period)
+          }}
+          variant="default"
+          spacing={0}
+          className="shrink-0 bg-muted p-0.75 text-muted-foreground"
+        >
+          {PERIODS.map((value) => (
+            <ToggleGroupItem
+              key={value}
+              value={String(value)}
+              className="rounded-md! border-transparent px-1.5 py-0.5 text-sm text-foreground/60 aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-sm data-pressed:bg-card data-pressed:text-foreground data-pressed:shadow-sm"
+            >
+              {value}D
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+      </HeaderPortal>
 
         {groups.length > 0 ? (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -233,11 +237,6 @@ export function NewsTrendsPage() {
           <div className="px-6 py-12 text-center text-sm text-muted-foreground">{error || "No narratives are available."}</div>
         ) : null}
 
-        <footer className="flex flex-col gap-1 pt-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <span>{error || (data?.snapshots.length ? `Updated daily at 10 PM ET · latest snapshot ${formatDate(data.snapshots.at(-1)?.date)}` : "First daily update is scheduled for 10 PM ET")}</span>
-          <span>Google News RSS · frequency only</span>
-        </footer>
-      </section>
     </main>
   )
 }

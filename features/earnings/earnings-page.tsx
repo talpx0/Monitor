@@ -16,7 +16,6 @@ import {
   Card,
   CardContent,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -37,6 +36,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { HeaderPortal } from "@/kit/shell/header-portal"
 
 import {
   combineEarningsDays,
@@ -219,27 +219,24 @@ export function EarningsPage() {
 
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-6">
+      <HeaderPortal>
+        <div className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
+          <Button
+            variant="outline"
+            size="icon-sm"
+            onClick={() => void refresh()}
+            disabled={loading}
+            className="ms-auto"
+            aria-label={loading ? "Updating earnings" : "Refresh earnings"}
+            title={loading ? "Updating earnings" : "Refresh earnings"}
+          >
+            <RefreshCwIcon className={loading ? "animate-spin" : ""} />
+          </Button>
+        </div>
+      </HeaderPortal>
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
         <Card>
           <CardHeader className="border-b">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <CardTitle>
-                  {mode === "reverse"
-                    ? "Reverse earnings calendar"
-                    : "Earnings calendar"}
-                </CardTitle>
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => void refresh()}
-                disabled={loading}
-              >
-                <RefreshCwIcon className={loading ? "animate-spin" : ""} />{" "}
-                {loading ? "Updating…" : "Refresh"}
-              </Button>
-            </div>
             {refreshMessage && (
               <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
                 {refreshMessage}
@@ -437,7 +434,6 @@ export function EarningsPage() {
               <TableRow>
                 <TableHead className="w-10">#</TableHead>
                 <TableHead>Ticker</TableHead>
-                <TableHead>Company</TableHead>
                 <SortableHead
                   label="Market cap"
                   sortKey="marketCap"
@@ -453,7 +449,7 @@ export function EarningsPage() {
                   onSort={changeSort}
                 />
                 <SortableHead
-                  label="Revenue actual / est."
+                  label="Rev actual / est."
                   sortKey="revenue"
                   activeKey={sortKey}
                   direction={sortDirection}
@@ -467,7 +463,7 @@ export function EarningsPage() {
                   onSort={changeSort}
                 />
                 <SortableHead
-                  label="Revenue surprise"
+                  label="Rev surprise"
                   sortKey="revenueSurprise"
                   activeKey={sortKey}
                   direction={sortDirection}
@@ -481,7 +477,7 @@ export function EarningsPage() {
                   onSort={changeSort}
                 />
                 <SortableHead
-                  label="Change since earnings (%)"
+                  label="Since earnings (%)"
                   sortKey="priceChangeSinceEarnings"
                   activeKey={sortKey}
                   direction={sortDirection}
@@ -501,7 +497,7 @@ export function EarningsPage() {
               ) : (
                 <TableRow>
                   <TableCell
-                    colSpan={10}
+                    colSpan={9}
                     className="h-24 text-center text-muted-foreground"
                   >
                     No companies match this selection.
@@ -533,7 +529,6 @@ function EarningsTableRow({ row, rank }: { row: EarningsRow; rank: number }) {
           {row.ticker}
         </TradingViewCompanyHoverCard>
       </TableCell>
-      <TableCell className="max-w-56 whitespace-normal">{row.name}</TableCell>
       <TableCell>{formatCap(row.marketCap)}</TableCell>
       <TableCell>
         <MetricPair actual={row.eps} estimate={row.epsEstimate} />
