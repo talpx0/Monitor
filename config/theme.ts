@@ -16,7 +16,7 @@ export const THEME = defineTheme({
     contentWidth: "full",
     sidebarVariant: "inset",
     sidebarCollapsible: "icon",
-    sidebarOpen: false,
+    sidebarOpen: true,
     direction: "ltr",
   },
   presets: [
