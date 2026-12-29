@@ -12,7 +12,7 @@ export type { InlineScriptProps, KitLink, KitLinkProps, KitParams, KitRouter, Ki
  * it imported next/link and next/navigation itself.
  */
 
-export const Link: KitLink = NextLink
+export const Link: KitLink = (props) => <NextLink {...props} prefetch={false} />
 export const usePathname: () => string = useNextPathname
 export const useParams: () => KitParams = useNextParams
 export const useSearchParams: () => KitSearchParams = useNextSearchParams

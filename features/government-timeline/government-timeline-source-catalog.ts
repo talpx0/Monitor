@@ -22,21 +22,23 @@ export const governmentSourceCatalog = {
   ],
 }
 
+export type GovernmentSourceGroup = (typeof governmentSourceCatalog.groups)[number]
+
 export interface GovernmentPageDefinition {
   slug: string
   label: string
   href: string
-  groupIds: string[]
+  groups: GovernmentSourceGroup[]
 }
 
 export const governmentPages: GovernmentPageDefinition[] = [
-  { slug: "government-dod", label: "Department of Defense", href: "/timeline/government-dod", groupIds: ["dod"] },
-  { slug: "government-doe", label: "Department of Energy", href: "/timeline/government-doe", groupIds: ["doe"] },
-  { slug: "government-doc", label: "Department of Commerce", href: "/timeline/government-doc", groupIds: ["doc"] },
-  { slug: "government-hhs", label: "Health and Human Services", href: "/timeline/government-hhs", groupIds: ["hhs"] },
-  { slug: "government-treasury", label: "Department of the Treasury", href: "/timeline/government-treasury", groupIds: ["treasury"] },
-  { slug: "government-doi", label: "Department of the Interior", href: "/timeline/government-doi", groupIds: ["doi"] },
-  { slug: "government-dhs", label: "Department of Homeland Security", href: "/timeline/government-dhs", groupIds: ["dhs"] },
-  { slug: "government-dot", label: "Department of Transportation", href: "/timeline/government-dot", groupIds: ["dot"] },
-  { slug: "government-other-agencies", label: "Other agencies & branches", href: "/timeline/government-other-agencies", groupIds: ["doj", "state", "independent", "executive-legislative"] },
+  { slug: "government-dod", label: "Department of Defense", href: "/timeline/government-dod", groups: [defense] },
+  { slug: "government-doe", label: "Department of Energy", href: "/timeline/government-doe", groups: [energy] },
+  { slug: "government-doc", label: "Department of Commerce", href: "/timeline/government-doc", groups: [commerce] },
+  { slug: "government-hhs", label: "Health and Human Services", href: "/timeline/government-hhs", groups: [health] },
+  { slug: "government-treasury", label: "Department of the Treasury", href: "/timeline/government-treasury", groups: [treasury] },
+  { slug: "government-doi", label: "Department of the Interior", href: "/timeline/government-doi", groups: [interior] },
+  { slug: "government-dhs", label: "Department of Homeland Security", href: "/timeline/government-dhs", groups: [homelandSecurity] },
+  { slug: "government-dot", label: "Department of Transportation", href: "/timeline/government-dot", groups: [transportation] },
+  { slug: "government-other-agencies", label: "Other agencies & branches", href: "/timeline/government-other-agencies", groups: otherAgencies },
 ]

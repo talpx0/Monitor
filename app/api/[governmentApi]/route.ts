@@ -18,9 +18,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
   }
 
   try {
-    const groupIds = new Set(page.groupIds)
-    const announcements = (await loadGovernmentAnnouncements())
-      .filter((announcement) => groupIds.has(announcement.groupId))
+    const announcements = await loadGovernmentAnnouncements(page.groups)
     return NextResponse.json({ page: { slug: page.slug, label: page.label }, announcements }, {
       headers: {
         "Cache-Control": "no-store, max-age=0",

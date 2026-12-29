@@ -4,14 +4,11 @@ import { loadGovernmentAnnouncements } from "@/features/government-timeline/gove
 
 export async function GovernmentTimelinePage({ pageSlug = "government-dod" }: { pageSlug?: string }) {
   const page = governmentPages.find((item) => item.slug === pageSlug) ?? governmentPages[0]!
-  const pageGroups = governmentSourceCatalog.groups.filter((group) => page.groupIds.includes(group.id))
-  const configuredGroups = new Set(page.groupIds)
-  const announcements = (await loadGovernmentAnnouncements())
-    .filter((announcement) => configuredGroups.has(announcement.groupId))
+  const announcements = await loadGovernmentAnnouncements(page.groups)
 
   return (
     <GovernmentTimeline
-      groups={pageGroups}
+      groups={page.groups}
       announcements={announcements}
     />
   )

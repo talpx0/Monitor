@@ -1,7 +1,10 @@
 import "server-only"
 
 import { XMLParser } from "fast-xml-parser"
-import { governmentSourceCatalog } from "@/features/government-timeline/government-timeline-source-catalog"
+import {
+  governmentSourceCatalog,
+  type GovernmentSourceGroup,
+} from "@/features/government-timeline/government-timeline-source-catalog"
 
 type JsonRecord = Record<string, unknown>
 type GovernmentGroup = (typeof governmentSourceCatalog.groups)[number]
@@ -29,8 +32,8 @@ const xmlParser = new XMLParser({
   trimValues: true,
   parseTagValue: false,
 })
-let cached: { version: string; expiresAt: number; value: GovernmentAnnouncement[] } | null = null
-let pending: Promise<GovernmentAnnouncement[]> | null = null
+const cached = new Map<string, { version: string; expiresAt: number; value: GovernmentAnnouncement[] }>()
+const pending = new Map<string, Promise<GovernmentAnnouncement[]>>()
 
 function isRecord(value: unknown): value is JsonRecord {
   return typeof value === "object" && value !== null && !Array.isArray(value)
@@ -218,9 +221,9 @@ async function mapWithConcurrency<T, R>(values: T[], concurrency: number, task: 
   return results
 }
 
-async function collectAnnouncements(): Promise<GovernmentAnnouncement[]> {
+async function collectAnnouncements(groups: readonly GovernmentGroup[]): Promise<GovernmentAnnouncement[]> {
   const uniqueSources = new Map<string, { group: GovernmentGroup; item: GovernmentItem; source: GovernmentSource }>()
-  for (const group of governmentSourceCatalog.groups) {
+  for (const group of groups) {
     for (const item of group.items) {
       for (const source of item.sources) {
         if (!["rss_endpoint", "json_endpoint", "xml_endpoint"].includes(source.type)) continue
@@ -245,15 +248,19 @@ async function collectAnnouncements(): Promise<GovernmentAnnouncement[]> {
     .slice(0, MAX_ANNOUNCEMENTS)
 }
 
-export async function loadGovernmentAnnouncements(): Promise<GovernmentAnnouncement[]> {
+export async function loadGovernmentAnnouncements(groups: readonly GovernmentSourceGroup[]): Promise<GovernmentAnnouncement[]> {
+  const key = groups.map((group) => group.id).sort().join(",")
   const now = Date.now()
-  if (cached?.version === CACHE_VERSION && cached.expiresAt > now) return cached.value
-  if (pending) return pending
-  pending = collectAnnouncements()
+  const cachedValue = cached.get(key)
+  if (cachedValue?.version === CACHE_VERSION && cachedValue.expiresAt > now) return cachedValue.value
+  const pendingValue = pending.get(key)
+  if (pendingValue) return pendingValue
+  const request = collectAnnouncements(groups)
     .then((value) => {
-      cached = { version: CACHE_VERSION, expiresAt: Date.now() + CACHE_TTL_MS, value }
+      cached.set(key, { version: CACHE_VERSION, expiresAt: Date.now() + CACHE_TTL_MS, value })
       return value
     })
-    .finally(() => { pending = null })
-  return pending
+    .finally(() => { pending.delete(key) })
+  pending.set(key, request)
+  return request
 }
