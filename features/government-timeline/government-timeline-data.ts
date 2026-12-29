@@ -23,7 +23,7 @@ export interface GovernmentAnnouncement {
   summary: string
 }
 
-const CACHE_TTL_MS = 5 * 60_000
+const CACHE_TTL_MS = 3 * 60_000
 const CACHE_VERSION = "government-groups-history-v6"
 const MAX_ANNOUNCEMENTS = 1_000
 const xmlParser = new XMLParser({

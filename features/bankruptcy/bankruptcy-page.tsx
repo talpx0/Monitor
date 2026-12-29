@@ -204,10 +204,7 @@ export function BankruptcyPage() {
 
         {error && <p role="status" className="m-4 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{error}{payload ? " Showing the last loaded records." : ""}</p>}
         {loading && !payload ? (
-          <div className="space-y-0 p-4" aria-label="Loading bankruptcy entries" aria-busy="true">
-            <div className="grid grid-cols-5 gap-4 border-b px-2 py-3">{Array.from({ length: 5 }, (_, index) => <Skeleton key={index} className="h-5 w-16" />)}</div>
-            {Array.from({ length: 5 }, (_, index) => <Skeleton key={index} className="mt-2 h-12 w-full" />)}
-          </div>
+          <BankruptcyTableSkeleton />
         ) : records.length ? (
           <div className="w-full">
             <Table>
@@ -252,6 +249,38 @@ export function BankruptcyPage() {
         )}
       </Card>
     </div>
+  )
+}
+
+function BankruptcyTableSkeleton() {
+  return (
+    <Table aria-label="Loading bankruptcy entries" aria-busy="true">
+      <TableHeader>
+        <TableRow>
+          <TableHead className="w-36"><Skeleton className="h-4 w-20" /></TableHead>
+          <TableHead><Skeleton className="h-4 w-16" /></TableHead>
+          <TableHead className="w-24"><Skeleton className="h-4 w-14" /></TableHead>
+          <TableHead><Skeleton className="h-4 w-12" /></TableHead>
+          <TableHead className="w-16 text-center"><Skeleton className="mx-auto h-4 w-12" /></TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {Array.from({ length: 100 }, (_, index) => (
+          <TableRow key={index} className="h-14">
+            <TableCell><Skeleton className="h-4 w-28" /></TableCell>
+            <TableCell>
+              <div className="space-y-1.5">
+                <Skeleton className="h-4 w-40 max-w-full" />
+                <Skeleton className="h-3 w-24" />
+              </div>
+            </TableCell>
+            <TableCell><Skeleton className="h-4 w-8" /></TableCell>
+            <TableCell><Skeleton className="h-4 w-48 max-w-full" /></TableCell>
+            <TableCell><Skeleton className="mx-auto size-7 rounded-md" /></TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
   )
 }
 

@@ -301,45 +301,6 @@
         "coverage": "regulatory_only"
       },
       {
-        "id": "independent-sec",
-        "label": "Securities and Exchange Commission (SEC)",
-        "methods": [
-          "rss"
-        ],
-        "sources": [
-          {
-            "label": "SEC press releases",
-            "url": "https://www.sec.gov/news/pressreleases.rss",
-            "type": "rss_endpoint",
-            "format": "xml",
-            "coverage": "news"
-          },
-          {
-            "label": "SEC trading suspensions",
-            "url": "https://www.sec.gov/enforcement-litigation/trading-suspensions/rss",
-            "type": "rss_endpoint",
-            "format": "xml",
-            "coverage": "regulatory"
-          },
-          {
-            "label": "SEC litigation releases",
-            "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/rss",
-            "type": "rss_endpoint",
-            "format": "xml",
-            "coverage": "regulatory"
-          },
-          {
-            "label": "EDGAR · Filings with tagged financial statements",
-            "url": "https://www.sec.gov/Archives/edgar/usgaap.rss.xml",
-            "type": "rss_endpoint",
-            "format": "xml",
-            "coverage": "filings"
-          }
-        ],
-        "coverageNote": "The tagged financial statements feed covers a subset of EDGAR.",
-        "coverage": "news"
-      },
-      {
         "id": "independent-fdic",
         "label": "Federal Deposit Insurance Corporation (FDIC)",
         "methods": [

@@ -1,20 +1,5 @@
 [
   {
-    "id": "34c6a95f-3468-49d1-b8ea-5f722d44c881",
-    "title": "SEC cash Treasury central clearing deadline",
-    "start_date": "2026-12-31",
-    "end_date": "2026-12-31",
-    "category": "Regulatory Policy",
-    "region": "US",
-    "date_status": "Statutory date",
-    "news_keywords": "SEC \"Treasury clearing\" OR \"cash Treasury clearing\" OR SEC \"Treasury central clearing\"",
-    "description": "Compliance deadline for eligible secondary-market cash Treasury transactions.",
-    "source_urls": [
-      "https://www.sec.gov/newsroom/press-releases/2025-43-sec-extends-compliance-dates-provides-temporary-exemption-rule-related-clearing-us-treasury"
-    ],
-    "market_impact": "high"
-  },
-  {
     "id": "1ada5c6d-4e3e-4e68-80b2-1c8ef495dce1",
     "title": "Defense printed circuit board procurement restrictions take effect",
     "start_date": "2027-01-01",
@@ -333,21 +318,6 @@
     ]
   },
   {
-    "id": "c415a96a-434b-47b1-85f3-d5ee5b5c1634",
-    "title": "SEC Treasury repo central clearing deadline",
-    "start_date": "2027-06-30",
-    "end_date": "2027-06-30",
-    "category": "Regulatory Policy",
-    "region": "US",
-    "date_status": "Statutory date",
-    "news_keywords": "SEC Treasury repo clearing OR \"Treasury repo central clearing\" OR Treasury repo clearing deadline",
-    "description": "Compliance deadline for eligible Treasury repo transactions.",
-    "source_urls": [
-      "https://www.sec.gov/newsroom/press-releases/2025-43-sec-extends-compliance-dates-provides-temporary-exemption-rule-related-clearing-us-treasury"
-    ],
-    "market_impact": "high"
-  },
-  {
     "id": "c234f5f4-eb61-5e42-a7d4-510e6f0de154",
     "title": "U.S. House appropriations timetable deadline",
     "start_date": "2027-06-30",
@@ -487,21 +457,6 @@
     "source_urls": [
       "https://odihr.osce.org/odihr/elections"
     ]
-  },
-  {
-    "id": "1458bdd5-42be-4e13-9ea2-cfa51ebd9461",
-    "title": "SEC Regulation NMS tick size and access fee compliance",
-    "start_date": "2027-11-01",
-    "end_date": "2027-11-01",
-    "category": "Regulatory Policy",
-    "region": "US",
-    "date_status": "Scheduled",
-    "news_keywords": "SEC Regulation NMS tick size OR SEC access fee caps OR SEC stock pricing increments",
-    "description": "Temporary relief for amended pricing increments and access-fee provisions runs until the first business day of November 2027.",
-    "source_urls": [
-      "https://www.sec.gov/newsroom/speeches-statements/atkins-statement-minimum-pricing-increments-access-fee-caps-061126"
-    ],
-    "market_impact": "medium"
   },
   {
     "id": "eeedaa27-09ab-582a-afc4-61e5f9397314",
