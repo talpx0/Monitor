@@ -9,7 +9,7 @@ export async function GET(request: Request) {
   try {
     const value = await readPublishedJson<unknown>(relativePath)
     return NextResponse.json(value, {
-      headers: { "Cache-Control": "public, max-age=60, stale-while-revalidate=30" },
+      headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
     })
   } catch (error) {
     const message = error instanceof Error ? error.message : "Published data could not be loaded."

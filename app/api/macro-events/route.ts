@@ -2,16 +2,21 @@ import { NextResponse } from "next/server"
 
 import { RATE_SERIES, type RatePayload } from "@/lib/rates"
 
-export const revalidate = 900
 export const dynamic = "force-dynamic"
 
-async function fetchSeries(id: string, apiKey: string) {
+type DateRange = { start: string; end: string }
+
+async function fetchSeries(id: string, apiKey: string, range?: DateRange) {
   const url = new URL("https://api.stlouisfed.org/fred/series/observations")
   url.searchParams.set("series_id", id)
   url.searchParams.set("api_key", apiKey)
   url.searchParams.set("file_type", "json")
   url.searchParams.set("sort_order", "asc")
-  const response = await fetch(url, { next: { revalidate: 900 } })
+  if (range) {
+    url.searchParams.set("observation_start", range.start)
+    url.searchParams.set("observation_end", range.end)
+  }
+  const response = await fetch(url, { cache: "no-store" })
   if (!response.ok) throw new Error(`${id}: FRED returned ${response.status}`)
   const body = (await response.json()) as { observations?: Array<{ date: string; value: string }> }
   if (!body.observations) throw new Error(`${id}: missing observations`)
@@ -19,6 +24,25 @@ async function fetchSeries(id: string, apiKey: string) {
     date: observation.date,
     value: observation.value === "." ? null : Number(observation.value),
   }))
+}
+
+async function fetchSeriesData(id: string, apiKey: string) {
+  if (id !== "DGS10") return fetchSeries(id, apiKey)
+
+  const currentYear = new Date().getUTCFullYear()
+  const ranges: DateRange[] = []
+  for (let startYear = 1960; startYear <= currentYear; startYear += 10) {
+    const endYear = Math.min(startYear + 9, currentYear)
+    ranges.push({
+      start: `${startYear}-01-01`,
+      end: `${endYear}-12-31`,
+    })
+  }
+
+  const chunks = await mapWithConcurrency(ranges, 3, (range) =>
+    fetchSeries(id, apiKey, range)
+  )
+  return chunks.flat()
 }
 
 async function mapWithConcurrency<T, R>(items: T[], limit: number, work: (item: T) => Promise<R>) {
@@ -42,12 +66,12 @@ export async function GET() {
   const errors: string[] = []
   await mapWithConcurrency(RATE_SERIES, 6, async (config) => {
     try {
-      series[config.id] = { config, observations: await fetchSeries(config.id, apiKey) }
+      series[config.id] = { config, observations: await fetchSeriesData(config.id, apiKey) }
     } catch (error) {
       errors.push(error instanceof Error ? error.message : `${config.id}: unknown error`)
     }
   })
   return NextResponse.json({ series, refreshedAt: new Date().toISOString(), errors } satisfies RatePayload, {
-    headers: { "Cache-Control": "s-maxage=900, stale-while-revalidate=60" },
+    headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
   })
 }

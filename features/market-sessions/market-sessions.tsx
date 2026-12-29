@@ -16,6 +16,7 @@ import { GanttView } from "@/components/reui/gantt/gantt-view"
 import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 import { getDateTimeFormatter } from "@/lib/intl-formatters"
+import { fetchJsonWithUserCache } from "@/lib/user-data-cache"
 
 import { MARKET_METADATA, type MarketCalendarId } from "./metadata"
 import { StockScreener } from "./stock-screener"
@@ -210,11 +211,7 @@ export function MarketSessions() {
 
   useEffect(() => {
     let cancelled = false
-    void fetch("/api/published-data?path=market-session%2Fmarket-calendars.json", { cache: "no-store" })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("Market calendars could not be loaded.")
-        return response.json() as Promise<MarketCalendarData>
-      })
+    void fetchJsonWithUserCache<MarketCalendarData>("/api/published-data?path=market-session%2Fmarket-calendars.json", { ttlMs: 3_600_000 })
       .then((value) => { if (!cancelled) setCalendars(value) })
       .catch(() => { if (!cancelled) setCalendars(null) })
     return () => { cancelled = true }

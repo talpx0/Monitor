@@ -9,6 +9,7 @@ import { Card } from "@/components/ui/card"
 import { RatesChart } from "@/components/rates/rates-chart"
 import { HeaderPortal } from "@/kit/shell/header-portal"
 import { getDateTimeFormatter, getNumberFormatter } from "@/lib/intl-formatters"
+import { fetchJsonWithUserCache } from "@/lib/user-data-cache"
 import { Widget, WidgetHeader } from "@/kit/widgets/widget"
 import {
   RATE_BY_ID,
@@ -343,12 +344,14 @@ export function MacroEventsPage() {
     new Date().toISOString().slice(0, 10)
   )
   const [curveCompare, setCurveCompare] = useState("1M")
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (forceRefresh = false) => {
     setLoading(true)
     try {
-      const response = await fetch("/api/macro-events", { cache: "no-store" })
-      if (!response.ok) throw new Error("Unable to load FRED data")
-      setPayload(await response.json())
+      const next = await fetchJsonWithUserCache<RatePayload>("/api/macro-events", {
+        ttlMs: 900_000,
+        forceRefresh,
+      })
+      setPayload(next)
     } finally {
       setLoading(false)
     }
@@ -470,7 +473,7 @@ export function MacroEventsPage() {
           <span className="hidden rounded-full bg-primary/15 px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-primary sm:inline">
             Latest Published Data
           </span>
-          <Button variant="outline" size="sm" onClick={refresh} disabled={loading}>
+          <Button variant="outline" size="sm" onClick={() => refresh(true)} disabled={loading}>
             <RefreshCwIcon className={loading ? "animate-spin" : ""} /> Refresh
           </Button>
         </div>

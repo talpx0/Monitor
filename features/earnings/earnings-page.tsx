@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { getDateTimeFormatter } from "@/lib/intl-formatters"
+import { fetchJsonWithUserCache } from "@/lib/user-data-cache"
 import {
   Select,
   SelectContent,
@@ -96,10 +97,13 @@ export function EarningsPage() {
   }).format(month)
   const calendarDays = getCalendarDays(month, days, mode, week)
 
-  const loadEarnings = useCallback(async () => {
-    const response = await fetch("/api/earnings", { cache: "no-store" })
-    if (!response.ok) throw new Error("Could not load the latest earnings data.")
-    const payload = await response.json()
+  const loadEarnings = useCallback(async (forceRefresh = false) => {
+    const payload = await fetchJsonWithUserCache<{
+      priceUpdate?: { status?: string; runId?: number }
+    } & Record<string, unknown>>("/api/earnings", {
+      ttlMs: 60_000,
+      forceRefresh,
+    })
     const next = normalizeEarningsResponse(payload)
     setData(next)
     setSelected(next.today)
@@ -110,7 +114,7 @@ export function EarningsPage() {
     if (showSpinner) setLoading(true)
     setRefreshMessage("")
     try {
-      const result = await loadEarnings()
+      const result = await loadEarnings(showSpinner)
       if (["dispatched", "running", "rate_limited"].includes(result?.status ?? "")) {
         setRefreshMessage("Showing current data while the price update runs…")
         for (let attempt = 0; attempt < 120; attempt += 1) {
