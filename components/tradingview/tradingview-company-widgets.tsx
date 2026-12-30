@@ -14,9 +14,9 @@ type TradingViewCompanyWidgetsProps = {
   className?: string
 }
 
-const newsFeedScriptUrl =
-  "https://widgets.tradingview-widget.com/w/en/tv-news-feed.js"
-let newsFeedScriptPromise: Promise<void> | undefined
+const fundamentalDataScriptUrl =
+  "https://widgets.tradingview-widget.com/w/en/tv-fundamental-data.js"
+let fundamentalDataScriptPromise: Promise<void> | undefined
 
 export function TradingViewCompanyWidgets({
   ticker,
@@ -40,21 +40,14 @@ export function TradingViewCompanyWidgets({
     root.style.colorScheme = theme
     const widgetBackground = "transparent"
     root.style.setProperty("--tv-widget-background-color", widgetBackground)
-    const news = document.createElement("tv-news-feed")
-    news.setAttribute("symbol", symbol)
-    news.setAttribute("news-type", "all")
-    news.setAttribute("data-theme", "auto")
-    news.setAttribute("data-bg-color", "transparent,transparent")
-    news.setAttribute("data-bg-secondary-color", "transparent,transparent")
-    news.style.setProperty("--tv-widget-background-color", widgetBackground)
-    news.className = "block w-full"
-    news.style.width = "100%"
-    news.style.height = "auto"
-    news.style.borderRadius = "12px"
-    news.style.overflow = "visible"
-    news.style.backgroundColor = "transparent"
-    widgets.append(news)
-    void loadNewsFeedScript().catch(() => undefined)
+    const fundamentalData = document.createElement("tv-fundamental-data")
+    fundamentalData.setAttribute("symbol", symbol)
+    fundamentalData.setAttribute("transparent", "")
+    fundamentalData.className = "block w-full"
+    fundamentalData.style.width = "100%"
+    fundamentalData.style.backgroundColor = "transparent"
+    widgets.append(fundamentalData)
+    void loadFundamentalDataScript().catch(() => undefined)
 
     return () => widgets.replaceChildren()
   }, [normalizedTicker, exchange, theme])
@@ -75,15 +68,15 @@ export function TradingViewCompanyWidgets({
   )
 }
 
-function loadNewsFeedScript() {
-  if (!newsFeedScriptPromise) {
-    newsFeedScriptPromise = loadTradingViewModule(
-      newsFeedScriptUrl,
-      "tv-news-feed"
+function loadFundamentalDataScript() {
+  if (!fundamentalDataScriptPromise) {
+    fundamentalDataScriptPromise = loadTradingViewModule(
+      fundamentalDataScriptUrl,
+      "tv-fundamental-data"
     )
   }
 
-  return newsFeedScriptPromise
+  return fundamentalDataScriptPromise
 }
 
 function loadTradingViewModule(scriptUrl: string, customElementName: string) {

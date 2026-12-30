@@ -3,6 +3,7 @@ export type SecFiling = {
   cik: string
   filingCik: string
   tickers: string[]
+  exchange?: string | null
   companyName: string
   form: string
   filedAt: string

@@ -28,7 +28,7 @@ export function proxy(request: NextRequest) {
   })
 }
 
-export const config = { matcher: ["/gmail/:path*", "/api/gmail/:path*"] }
+export const config = { matcher: ["/gmail/:path*", "/api/gmail/:path*", "/mailport/:path*", "/api/mailport/:path*"] }
 
 function constantTimeEqual(left: string, right: string) {
   const a = Buffer.from(left)

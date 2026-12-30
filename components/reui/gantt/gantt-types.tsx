@@ -197,6 +197,8 @@ interface GanttState<TData = unknown> {
   slotDraft: GanttSlotDraft | null
   /** Center of the scrolled viewport; the nav title follows it. null falls back to the anchor date. */
   viewportCenter: Date | null
+  /** Incremented whenever Today is explicitly requested, including same-day clicks. */
+  todayRequest: number
 }
 
 interface GanttRangeInfo {

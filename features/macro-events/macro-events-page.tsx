@@ -4,6 +4,7 @@ import { RefreshCwIcon, RotateCcwIcon } from "lucide-react"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import type * as echarts from "echarts"
 
+import { RelativeTime } from "@/components/chronicle/relative-time"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { RatesChart } from "@/components/rates/rates-chart"
@@ -308,15 +309,19 @@ function MetricStrip({ payload }: { payload: RatePayload | null }) {
         const item = RATE_BY_ID[id]
         const latest = lastValue(payload, id)
         return (
-          <div key={id} className="bg-card px-4 py-3">
-            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-              {item.label}
-            </div>
-            <div className="mt-1 font-mono text-lg tabular-nums">
-              {formatValue(latest?.value, item.unit)}
-            </div>
-            <div className="font-mono text-[10px] text-muted-foreground">
-              {latest?.date ?? "Unavailable"}
+          <div key={id} className="bg-card px-3 py-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                  {item.label}
+                </div>
+                <div className="mt-0.5 font-mono text-[10px] text-muted-foreground">
+                  {latest?.date ?? "Unavailable"}
+                </div>
+              </div>
+              <div className="shrink-0 font-mono text-sm tabular-nums">
+                {formatValue(latest?.value, item.unit)}
+              </div>
             </div>
           </div>
         )
@@ -473,9 +478,12 @@ export function MacroEventsPage() {
           <span className="hidden rounded-full bg-primary/15 px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-primary sm:inline">
             Latest Published Data
           </span>
-          <Button variant="outline" size="sm" onClick={() => refresh(true)} disabled={loading}>
-            <RefreshCwIcon className={loading ? "animate-spin" : ""} /> Refresh
-          </Button>
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <Button variant="outline" size="icon-sm" onClick={() => refresh(true)} disabled={loading} aria-label={loading ? "Refreshing macro events" : "Refresh macro events"} title={loading ? "Refreshing macro events" : "Refresh macro events"}>
+              <RefreshCwIcon className={loading ? "animate-spin" : undefined} />
+            </Button>
+            {payload && <RelativeTime value={payload.refreshedAt} announce />}
+          </div>
         </div>
       </HeaderPortal>
       <MetricStrip payload={payload} />

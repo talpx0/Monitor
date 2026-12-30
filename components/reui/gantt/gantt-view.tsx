@@ -361,6 +361,8 @@ interface TimelineRowBars {
   intervalGroups: GanttSegmentGroup[]
   segments: GanttSegment[]
   laneCount: number
+  /** True when expanding this row can reveal overlapping events on separate lanes. */
+  canExpand: boolean
   /**
    * Planned windows ghosted behind this row's bars. Derived from EVENTS, not
    * occurrences, so a bar that slipped entirely out of the visible range
@@ -1024,10 +1026,12 @@ function GanttView({
       // grouping rule; duration, multi-day, and milestone rendering are not
       // split into separate foreground/background grouping paths.
       const segments = allSegments
+      const collapsedGroups = groupOverlappingSegments(segments)
+      const canExpand = collapsedGroups.some((group) => group.segments.length > 1)
       const expanded = expandedResourceRows.has(row.resource.id)
       const intervalGroups = expanded
         ? groupExpandedSegments(segments)
-        : groupOverlappingSegments(segments)
+        : collapsedGroups
       const packedSegments = intervalGroups.map((group) => group.segment)
       // Collapsed rows use one merged track; expansion explicitly opts this
       // resource into separate lanes regardless of the global overlap mode.
@@ -1183,6 +1187,7 @@ function GanttView({
         intervalGroups,
         segments,
         laneCount,
+        canExpand,
         baselines,
         rowBaseline,
         draftLane: null,
@@ -1645,6 +1650,7 @@ function GanttView({
   // Idempotent - re-running just re-centers the same instant - so React
   // StrictMode's double-invoke and range-growth re-renders are both safe.
   const anchorMs = useGanttSelector((state) => state.date.getTime())
+  const todayRequest = useGanttSelector((state) => state.todayRequest)
   // flattened to a primitive so an inline `initialCenter={new Date(...)}`
   // cannot re-run the centring effect on every render
   const initialCenter =
@@ -1652,14 +1658,17 @@ function GanttView({
       ? viewConfig.initialCenter.getTime()
       : viewConfig.initialCenter
   const manageRef = useRef({ key: "", buffered: false, userTook: false })
+  const handledTodayRequestRef = useRef(todayRequest)
   useLayoutEffect(() => {
-    const key = `${scale}:${anchorMs}:${viewConfig.scrollbars}`
+    const key = `${scale}:${anchorMs}:${todayRequest}:${viewConfig.scrollbars}`
     if (manageRef.current.key !== key) {
       // An anchor change from an extendRange window SLIDE continues the
       // user's own travel: the guard survives, or the pre-buffer branch
       // would re-extend and cascade further slides at the window cap.
       const slideContinuation =
-        manageRef.current.userTook && instance.internals.didAnchorSlide()
+        manageRef.current.userTook &&
+        instance.internals.didAnchorSlide() &&
+        handledTodayRequestRef.current === todayRequest
       manageRef.current = slideContinuation
         ? { key, buffered: manageRef.current.buffered, userTook: true }
         : { key, buffered: false, userTook: false }
@@ -1697,6 +1706,7 @@ function GanttView({
       }
       extendLockRef.current = false
       if (viewport.scrollWidth <= viewport.clientWidth) {
+        handledTodayRequestRef.current = todayRequest
         setInitialPositioned(true)
         return
       }
@@ -1707,7 +1717,9 @@ function GanttView({
       // navigation right back onto today.
       const active = instance.getState().activeRange
       let target: number
-      if (typeof initialCenter === "number") {
+      if (handledTodayRequestRef.current !== todayRequest) {
+        target = Date.now()
+      } else if (typeof initialCenter === "number") {
         target = initialCenter
       } else if (initialCenter === "start") {
         target = active.start.getTime()
@@ -1732,6 +1744,7 @@ function GanttView({
             (initialCenter === "start" ? 0 : viewport.clientWidth / 2)
         )
       )
+      handledTodayRequestRef.current = todayRequest
       setInitialPositioned(true)
     }
     run()
@@ -1741,6 +1754,7 @@ function GanttView({
   }, [
     scale,
     anchorMs,
+    todayRequest,
     initialCenter,
     viewConfig.scrollbars,
     viewConfig.infiniteScroll,
@@ -2433,7 +2447,7 @@ function GanttView({
             columns={columns}
             nameWidth={effectiveNameColumnWidth}
             expanded={expandedResourceRows.has(row.resource.id)}
-            showLayoutToggle={rowBars.get(row.resource.id)?.scheduleMode === "multiple"}
+            showLayoutToggle={rowBars.get(row.resource.id)?.canExpand ?? false}
             nameCellPadding={treeConfig.nameCellPadding}
             onToggleLayout={onToggleResourceLayout}
             dimmed={reorder?.resourceId === row.resource.id}

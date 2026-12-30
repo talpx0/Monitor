@@ -30,6 +30,7 @@ type GmailMimePart = {
 export type GmailDisplayAttachment = { id: string; filename: string; mimeType: string; size: number; dataUrl?: string }
 export type GmailDisplayMessage = {
   id: string
+  threadId: string
   sender: string
   recipient: string
   subject: string
@@ -46,6 +47,7 @@ type ArchiveIndex = {
   updatedAt?: string
   messages?: Array<{
     id: string
+    threadId?: string
     internalDate: number
     file: string
     attachments?: string[]
@@ -63,27 +65,53 @@ export async function readGmailArchive(): Promise<{ emailAddress: string; update
     throw error
   }
 
-  const entries = await Promise.all((index.messages ?? []).map(async (record): Promise<GmailDisplayMessage | null> => {
-    try {
-      const raw = JSON.parse(await readFile(archivePath(record.file), "utf8")) as Omit<GmailRawMessage, "attachments">
-      const attachments = await Promise.all((record.attachments ?? []).map(async (file) => {
-        try {
-          const attachment = JSON.parse(await readFile(archivePath(file), "utf8")) as GmailRawAttachment
-          return { ...attachment, id: path.basename(file, ".json") }
-        } catch {
-          return null
-        }
-      }))
-      return displayMessage(raw, attachments.filter((item): item is GmailRawAttachment => item !== null))
-    } catch {
-      return null
-    }
-  }))
+  const entries = await Promise.all((index.messages ?? []).map(readArchivedMessage))
 
   return {
     emailAddress: index.emailAddress ?? "",
     updatedAt: index.updatedAt ?? "",
     messages: entries.filter((entry): entry is GmailDisplayMessage => entry !== null).sort((a, b) => Date.parse(b.receivedAt) - Date.parse(a.receivedAt)),
+  }
+}
+
+export async function readGmailThread(threadId: string): Promise<{ emailAddress: string; messages: GmailDisplayMessage[] }> {
+  if (!/^[\w-]+$/.test(threadId)) return { emailAddress: "", messages: [] }
+
+  let index: ArchiveIndex
+  try {
+    const threadArchivePath = path.join(root, "data/gmail/threads", `${threadId}.json`)
+    try {
+      index = JSON.parse(await readFile(threadArchivePath, "utf8")) as ArchiveIndex
+    } catch (error) {
+      if (!isMissingFile(error)) throw error
+      index = JSON.parse(await readFile(path.join(root, "data/gmail/index.json"), "utf8")) as ArchiveIndex
+    }
+  } catch (error) {
+    if (isMissingFile(error)) return { emailAddress: "", messages: [] }
+    throw error
+  }
+
+  const records = (index.messages ?? []).filter((record) => record.id === threadId || record.threadId === threadId)
+  const messages = (await Promise.all(records.map(readArchivedMessage)))
+    .filter((message): message is GmailDisplayMessage => message !== null)
+    .sort((a, b) => Date.parse(a.receivedAt) - Date.parse(b.receivedAt))
+  return { emailAddress: index.emailAddress ?? "", messages }
+}
+
+async function readArchivedMessage(record: NonNullable<ArchiveIndex["messages"]>[number]): Promise<GmailDisplayMessage | null> {
+  try {
+    const raw = JSON.parse(await readFile(archivePath(record.file), "utf8")) as Omit<GmailRawMessage, "attachments">
+    const attachments = await Promise.all((record.attachments ?? []).map(async (file) => {
+      try {
+        const attachment = JSON.parse(await readFile(archivePath(file), "utf8")) as GmailRawAttachment
+        return { ...attachment, id: path.basename(file, ".json") }
+      } catch {
+        return null
+      }
+    }))
+    return displayMessage(raw, attachments.filter((item): item is GmailRawAttachment => item !== null))
+  } catch {
+    return null
   }
 }
 
@@ -133,6 +161,7 @@ function displayMessage(raw: Omit<GmailRawMessage, "attachments">, attachmentRes
   const sentDate = headers.date ? Date.parse(headers.date) : Number.NaN
   return {
     id: raw.id,
+    threadId: raw.threadId ?? raw.id,
     sender: headers.from ?? "Unknown sender",
     recipient: headers.to ?? "",
     subject: headers.subject || "(no subject)",

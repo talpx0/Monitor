@@ -214,7 +214,7 @@ export function NewsTrendsPage() {
                     return (
                       <div key={row.id} className="grid min-h-11 grid-cols-[minmax(0,1fr)_3.25rem_3.25rem_3.25rem] items-center gap-1.5 py-2 text-xs last:pb-2.5">
                         <Tooltip>
-                          <TooltipTrigger className="min-w-0 cursor-help text-left text-pretty font-medium underline decoration-transparent underline-offset-2 hover:decoration-muted-foreground/50 focus-visible:decoration-muted-foreground/50">
+                          <TooltipTrigger className="min-w-0 cursor-pointer text-left text-pretty font-medium underline decoration-transparent underline-offset-2 hover:decoration-muted-foreground/50 focus-visible:decoration-muted-foreground/50">
                             {row.industry}
                           </TooltipTrigger>
                           <TooltipContent className="max-w-sm whitespace-normal wrap-break-word text-left leading-relaxed">

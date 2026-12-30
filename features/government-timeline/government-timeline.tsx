@@ -1,7 +1,6 @@
 "use client"
 
-import { useMemo, useState, useTransition } from "react"
-import { useRouter } from "next/navigation"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { ArrowDownWideNarrowIcon, ArrowUpWideNarrowIcon, CalendarDaysIcon, ExternalLinkIcon, RefreshCwIcon } from "lucide-react"
 import type { DateRange } from "react-day-picker"
 
@@ -93,14 +92,16 @@ interface AnnouncementEventData {
 }
 
 export function GovernmentTimeline({
+  pageSlug,
   groups,
-  announcements,
 }: {
+  pageSlug: string
   groups: DodGroup[]
-  announcements: GovernmentAnnouncement[]
 }) {
-  const router = useRouter()
-  const [isRefreshing, startRefresh] = useTransition()
+  const [isRefreshing, setIsRefreshing] = useState(false)
+  const [announcements, setAnnouncements] = useState<GovernmentAnnouncement[]>([])
+  const [loadingAnnouncements, setLoadingAnnouncements] = useState(true)
+  const [announcementError, setAnnouncementError] = useState(false)
   const [selectedGroupId, setSelectedGroupId] = useState("all")
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest")
   const [calendarOpen, setCalendarOpen] = useState(false)
@@ -109,6 +110,35 @@ export function GovernmentTimeline({
     const monthStart = new Date(today.getFullYear(), today.getMonth(), 1)
     return { from: monthStart, to: today }
   })
+  const loadAnnouncements = useCallback(async (signal?: AbortSignal) => {
+    setLoadingAnnouncements(true)
+    setAnnouncementError(false)
+    try {
+      const response = await fetch(`/api/${pageSlug}`, { cache: "no-store", signal })
+      if (!response.ok) throw new Error("Government announcements could not be loaded.")
+      const payload = await response.json() as { announcements?: GovernmentAnnouncement[] }
+      if (!Array.isArray(payload.announcements)) throw new Error("Government announcements response was invalid.")
+      setAnnouncements(payload.announcements)
+    } catch {
+      if (!signal?.aborted) setAnnouncementError(true)
+    } finally {
+      if (!signal?.aborted) setLoadingAnnouncements(false)
+    }
+  }, [pageSlug])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    void loadAnnouncements(controller.signal)
+    return () => controller.abort()
+  }, [loadAnnouncements])
+  const refreshAnnouncements = useCallback(async () => {
+    setIsRefreshing(true)
+    try {
+      await loadAnnouncements()
+    } finally {
+      setIsRefreshing(false)
+    }
+  }, [loadAnnouncements])
   // The group selector below filters only the news feed; keep the Gantt's
   // resource tree and event set stable when the feed filter changes.
   const visibleGroups = groups
@@ -200,7 +230,7 @@ export function GovernmentTimeline({
               title="Refresh government announcements"
               disabled={isRefreshing}
               className="absolute inset-e-3 top-1/2 z-40 -translate-y-1/2 text-muted-foreground"
-              onClick={() => startRefresh(() => router.refresh())}
+              onClick={() => { void refreshAnnouncements() }}
             >
               <RefreshCwIcon className={isRefreshing ? "animate-spin" : undefined} />
             </Button>
@@ -210,7 +240,7 @@ export function GovernmentTimeline({
       </div>
 
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <Card className="h-auto min-h-128 min-w-0 gap-0 p-4 sm:p-5">
+        <Card className="h-auto min-h-160 min-w-0 gap-0 p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3">
             {groups.length > 1 && (
               <label className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -270,17 +300,31 @@ export function GovernmentTimeline({
                 aria-label="Refresh today's government announcements"
                 title="Refresh today's announcements"
                 disabled={isRefreshing}
-                onClick={() => startRefresh(() => router.refresh())}
+                onClick={() => { void refreshAnnouncements() }}
               >
                 <RefreshCwIcon className={isRefreshing ? "animate-spin" : undefined} />
               </Button>
             </div>
           </div>
           <div className="min-h-0 pt-2">
-            {visibleAnnouncements.length === 0 ? (
+            {loadingAnnouncements && visibleAnnouncements.length === 0 ? (
+              <div className="space-y-3 px-2 py-4" role="status" aria-label="Loading government announcements">
+                {Array.from({ length: 4 }, (_, index) => (
+                  <div key={index} className="space-y-2 border-b pb-4">
+                    <div className="h-3 w-40 animate-pulse rounded bg-muted" />
+                    <div className="h-4 w-3/4 rounded bg-muted" />
+                    <div className="h-3 w-28 animate-pulse rounded bg-muted" />
+                  </div>
+                ))}
+              </div>
+            ) : announcementError && visibleAnnouncements.length === 0 ? (
+              <div className="px-4 py-12 text-center text-sm text-muted-foreground">
+                Government announcements could not be loaded. Use refresh to try again.
+              </div>
+            ) : visibleAnnouncements.length === 0 ? (
               <div className="px-4 py-12 text-center text-sm text-muted-foreground">No government announcements for this date range in this group.</div>
             ) : (
-              <ul className="panel-scroll-area max-h-128 divide-y divide-border overflow-y-auto">
+              <ul className="panel-scroll-area max-h-160 divide-y divide-border overflow-y-auto">
                 {sortedAnnouncements.map((announcement) => (
                   <li key={announcement.id} className="flex min-w-0 flex-col gap-2 px-2 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                     <div className="min-w-0 flex-1">

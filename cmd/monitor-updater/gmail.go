@@ -29,6 +29,7 @@ import (
 const (
 	gmailDataDir   = "data/gmail"
 	gmailIndexPath = "data/gmail/index.json"
+	gmailThreadsDir = "data/gmail/threads"
 	gmailUser      = "me"
 	gmailQuery     = "newer_than:3m"
 )
@@ -57,6 +58,7 @@ func runGmail(args []string) error {
 	}
 	flags := flag.NewFlagSet("gmail", flag.ContinueOnError)
 	fullSync := flags.Bool("full-sync", false, "rebuild the local three-month Gmail archive")
+	threadID := flags.String("thread-id", "", "sync only one Gmail thread by ID")
 	if err := flags.Parse(args); err != nil {
 		return err
 	}
@@ -93,6 +95,31 @@ func runGmail(args []string) error {
 	}
 	if err := os.MkdirAll(filepath.Join(gmailDataDir, "attachments"), 0o755); err != nil {
 		return err
+	}
+	if *threadID != "" {
+		if err := os.MkdirAll(gmailThreadsDir, 0o755); err != nil {
+			return err
+		}
+		thread, err := service.Users.Threads.Get(gmailUser, *threadID).Format("full").Context(ctx).Do()
+		if err != nil {
+			return fmt.Errorf("read Gmail thread %s: %w", *threadID, err)
+		}
+		index := gmailIndex{Version: 1, Email: profile.EmailAddress, HistoryID: profile.HistoryId, Query: "thread:" + *threadID}
+		for _, message := range thread.Messages {
+			if message == nil {
+				continue
+			}
+			if err := saveFullGmailMessage(ctx, httpClient, message.Id, time.Time{}, &index); err != nil {
+				return err
+			}
+		}
+		index.UpdatedAt = time.Now().UTC().Format(time.RFC3339)
+		threadIndexPath := filepath.Join(gmailThreadsDir, safeGmailPathPart(*threadID)+".json")
+		if err := atomicJSON(threadIndexPath, index); err != nil {
+			return fmt.Errorf("write Gmail thread archive: %w", err)
+		}
+		fmt.Printf("Gmail thread sync complete: %d messages (%s).\n", len(index.Messages), filepath.ToSlash(threadIndexPath))
+		return nil
 	}
 	index, err := readGmailIndex(gmailIndexPath)
 	if err != nil {

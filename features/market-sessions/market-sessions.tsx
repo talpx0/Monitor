@@ -146,38 +146,39 @@ function MarketSessionsSkeleton() {
   const viewHeightRem = 4 + ids.length * 1.75 + 0.625
 
   return (
-    <section
-      className="relative flex min-h-0 flex-col overflow-hidden rounded-xl border bg-card shadow-(--surface-shadow)"
-      // Match Gantt's auto-height rows: it includes the bottom spacer after
-      // the market rows, plus the nav, border, and one-pixel view allowance.
-      style={{ height: `calc(${viewHeightRem + 1.75}rem + 45.25px)` }}
-      aria-label="Loading market sessions"
-      aria-busy="true"
-    >
-      <div className="flex shrink-0 flex-wrap items-center gap-2 border-b px-3 py-2">
-        <Skeleton className="h-7 w-14 rounded-lg" />
-        <Skeleton className="h-7 w-16 rounded-lg" />
-        <Skeleton className="size-7 rounded-lg" />
-        <Skeleton className="size-7 rounded-lg" />
-        <Skeleton className="h-5 w-48" />
-      </div>
-      <div className="flex min-h-0 flex-1 overflow-hidden">
-        <div className="flex w-75 min-w-55 shrink-0 flex-col border-e">
-          <div className="h-16 shrink-0 border-b bg-card" />
-          <div className="grid min-h-0 flex-1" style={{ gridTemplateRows: `repeat(${rowCount}, 1.75rem)` }}>
-            {Array.from({ length: rowCount }, (_, index) => index < ids.length ? (
-              <div key={ids[index]} className="flex min-h-0 items-center gap-3 border-b px-3">
-                <Skeleton className="size-4 shrink-0 rounded-full" />
-                <Skeleton className="h-4 w-16" />
-                <Skeleton className="ms-auto h-3 w-24 max-w-1/2" />
-              </div>
-            ) : <div key="bottom-spacer" aria-hidden="true" className="border-b" />)}
-          </div>
+    <>
+      <StockScreener />
+      <section
+        className="relative flex min-h-0 flex-col overflow-hidden rounded-xl border bg-card shadow-(--surface-shadow)"
+        // Match Gantt's auto-height rows: it includes the bottom spacer after
+        // the market rows, plus the nav, border, and one-pixel view allowance.
+        style={{ height: `calc(${viewHeightRem + 1.75}rem + 45.25px)` }}
+        aria-label="Loading market sessions"
+        aria-busy="true"
+      >
+        <div className="flex shrink-0 flex-wrap items-center gap-2 border-b px-3 py-2">
+          <Skeleton className="h-7 w-14 rounded-lg" />
+          <Skeleton className="h-7 w-16 rounded-lg" />
+          <Skeleton className="size-7 rounded-lg" />
+          <Skeleton className="size-7 rounded-lg" />
+          <Skeleton className="h-5 w-48" />
         </div>
-        <div className="min-w-0 flex-1 overflow-x-auto overflow-y-hidden">
-          <div className="flex h-full min-w-360 flex-col">
-            <div className="h-16 shrink-0 border-b bg-card">
-              <div className="flex h-8 items-center border-b px-3">
+        <div className="flex min-h-0 flex-1 overflow-hidden">
+          <div className="flex w-75 min-w-55 shrink-0 flex-col border-e">
+            <div className="h-16 shrink-0 border-b bg-card" />
+            <div className="grid min-h-0 flex-1" style={{ gridTemplateRows: `repeat(${rowCount}, 1.75rem)` }}>
+              {Array.from({ length: rowCount }, (_, index) => index < ids.length ? (
+                <div key={ids[index]} className="flex min-h-0 items-center gap-3 border-b px-3">
+                  <Skeleton className="size-4 shrink-0 rounded-full" />
+                  <Skeleton className="h-4 w-16" />
+                  <Skeleton className="ms-auto h-3 w-24 max-w-1/2" />
+                </div>
+              ) : <div key="bottom-spacer" aria-hidden="true" className="border-b" />)}
+            </div>
+          </div>
+          <div className="min-w-0 flex-1 overflow-x-auto overflow-y-hidden">
+            <div className="flex h-full min-w-360 flex-col">
+              <div className="h-16 shrink-0 border-b bg-card">
                 <Skeleton className="h-3 w-28" />
               </div>
               <div className="grid h-8 grid-cols-12 items-center" aria-hidden="true">
@@ -197,9 +198,9 @@ function MarketSessionsSkeleton() {
             </div>
           </div>
         </div>
-      </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-40 h-4 border-t bg-card" />
     </section>
+    </>
   )
 }
 
@@ -278,6 +279,7 @@ export function MarketSessions() {
 
   return (
     <>
+      <StockScreener />
       <Gantt
         aria-label="Market sessions timeline"
         className="flex h-fit min-h-0 w-full shrink-0 flex-col overflow-hidden rounded-xl border bg-card text-sm shadow-(--surface-shadow)"
@@ -335,7 +337,7 @@ export function MarketSessions() {
         }}
       >
         <GanttNav className="shrink-0">
-          <GanttNavToday variant="outline" alignStart>Today</GanttNavToday>
+          <GanttNavToday variant="outline">Today</GanttNavToday>
           <GanttScaleSwitcher scales={["week", "day"]} />
           <GanttNavPrev variant="outline" />
           <GanttNavNext variant="outline" />
@@ -343,7 +345,6 @@ export function MarketSessions() {
         </GanttNav>
         <GanttView className="min-h-0 flex-1" />
       </Gantt>
-      <StockScreener />
     </>
   )
 }

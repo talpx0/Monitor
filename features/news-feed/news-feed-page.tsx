@@ -348,7 +348,7 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
             ) : (
               <>
                 <Badge variant="secondary" className="h-7 gap-2 px-3 text-sm font-normal"><span className="font-mono tabular-nums">{payload?.articles.length ?? "—"}</span> Articles</Badge>
-                <Badge variant="secondary" className="h-7 gap-2 px-3 text-sm font-normal"><span className="font-mono tabular-nums">{payload?.keywords.length ?? "—"}</span> Companies</Badge>
+                <Badge variant="secondary" className="h-7 gap-2 px-3 text-sm font-normal"><span className="font-mono tabular-nums">{payload?.keywords.length ?? "—"}</span> Topics</Badge>
               </>
             )}
           </div>

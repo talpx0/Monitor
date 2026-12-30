@@ -106,7 +106,7 @@ func runPrices(args []string) error {
 func runEarnings(args []string) error {
 	_, err := requireEnv("TRADYTICS_API_KEY"); if err != nil { return err }
 	headers, err := authHeaders(); if err != nil { return err }
-	today := todayET(); cutoff, start, end, asOf := shift(today,-120), shift(today,-14), monthEnd(today), shift(today,-1)
+	today := todayET(); cutoff, start, end, asOf := shift(today,-120), shift(today,-14), monthEnd(shift(today,1)), shift(today,-1)
 	stateAny, err := readJSON(".state/earning_state.json", map[string]any{"usageCount":float64(0),"next":cutoff,"through":shift(start,-1),"complete":false}); if err != nil { return err }; state := obj(stateAny)
 	historyAny, err := readJSON("data/reverse-earnings.json", map[string]any{"rows":[]any{}}); if err != nil { return err }; upcomingAny, err := readJSON("data/upcoming-earnings.json", map[string]any{"rows":[]any{}}); if err != nil { return err }
 	oldHistory, oldUpcoming := arr(obj(historyAny)["rows"]), arr(obj(upcomingAny)["rows"]); if oldHistory==nil||oldUpcoming==nil||!truth(state["complete"])&&str(state["next"])=="" { return errors.New("invalid existing earnings data/state") }

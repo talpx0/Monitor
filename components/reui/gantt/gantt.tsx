@@ -370,6 +370,8 @@ function createGanttStore<TData>(
     rangeWindow: { before: 0, after: 0 },
     /** Visible-center instant reported by the view; drives the nav title. */
     viewportCenter: null as Date | null,
+    /** Lets Today recenter even when the controlled anchor is already today. */
+    todayRequest: 0,
   }
 
   let snapshot: GanttState<TData> | null = null
@@ -436,6 +438,7 @@ function createGanttStore<TData>(
       drag: internal.drag,
       slotDraft: internal.slotDraft,
       viewportCenter: internal.viewportCenter,
+      todayRequest: internal.todayRequest,
     }
     return snapshot
   }
@@ -587,6 +590,9 @@ function createGanttStore<TData>(
     },
     today() {
       setField("date", clampToBounds(new Date()))
+      internal.todayRequest += 1
+      invalidate()
+      notify()
     },
     goTo(date) {
       setField("date", clampToBounds(date))
@@ -960,12 +966,14 @@ function useGanttNavigation(): {
       visibleRange: state.visibleRange,
       activeRange: state.activeRange,
       viewportCenter: state.viewportCenter,
+      todayRequest: state.todayRequest,
     }),
     {
       isEqual: (a, b) =>
         a.date.getTime() === b.date.getTime() &&
         a.scale === b.scale &&
         a.viewportCenter?.getTime() === b.viewportCenter?.getTime() &&
+        a.todayRequest === b.todayRequest &&
         getRangeKey(a.visibleRange) === getRangeKey(b.visibleRange),
     }
   )

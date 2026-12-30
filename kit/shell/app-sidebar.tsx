@@ -1,6 +1,6 @@
 "use client"
 
-import { ChevronRightIcon } from "lucide-react"
+import { ChevronRightIcon, LoaderCircleIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
@@ -20,9 +20,11 @@ export function AppSidebar({ badges: _badges, footer }: { config: ShellConfig; b
   const pathname = usePathname()
   const links = NAV[0]?.items ?? []
   const [timelineOpen, setTimelineOpen] = useState(() => isActive(pathname, "/timeline"))
+  const [pendingHref, setPendingHref] = useState<string | null>(null)
 
   useEffect(() => {
     if (isActive(pathname, "/timeline")) setTimelineOpen(true)
+    setPendingHref(null)
   }, [pathname])
 
   return (
@@ -43,8 +45,36 @@ export function AppSidebar({ badges: _badges, footer }: { config: ShellConfig; b
                       <SidebarMenuSub>
                         {link.items.map((item) => (
                           <SidebarMenuSubItem key={item.href}>
-                            <SidebarMenuSubButton isActive={isActive(pathname, item.href)} render={<Link href={item.href} onClick={() => setOpenMobile(false)} />}>
-                              <span>{item.title}</span>
+                            <SidebarMenuSubButton
+                              isActive={isActive(pathname, item.href)}
+                              render={
+                                <Link
+                                  href={item.href}
+                                  onClick={(event) => {
+                                    if (
+                                      event.button === 0 &&
+                                      !event.metaKey &&
+                                      !event.ctrlKey &&
+                                      !event.shiftKey &&
+                                      !event.altKey &&
+                                      pathname !== item.href
+                                    ) {
+                                      setPendingHref(item.href)
+                                    }
+                                    setOpenMobile(false)
+                                  }}
+                                />
+                              }
+                            >
+                              <span className="flex min-w-0 flex-1 items-center gap-2">
+                                <span className="min-w-0 flex-1 truncate">{item.title}</span>
+                                {pendingHref === item.href && (
+                                  <LoaderCircleIcon
+                                    aria-label={`Loading ${item.title}`}
+                                    className="ms-auto size-3.5 shrink-0 animate-spin text-muted-foreground"
+                                  />
+                                )}
+                              </span>
                             </SidebarMenuSubButton>
                           </SidebarMenuSubItem>
                         ))}

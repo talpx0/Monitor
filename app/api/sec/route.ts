@@ -113,6 +113,7 @@ async function loadTickerFilings(ticker: string, mappingRows: Array<[number, str
       cik,
       filingCik: cik,
       tickers: [ticker],
+      exchange: row[3] ?? null,
       companyName,
       form,
       filedAt,
@@ -154,9 +155,9 @@ async function loadFilings(query: string, mappingRows: Array<[number, string, st
     const issuerCik = isInsiderForm(entry.form)
       ? await resolveInsiderIssuer(entry, submissionsByCik.get(entry.cik))
       : isOwnershipForm(entry.form) ? "" : entry.cik
-    const mappedTicker = tickersByCik.get(issuerCik)
-    if (!mappedTicker) continue
-    const tickers = [mappedTicker]
+    const mappedCompany = tickersByCik.get(issuerCik)
+    if (!mappedCompany) continue
+    const tickers = [mappedCompany.ticker]
     seen.add(entry.accessionNumber)
     const recent = submissionsByCik.get(entry.cik)
     const exact = recent ? findSubmission(recent, entry.accessionNumber) : null
@@ -173,6 +174,7 @@ async function loadFilings(query: string, mappingRows: Array<[number, string, st
       cik: issuerCik,
       filingCik: entry.cik,
       tickers,
+      exchange: mappedCompany.exchange,
       companyName: entry.companyName,
       form,
       filedAt: entry.filedAt,
@@ -214,12 +216,14 @@ function summaryText(value: AtomEntry["summary"]) {
 }
 
 function buildTickerIndex(mappingRows: Array<[number, string, string, string]>) {
-  const index = new Map<string, string>()
+  const index = new Map<string, { ticker: string; exchange: string | null }>()
   for (const row of mappingRows) {
     if (!Array.isArray(row) || row.length < 3) continue
     const cik = String(row[0]).padStart(10, "0")
     const ticker = String(row[2]).trim().toUpperCase()
-    if (ticker && !index.has(cik)) index.set(cik, ticker)
+    if (ticker && !index.has(cik)) {
+      index.set(cik, { ticker, exchange: String(row[3] ?? "").trim() || null })
+    }
   }
   return index
 }
