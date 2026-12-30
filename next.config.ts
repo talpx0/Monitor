@@ -18,10 +18,11 @@ const deploymentId =
   process.env.NEXT_DEPLOYMENT_ID ||
   process.env.VERCEL_GIT_COMMIT_SHA ||
   process.env.GITHUB_SHA
+const boundedDeploymentId = deploymentId?.slice(0, 32)
 
 const nextConfig: NextConfig = {
   // Keep client navigation and static asset URLs tied to the exact deployed commit.
-  deploymentId,
+  deploymentId: boundedDeploymentId,
   devIndicators: { position: "bottom-right" },
   // next build type-checks with tsconfig.build.json, which leaves the tests out:
   // vitest is a devDependency, and installs that skip those must still build.

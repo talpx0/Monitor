@@ -18,16 +18,17 @@ function currentCommitSha() {
   }
 }
 
-const deploymentId =
+const commitId =
   process.env.NEXT_DEPLOYMENT_ID ||
   process.env.VERCEL_GIT_COMMIT_SHA ||
   process.env.GITHUB_SHA ||
   currentCommitSha()
 
-if (!deploymentId) {
+if (!commitId) {
   console.error("Could not determine the Git commit SHA for NEXT_DEPLOYMENT_ID.")
   process.exit(1)
 }
+const deploymentId = commitId.slice(0, 32)
 
 const env = {
   ...process.env,
