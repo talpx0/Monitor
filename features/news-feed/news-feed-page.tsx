@@ -243,7 +243,7 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
   }, [isLoading, keywordSource, payload, sortedPayloadArticles])
 
   return (
-    <div className={embedded ? "min-h-0 min-w-0" : "grid min-h-0 min-w-0 flex-1 items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(220px,260px)] lg:grid-cols-[minmax(0,1fr)_340px]"}>
+    <div className={embedded ? "min-h-0 min-w-0" : "flex min-w-0 flex-col gap-4 md:grid md:min-h-0 md:flex-1 md:grid-cols-[minmax(0,1fr)_minmax(220px,260px)] md:items-start lg:grid-cols-[minmax(0,1fr)_340px]"}>
       {!embedded && <NewsFeedToolbar publishers={publishers} excludedPublishers={excludedPublishers} onTogglePublisher={togglePublisher} />}
       <Card className={embedded
         ? "h-auto min-h-128 min-w-0 gap-0 p-4 sm:p-5"
@@ -262,16 +262,13 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
           </div>
         ) : (
           <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3">
-            <label className="flex items-center gap-2 text-sm text-muted-foreground">
-              <span>Category</span>
-              <Select value={category} onValueChange={(value) => { if (value) { setCategory(value); setSelectedKeyword(""); setVisibleCount(pageSize) } }}>
-                <SelectTrigger className="min-w-44" aria-label="Filter news by category"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={ALL_CATEGORIES}>{ALL_CATEGORIES}</SelectItem>
-                  {(payload?.categories ?? []).map((item) => <SelectItem key={item} value={item}>{item}</SelectItem>)}
-                </SelectContent>
-              </Select>
-            </label>
+            <Select value={category} onValueChange={(value) => { if (value) { setCategory(value); setSelectedKeyword(""); setVisibleCount(pageSize) } }}>
+              <SelectTrigger className="min-w-44" aria-label="Filter news by category"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value={ALL_CATEGORIES}>{ALL_CATEGORIES}</SelectItem>
+                {(payload?.categories ?? []).map((item) => <SelectItem key={item} value={item}>{item}</SelectItem>)}
+              </SelectContent>
+            </Select>
             <div className="flex items-center gap-3 text-xs text-muted-foreground">
               <Button variant="ghost" size="icon-sm" aria-label="Refresh news" title="Refresh news" disabled={refreshing} onClick={() => void refresh()}>
                 <RefreshCwIcon className={refreshing ? "animate-spin" : undefined} />
@@ -341,19 +338,22 @@ export function NewsFeedPage({ todayOnly = false, embedded = false, keywordSourc
       </Card>
 
       {!embedded && <aside className="min-h-0 md:sticky md:top-14 md:h-[calc(100dvh-7.5rem)]">
-        <Card className="h-full min-h-0 gap-4 p-4">
-          <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-lg bg-muted/60 p-3">
-              <p className="text-xs text-muted-foreground">Articles</p>
-              {showInitialSkeleton ? <Skeleton className="mt-2 h-7 w-14" /> : <p className="mt-1 font-mono text-xl tabular-nums">{payload?.articles.length ?? "—"}</p>}
-            </div>
-            <div className="rounded-lg bg-muted/60 p-3">
-              <p className="text-xs text-muted-foreground">Keywords</p>
-              {showInitialSkeleton ? <Skeleton className="mt-2 h-7 w-10" /> : <p className="mt-1 font-mono text-xl tabular-nums">{payload?.keywords.length ?? "—"}</p>}
-            </div>
+        <Card className="gap-4 p-4 md:h-full md:min-h-0">
+          <div className="flex flex-wrap gap-2">
+            {showInitialSkeleton ? (
+              <>
+                <Skeleton className="h-7 w-28 rounded-full" />
+                <Skeleton className="h-7 w-28 rounded-full" />
+              </>
+            ) : (
+              <>
+                <Badge variant="secondary" className="h-7 gap-2 px-3 text-sm font-normal"><span className="font-mono tabular-nums">{payload?.articles.length ?? "—"}</span> Articles</Badge>
+                <Badge variant="secondary" className="h-7 gap-2 px-3 text-sm font-normal"><span className="font-mono tabular-nums">{payload?.keywords.length ?? "—"}</span> Companies</Badge>
+              </>
+            )}
           </div>
-          <div className="flex min-h-0 flex-1 flex-col border-t pt-3">
-            <PanelScrollArea className="-me-4 flex-1 space-y-4 pe-4">
+          <div className="flex flex-col border-t pt-3 md:min-h-0 md:flex-1">
+            <PanelScrollArea className="-me-4 flex-none space-y-4 overflow-visible pe-4 md:min-h-0 md:flex-1 md:overflow-y-auto">
               {showInitialSkeleton ? (
                 <div className="space-y-5" aria-label="Loading keywords" aria-busy="true">
                   {Array.from({ length: 3 }, (_, groupIndex) => (

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { LayoutGridIcon, ListIcon, NewspaperIcon, SearchIcon } from "lucide-react"
+import { BookmarkIcon, LayoutGridIcon, ListIcon, NewspaperIcon, SearchIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -24,14 +24,14 @@ export function NewsFeedToolbar({ publishers, excludedPublishers, onTogglePublis
   return (
     <HeaderPortal>
       <div className="contents" aria-label="News Feed toolbar">
-        <Tabs value={activeTab} onValueChange={(value) => { if (value) setActiveTab(value) }} className="absolute inset-s-28 top-1/2 -translate-y-1/2">
-          <TabsList className="h-10 gap-1 rounded-full bg-transparent p-0">
-            <TabsTrigger value="topics" className="h-9 flex-none rounded-full px-4 text-sm text-muted-foreground data-active:bg-muted data-active:text-foreground data-active:shadow-none dark:data-active:bg-muted/60">Topics</TabsTrigger>
-            <TabsTrigger value="companies" className="h-9 flex-none rounded-full px-4 text-sm text-muted-foreground data-active:bg-muted data-active:text-foreground data-active:shadow-none dark:data-active:bg-muted/60">Companies</TabsTrigger>
+        <Tabs value={activeTab} onValueChange={(value) => { if (value) setActiveTab(value) }} className="relative min-w-0 flex-none md:absolute md:inset-s-28 md:top-1/2 md:-translate-y-1/2">
+          <TabsList className="h-9 gap-0.5 rounded-full bg-transparent p-0 md:h-10 md:gap-1">
+            <TabsTrigger value="topics" className="h-8 flex-none rounded-full px-2 text-xs text-muted-foreground data-active:bg-muted data-active:text-foreground data-active:shadow-none dark:data-active:bg-muted/60 md:h-9 md:px-4 md:text-sm">Topics</TabsTrigger>
+            <TabsTrigger value="companies" aria-label="Companies" title="Companies" className="h-8 flex-none rounded-full px-2 text-xs text-muted-foreground data-active:bg-muted data-active:text-foreground data-active:shadow-none dark:data-active:bg-muted/60 md:h-9 md:px-4 md:text-sm"><BookmarkIcon aria-hidden="true" /></TabsTrigger>
           </TabsList>
         </Tabs>
 
-        <div className="absolute inset-s-1/2 top-1/2 flex min-w-0 -translate-x-1/2 -translate-y-1/2 items-center">
+        <div className="absolute inset-s-1/2 top-1/2 hidden min-w-0 -translate-x-1/2 -translate-y-1/2 items-center md:flex">
           <div className="flex h-10 w-80 max-w-[40vw] min-w-0 items-center rounded-full border border-input bg-background/40 px-1">
             <SearchIcon className="ms-2 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             <Input
@@ -44,7 +44,23 @@ export function NewsFeedToolbar({ publishers, excludedPublishers, onTogglePublis
           </div>
         </div>
 
-        <div className="absolute inset-e-4 top-1/2 flex -translate-y-1/2 items-center gap-2">
+        <div className="relative flex flex-none items-center gap-1 md:absolute md:inset-e-4 md:top-1/2 md:-translate-y-1/2 md:gap-2">
+          <div className="md:hidden">
+            <Popover>
+              <PopoverTrigger render={<Button type="button" variant="ghost" size="icon" className="size-7 rounded-[min(var(--radius-md),12px)]" aria-label="Search news" title="Search news" />}>
+                <SearchIcon />
+              </PopoverTrigger>
+              <PopoverContent align="end" className="w-72 p-2">
+                <Input
+                  value={searchValue}
+                  onChange={(event) => setSearchValue(event.target.value)}
+                  placeholder="Search ticker or company..."
+                  aria-label="Search news by ticker or company"
+                  autoFocus
+                />
+              </PopoverContent>
+            </Popover>
+          </div>
           <Button
             type="button"
             variant="ghost"
