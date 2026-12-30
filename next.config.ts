@@ -23,6 +23,9 @@ const boundedDeploymentId = deploymentId?.slice(0, 32)
 const nextConfig: NextConfig = {
   // Keep client navigation and static asset URLs tied to the exact deployed commit.
   deploymentId: boundedDeploymentId,
+  // Vercel exposes its platform deployment ID at runtime, not this build-time Git SHA.
+  // Keep the Git-SHA ID embedded in this build instead of requiring NEXT_DEPLOYMENT_ID at runtime.
+  experimental: { runtimeServerDeploymentId: false },
   devIndicators: { position: "bottom-right" },
   // next build type-checks with tsconfig.build.json, which leaves the tests out:
   // vitest is a devDependency, and installs that skip those must still build.
