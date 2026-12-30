@@ -169,7 +169,7 @@ func runNarratives(eastern *time.Location) error {
 		go func() {
 			defer workers.Done()
 			for topic := range jobs {
-				interval, err := fetchNarrativeInterval(topic.Query, now, limiter)
+				interval, err := fetchNarrativeInterval(topic.Query, limiter)
 				results <- result{id: topic.ID, interval: interval, err: err}
 			}
 		}()
@@ -235,13 +235,13 @@ func narrativeTopicID(category, industry string) string {
 	return strings.Trim(out.String(), "-")
 }
 
-func fetchNarrativeInterval(query string, sampledAt time.Time, limiter *narrativeRateLimiter) (*float64, error) {
+func fetchNarrativeInterval(query string, limiter *narrativeRateLimiter) (*float64, error) {
 	endpoint, err := url.Parse("https://news.google.com/rss/search")
 	if err != nil {
 		return nil, err
 	}
 	params := endpoint.Query()
-	params.Set("q", "("+query+") when:1d")
+	params.Set("q", "("+query+")")
 	params.Set("hl", "en-US")
 	params.Set("gl", "US")
 	params.Set("ceid", "US:en")
@@ -279,7 +279,7 @@ func fetchNarrativeInterval(query string, sampledAt time.Time, limiter *narrativ
 					lastErr = fmt.Errorf("parse Google News RSS: %w", err)
 				} else {
 					cancel()
-					return averageNarrativeInterval(feed.Channel.Items, sampledAt), nil
+					return averageNarrativeInterval(feed.Channel.Items), nil
 				}
 			}
 		}
@@ -324,13 +324,12 @@ func atomicJSON(path string, value any) error {
 	return os.Rename(temporaryPath, path)
 }
 
-func averageNarrativeInterval(items []narrativeRSSItem, sampledAt time.Time) *float64 {
-	cutoff := sampledAt.Add(-24 * time.Hour)
+func averageNarrativeInterval(items []narrativeRSSItem) *float64 {
 	var earliest, latest time.Time
 	count := 0
 	for _, item := range items {
 		publishedAt, err := parseNarrativeDate(item.PubDate)
-		if err != nil || publishedAt.Before(cutoff) || publishedAt.After(sampledAt) {
+		if err != nil {
 			continue
 		}
 		if count == 0 || publishedAt.Before(earliest) {
