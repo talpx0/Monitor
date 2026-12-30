@@ -20,6 +20,7 @@ export const RATE_SERIES: RateSeriesConfig[] = [
   ["DCPF3M", "Financial commercial paper", "policy", "percent"],
   ["DCPN3M", "Nonfinancial commercial paper", "policy", "percent"],
   ["DGS1MO", "1M", "treasury", "percent"],
+  ["DGS2MO", "2M", "treasury", "percent"],
   ["DGS3MO", "3M", "treasury", "percent"],
   ["DGS6MO", "6M", "treasury", "percent"],
   ["DGS1", "1Y", "treasury", "percent"],
