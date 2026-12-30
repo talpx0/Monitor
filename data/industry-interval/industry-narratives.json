@@ -4,39 +4,39 @@
     "industries": [
       {
         "industry": "AI Accelerators & GPUs",
-        "narrative": "\"AI chip demand\" OR \"AI chips\" OR \"AI accelerators\" OR \"AI GPUs\" OR \"GPU shortage\" OR \"inference chips\" OR \"AI processors\" OR \"data center GPUs\""
+        "narrative": "\"GPU shortage\" OR \"AI chip shortage\" OR \"AI chip demand\" OR \"inference chips\" OR \"AI inference\" OR \"AI accelerators\" OR \"AI chip orders\""
       },
       {
         "industry": "CPU & Processor Design",
-        "narrative": "\"server CPU upgrades\" OR \"server processors\" OR \"server CPUs\" OR \"Arm servers\" OR \"x86 servers\" OR \"server chips\" OR \"data center CPUs\" OR \"server refresh cycle\""
+        "narrative": "\"server CPU shortage\" OR \"server CPU demand\" OR \"server CPUs\" OR \"Arm servers\" OR \"data center CPUs\" OR \"CPU demand\" OR \"server processors\""
       },
       {
         "industry": "Memory & Storage Chips",
-        "narrative": "\"memory chip prices\" OR \"DRAM prices\" OR \"NAND prices\" OR \"HBM demand\" OR \"memory shortage\" OR \"high bandwidth memory\" OR \"memory chip supply\" OR \"memory pricing\""
+        "narrative": "\"memory chip shortage\" OR \"memory shortage\" OR \"DRAM prices\" OR \"HBM demand\" OR \"high bandwidth memory\" OR \"HBM shortage\" OR \"NAND prices\" OR \"memory prices surge\""
       },
       {
         "industry": "Semiconductor Foundries",
-        "narrative": "\"advanced node capacity\" OR \"foundry capacity\" OR \"wafer starts\" OR \"2nm production\" OR \"3nm capacity\" OR \"leading-edge nodes\" OR \"foundry utilization\" OR \"advanced chip manufacturing\""
+        "narrative": "\"2nm chips\" OR \"2nm production\" OR \"2nm fab\" OR \"advanced chip manufacturing\" OR \"leading-edge chips\" OR \"chip fab expansion\" OR \"chip manufacturing incentives\""
       },
       {
         "industry": "Analog & Power Semiconductors",
-        "narrative": "\"power chip demand\" OR \"power semiconductors\" OR \"power management chips\" OR \"silicon carbide chips\" OR \"GaN power devices\" OR \"power MOSFETs\" OR \"analog chip demand\" OR \"power ICs\""
+        "narrative": "\"GaN power supplies\" OR \"silicon carbide chips\" OR \"800V DC\" OR \"power semiconductors\" OR \"power management chips\" OR \"silicon carbide inverters\" OR \"gallium nitride chargers\""
       },
       {
         "industry": "Semiconductor Equipment",
-        "narrative": "\"chip fab spending\" OR \"wafer fab equipment\" OR \"chipmaking equipment\" OR \"semiconductor equipment orders\" OR \"EUV lithography\" OR \"lithography machines\" OR \"semiconductor capex\" OR \"chipmaking tools\""
+        "narrative": "\"High-NA EUV\" OR \"EUV machines\" OR \"lithography machines\" OR \"chipmaking tools\" OR \"chip equipment orders\" OR \"new chip fabs\" OR \"wafer fab equipment\""
       },
       {
         "industry": "EDA & Semiconductor IP",
-        "narrative": "\"AI chip design tools\" OR \"electronic design automation\" OR \"chip design software\" OR \"EDA tools\" OR \"chip design platforms\" OR \"AI-assisted chip design\" OR \"chip design automation\" OR \"semiconductor IP\""
+        "narrative": "\"custom AI chips\" OR \"AI chip design\" OR \"chip design software\" OR \"EDA tools\" OR \"chip design tools\" OR \"chip design automation\""
       },
       {
         "industry": "Advanced Packaging",
-        "narrative": "\"advanced packaging capacity\" OR \"advanced chip packaging\" OR \"CoWoS\" OR \"chiplet packaging\" OR \"3D chip stacking\" OR \"hybrid bonding\" OR \"2.5D packaging\" OR \"chip packaging bottleneck\""
+        "narrative": "\"CoWoS\" OR \"chip packaging bottleneck\" OR \"advanced chip packaging\" OR \"chiplets\" OR \"3D chip stacking\" OR \"hybrid bonding\" OR \"advanced packaging capacity\""
       },
       {
         "industry": "Semiconductor Materials",
-        "narrative": "\"silicon wafer supply\" OR \"silicon wafer shipments\" OR \"silicon wafer prices\" OR \"300mm wafers\" OR \"wafer shortage\" OR \"semiconductor wafers\" OR \"wafer suppliers\" OR \"silicon wafer production\""
+        "narrative": "\"chipmaking materials\" OR \"semiconductor materials\" OR \"helium shortage\" OR \"silicon wafer plant\" OR \"300mm wafers\" OR \"photoresist\" OR \"semiconductor gases\""
       }
     ]
   },
@@ -45,35 +45,35 @@
     "industries": [
       {
         "industry": "AI Servers & ODM",
-        "narrative": "\"AI server orders\" OR \"AI server shipments\" OR \"AI server demand\" OR \"GPU servers\" OR \"AI server racks\" OR \"AI server production\" OR \"rack-scale systems\" OR \"AI server backlog\""
+        "narrative": "\"AI server orders\" OR \"AI server demand\" OR \"AI server racks\" OR \"rack-scale AI\" OR \"AI server shipments\" OR \"AI server production\" OR \"AI server factories\""
       },
       {
         "industry": "Optical Networking & Photonics",
-        "narrative": "\"co-packaged optics\" OR \"copackaged optics\" OR \"silicon photonics\" OR \"optical interconnects\" OR \"optical transceivers\" OR \"800G optics\" OR \"1.6T optics\" OR \"optical networking chips\""
+        "narrative": "\"co-packaged optics\" OR \"silicon photonics\" OR \"optical interconnects\" OR \"optical transceivers\" OR \"1.6T transceivers\" OR \"800G transceivers\" OR \"optical I/O\""
       },
       {
         "industry": "Networking Equipment",
-        "narrative": "\"Ethernet switch upgrades\" OR \"Ethernet switches\" OR \"data center switches\" OR \"network switches\" OR \"switching silicon\" OR \"800G Ethernet\" OR \"AI networking\" OR \"Ethernet fabrics\""
+        "narrative": "\"AI networking\" OR \"AI Ethernet\" OR \"800G Ethernet\" OR \"1.6T Ethernet\" OR \"AI switches\" OR \"InfiniBand\" OR \"Ethernet switches\" OR \"data center switches\""
       },
       {
         "industry": "Data Storage",
-        "narrative": "\"enterprise storage demand\" OR \"enterprise SSDs\" OR \"enterprise storage sales\" OR \"nearline HDDs\" OR \"hard drive shipments\" OR \"data center storage\" OR \"all-flash arrays\" OR \"storage arrays\""
+        "narrative": "\"hard drive shortage\" OR \"HDD shortage\" OR \"enterprise SSDs\" OR \"nearline hard drives\" OR \"AI storage\" OR \"data center storage\" OR \"high capacity hard drives\""
       },
       {
         "industry": "Data Centers & GPU Cloud",
-        "narrative": "\"GPU rental prices\" OR \"rent GPUs\" OR \"GPU cloud\" OR \"GPU leasing\" OR \"GPU hourly rates\" OR \"GPU compute capacity\" OR \"GPU as a service\" OR \"cloud GPU costs\""
+        "narrative": "\"AI data center expansion\" OR \"AI data centers\" OR \"AI compute capacity\" OR \"GPU cloud\" OR \"AI compute deals\" OR \"GPU clusters\" OR \"AI infrastructure spending\""
       },
       {
         "industry": "Data Center Cooling",
-        "narrative": "\"liquid cooling\" OR \"direct-to-chip cooling\" OR \"immersion cooling\" OR \"data center cooling\" OR \"server cold plates\" OR \"coolant distribution units\" OR \"liquid-cooled servers\" OR \"server cooling\""
+        "narrative": "\"liquid cooling\" OR \"liquid-cooled servers\" OR \"direct-to-chip cooling\" OR \"AI data center cooling\" OR \"immersion cooling\" OR \"server cooling\" OR \"server cold plates\""
       },
       {
         "industry": "Consumer Electronics",
-        "narrative": "\"smartphone upgrade cycle\" OR \"smartphone shipments\" OR \"smartphone sales\" OR \"iPhone upgrades\" OR \"handset demand\" OR \"smartphone replacement cycle\" OR \"smartphone demand\" OR \"phone upgrades\""
+        "narrative": "\"AI phones\" OR \"AI smartphones\" OR \"foldable phones\" OR \"smartphone upgrade cycle\" OR \"AI PCs\" OR \"smartphone upgrades\" OR \"PC refresh\" OR \"on-device AI\""
       },
       {
         "industry": "Electronic Components",
-        "narrative": "\"electronic component shortages\" OR \"component lead times\" OR \"capacitor shortage\" OR \"connector shortages\" OR \"passive components\" OR \"MLCC prices\" OR \"electronic component supply\" OR \"electronic parts shortage\""
+        "narrative": "\"MLCC shortage\" OR \"capacitor shortage\" OR \"AI server components\" OR \"high-speed connectors\" OR \"AI server power supplies\" OR \"multilayer ceramic capacitors\" OR \"electronic component shortages\""
       }
     ]
   },
@@ -82,43 +82,43 @@
     "industries": [
       {
         "industry": "Enterprise SaaS",
-        "narrative": "\"software subscription renewals\" OR \"SaaS renewals\" OR \"software renewals\" OR \"enterprise software subscriptions\" OR \"SaaS churn\" OR \"net revenue retention\" OR \"software seat growth\" OR \"SaaS retention\""
+        "narrative": "\"enterprise AI adoption\" OR \"AI agents at work\" OR \"AI agents for business\" OR \"AI in the workplace\" OR \"workflow automation\" OR \"AI at work\" OR \"office automation\" OR \"enterprise AI agents\""
       },
       {
         "industry": "Cybersecurity",
-        "narrative": "\"Cyberattack\" OR \"cyber attack\" OR \"data breach\" OR \"ransomware\" OR \"zero-day\" OR \"state-sponsored hacking\" OR \"cyber espionage\" OR \"security breach\""
+        "narrative": "\"cyberattack\" OR \"cyber attack\" OR \"ransomware\" OR \"data breach\" OR \"zero-day vulnerability\" OR \"cyber espionage\" OR \"state-sponsored hackers\""
       },
       {
         "industry": "Cloud Computing",
-        "narrative": "\"cloud migration\" OR \"cloud adoption\" OR \"move to the cloud\" OR \"moving to the cloud\" OR \"migrate to the cloud\" OR \"cloud transformation\" OR \"cloud workloads\" OR \"hybrid cloud deployments\""
+        "narrative": "\"sovereign cloud\" OR \"cloud migration\" OR \"government cloud\" OR \"public cloud adoption\" OR \"cloud region\" OR \"hybrid cloud\" OR \"cloud modernization\""
       },
       {
         "industry": "Database & Data Analytics",
-        "narrative": "\"data warehouse modernization\" OR \"cloud data warehouse\" OR \"data lakehouse\" OR \"data warehousing\" OR \"data platform migration\" OR \"database modernization\" OR \"data lakes\" OR \"database migration\""
+        "narrative": "\"vector databases\" OR \"vector search\" OR \"retrieval augmented generation\" OR \"data lakehouse\" OR \"AI data platforms\" OR \"enterprise search\" OR \"real-time analytics\""
       },
       {
         "industry": "Developer Tools & DevOps",
-        "narrative": "\"AI coding assistants\" OR \"AI coding assistant\" OR \"AI code generation\" OR \"coding agents\" OR \"AI coding tools\" OR \"AI pair programming\" OR \"agentic coding\" OR \"AI-powered coding\""
+        "narrative": "\"AI coding agents\" OR \"AI coding assistants\" OR \"AI code review\" OR \"AI software development\" OR \"coding agents\" OR \"agentic coding\" OR \"AI coding tools\""
       },
       {
         "industry": "Artificial Intelligence Software",
-        "narrative": "\"AI agents\" OR \"AI agent\" OR \"agentic AI\" OR \"autonomous agents\" OR \"AI assistants\" OR \"AI copilots\" OR \"agentic workflows\" OR \"AI automation\""
+        "narrative": "\"AI voice agents\" OR \"AI customer service\" OR \"AI call center\" OR \"AI customer support\" OR \"AI receptionists\" OR \"AI personal assistants\" OR \"AI tutors\" OR \"AI shopping assistants\""
       },
       {
         "industry": "Digital Marketing & AdTech",
-        "narrative": "\"programmatic advertising\" OR \"programmatic ads\" OR \"real-time bidding\" OR \"demand-side platform\" OR \"supply-side platform\" OR \"ad exchanges\" OR \"programmatic buying\" OR \"programmatic ad spending\""
+        "narrative": "\"retail advertising\" OR \"cookieless advertising\" OR \"first-party data\" OR \"ad targeting\" OR \"programmatic advertising\" OR \"retail media\" OR \"shoppable ads\""
       },
       {
         "industry": "Design & Creative Software",
-        "narrative": "\"AI image generation\" OR \"AI image generator\" OR \"text-to-image\" OR \"AI-generated images\" OR \"generative fill\" OR \"AI photo editing\" OR \"AI design tools\" OR \"generative design software\""
+        "narrative": "\"AI video generator\" OR \"AI video editing\" OR \"text-to-video\" OR \"AI design tools\" OR \"AI photo editing\" OR \"generative video\" OR \"AI video tools\""
       },
       {
         "industry": "Internet Platforms",
-        "narrative": "\"social media engagement\" OR \"social media usage\" OR \"social media users\" OR \"social media traffic\" OR \"social platform engagement\" OR \"social media screen time\" OR \"social media reach\" OR \"social network usage\""
+        "narrative": "\"short-form video\" OR \"social commerce\" OR \"creator economy\" OR \"livestream shopping\" OR \"creator payouts\" OR \"social media shopping\" OR \"creator monetization\""
       },
       {
         "industry": "IT Consulting & Services",
-        "narrative": "\"IT outsourcing\" OR \"outsourcing contracts\" OR \"managed IT services\" OR \"IT services contracts\" OR \"technology outsourcing\" OR \"offshore IT services\" OR \"outsourced IT\" OR \"IT services spending\""
+        "narrative": "\"AI consulting\" OR \"AI implementation\" OR \"enterprise AI rollout\" OR \"IT modernization\" OR \"legacy system modernization\" OR \"cloud transformation\" OR \"IT services deal\""
       }
     ]
   },
@@ -127,31 +127,31 @@
     "industries": [
       {
         "industry": "Telecommunications",
-        "narrative": "\"wireless price wars\" OR \"wireless price war\" OR \"mobile price war\" OR \"wireless pricing\" OR \"wireless promotions\" OR \"cell phone plans\" OR \"mobile plan prices\" OR \"wireless discounts\""
+        "narrative": "\"fixed wireless access\" OR \"5G home internet\" OR \"5G rollout\" OR \"wireless spectrum auction\" OR \"private 5G\" OR \"5G standalone\""
       },
       {
         "industry": "Satellite Communications",
-        "narrative": "\"direct-to-cell connectivity\" OR \"direct-to-cell service\" OR \"direct-to-device\" OR \"satellite texting\" OR \"satellite-to-phone\" OR \"satellite messaging\" OR \"satellite cellular service\" OR \"satellite smartphones\""
+        "narrative": "\"satellite texting\" OR \"direct-to-cell\" OR \"satellite-to-phone\" OR \"satellite broadband\" OR \"satellite messaging\" OR \"satellite connectivity\" OR \"space-based mobile\""
       },
       {
         "industry": "Fiber & Broadband",
-        "narrative": "\"fiber rollout\" OR \"fiber broadband\" OR \"fiber expansion\" OR \"fiber deployment\" OR \"fiber buildout\" OR \"fiber to the home\" OR \"fiber passings\" OR \"fiber subscribers\""
+        "narrative": "\"rural broadband\" OR \"BEAD funding\" OR \"fiber rollout\" OR \"fiber expansion\" OR \"fiber broadband\" OR \"broadband grants\" OR \"high-speed internet expansion\""
       },
       {
         "industry": "Digital Advertising",
-        "narrative": "\"online ad spending\" OR \"digital ad spend\" OR \"digital advertising revenue\" OR \"online advertising revenue\" OR \"digital ad sales\" OR \"internet advertising\" OR \"social media ad spending\" OR \"digital advertising budgets\""
+        "narrative": "\"connected TV ads\" OR \"streaming ads\" OR \"digital ad spending\" OR \"streaming advertising\" OR \"video ad spending\" OR \"ad-supported streaming\" OR \"online ad spending\""
       },
       {
         "industry": "Streaming & Entertainment",
-        "narrative": "\"streaming subscriber growth\" OR \"streaming subscribers\" OR \"streaming subscriptions\" OR \"streaming churn\" OR \"streaming sign-ups\" OR \"streaming cancellations\" OR \"streaming subscriber losses\" OR \"paid streaming users\""
+        "narrative": "\"streaming sports rights\" OR \"streaming bundles\" OR \"live sports rights\" OR \"sports streaming\" OR \"streaming rights\" OR \"streaming deal\" OR \"streaming packages\""
       },
       {
         "industry": "Video Games",
-        "narrative": "\"video game releases\" OR \"game launches\" OR \"video game launch\" OR \"game release date\" OR \"new video games\" OR \"game delays\" OR \"console releases\" OR \"game debuts\""
+        "narrative": "\"blockbuster games\" OR \"gaming console\" OR \"console launch\" OR \"most anticipated games\" OR \"game preorders\" OR \"record concurrent players\" OR \"video game launch\""
       },
       {
         "industry": "Broadcasting & Publishing",
-        "narrative": "\"cord cutting\" OR \"cable TV cancellations\" OR \"cord cutters\" OR \"pay TV subscribers\" OR \"cable TV losses\" OR \"pay TV cancellations\" OR \"cable subscribers\" OR \"linear TV decline\""
+        "narrative": "\"local TV consolidation\" OR \"broadcast ownership rules\" OR \"TV station mergers\" OR \"local sports rights\" OR \"sports broadcasting rights\" OR \"political ad spending\" OR \"news licensing deals\""
       }
     ]
   },
@@ -160,27 +160,27 @@
     "industries": [
       {
         "industry": "Defense Contractors",
-        "narrative": "\"defense spending\" OR \"defence spending\" OR \"defense budget\" OR \"military spending\" OR \"Pentagon budget\" OR \"defense procurement\" OR \"military contracts\" OR \"defense contracts\""
+        "narrative": "\"rearmament\" OR \"defense spending\" OR \"defence spending\" OR \"NATO spending\" OR \"defense budget\" OR \"weapons orders\" OR \"ammunition production\" OR \"arms procurement\""
       },
       {
         "industry": "Military Electronics",
-        "narrative": "\"radar upgrades\" OR \"military radar\" OR \"air defense radar\" OR \"AESA radar\" OR \"radar modernization\" OR \"missile tracking radar\" OR \"naval radar\" OR \"radar contracts\""
+        "narrative": "\"air defense radar\" OR \"missile tracking\" OR \"missile defense radar\" OR \"radar upgrades\" OR \"electronic warfare\" OR \"air defense systems\" OR \"radar contracts\""
       },
       {
         "industry": "Drones & Counter-Drone Systems",
-        "narrative": "\"drone warfare\" OR \"counter-drone\" OR \"counter-UAS\" OR \"military drones\" OR \"combat drones\" OR \"drone strikes\" OR \"loitering munitions\" OR \"anti-drone systems\""
+        "narrative": "\"drone warfare\" OR \"counter-drone\" OR \"anti-drone systems\" OR \"drone swarms\" OR \"combat drones\" OR \"drone interceptors\" OR \"military drones\" OR \"drone attacks\" OR \"counter-UAS\""
       },
       {
         "industry": "Space & Launch Services",
-        "narrative": "\"satellite launches\" OR \"satellite launch\" OR \"rocket launch\" OR \"launch contracts\" OR \"launch services\" OR \"satellite deployment\" OR \"orbital launch\" OR \"launch cadence\""
+        "narrative": "\"satellite constellation\" OR \"rocket launches\" OR \"satellite deployment\" OR \"space launch contract\" OR \"rocket launch\" OR \"reusable rockets\" OR \"commercial space launch\" OR \"satellite launches\""
       },
       {
         "industry": "Defense Technology",
-        "narrative": "\"military AI\" OR \"defense AI\" OR \"AI for defense\" OR \"battlefield AI\" OR \"AI warfare\" OR \"military artificial intelligence\" OR \"autonomous weapons\" OR \"AI targeting\""
+        "narrative": "\"military AI\" OR \"battlefield AI\" OR \"AI targeting\" OR \"autonomous weapons\" OR \"AI warfare\" OR \"defense software\" OR \"Pentagon AI\" OR \"autonomous military systems\""
       },
       {
         "industry": "Commercial Aerospace",
-        "narrative": "\"aircraft deliveries\" OR \"jet deliveries\" OR \"airliner deliveries\" OR \"commercial jet orders\" OR \"aircraft production rates\" OR \"aircraft backlog\" OR \"aircraft delivery delays\" OR \"plane deliveries\""
+        "narrative": "\"aircraft orders\" OR \"jet orders\" OR \"fleet renewal\" OR \"aircraft shortage\" OR \"aircraft delivery delays\" OR \"aircraft engine shortage\" OR \"aircraft maintenance\""
       }
     ]
   },
@@ -189,43 +189,43 @@
     "industries": [
       {
         "industry": "Industrial Machinery",
-        "narrative": "\"factory equipment orders\" OR \"machinery orders\" OR \"machine tool orders\" OR \"industrial equipment demand\" OR \"machinery shipments\" OR \"capital equipment orders\" OR \"industrial machinery sales\" OR \"manufacturing equipment orders\""
+        "narrative": "\"manufacturing reshoring\" OR \"new factory\" OR \"manufacturing expansion\" OR \"manufacturing investment\" OR \"manufacturing plant construction\" OR \"machine tool orders\" OR \"manufacturing comeback\""
       },
       {
         "industry": "Robotics & Automation",
-        "narrative": "\"factory automation\" OR \"industrial robots\" OR \"industrial automation\" OR \"robotic assembly\" OR \"collaborative robots\" OR \"smart factories\" OR \"manufacturing automation\" OR \"robot installations\""
+        "narrative": "\"humanoid robots\" OR \"warehouse robots\" OR \"industrial robots\" OR \"factory automation\" OR \"robot labor\" OR \"robotic assembly\" OR \"collaborative robots\""
       },
       {
         "industry": "Electrical Equipment",
-        "narrative": "\"transformer shortages\" OR \"transformer shortage\" OR \"power transformers\" OR \"distribution transformers\" OR \"transformer lead times\" OR \"transformer backlog\" OR \"transformer production\" OR \"transformer demand\""
+        "narrative": "\"transformer shortage\" OR \"power transformers\" OR \"distribution transformers\" OR \"transformer plant\" OR \"transformer demand\" OR \"switchgear shortage\" OR \"electrical equipment shortages\""
       },
       {
         "industry": "Construction & Engineering",
-        "narrative": "\"infrastructure spending\" OR \"infrastructure investment\" OR \"public works projects\" OR \"infrastructure funding\" OR \"highway construction\" OR \"bridge construction\" OR \"infrastructure contracts\" OR \"infrastructure bill\""
+        "narrative": "\"bridge replacement\" OR \"highway construction\" OR \"infrastructure funding\" OR \"public works projects\" OR \"rail expansion\" OR \"water infrastructure\" OR \"bridge construction\""
       },
       {
         "industry": "Building Materials & Products",
-        "narrative": "\"cement prices\" OR \"cement pricing\" OR \"cement price hikes\" OR \"concrete prices\" OR \"cement costs\" OR \"cement demand\" OR \"cement shipments\" OR \"ready-mix prices\""
+        "narrative": "\"cement shortage\" OR \"cement prices\" OR \"concrete demand\" OR \"construction aggregates\" OR \"quarry expansion\" OR \"cement plant expansion\" OR \"ready-mix concrete\""
       },
       {
         "industry": "Industrial Distribution",
-        "narrative": "\"industrial inventory restocking\" OR \"industrial restocking\" OR \"distributor inventories\" OR \"distributor destocking\" OR \"channel restocking\" OR \"industrial supply distributors\" OR \"industrial distribution sales\" OR \"distributor inventory levels\""
+        "narrative": "\"spare parts shortage\" OR \"factory shutdowns\" OR \"industrial distributors\" OR \"maintenance supplies\" OR \"factory downtime\" OR \"industrial spare parts\" OR \"industrial distribution\""
       },
       {
         "industry": "Industrial Testing & Inspection",
-        "narrative": "\"industrial safety inspections\" OR \"industrial inspections\" OR \"equipment inspections\" OR \"nondestructive testing\" OR \"non-destructive testing\" OR \"pipeline inspections\" OR \"industrial safety audits\" OR \"asset integrity testing\""
+        "narrative": "\"pipeline inspections\" OR \"bridge inspections\" OR \"pipeline safety rules\" OR \"non-destructive testing\" OR \"nondestructive testing\" OR \"infrastructure inspections\" OR \"industrial inspections\""
       },
       {
         "industry": "Packaging",
-        "narrative": "\"packaging demand\" OR \"corrugated box shipments\" OR \"containerboard demand\" OR \"packaging volumes\" OR \"carton demand\" OR \"flexible packaging sales\" OR \"beverage can demand\" OR \"packaging orders\""
+        "narrative": "\"single-use plastic ban\" OR \"plastic packaging rules\" OR \"paper packaging\" OR \"recyclable packaging\" OR \"plastic packaging ban\" OR \"packaging waste regulations\" OR \"plastic-free packaging\""
       },
       {
         "industry": "Waste Management",
-        "narrative": "\"landfill fees\" OR \"tipping fees\" OR \"landfill pricing\" OR \"waste disposal fees\" OR \"landfill charges\" OR \"waste collection rates\" OR \"landfill costs\" OR \"trash collection fees\""
+        "narrative": "\"landfill capacity\" OR \"landfill closures\" OR \"landfill expansion\" OR \"waste collection contracts\" OR \"landfill space\" OR \"recycling mandates\" OR \"waste disposal capacity\""
       },
       {
         "industry": "Environmental Services",
-        "narrative": "\"PFAS cleanup\" OR \"PFAS remediation\" OR \"forever chemicals cleanup\" OR \"PFAS removal\" OR \"PFAS contamination\" OR \"PFAS treatment\" OR \"PFAS filtration\" OR \"forever chemicals in water\""
+        "narrative": "\"PFAS contamination\" OR \"forever chemicals\" OR \"PFAS cleanup\" OR \"PFAS drinking water\" OR \"PFAS removal\" OR \"water treatment upgrades\" OR \"contaminated groundwater\""
       }
     ]
   },
@@ -234,59 +234,59 @@
     "industries": [
       {
         "industry": "Oil & Gas Exploration",
-        "narrative": "\"oil drilling activity\" OR \"oil rig count\" OR \"oil exploration\" OR \"shale drilling\" OR \"drilling permits\" OR \"new oil wells\" OR \"offshore drilling\" OR \"shale production\""
+        "narrative": "\"oil supply disruption\" OR \"oil supply cuts\" OR \"OPEC+ cuts\" OR \"oil shortage\" OR \"oil supply fears\" OR \"oil exports halted\" OR \"crude prices surge\" OR \"oil production cuts\""
       },
       {
         "industry": "Oilfield Services",
-        "narrative": "\"rig day rates\" OR \"rig dayrates\" OR \"drilling day rates\" OR \"offshore rig rates\" OR \"drilling contracts\" OR \"rig utilization\" OR \"drillship contracts\" OR \"rig contracts\""
+        "narrative": "\"offshore drilling contracts\" OR \"deepwater drilling\" OR \"offshore oil projects\" OR \"drillship contracts\" OR \"rig shortage\" OR \"offshore exploration\" OR \"offshore drilling\""
       },
       {
         "industry": "Oil & Gas Midstream",
-        "narrative": "\"pipeline expansion\" OR \"pipeline capacity\" OR \"natural gas pipeline\" OR \"oil pipeline\" OR \"pipeline construction\" OR \"pipeline approval\" OR \"pipeline project\" OR \"pipeline bottlenecks\""
+        "narrative": "\"gas pipeline expansion\" OR \"gas pipeline capacity\" OR \"natural gas pipelines\" OR \"pipeline bottleneck\" OR \"pipeline approval\" OR \"pipeline permits\" OR \"gas takeaway capacity\""
       },
       {
         "industry": "Refining",
-        "narrative": "\"refining margins\" OR \"refinery margins\" OR \"crack spreads\" OR \"crack spread\" OR \"refinery utilization\" OR \"refining profits\" OR \"gasoline margins\" OR \"diesel margins\""
+        "narrative": "\"refinery outage\" OR \"refinery shutdown\" OR \"refinery fire\" OR \"refinery closures\" OR \"gasoline shortage\" OR \"diesel shortage\" OR \"gasoline prices surge\" OR \"refining capacity\""
       },
       {
         "industry": "Natural Gas & LNG",
-        "narrative": "\"LNG exports\" OR \"LNG shipments\" OR \"LNG export terminal\" OR \"LNG cargoes\" OR \"LNG export permits\" OR \"liquefied natural gas exports\" OR \"LNG export capacity\" OR \"LNG export approvals\""
+        "narrative": "\"LNG demand\" OR \"LNG exports\" OR \"LNG deal\" OR \"LNG supply shortage\" OR \"LNG export terminal\" OR \"natural gas shortage\" OR \"natural gas demand\" OR \"LNG supply\""
       },
       {
         "industry": "Nuclear Energy & Uranium",
-        "narrative": "\"small modular reactors\" OR \"small modular reactor\" OR \"nuclear SMRs\" OR \"SMR projects\" OR \"nuclear microreactors\" OR \"advanced nuclear reactors\" OR \"SMR deployment\" OR \"modular nuclear reactors\""
+        "narrative": "\"nuclear renaissance\" OR \"nuclear plant restart\" OR \"reactor restart\" OR \"nuclear power revival\" OR \"new nuclear reactors\" OR \"small modular reactors\" OR \"nuclear power deal\" OR \"uranium shortage\" OR \"nuclear fuel supply\""
       },
       {
         "industry": "Solar Energy",
-        "narrative": "\"solar installations\" OR \"solar deployment\" OR \"new solar capacity\" OR \"rooftop solar\" OR \"solar projects\" OR \"solar panel installations\" OR \"utility-scale solar\" OR \"solar capacity additions\""
+        "narrative": "\"solar installations\" OR \"rooftop solar\" OR \"solar farms\" OR \"utility-scale solar\" OR \"solar panel demand\" OR \"solar incentives\" OR \"solar tariffs\" OR \"solar manufacturing\""
       },
       {
         "industry": "Wind Energy",
-        "narrative": "\"offshore wind projects\" OR \"offshore wind farm\" OR \"offshore wind lease\" OR \"offshore wind auctions\" OR \"offshore wind development\" OR \"offshore turbines\" OR \"floating offshore wind\" OR \"offshore wind permits\""
+        "narrative": "\"offshore wind farm\" OR \"wind farm approval\" OR \"wind power auction\" OR \"wind turbine orders\" OR \"offshore wind contracts\" OR \"onshore wind projects\" OR \"wind repowering\""
       },
       {
         "industry": "Hydrogen & Fuel Cells",
-        "narrative": "\"green hydrogen projects\" OR \"green hydrogen production\" OR \"clean hydrogen hubs\" OR \"renewable hydrogen\" OR \"hydrogen electrolyzers\" OR \"green ammonia projects\" OR \"hydrogen production credits\" OR \"hydrogen plants\""
+        "narrative": "\"green hydrogen\" OR \"hydrogen hubs\" OR \"clean hydrogen tax credits\" OR \"hydrogen electrolyzers\" OR \"green ammonia\" OR \"hydrogen projects\" OR \"hydrogen fuel cells\""
       },
       {
         "industry": "Battery & Energy Storage",
-        "narrative": "\"grid-scale battery storage\" OR \"grid-scale batteries\" OR \"utility-scale batteries\" OR \"battery energy storage\" OR \"battery storage projects\" OR \"battery storage systems\" OR \"grid storage\" OR \"BESS projects\""
+        "narrative": "\"grid batteries\" OR \"grid-scale batteries\" OR \"battery storage projects\" OR \"battery energy storage\" OR \"solar plus storage\" OR \"battery storage facility\" OR \"utility-scale storage\""
       },
       {
         "industry": "Electric Utilities",
-        "narrative": "\"electricity rate hikes\" OR \"electricity rates\" OR \"utility rate increases\" OR \"utility rate hike\" OR \"electric bills\" OR \"power bills\" OR \"utility rate cases\" OR \"electricity tariffs\""
+        "narrative": "\"AI power demand\" OR \"data center electricity demand\" OR \"electricity shortages\" OR \"surging power demand\" OR \"electricity demand growth\" OR \"data center power bills\" OR \"power demand forecast\""
       },
       {
         "industry": "Power Grid & Transmission",
-        "narrative": "\"grid modernization\" OR \"grid upgrades\" OR \"transmission lines\" OR \"power grid investment\" OR \"grid expansion\" OR \"transmission projects\" OR \"electric grid reliability\" OR \"grid interconnection\""
+        "narrative": "\"power grid strain\" OR \"transmission lines\" OR \"grid expansion\" OR \"grid upgrades\" OR \"interconnection queue\" OR \"grid congestion\" OR \"transmission projects\" OR \"grid modernization\""
       },
       {
         "industry": "Independent Power Producers",
-        "narrative": "\"wholesale power prices\" OR \"wholesale electricity prices\" OR \"power market prices\" OR \"electricity spot prices\" OR \"power capacity auction\" OR \"electricity capacity prices\" OR \"merchant power prices\" OR \"day-ahead power prices\""
+        "narrative": "\"data center power deals\" OR \"power purchase agreements\" OR \"power deals for data centers\" OR \"gas-fired power plants\" OR \"merchant power\" OR \"capacity auction\" OR \"power plant restart\" OR \"data center power supply\""
       },
       {
         "industry": "Geothermal Energy",
-        "narrative": "\"enhanced geothermal systems\" OR \"geothermal reservoirs\" OR \"next-generation geothermal\" OR \"advanced geothermal\" OR \"geothermal drilling\" OR \"geothermal power plants\" OR \"geothermal energy projects\" OR \"superhot rock geothermal\""
+        "narrative": "\"enhanced geothermal\" OR \"geothermal drilling\" OR \"next-generation geothermal\" OR \"geothermal power plant\" OR \"geothermal power deal\" OR \"geothermal energy projects\" OR \"advanced geothermal\""
       }
     ]
   },
@@ -295,47 +295,47 @@
     "industries": [
       {
         "industry": "Gold & Precious Metals",
-        "narrative": "\"central bank gold buying\" OR \"central bank gold purchases\" OR \"central banks buy gold\" OR \"central bank gold reserves\" OR \"gold reserve purchases\" OR \"official sector gold demand\" OR \"gold buying by central banks\" OR \"central banks buying gold\""
+        "narrative": "\"central banks buy gold\" OR \"central bank gold buying\" OR \"central bank gold reserves\" OR \"safe haven gold\" OR \"gold demand\" OR \"gold buying spree\" OR \"flight to gold\""
       },
       {
         "industry": "Silver",
-        "narrative": "\"industrial silver demand\" OR \"silver industrial demand\" OR \"silver in solar panels\" OR \"silver consumption\" OR \"silver use in solar\" OR \"silver paste\" OR \"industrial use of silver\" OR \"solar silver demand\""
+        "narrative": "\"silver shortage\" OR \"silver squeeze\" OR \"silver deficit\" OR \"silver demand\" OR \"silver inventories\" OR \"industrial silver\" OR \"silver in solar panels\" OR \"silver supply crunch\""
       },
       {
         "industry": "Copper",
-        "narrative": "\"copper supply shortages\" OR \"copper shortage\" OR \"copper supply deficit\" OR \"copper supply crunch\" OR \"copper inventories\" OR \"copper mine disruptions\" OR \"copper deficit\" OR \"copper supply squeeze\""
+        "narrative": "\"copper shortage\" OR \"copper supply crunch\" OR \"copper deficit\" OR \"copper supply\" OR \"copper output cuts\" OR \"copper inventories\" OR \"copper demand\" OR \"copper mine strike\""
       },
       {
         "industry": "Lithium",
-        "narrative": "\"lithium prices\" OR \"lithium price\" OR \"lithium carbonate prices\" OR \"lithium hydroxide prices\" OR \"spodumene prices\" OR \"lithium futures\" OR \"lithium carbonate futures\" OR \"lithium spot prices\""
+        "narrative": "\"lithium supply cuts\" OR \"lithium mine closure\" OR \"lithium production cuts\" OR \"lithium demand\" OR \"lithium shortage\" OR \"lithium prices rebound\" OR \"lithium rally\" OR \"lithium production halt\""
       },
       {
         "industry": "Rare Earths & Critical Minerals",
-        "narrative": "\"rare earth export controls\" OR \"rare earth exports\" OR \"rare earth restrictions\" OR \"rare earth export licenses\" OR \"rare earth magnet exports\" OR \"critical mineral export controls\" OR \"rare earth curbs\" OR \"rare earth supply\""
+        "narrative": "\"rare earth export controls\" OR \"rare earth restrictions\" OR \"rare earth magnets\" OR \"rare earth shortage\" OR \"critical minerals deal\" OR \"magnet factory\" OR \"rare earth processing\" OR \"rare earth supply chain\""
       },
       {
         "industry": "Steel & Iron Ore",
-        "narrative": "\"steel tariffs\" OR \"steel tariff\" OR \"tariffs on steel\" OR \"steel import duties\" OR \"steel import quotas\" OR \"steel duties\" OR \"steel import restrictions\" OR \"steel levies\""
+        "narrative": "\"steel tariffs\" OR \"steel import curbs\" OR \"steel production cuts\" OR \"steel demand\" OR \"steel mill restart\" OR \"steel price hikes\" OR \"iron ore demand\" OR \"steel industry revival\""
       },
       {
         "industry": "Aluminum",
-        "narrative": "\"aluminum smelter closures\" OR \"aluminium smelter closures\" OR \"aluminum smelter shutdown\" OR \"aluminum production cuts\" OR \"aluminium production cuts\" OR \"aluminum capacity cuts\" OR \"aluminum smelting capacity\" OR \"aluminium smelter shutdown\""
+        "narrative": "\"aluminum smelter\" OR \"aluminium smelter\" OR \"aluminum shortage\" OR \"aluminium shortage\" OR \"aluminum supply\" OR \"aluminium production cuts\" OR \"aluminum premiums\" OR \"aluminium supply\" OR \"aluminum production cuts\""
       },
       {
         "industry": "Industrial Chemicals",
-        "narrative": "\"petrochemical oversupply\" OR \"petrochemical overcapacity\" OR \"ethylene oversupply\" OR \"polyethylene oversupply\" OR \"chemical industry overcapacity\" OR \"petrochemical margins\" OR \"ethylene margins\" OR \"petrochemical plant closures\""
+        "narrative": "\"chemical plant closures\" OR \"petrochemical overcapacity\" OR \"cracker closure\" OR \"ethylene plant shutdown\" OR \"ethylene capacity cuts\" OR \"petrochemical production cuts\" OR \"chemical industry consolidation\""
       },
       {
         "industry": "Specialty Chemicals",
-        "narrative": "\"specialty coatings demand\" OR \"industrial coatings sales\" OR \"automotive coatings\" OR \"protective coatings\" OR \"architectural coatings\" OR \"coatings volume\" OR \"paint demand\" OR \"industrial coatings market\""
+        "narrative": "\"PFAS-free coatings\" OR \"PFAS alternatives\" OR \"fluorine-free coatings\" OR \"waterborne coatings\" OR \"bio-based adhesives\" OR \"low VOC coatings\" OR \"PFAS substitutes\""
       },
       {
         "industry": "Agricultural Chemicals",
-        "narrative": "\"fertilizer prices\" OR \"fertiliser prices\" OR \"urea prices\" OR \"potash prices\" OR \"nitrogen prices\" OR \"phosphate prices\" OR \"fertilizer costs\" OR \"ammonia prices\""
+        "narrative": "\"fertilizer shortage\" OR \"fertiliser shortage\" OR \"urea prices\" OR \"potash prices\" OR \"fertilizer export restrictions\" OR \"fertilizer prices\" OR \"ammonia plant shutdown\""
       },
       {
         "industry": "Paper & Forest Products",
-        "narrative": "\"lumber prices\" OR \"lumber futures\" OR \"timber prices\" OR \"softwood prices\" OR \"lumber costs\" OR \"lumber market\" OR \"wood prices\" OR \"lumber pricing\""
+        "narrative": "\"sawmill closures\" OR \"lumber shortage\" OR \"lumber prices surge\" OR \"softwood lumber tariffs\" OR \"timber shortage\" OR \"pulp mill closure\" OR \"pulp prices\" OR \"lumber demand\""
       }
     ]
   },
@@ -344,51 +344,51 @@
     "industries": [
       {
         "industry": "Major Banks",
-        "narrative": "\"net interest margins\" OR \"net interest margin\" OR \"net interest income\" OR \"bank lending spreads\" OR \"bank interest income\" OR \"deposit costs\" OR \"loan yields\" OR \"bank margins\""
+        "narrative": "\"bank capital rules\" OR \"bank deregulation\" OR \"bank capital relief\" OR \"bank stress tests\" OR \"bank regulation\" OR \"bank lending rebound\" OR \"bank capital requirements\""
       },
       {
         "industry": "Regional Banks",
-        "narrative": "\"deposit outflows\" OR \"deposit flight\" OR \"deposit withdrawals\" OR \"bank run\" OR \"regional bank deposits\" OR \"deposit losses\" OR \"deposit runoff\" OR \"deposit declines\""
+        "narrative": "\"regional bank mergers\" OR \"bank consolidation\" OR \"community bank mergers\" OR \"regional bank deals\" OR \"bank deposits rise\" OR \"regional bank recovery\" OR \"bank merger approvals\""
       },
       {
         "industry": "Investment Banking & Brokerage",
-        "narrative": "\"IPO activity\" OR \"IPO market\" OR \"IPO pipeline\" OR \"IPO filings\" OR \"initial public offerings\" OR \"IPO proceeds\" OR \"IPO volume\" OR \"IPO underwriting\""
+        "narrative": "\"IPO comeback\" OR \"IPO market reopens\" OR \"IPO pipeline\" OR \"files for IPO\" OR \"merger deals\" OR \"dealmaking revival\" OR \"M&A rebound\" OR \"merger boom\""
       },
       {
         "industry": "Asset Management",
-        "narrative": "\"fund flows\" OR \"fund inflows\" OR \"fund outflows\" OR \"ETF inflows\" OR \"ETF outflows\" OR \"mutual fund redemptions\" OR \"net asset inflows\" OR \"asset management flows\""
+        "narrative": "\"active ETFs\" OR \"ETF inflows\" OR \"ETF conversion\" OR \"retirement plan investments\" OR \"private market ETFs\" OR \"private equity ETFs\" OR \"ETF launches\""
       },
       {
         "industry": "Private Credit & BDCs",
-        "narrative": "\"private credit defaults\" OR \"private credit default rate\" OR \"direct lending defaults\" OR \"private debt defaults\" OR \"BDC non-accruals\" OR \"private credit losses\" OR \"private credit distress\" OR \"private loan defaults\""
+        "narrative": "\"private credit deals\" OR \"direct lending\" OR \"private credit financing\" OR \"private credit funds\" OR \"private lending boom\" OR \"private credit growth\" OR \"private debt funds\" OR \"private credit partnerships\""
       },
       {
         "industry": "Insurance",
-        "narrative": "\"insurance premium increases\" OR \"insurance premiums\" OR \"insurance rate hikes\" OR \"insurance costs\" OR \"auto insurance rates\" OR \"home insurance rates\" OR \"property insurance prices\" OR \"insurance rate increases\""
+        "narrative": "\"home insurance rate hikes\" OR \"insurance premiums rise\" OR \"home insurers pull out\" OR \"home insurance crisis\" OR \"property insurance crisis\" OR \"auto insurance rates\" OR \"insurance market hardening\""
       },
       {
         "industry": "Reinsurance",
-        "narrative": "\"reinsurance pricing\" OR \"reinsurance rates\" OR \"reinsurance renewals\" OR \"reinsurance premiums\" OR \"reinsurance costs\" OR \"reinsurance capacity\" OR \"property catastrophe renewals\" OR \"reinsurance rate cuts\""
+        "narrative": "\"reinsurance rate hikes\" OR \"reinsurance renewals\" OR \"reinsurance capacity\" OR \"catastrophe losses\" OR \"catastrophe bonds\" OR \"hurricane losses\" OR \"property catastrophe reinsurance\""
       },
       {
         "industry": "Payment Processing",
-        "narrative": "\"card payment volume\" OR \"card spending\" OR \"payment volumes\" OR \"card transactions\" OR \"credit card purchases\" OR \"debit card purchases\" OR \"processed transactions\" OR \"payments volume\""
+        "narrative": "\"tap to pay\" OR \"contactless payments\" OR \"digital wallet adoption\" OR \"mobile payments\" OR \"cashless payments\" OR \"tap to phone\" OR \"contactless transit\""
       },
       {
         "industry": "Consumer Lending",
-        "narrative": "\"consumer loan delinquencies\" OR \"credit card delinquencies\" OR \"auto loan delinquencies\" OR \"consumer defaults\" OR \"credit card defaults\" OR \"consumer loan defaults\" OR \"delinquent borrowers\" OR \"credit card charge-offs\""
+        "narrative": "\"consumer credit demand\" OR \"auto loan demand\" OR \"auto refinancing\" OR \"personal loan demand\" OR \"lending standards ease\" OR \"consumer borrowing rebounds\" OR \"consumer loan demand\" OR \"auto lending\""
       },
       {
         "industry": "Fintech",
-        "narrative": "\"pay in installments\" OR \"buy now, pay later\" OR \"BNPL\" OR \"pay in four\" OR \"pay later loans\" OR \"pay-in-4\" OR \"installment payments\" OR \"point-of-sale financing\""
+        "narrative": "\"buy now pay later\" OR \"BNPL\" OR \"pay in four\" OR \"point-of-sale financing\" OR \"embedded finance\" OR \"installment payments\" OR \"pay later options\""
       },
       {
         "industry": "Financial Exchanges & Data",
-        "narrative": "\"options trading volume\" OR \"options volume\" OR \"options contracts traded\" OR \"options trading activity\" OR \"equity options trading\" OR \"index options trading\" OR \"0DTE trading\" OR \"options trading turnover\""
+        "narrative": "\"24-hour trading\" OR \"overnight stock trading\" OR \"overnight trading\" OR \"zero-day options\" OR \"0DTE options\" OR \"options trading boom\" OR \"retail options trading\""
       },
       {
         "industry": "Mortgage Finance",
-        "narrative": "\"mortgage refinancing\" OR \"mortgage refinance\" OR \"refinance applications\" OR \"home loan refinancing\" OR \"refinance demand\" OR \"refinance index\" OR \"mortgage refi\" OR \"cash-out refinancing\""
+        "narrative": "\"mortgage rates fall\" OR \"mortgage rates drop\" OR \"refinancing boom\" OR \"refinance applications\" OR \"mortgage applications surge\" OR \"refinancing wave\" OR \"mortgage demand rebounds\""
       }
     ]
   },
@@ -397,19 +397,19 @@
     "industries": [
       {
         "industry": "Cryptocurrency Exchanges",
-        "narrative": "\"crypto trading volume\" OR \"crypto exchange volume\" OR \"cryptocurrency trading volume\" OR \"crypto spot volume\" OR \"crypto derivatives volume\" OR \"Bitcoin trading volume\" OR \"crypto trading activity\" OR \"digital asset trading volumes\""
+        "narrative": "\"crypto exchange license\" OR \"crypto exchange approval\" OR \"crypto trading launch\" OR \"banks offer crypto\" OR \"crypto trading surge\" OR \"crypto derivatives\" OR \"retail crypto trading\""
       },
       {
         "industry": "Bitcoin Mining",
-        "narrative": "\"Bitcoin mining profitability\" OR \"Bitcoin hashprice\" OR \"Bitcoin mining revenue\" OR \"Bitcoin mining costs\" OR \"Bitcoin mining margins\" OR \"Bitcoin miner revenue\" OR \"Bitcoin mining difficulty\" OR \"Bitcoin hashrate\""
+        "narrative": "\"bitcoin miners pivot to AI\" OR \"bitcoin miners turn to AI\" OR \"bitcoin mining data centers\" OR \"bitcoin miners embrace AI\" OR \"AI hosting deals\" OR \"bitcoin mining facilities\" OR \"bitcoin miners pivot\""
       },
       {
         "industry": "Digital Asset Infrastructure",
-        "narrative": "\"stablecoin payments\" OR \"stablecoin settlement\" OR \"stablecoin transfers\" OR \"stablecoin transactions\" OR \"stablecoin adoption\" OR \"stablecoin remittances\" OR \"stablecoin payment rails\" OR \"stablecoin checkout\""
+        "narrative": "\"stablecoin payments\" OR \"stablecoin settlement\" OR \"stablecoin remittances\" OR \"bank stablecoin\" OR \"tokenized deposits\" OR \"stablecoin adoption\" OR \"cross-border stablecoins\""
       },
       {
         "industry": "Digital Asset Treasury Companies",
-        "narrative": "\"corporate Bitcoin purchases\" OR \"Bitcoin treasury\" OR \"corporate Bitcoin holdings\" OR \"adds Bitcoin to its balance sheet\" OR \"buys more Bitcoin\" OR \"Bitcoin stockpile\" OR \"Bitcoin on the balance sheet\" OR \"corporate Bitcoin adoption\""
+        "narrative": "\"bitcoin treasury\" OR \"corporate bitcoin adoption\" OR \"buys more bitcoin\" OR \"bitcoin treasury strategy\" OR \"corporate bitcoin holdings\" OR \"ether treasury\" OR \"crypto treasury companies\""
       }
     ]
   },
@@ -418,47 +418,47 @@
     "industries": [
       {
         "industry": "Large Pharmaceuticals",
-        "narrative": "\"drug patent expirations\" OR \"patent cliff\" OR \"loss of exclusivity\" OR \"generic competition\" OR \"biosimilar competition\" OR \"drug patent expiry\" OR \"expiring drug patents\" OR \"pharmaceutical patent expiration\""
+        "narrative": "\"pharma acquisitions\" OR \"biotech buyouts\" OR \"drug licensing deals\" OR \"pharma dealmaking\" OR \"blockbuster drug\" OR \"obesity pill\" OR \"drug pipeline deals\""
       },
       {
         "industry": "Clinical-Stage Biotechnology",
-        "narrative": "\"clinical trial results\" OR \"trial readout\" OR \"topline trial results\" OR \"top-line trial data\" OR \"primary endpoint\" OR \"phase 3 results\" OR \"phase 2 data\" OR \"clinical trial data\""
+        "narrative": "\"experimental drug\" OR \"promising trial results\" OR \"breakthrough therapy designation\" OR \"positive phase 2\" OR \"positive phase 3\" OR \"positive trial results\" OR \"meets primary endpoint\" OR \"first-in-human trial\""
       },
       {
         "industry": "Commercial-Stage Biotechnology",
-        "narrative": "\"drug launches\" OR \"drug launch\" OR \"pharmaceutical product launch\" OR \"new drug sales\" OR \"first commercial dose\" OR \"drug rollout\" OR \"launch of its first drug\" OR \"prescription uptake\""
+        "narrative": "\"FDA approves first treatment\" OR \"FDA expands approval\" OR \"new indication\" OR \"expanded FDA approval\" OR \"first commercial dose\" OR \"drug launch\" OR \"drug coverage\""
       },
       {
         "industry": "Oncology",
-        "narrative": "\"cancer immunotherapy\" OR \"immuno-oncology\" OR \"checkpoint inhibitors\" OR \"PD-1 inhibitors\" OR \"cancer vaccines\" OR \"tumor immunotherapy\" OR \"immune checkpoint blockade\" OR \"cancer immunotherapies\""
+        "narrative": "\"cancer vaccine\" OR \"cancer immunotherapy\" OR \"cancer drug trial\" OR \"cancer breakthrough\" OR \"cancer drug extends survival\" OR \"antibody-drug conjugate\" OR \"personalized cancer treatment\""
       },
       {
         "industry": "Gene & Cell Therapy",
-        "narrative": "\"gene therapy approvals\" OR \"gene therapy approval\" OR \"FDA approves gene therapy\" OR \"cell therapy approval\" OR \"CAR-T approval\" OR \"gene therapy gets FDA nod\" OR \"approved gene therapy\" OR \"gene editing therapy\""
+        "narrative": "\"gene editing therapy\" OR \"CRISPR treatment\" OR \"gene therapy\" OR \"one-time gene therapy\" OR \"CAR-T therapy\" OR \"cell therapy breakthrough\" OR \"in vivo CAR-T\""
       },
       {
         "industry": "Medical Devices",
-        "narrative": "\"robotic surgery\" OR \"robot-assisted surgery\" OR \"surgical robots\" OR \"robotic surgical systems\" OR \"surgical robotics\" OR \"robotic procedures\" OR \"robotic-assisted surgery\" OR \"surgical robot\""
+        "narrative": "\"robotic surgery\" OR \"surgical robots\" OR \"robot-assisted surgery\" OR \"robotic knee replacement\" OR \"robotic surgical system\" OR \"robotic procedures\" OR \"robotic-assisted surgery\""
       },
       {
         "industry": "Diagnostics & Life Science Tools",
-        "narrative": "\"genetic testing\" OR \"genomic testing\" OR \"genome sequencing\" OR \"genetic screening\" OR \"DNA testing\" OR \"molecular diagnostics\" OR \"genetic tests\" OR \"genomic profiling\""
+        "narrative": "\"cancer blood test\" OR \"liquid biopsy\" OR \"multi-cancer detection\" OR \"Alzheimer's blood test\" OR \"early detection blood test\" OR \"genome sequencing\" OR \"early cancer detection\""
       },
       {
         "industry": "Healthcare Services",
-        "narrative": "\"hospital staffing shortages\" OR \"nursing shortage\" OR \"hospital staff shortages\" OR \"nurse shortage\" OR \"healthcare worker shortage\" OR \"hospital labor costs\" OR \"hospital vacancies\" OR \"travel nurses\""
+        "narrative": "\"outpatient surgery\" OR \"ambulatory surgery centers\" OR \"hospital at home\" OR \"outpatient care\" OR \"urgent care expansion\" OR \"outpatient clinics\" OR \"shift to outpatient\""
       },
       {
         "industry": "Health Insurance",
-        "narrative": "\"medical cost trends\" OR \"medical loss ratio\" OR \"medical benefit ratio\" OR \"healthcare utilization\" OR \"medical costs\" OR \"medical care ratio\" OR \"medical claims costs\" OR \"medical expense ratio\""
+        "narrative": "\"Medicare Advantage rates\" OR \"Medicare Advantage payments\" OR \"Medicare Advantage rate hike\" OR \"Medicare Advantage enrollment\" OR \"Medicaid contracts\" OR \"managed care contracts\" OR \"Medicare funding boost\""
       },
       {
         "industry": "Digital Health",
-        "narrative": "\"telehealth adoption\" OR \"telehealth visits\" OR \"virtual care\" OR \"telemedicine visits\" OR \"virtual doctor visits\" OR \"online doctor consultations\" OR \"remote patient monitoring\" OR \"virtual consultations\""
+        "narrative": "\"telehealth extension\" OR \"telehealth coverage\" OR \"virtual care\" OR \"remote patient monitoring\" OR \"virtual visits\" OR \"telemedicine rules\" OR \"online doctor visits\""
       },
       {
         "industry": "Contract Research & Manufacturing",
-        "narrative": "\"drug manufacturing outsourcing\" OR \"contract drug manufacturing\" OR \"CDMO\" OR \"pharmaceutical outsourcing\" OR \"biologics manufacturing\" OR \"outsourced drug production\" OR \"clinical research outsourcing\" OR \"contract research organizations\""
+        "narrative": "\"drug manufacturing expansion\" OR \"contract drug manufacturing\" OR \"biologics manufacturing\" OR \"CDMO\" OR \"sterile fill-finish\" OR \"pharma reshoring\" OR \"clinical trial outsourcing\""
       }
     ]
   },
@@ -467,43 +467,43 @@
     "industries": [
       {
         "industry": "Electric Vehicles",
-        "narrative": "\"EV price cuts\" OR \"EV price war\" OR \"electric vehicle prices\" OR \"electric car price cuts\" OR \"EV discounts\" OR \"EV price reductions\" OR \"cuts EV prices\" OR \"EV incentives\""
+        "narrative": "\"affordable EVs\" OR \"cheap electric cars\" OR \"EV adoption\" OR \"EV sales surge\" OR \"electric vehicle incentives\" OR \"fast charging network\" OR \"EV charging expansion\" OR \"electric car demand\""
       },
       {
         "industry": "Traditional Automakers",
-        "narrative": "\"hybrid vehicle sales\" OR \"hybrid car sales\" OR \"hybrid sales\" OR \"hybrid car demand\" OR \"demand for hybrids\" OR \"plug-in hybrid demand\" OR \"hybrid vehicle demand\" OR \"sales of hybrids\""
+        "narrative": "\"hybrid demand\" OR \"hybrid sales\" OR \"hybrid boom\" OR \"new hybrid models\" OR \"plug-in hybrids\" OR \"automakers shift to hybrids\" OR \"hybrid cars\""
       },
       {
         "industry": "Auto Parts & Suppliers",
-        "narrative": "\"auto production cuts\" OR \"vehicle production cuts\" OR \"automaker production cuts\" OR \"auto plant shutdowns\" OR \"assembly plant shutdown\" OR \"vehicle output cuts\" OR \"cuts vehicle production\" OR \"auto parts orders\""
+        "narrative": "\"average age of vehicles\" OR \"keeping cars longer\" OR \"aging vehicles\" OR \"used car demand\" OR \"auto repair demand\" OR \"aftermarket parts\" OR \"vehicle repair costs\" OR \"auto parts demand\""
       },
       {
         "industry": "Autonomous Driving",
-        "narrative": "\"robotaxi rollouts\" OR \"robotaxi launch\" OR \"robotaxi service\" OR \"driverless taxis\" OR \"autonomous ride-hailing\" OR \"self-driving taxis\" OR \"robotaxi expansion\" OR \"robotaxi permits\""
+        "narrative": "\"robotaxi expansion\" OR \"driverless taxis\" OR \"driverless rides\" OR \"robotaxi launch\" OR \"self-driving taxi\" OR \"autonomous ride-hailing\" OR \"robotaxi permits\" OR \"robotaxi service\""
       },
       {
         "industry": "Airlines",
-        "narrative": "\"airfares\" OR \"airfare prices\" OR \"flight prices\" OR \"airline ticket prices\" OR \"air fares\" OR \"airline fares\" OR \"airfare inflation\" OR \"domestic fares\""
+        "narrative": "\"air travel demand\" OR \"air passenger demand\" OR \"record air travel\" OR \"international travel rebound\" OR \"airline capacity constraints\" OR \"air travel boom\" OR \"flights sold out\""
       },
       {
         "industry": "Railroads",
-        "narrative": "\"rail freight volumes\" OR \"rail traffic\" OR \"rail carloads\" OR \"railroad volumes\" OR \"rail intermodal volumes\" OR \"rail shipments\" OR \"rail freight demand\" OR \"freight rail volumes\""
+        "narrative": "\"rail freight growth\" OR \"intermodal volumes\" OR \"rail shipments\" OR \"freight rail expansion\" OR \"railroad merger\" OR \"rail intermodal\" OR \"freight shifts to rail\""
       },
       {
         "industry": "Trucking & Logistics",
-        "narrative": "\"truckload rates\" OR \"trucking rates\" OR \"truckload spot rates\" OR \"trucking spot rates\" OR \"truck freight rates\" OR \"dry van rates\" OR \"truckload pricing\" OR \"trucking contract rates\""
+        "narrative": "\"trucking bankruptcies\" OR \"trucking capacity\" OR \"truckload recovery\" OR \"freight market rebound\" OR \"trucking shortage\" OR \"truckload rates rise\" OR \"freight demand\" OR \"truck driver shortage\""
       },
       {
         "industry": "Marine Shipping",
-        "narrative": "\"container freight rates\" OR \"container shipping rates\" OR \"ocean freight rates\" OR \"container spot rates\" OR \"container rates\" OR \"ocean freight costs\" OR \"container freight index\" OR \"ocean shipping rates\""
+        "narrative": "\"Red Sea shipping\" OR \"Suez Canal diversions\" OR \"shipping reroutes\" OR \"container shortage\" OR \"port congestion\" OR \"container shipping rates\" OR \"container shipping\" OR \"shipping disruption\""
       },
       {
         "industry": "Air Freight",
-        "narrative": "\"air cargo demand\" OR \"air freight demand\" OR \"air cargo volumes\" OR \"airfreight demand\" OR \"air freight volumes\" OR \"cargo tonne-kilometers\" OR \"air cargo traffic\" OR \"air cargo capacity\""
+        "narrative": "\"air cargo demand\" OR \"air freight surge\" OR \"air cargo capacity\" OR \"freighter orders\" OR \"e-commerce air freight\" OR \"air cargo rates\" OR \"air freight demand\""
       },
       {
         "industry": "Advanced Air Mobility",
-        "narrative": "\"air taxi certification\" OR \"eVTOL certification\" OR \"air taxi approval\" OR \"eVTOL type certificate\" OR \"air taxi test flights\" OR \"eVTOL flight tests\" OR \"electric air taxis\" OR \"air taxi permits\""
+        "narrative": "\"electric air taxis\" OR \"eVTOL certification\" OR \"air taxi flights\" OR \"air taxi service\" OR \"vertiport\" OR \"air taxi approval\" OR \"electric aircraft certification\""
       }
     ]
   },
@@ -512,59 +512,59 @@
     "industries": [
       {
         "industry": "Apparel & Footwear",
-        "narrative": "\"apparel markdowns\" OR \"clothing discounts\" OR \"apparel discounts\" OR \"fashion markdowns\" OR \"footwear discounts\" OR \"excess apparel inventory\" OR \"clothing clearance\" OR \"apparel promotions\""
+        "narrative": "\"running shoe boom\" OR \"running clubs\" OR \"performance sneakers\" OR \"athleisure trend\" OR \"sneaker collaborations\" OR \"running boom\" OR \"retro sneakers\" OR \"viral sneakers\""
       },
       {
         "industry": "Luxury Goods",
-        "narrative": "\"Chinese luxury spending\" OR \"China luxury sales\" OR \"Chinese luxury consumers\" OR \"luxury demand in China\" OR \"Chinese luxury shoppers\" OR \"China luxury market\" OR \"luxury spending in China\" OR \"Chinese demand for luxury\""
+        "narrative": "\"luxury spending rebounds\" OR \"Chinese luxury shoppers\" OR \"luxury recovery\" OR \"China luxury demand\" OR \"luxury tourism\" OR \"luxury shopping\" OR \"luxury demand returns\""
       },
       {
         "industry": "Beauty & Personal Care",
-        "narrative": "\"skincare demand\" OR \"skin care sales\" OR \"skincare sales\" OR \"skincare market\" OR \"demand for skincare\" OR \"skin care demand\" OR \"skincare spending\" OR \"prestige skincare\""
+        "narrative": "\"K-beauty\" OR \"Korean skincare\" OR \"viral skincare\" OR \"viral makeup\" OR \"Korean beauty\" OR \"dermocosmetics\" OR \"beauty dupes\" OR \"skincare boom\""
       },
       {
         "industry": "Specialty Retail",
-        "narrative": "\"same-store sales\" OR \"comparable retail sales\" OR \"comparable store sales\" OR \"comparable sales\" OR \"retail comps\" OR \"like-for-like sales\" OR \"retail store traffic\" OR \"same-store revenue\""
+        "narrative": "\"specialty retailers\" OR \"off-price expansion\" OR \"retailers expanding\" OR \"new retail stores\" OR \"retail chains\" OR \"off-price stores\" OR \"off-price retailers\""
       },
       {
         "industry": "E-Commerce",
-        "narrative": "\"online shopping growth\" OR \"e-commerce sales\" OR \"online retail sales\" OR \"online spending\" OR \"ecommerce growth\" OR \"online shopping sales\" OR \"digital commerce sales\" OR \"online retail growth\""
+        "narrative": "\"AI shopping agents\" OR \"online shopping surge\" OR \"online shopping boom\" OR \"one-click checkout\" OR \"online holiday shopping\" OR \"mobile shopping\" OR \"e-commerce boom\" OR \"AI checkout\""
       },
       {
         "industry": "Department Stores",
-        "narrative": "\"department store closures\" OR \"department stores closing\" OR \"department store shutdowns\" OR \"department store closings\" OR \"department store shutdown\" OR \"Macy's store closures\" OR \"Kohl's store closures\" OR \"department store liquidation\""
+        "narrative": "\"department store revival\" OR \"department store makeover\" OR \"department store turnaround\" OR \"store within a store\" OR \"shop-in-shop\" OR \"department store reopening\" OR \"department store renovation\""
       },
       {
         "industry": "Restaurants",
-        "narrative": "\"restaurant traffic\" OR \"restaurant visits\" OR \"restaurant foot traffic\" OR \"restaurant guest counts\" OR \"restaurant transactions\" OR \"dining out spending\" OR \"fast food traffic\" OR \"restaurant customer traffic\""
+        "narrative": "\"fast food value meals\" OR \"restaurant value menus\" OR \"fast food deals\" OR \"fast food price war\" OR \"dining out rebounds\" OR \"restaurant reservations\" OR \"restaurant expansion\""
       },
       {
         "industry": "Hotels & Resorts",
-        "narrative": "\"hotel occupancy\" OR \"hotel room demand\" OR \"hotel bookings\" OR \"hotel room nights\" OR \"revenue per available room\" OR \"RevPAR\" OR \"hotel vacancy rates\" OR \"hotel stays\""
+        "narrative": "\"hotel bookings surge\" OR \"hotels sell out\" OR \"record tourism\" OR \"convention bookings\" OR \"group travel demand\" OR \"hotel demand\" OR \"tourism rebound\" OR \"resort openings\""
       },
       {
         "industry": "Casinos & Gambling",
-        "narrative": "\"online sports betting\" OR \"sports wagering\" OR \"sportsbook revenue\" OR \"sports betting handle\" OR \"mobile sports betting\" OR \"sports betting legalization\" OR \"online sportsbooks\" OR \"sports betting apps\""
+        "narrative": "\"sports betting legalization\" OR \"legal sports betting\" OR \"online casino legalization\" OR \"mobile sports betting launch\" OR \"iGaming legislation\" OR \"online sports betting\" OR \"online gambling expansion\""
       },
       {
         "industry": "Cruise Lines",
-        "narrative": "\"cruise bookings\" OR \"cruise demand\" OR \"cruise reservations\" OR \"cruise fares\" OR \"cruise ticket prices\" OR \"cruise passenger volume\" OR \"cruise pricing\" OR \"wave season bookings\""
+        "narrative": "\"cruise demand\" OR \"cruise bookings\" OR \"new cruise ships\" OR \"cruise ships sell out\" OR \"cruise private islands\" OR \"cruise vacations\" OR \"cruise expansion\""
       },
       {
         "industry": "Travel Services",
-        "narrative": "\"online travel bookings\" OR \"online travel agencies\" OR \"online travel sales\" OR \"travel booking platforms\" OR \"travel website bookings\" OR \"travel app bookings\" OR \"online travel demand\" OR \"travel booking sites\""
+        "narrative": "\"AI travel booking\" OR \"AI travel agents\" OR \"flight bookings surge\" OR \"package holiday demand\" OR \"online travel agencies\" OR \"travel booking trends\" OR \"online travel booking\""
       },
       {
         "industry": "Home Furnishings",
-        "narrative": "\"furniture demand\" OR \"furniture sales\" OR \"furniture orders\" OR \"home furnishings sales\" OR \"home decor spending\" OR \"furniture retail sales\" OR \"demand for furniture\" OR \"furniture shipments\""
+        "narrative": "\"home renovation boom\" OR \"home remodeling\" OR \"home upgrades\" OR \"furniture demand\" OR \"furniture orders\" OR \"home renovations\" OR \"furniture shopping\" OR \"home renovation spending\""
       },
       {
         "industry": "Consumer Services",
-        "narrative": "\"home services demand\" OR \"home repair spending\" OR \"home maintenance services\" OR \"residential cleaning services\" OR \"home improvement spending\" OR \"HVAC service demand\" OR \"home services market\" OR \"residential pest control\""
+        "narrative": "\"aging homes\" OR \"HVAC replacement\" OR \"air conditioning repairs\" OR \"air conditioner demand\" OR \"home repair demand\" OR \"home maintenance costs\" OR \"heat pump rebates\" OR \"pest control demand\""
       },
       {
         "industry": "Sports & Fitness",
-        "narrative": "\"gym memberships\" OR \"gym membership\" OR \"fitness club members\" OR \"gym sign-ups\" OR \"gym visits\" OR \"health club memberships\" OR \"fitness memberships\" OR \"gym attendance\""
+        "narrative": "\"gym openings\" OR \"low-cost gyms\" OR \"strength training boom\" OR \"Pilates studios\" OR \"fitness clubs\" OR \"gym expansion\" OR \"gym chains\" OR \"boutique fitness\""
       }
     ]
   },
@@ -573,31 +573,31 @@
     "industries": [
       {
         "industry": "Food & Beverages",
-        "narrative": "\"food inflation\" OR \"food prices\" OR \"grocery inflation\" OR \"food price index\" OR \"packaged food pricing\" OR \"food costs\" OR \"food price increases\" OR \"food-at-home inflation\""
+        "narrative": "\"high-protein snacks\" OR \"protein drinks\" OR \"GLP-1 foods\" OR \"functional beverages\" OR \"low sugar drinks\" OR \"protein boom\" OR \"protein snacks\" OR \"high protein foods\""
       },
       {
         "industry": "Alcoholic Beverages",
-        "narrative": "\"alcohol consumption trends\" OR \"decline in drinking\" OR \"drinking less alcohol\" OR \"sober curious\" OR \"alcohol sales\" OR \"beer volumes\" OR \"wine sales\" OR \"spirits sales\""
+        "narrative": "\"nonalcoholic beer\" OR \"non-alcoholic beer\" OR \"alcohol-free drinks\" OR \"sober curious\" OR \"low alcohol drinks\" OR \"alcohol-free beer\" OR \"zero-proof drinks\" OR \"nonalcoholic spirits\""
       },
       {
         "industry": "Tobacco",
-        "narrative": "\"nicotine pouches\" OR \"nicotine pouch sales\" OR \"oral nicotine\" OR \"smokeless nicotine\" OR \"tobacco-free nicotine\" OR \"Zyn sales\" OR \"nicotine alternatives\" OR \"nicotine pouch brands\""
+        "narrative": "\"nicotine pouches\" OR \"smoke-free products\" OR \"heated tobacco\" OR \"FDA authorizes nicotine\" OR \"smokeless nicotine\" OR \"oral nicotine\" OR \"illegal vapes\""
       },
       {
         "industry": "Grocery & Discount Retail",
-        "narrative": "\"grocery price wars\" OR \"grocery price war\" OR \"supermarket price cuts\" OR \"grocery price cuts\" OR \"grocery discounts\" OR \"supermarket price war\" OR \"grocery promotions\" OR \"discount grocery chains\""
+        "narrative": "\"discount grocers\" OR \"discount grocery expansion\" OR \"discount supermarkets\" OR \"grocery price war\" OR \"supermarket price cuts\" OR \"grocery store expansion\" OR \"bargain shopping\""
       },
       {
         "industry": "Household Products",
-        "narrative": "\"store brand competition\" OR \"private label products\" OR \"store brands\" OR \"private label market share\" OR \"private label sales\" OR \"own-brand products\" OR \"retailer brands\" OR \"private label growth\""
+        "narrative": "\"private label household products\" OR \"store brands\" OR \"private label growth\" OR \"private label products\" OR \"discount cleaning products\" OR \"refillable cleaning products\" OR \"laundry detergent sheets\""
       },
       {
         "industry": "Agriculture & Farming",
-        "narrative": "\"crop yields\" OR \"corn yields\" OR \"soybean yields\" OR \"wheat yields\" OR \"crop production forecasts\" OR \"harvest estimates\" OR \"grain yields\" OR \"crop yield\""
+        "narrative": "\"crop losses\" OR \"drought hits crops\" OR \"grain shortage\" OR \"corn prices rise\" OR \"wheat prices surge\" OR \"soybean exports\" OR \"grain export ban\" OR \"grain demand\""
       },
       {
         "industry": "Agricultural Equipment",
-        "narrative": "\"tractor sales\" OR \"tractor shipments\" OR \"farm equipment demand\" OR \"agricultural machinery sales\" OR \"farm machinery orders\" OR \"combine sales\" OR \"tractor demand\" OR \"farm equipment sales\""
+        "narrative": "\"autonomous tractors\" OR \"precision agriculture\" OR \"robotic harvesters\" OR \"smart farming\" OR \"farm labor shortage\" OR \"precision spraying\" OR \"driverless tractors\" OR \"farm equipment upgrades\""
       }
     ]
   },
@@ -606,39 +606,39 @@
     "industries": [
       {
         "industry": "Residential Real Estate",
-        "narrative": "\"apartment rents\" OR \"rental prices\" OR \"apartment rent growth\" OR \"residential rents\" OR \"multifamily rents\" OR \"apartment vacancy rates\" OR \"asking rents\" OR \"apartment rental rates\""
+        "narrative": "\"apartment shortage\" OR \"rental housing shortage\" OR \"apartment demand\" OR \"apartment supply slowdown\" OR \"apartment rents rise\" OR \"homeownership out of reach\" OR \"apartment construction slows\""
       },
       {
         "industry": "Homebuilders",
-        "narrative": "\"new home sales\" OR \"new single-family home sales\" OR \"sales of new homes\" OR \"new home orders\" OR \"new home demand\" OR \"homebuilder incentives\" OR \"new construction home sales\" OR \"newly built homes\""
+        "narrative": "\"housing shortage\" OR \"starter homes\" OR \"mortgage rate buydowns\" OR \"homebuilder incentives\" OR \"new home construction\" OR \"entry-level homes\" OR \"existing home shortage\" OR \"new home incentives\""
       },
       {
         "industry": "Office REITs",
-        "narrative": "\"office vacancies\" OR \"office vacancy rate\" OR \"vacant office space\" OR \"office occupancy\" OR \"office availability rate\" OR \"empty office buildings\" OR \"office leasing demand\" OR \"office space vacancy\""
+        "narrative": "\"return to office mandate\" OR \"back to the office\" OR \"office leasing rebound\" OR \"office space shortage\" OR \"office leasing\" OR \"flight to quality offices\" OR \"office lease deals\""
       },
       {
         "industry": "Industrial & Logistics REITs",
-        "narrative": "\"warehouse leasing\" OR \"warehouse demand\" OR \"industrial leasing\" OR \"warehouse vacancy\" OR \"logistics real estate\" OR \"warehouse rents\" OR \"industrial real estate demand\" OR \"distribution center leases\""
+        "narrative": "\"warehouse leasing\" OR \"new distribution center\" OR \"fulfillment center expansion\" OR \"warehouse space demand\" OR \"logistics hubs\" OR \"industrial leasing\" OR \"distribution center lease\" OR \"warehouse shortage\""
       },
       {
         "industry": "Retail REITs",
-        "narrative": "\"shopping center occupancy\" OR \"mall occupancy\" OR \"retail occupancy\" OR \"shopping center vacancy\" OR \"retail vacancy rates\" OR \"mall vacancies\" OR \"retail leasing\" OR \"shopping center leasing\""
+        "narrative": "\"retail space shortage\" OR \"shopping center redevelopment\" OR \"mall redevelopment\" OR \"retail leasing\" OR \"anchor store\" OR \"grocery-anchored centers\" OR \"new mall tenants\""
       },
       {
         "industry": "Healthcare REITs",
-        "narrative": "\"senior housing occupancy\" OR \"senior living occupancy\" OR \"assisted living occupancy\" OR \"senior housing demand\" OR \"senior housing rents\" OR \"senior living demand\" OR \"senior housing vacancies\" OR \"seniors housing occupancy\""
+        "narrative": "\"senior housing shortage\" OR \"senior living demand\" OR \"assisted living waitlists\" OR \"senior living facilities\" OR \"senior housing supply\" OR \"assisted living expansion\" OR \"memory care facilities\""
       },
       {
         "industry": "Data Center REITs",
-        "narrative": "\"data center leasing\" OR \"data center leases\" OR \"data center rents\" OR \"data center vacancy\" OR \"data center preleasing\" OR \"colocation demand\" OR \"data center rental rates\" OR \"hyperscale leasing\""
+        "narrative": "\"data center leases\" OR \"data center preleasing\" OR \"colocation demand\" OR \"data center space shortage\" OR \"data center vacancy\" OR \"data center capacity shortage\" OR \"data center power constraints\" OR \"hyperscale leases\""
       },
       {
         "industry": "Self-Storage REITs",
-        "narrative": "\"self-storage rents\" OR \"self storage rates\" OR \"self-storage pricing\" OR \"self-storage occupancy\" OR \"storage unit rents\" OR \"self-storage demand\" OR \"self-storage rental rates\" OR \"storage unit prices\""
+        "narrative": "\"self-storage demand\" OR \"self storage demand\" OR \"self-storage supply\" OR \"storage unit demand\" OR \"self-storage expansion\" OR \"storage unit rentals\" OR \"storage unit shortage\""
       },
       {
         "industry": "Real Estate Services",
-        "narrative": "\"real estate transaction volume\" OR \"property transactions\" OR \"real estate deal volume\" OR \"commercial property sales\" OR \"real estate brokerage fees\" OR \"real estate commissions\" OR \"real estate transactions\" OR \"property sales volume\""
+        "narrative": "\"pending home sales\" OR \"existing home sales rebound\" OR \"home sales rise\" OR \"housing market thaw\" OR \"home sales rebound\" OR \"home listings surge\" OR \"commercial real estate deals\""
       }
     ]
   }
