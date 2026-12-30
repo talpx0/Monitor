@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "build:demo": "DEMO_BUILD=1 next build",
+    "build": "node scripts/next-build.mjs",
+    "build:demo": "node scripts/next-build.mjs --demo",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
