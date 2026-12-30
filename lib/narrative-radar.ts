@@ -37,9 +37,14 @@ async function readHistory(): Promise<NarrativeIntervalSnapshot[]> {
   try {
     const value: unknown = await readPublishedJson<unknown>("industry-interval/industry-narratives-interval.json")
     if (!Array.isArray(value)) throw new Error("Narrative interval history must be an array.")
-    return value.filter((entry): entry is NarrativeIntervalSnapshot =>
-      Boolean(entry && typeof entry === "object" && /^\d{4}-\d{2}-\d{2}$/.test(entry.date) && entry.frequencies && typeof entry.frequencies === "object"),
-    )
+    return value.filter((entry): entry is NarrativeIntervalSnapshot => {
+      if (!entry || typeof entry !== "object" || !("date" in entry) || !("intervals" in entry)) return false
+      if (typeof entry.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(entry.date)) return false
+      if (!entry.intervals || typeof entry.intervals !== "object" || Array.isArray(entry.intervals)) return false
+      return Object.values(entry.intervals).every((interval) =>
+        interval === null || (typeof interval === "number" && Number.isFinite(interval) && interval >= 0),
+      )
+    })
   } catch (error) {
     if (error instanceof Error && error.message.includes("(404).")) return []
     throw error

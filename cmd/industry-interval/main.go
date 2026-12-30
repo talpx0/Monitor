@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"net/http"
 	"net/url"
 	"os"
@@ -52,14 +53,11 @@ type narrativeTopic struct {
 }
 
 type narrativeSnapshot struct {
-	Date        string         `json:"date"`
-	Frequencies map[string]int `json:"frequencies"`
+	Date      string              `json:"date"`
+	Intervals map[string]*float64 `json:"intervals"`
 }
 
 type narrativeRSSItem struct {
-	GUID    string `xml:"guid"`
-	Link    string `xml:"link"`
-	Title   string `xml:"title"`
 	PubDate string `xml:"pubDate"`
 }
 
@@ -132,6 +130,13 @@ func runNarratives(eastern *time.Location) error {
 		if err := json.Unmarshal(historyBytes, &history); err != nil {
 			return fmt.Errorf("parse narrative interval history: %w", err)
 		}
+		validHistory := history[:0]
+		for _, snapshot := range history {
+			if snapshot.Intervals != nil {
+				validHistory = append(validHistory, snapshot)
+			}
+		}
+		history = validHistory
 	} else if !errors.Is(readErr, os.ErrNotExist) {
 		return fmt.Errorf("read narrative interval history: %w", readErr)
 	}
@@ -144,13 +149,13 @@ func runNarratives(eastern *time.Location) error {
 			return nil
 		}
 	}
-	fmt.Printf("Fetching %d Google News RSS narrative frequencies for %s.\n", len(topics), today)
+	fmt.Printf("Fetching %d Google News RSS narrative intervals for %s.\n", len(topics), today)
 
 	limiter := &narrativeRateLimiter{}
 	type result struct {
-		id    string
-		count int
-		err   error
+		id       string
+		interval *float64
+		err      error
 	}
 	jobs := make(chan narrativeTopic)
 	results := make(chan result, len(topics))
@@ -164,8 +169,8 @@ func runNarratives(eastern *time.Location) error {
 		go func() {
 			defer workers.Done()
 			for topic := range jobs {
-				count, err := fetchNarrativeFrequency(topic.Query, now, limiter)
-				results <- result{id: topic.ID, count: count, err: err}
+				interval, err := fetchNarrativeInterval(topic.Query, now, limiter)
+				results <- result{id: topic.ID, interval: interval, err: err}
 			}
 		}()
 	}
@@ -178,14 +183,14 @@ func runNarratives(eastern *time.Location) error {
 		close(results)
 	}()
 
-	frequencies := make(map[string]int, len(topics))
+	intervals := make(map[string]*float64, len(topics))
 	var fetchErrors []string
 	for result := range results {
 		if result.err != nil {
 			fetchErrors = append(fetchErrors, fmt.Sprintf("%s: %v", result.id, result.err))
 			continue
 		}
-		frequencies[result.id] = result.count
+		intervals[result.id] = result.interval
 	}
 	if len(fetchErrors) > 0 {
 		return fmt.Errorf("%d narrative RSS requests failed: %s", len(fetchErrors), strings.Join(fetchErrors, "; "))
@@ -197,14 +202,14 @@ func runNarratives(eastern *time.Location) error {
 			updated = append(updated, snapshot)
 		}
 	}
-	updated = append(updated, narrativeSnapshot{Date: today, Frequencies: frequencies})
+	updated = append(updated, narrativeSnapshot{Date: today, Intervals: intervals})
 	if len(updated) > narrativeRetentionDays {
 		updated = updated[len(updated)-narrativeRetentionDays:]
 	}
 	if err := atomicJSON(intervalsPath, updated); err != nil {
 		return err
 	}
-	fmt.Printf("Saved %d frequency counts; no article content was stored.\n", len(frequencies))
+	fmt.Printf("Saved average publication intervals for %d narratives; no article data was stored.\n", len(intervals))
 	return nil
 }
 
@@ -230,10 +235,10 @@ func narrativeTopicID(category, industry string) string {
 	return strings.Trim(out.String(), "-")
 }
 
-func fetchNarrativeFrequency(query string, sampledAt time.Time, limiter *narrativeRateLimiter) (int, error) {
+func fetchNarrativeInterval(query string, sampledAt time.Time, limiter *narrativeRateLimiter) (*float64, error) {
 	endpoint, err := url.Parse("https://news.google.com/rss/search")
 	if err != nil {
-		return 0, err
+		return nil, err
 	}
 	params := endpoint.Query()
 	params.Set("q", "("+query+") when:1d")
@@ -250,7 +255,7 @@ func fetchNarrativeFrequency(query string, sampledAt time.Time, limiter *narrati
 		req, requestErr := http.NewRequestWithContext(ctx, http.MethodGet, endpoint.String(), nil)
 		if requestErr != nil {
 			cancel()
-			return 0, requestErr
+			return nil, requestErr
 		}
 		req.Header.Set("User-Agent", "Monitor Narrative Radar/1.0")
 		response, requestErr := http.DefaultClient.Do(req)
@@ -274,7 +279,7 @@ func fetchNarrativeFrequency(query string, sampledAt time.Time, limiter *narrati
 					lastErr = fmt.Errorf("parse Google News RSS: %w", err)
 				} else {
 					cancel()
-					return countNarrativeRSSItems(feed.Channel.Items, sampledAt), nil
+					return averageNarrativeInterval(feed.Channel.Items, sampledAt), nil
 				}
 			}
 		}
@@ -286,7 +291,7 @@ func fetchNarrativeFrequency(query string, sampledAt time.Time, limiter *narrati
 			time.Sleep(retryDelay)
 		}
 	}
-	return 0, lastErr
+	return nil, lastErr
 }
 
 func parseNarrativeRetryAfter(value string, now time.Time) time.Duration {
@@ -319,22 +324,29 @@ func atomicJSON(path string, value any) error {
 	return os.Rename(temporaryPath, path)
 }
 
-func countNarrativeRSSItems(items []narrativeRSSItem, sampledAt time.Time) int {
+func averageNarrativeInterval(items []narrativeRSSItem, sampledAt time.Time) *float64 {
 	cutoff := sampledAt.Add(-24 * time.Hour)
-	seen := make(map[string]struct{}, len(items))
+	var earliest, latest time.Time
+	count := 0
 	for _, item := range items {
 		publishedAt, err := parseNarrativeDate(item.PubDate)
-		if err != nil || publishedAt.Before(cutoff) || publishedAt.After(sampledAt.Add(5*time.Minute)) {
+		if err != nil || publishedAt.Before(cutoff) || publishedAt.After(sampledAt) {
 			continue
 		}
-		for _, candidate := range []string{item.GUID, item.Link, item.Title} {
-			if candidate = strings.TrimSpace(candidate); candidate != "" {
-				seen[candidate] = struct{}{}
-				break
-			}
+		if count == 0 || publishedAt.Before(earliest) {
+			earliest = publishedAt
 		}
+		if count == 0 || publishedAt.After(latest) {
+			latest = publishedAt
+		}
+		count++
 	}
-	return len(seen)
+	if count < 2 {
+		return nil
+	}
+	minutes := latest.Sub(earliest).Minutes() / float64(count-1)
+	rounded := math.Round(minutes*100) / 100
+	return &rounded
 }
 
 func parseNarrativeDate(value string) (time.Time, error) {
@@ -345,4 +357,3 @@ func parseNarrativeDate(value string) (time.Time, error) {
 	}
 	return time.Time{}, fmt.Errorf("invalid RSS publication date %q", value)
 }
-

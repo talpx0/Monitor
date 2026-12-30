@@ -41,15 +41,11 @@ function SortHeader({
   )
 }
 
-function intervalMinutes(frequency: number) {
-  return frequency > 0 ? 1_440 / frequency : 1_440
-}
-
-function formatInterval(minutes: number | undefined) {
-  if (minutes === undefined || !Number.isFinite(minutes)) return "—"
-  if (minutes < 60) return `${Math.max(1, Math.round(minutes))}m`
-  if (minutes < 1_440) return `${(minutes / 60).toFixed(1)}h`
-  return `${(minutes / 1_440).toFixed(1)}d`
+function formatInterval(minutes: number | null | undefined) {
+  if (minutes === undefined || minutes === null || !Number.isFinite(minutes)) return "—"
+  if (minutes < 60) return `${minutes.toFixed(2)}m`
+  if (minutes < 1_440) return `${(minutes / 60).toFixed(2)}h`
+  return `${(minutes / 1_440).toFixed(2)}d`
 }
 
 function formatDate(value?: string) {
@@ -69,7 +65,7 @@ function IntervalTrend({ values }: { values: number[] }) {
   const range = Math.max(0.01, maximum - minimum)
   const points = finiteValues.map((value, index) => {
     const x = finiteValues.length < 2 ? width / 2 : inset + index * (width - inset * 2) / (finiteValues.length - 1)
-    const y = height - inset - ((value - minimum) / range) * (height - inset * 2)
+    const y = inset + ((value - minimum) / range) * (height - inset * 2)
     return `${x},${y}`
   }).join(" ")
 
@@ -80,11 +76,11 @@ function IntervalTrend({ values }: { values: number[] }) {
       className="ml-auto block h-6 w-13 overflow-visible text-muted-foreground"
       viewBox={`0 0 ${width} ${height}`}
       role="img"
-      aria-label={`Daily interval trend relative to period average: ${finiteValues.map((value) => `${value.toFixed(2)} times`).join(", ")}`}
+      aria-label={`Daily average publication intervals in minutes; shorter is higher intensity: ${finiteValues.map((value) => value.toFixed(2)).join(", ")}`}
     >
       <line x1="0" x2={width} y1={height / 2} y2={height / 2} stroke="currentColor" strokeOpacity="0.2" strokeDasharray="2 2" />
       <polyline points={points} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-      {finiteValues.length > 0 && <circle cx={finiteValues.length < 2 ? width / 2 : width - inset} cy={height - inset - ((finiteValues.at(-1)! - minimum) / range) * (height - inset * 2)} r="2" className="fill-emerald-500" />}
+      {finiteValues.length > 0 && <circle cx={finiteValues.length < 2 ? width / 2 : width - inset} cy={inset + ((finiteValues.at(-1)! - minimum) / range) * (height - inset * 2)} r="2" className="fill-emerald-500" />}
     </svg>
   )
 }
@@ -100,11 +96,11 @@ export function NewsTrendsPage() {
   const refresh = useCallback(async () => {
     try {
       const response = await fetch("/api/news-trends", { cache: "no-store" })
-      if (!response.ok) throw new Error("Narrative frequencies could not be loaded.")
+      if (!response.ok) throw new Error("Narrative intervals could not be loaded.")
       setData(await response.json() as NarrativeRadarData)
       setError("")
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Narrative frequencies could not be loaded.")
+      setError(cause instanceof Error ? cause.message : "Narrative intervals could not be loaded.")
     } finally {
       setLoading(false)
     }
@@ -121,16 +117,18 @@ export function NewsTrendsPage() {
     const todaySnapshot = data.snapshots.find((snapshot) => snapshot.date === data.today)
     const baseline = data.snapshots.filter((snapshot) => snapshot.date < data.today).slice(-period)
     return data.topics.map((topic) => {
-      const todayFrequency = todaySnapshot?.frequencies[topic.id]
-      const todayInterval = todayFrequency === undefined ? undefined : intervalMinutes(todayFrequency)
-      const averageInterval = baseline.length
-        ? baseline.reduce((sum, snapshot) => sum + intervalMinutes(snapshot.frequencies[topic.id] ?? 0), 0) / baseline.length
+      const todayInterval = todaySnapshot?.intervals[topic.id]
+      const baselineIntervals = baseline
+        .map((snapshot) => snapshot.intervals[topic.id])
+        .filter((interval): interval is number => interval !== null && interval !== undefined && Number.isFinite(interval))
+      const averageInterval = baselineIntervals.length
+        ? baselineIntervals.reduce((sum, interval) => sum + interval, 0) / baselineIntervals.length
         : undefined
       const trend = averageInterval === undefined
         ? []
-        : [...baseline, ...(todaySnapshot ? [todaySnapshot] : [])].map((snapshot) =>
-            intervalMinutes(snapshot.frequencies[topic.id] ?? 0) / averageInterval,
-          )
+        : [...baseline, ...(todaySnapshot ? [todaySnapshot] : [])]
+            .map((snapshot) => snapshot.intervals[topic.id])
+            .filter((interval): interval is number => interval !== null && interval !== undefined && Number.isFinite(interval))
       return {
         ...topic,
         todayInterval,
@@ -223,8 +221,8 @@ export function NewsTrendsPage() {
                             {row.narrative}
                           </TooltipContent>
                         </Tooltip>
-                        <span className="text-right tabular-nums">{formatInterval(row.todayInterval)}</span>
-                        <span className="text-right text-muted-foreground tabular-nums">{formatInterval(row.averageInterval)}</span>
+                        <span className="text-right tabular-nums" title="Shorter publication intervals indicate higher narrative intensity">{formatInterval(row.todayInterval)}</span>
+                        <span className="text-right text-muted-foreground tabular-nums" title="Shorter publication intervals indicate higher narrative intensity">{formatInterval(row.averageInterval)}</span>
                         <IntervalTrend values={row.trend} />
                       </div>
                     )

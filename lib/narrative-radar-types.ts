@@ -5,10 +5,10 @@ export type NarrativeTopic = {
   narrative: string
 }
 
-/** The local history deliberately stores counts only, never RSS articles. */
+/** Daily average publication intervals in minutes; null means too few valid RSS dates. */
 export type NarrativeIntervalSnapshot = {
   date: string
-  frequencies: Record<string, number>
+  intervals: Record<string, number | null>
 }
 
 export type NarrativeRadarData = {
