@@ -32,15 +32,15 @@
       "market_holiday": 11,
       "monthly_opex": 9,
       "quad_witching": 4,
-      "treasury_auction": 8,
+      "treasury_auction": 6,
       "treasury_quarterly_refunding": 4
     },
     "by_market_impact": {
       "high": 106,
-      "low": 35,
-      "medium": 111
+      "low": 34,
+      "medium": 110
     },
-    "total": 252
+    "total": 250
   },
   "coverage": {
     "families": {
@@ -105,8 +105,8 @@
       "treasury_auctions": {
         "complete_to_window_end": false,
         "confirmed_through": "2027-01-05",
-        "event_count": 8,
-        "first_event": "2026-12-29",
+        "event_count": 6,
+        "first_event": "2026-12-30",
         "horizon": "reported"
       },
       "treasury_refunding": {
@@ -118,55 +118,18 @@
       }
     },
     "warnings": [
-      "fomc: upstream has published dates only through 2027-12-08, 52 days short of the window end 2028-01-29. Treat later months as incomplete, not empty.",
-      "treasury_auctions: upstream has published dates only through 2027-01-05, 389 days short of the window end 2028-01-29. Treat later months as incomplete, not empty.",
+      "fomc: upstream has published dates only through 2027-12-08, 53 days short of the window end 2028-01-30. Treat later months as incomplete, not empty.",
+      "treasury_auctions: upstream has published dates only through 2027-01-05, 390 days short of the window end 2028-01-30. Treat later months as incomplete, not empty.",
       "macro_releases: jobless claims dates continue through 2028-01-27, computed from the weekly Thursday pattern (holiday weeks flagged approximate).",
       "macro_releases: retail sales dates continue through 2027-12-15 from the published Census schedule (census.gov/retail/release_schedule.html).",
       "macro_releases: gdp, pce dates continue through 2027-12-22 from the published BEA schedule (bea.gov/news/schedule).",
-      "macro_releases: cpi, employment situation, ppi dates continue through 2027-12-15 from the published BLS schedule (data/bls_schedule.json); releases without a published schedule stop where FRED does."
+      "macro_releases: cpi, employment situation, ppi dates continue through 2027-12-15 from the published BLS schedule (data/bls_schedule.json); releases without a published schedule stop where FRED does.",
+      "bls_schedule.json ends 2027-12-15, 46 days short of the window end: copy next year's dates in from bls.gov."
     ],
-    "window_end": "2028-01-29"
+    "window_end": "2028-01-30"
   },
   "disclaimer": "For informational and educational purposes only. Not investment advice. Times are subject to change; verify against official sources before trading.",
   "events": [
-    {
-      "all_day": false,
-      "announcement_date": "2026-12-23",
-      "cusip": "912797WB9",
-      "date_et": "2026-12-29",
-      "end_utc": "2026-12-29T17:00:00Z",
-      "event_type": "treasury_auction",
-      "id": "treasury-auction-912797WB9-2026-12-29",
-      "market_impact": "low",
-      "note": "Competitive bidding for the 6-Week Bill closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "part_of_quarterly_refunding": false,
-      "security_term": "6-Week",
-      "security_type": "Bill",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "start_utc": "2026-12-29T16:30:00Z",
-      "time_et": "11:30",
-      "title": "Treasury Auction: 6-Week Bill"
-    },
-    {
-      "all_day": false,
-      "announcement_date": "2026-12-23",
-      "cusip": "91282CSE2",
-      "date_et": "2026-12-29",
-      "end_utc": "2026-12-29T18:30:00Z",
-      "event_type": "treasury_auction",
-      "id": "treasury-auction-91282CSE2-2026-12-29",
-      "market_impact": "medium",
-      "note": "Competitive bidding for the 7-Year Note closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "part_of_quarterly_refunding": false,
-      "security_term": "7-Year",
-      "security_type": "Note",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "start_utc": "2026-12-29T18:00:00Z",
-      "time_et": "13:00",
-      "title": "Treasury Auction: 7-Year Note"
-    },
     {
       "all_day": false,
       "announcement_date": "2026-12-29",
@@ -7952,7 +7915,7 @@
       }
     }
   ],
-  "generated_at_utc": "2026-12-29T17:23:55Z",
+  "generated_at_utc": "2026-12-30T17:08:16Z",
   "market_hours": {
     "equities": {
       "afterhours_close": "20:00",
@@ -8045,7 +8008,7 @@
     "vix_source": "Cboe daily VIX history (cboe.com), used for the vol-crush measure."
   },
   "window": {
-    "end": "2028-01-29",
-    "start": "2026-12-29"
+    "end": "2028-01-30",
+    "start": "2026-12-30"
   }
 }

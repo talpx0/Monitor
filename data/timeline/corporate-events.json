@@ -1,6 +1,24 @@
 [
   {
     "announced_date": "This field is for Business tier subscribers and above.",
+    "cik": "2068385",
+    "company": "SharonAI Holdings Inc.",
+    "date": "2027-01-05",
+    "event_subtype": "business_update",
+    "event_type": "business_update",
+    "has_transcript": false,
+    "id": "shaz-2027-01-05-business_update",
+    "previous_dates": "This field is for Business tier subscribers and above.",
+    "related_companies": "This field is for Business tier subscribers and above.",
+    "start_time": "2027-01-05T21:00:00Z",
+    "status": "scheduled",
+    "ticker": "SHAZ",
+    "timezone": "America/New_York",
+    "title": "Investor call to discuss Albury financing, customer contracts and 2027 deployment plans",
+    "webcast_url": "This field is for Business tier subscribers and above."
+  },
+  {
+    "announced_date": "This field is for Business tier subscribers and above.",
     "cik": "1308547",
     "company": "Dolby Laboratories, Inc.",
     "date": "2027-01-07",
