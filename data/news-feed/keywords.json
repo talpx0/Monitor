@@ -24,6 +24,12 @@
     "active": true
   },
   {
+    "category": "Market",
+    "keyword": "\"Anduril IPO\" OR \"Anduril Industries IPO\" OR \"Anduril going public\" OR \"Anduril initial public offering\" OR \"Anduril IPO filing\" OR \"Anduril S-1\" OR \"Anduril stock market debut\"",
+    "region": "US",
+    "active": true
+  },
+  {
     "category": "Catalyst",
     "keyword": "\"Cyberattack\" OR \"cyber attack\" OR \"data breach\" OR \"ransomware\" OR \"zero-day\" OR \"state-sponsored hacking\" OR \"cyber espionage\" OR \"security breach\"",
     "region": "US",
