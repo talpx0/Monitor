@@ -158,11 +158,28 @@
     "region": "US",
     "date_status": "Scheduled",
     "news_keywords": "\"IonQ S&P MidCap 400\" OR \"IONQ S&P 400 inclusion\" OR \"IonQ index inclusion\" OR \"IonQ Equitable Holdings index replacement\"",
-    "description": "S&P Dow Jones Indices announced December 28 that IonQ will replace Equitable Holdings (EQH) before market open January 4. Index-tracking funds may adjust holdings ahead of implementation; actual passive flows and price direction are not guaranteed.",
+    "description": "S&P Dow Jones Indices announced December 28 that IonQ will replace Equitable Holdings (EQH) before the January 4 open. Expected passive adjustment session: December 31 close, since January 1 is a market holiday. Actual trading may occur earlier or later; flows and price direction are not guaranteed.",
     "source_urls": [
-      "https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices"
+      "https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices",
+      "https://www.nyse.com/trade/hours-calendars?ecid=PAYANSGDBIENDBGVCY"
     ],
     "market_impact": "high"
+  },
+  {
+    "id": "tzic-2027-01-04-index_inclusion",
+    "title": "TZIC S&P SmallCap 600 inclusion",
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-04",
+    "category": "Index Inclusion",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Trinzic S&P SmallCap 600\" OR \"TZIC S&P SmallCap 600 inclusion\" OR \"Trinzic index addition\"",
+    "description": "Announced December 30. KBR spin-off enters the index before the January 4 open; PZZA exits January 5. When-issued trading is expected through December 31; monitor December 31 and January 4 for potential adjustments. Funds may receive distributed shares rather than buy them; net flow and timing are uncertain.",
+    "source_urls": [
+      "https://press.spglobal.com/2026-12-30-Trinzic-and-Caris-Life-Sciences-Set-to-Join-S-P-SmallCap-600",
+      "https://www.sec.gov/Archives/edgar/data/2101664/000114036126048341/ny20061458x14_8k.htm"
+    ],
+    "market_impact": "medium"
   },
   {
     "id": "ant-2027-01-05-ipo_lockup",
@@ -176,6 +193,51 @@
     "description": "Anthropic, PBC: up to 303M shares may become eligible for sale. Eligibility does not imply actual selling.",
     "source_urls": [
       "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "cai-2027-01-05-index_inclusion",
+    "title": "CAI S&P SmallCap 600 inclusion",
+    "start_date": "2027-01-05",
+    "end_date": "2027-01-05",
+    "category": "Index Inclusion",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Caris Life Sciences S&P SmallCap 600\" OR \"CAI S&P SmallCap 600 inclusion\" OR \"Caris Life Sciences index addition\"",
+    "description": "Announced December 30. CAI replaces NCR Atleos (NATL) before the January 5 open, with the associated acquisition pending final conditions. Expected passive adjustment session: January 4 close; not a confirmed trade or volume.",
+    "source_urls": [
+      "https://press.spglobal.com/2026-12-30-Trinzic-and-Caris-Life-Sciences-Set-to-Join-S-P-SmallCap-600"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "avah-2027-01-05-index_inclusion",
+    "title": "AVAH S&P SmallCap 600 inclusion",
+    "start_date": "2027-01-05",
+    "end_date": "2027-01-05",
+    "category": "Index Inclusion",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Aveanna Healthcare S&P SmallCap 600\" OR \"AVAH S&P SmallCap 600 inclusion\" OR \"Aveanna Healthcare index addition\"",
+    "description": "Announced December 28. AVAH replaces Centerspace (CSR) before the January 5 open; the associated acquisition remains subject to final conditions. Expected passive adjustment session: January 4 close; actual flow and price direction are uncertain.",
+    "source_urls": [
+      "https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "aptv-2027-01-05-index_inclusion",
+    "title": "APTV S&P SmallCap 600 inclusion",
+    "start_date": "2027-01-05",
+    "end_date": "2027-01-05",
+    "category": "Index Inclusion",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Aptiv S&P SmallCap 600\" OR \"APTV S&P SmallCap 600 inclusion\" OR \"Aptiv index addition\"",
+    "description": "Announced December 28. Aptiv replaces World Acceptance (WRLD) before the January 5 open. Expected SmallCap 600 adjustment: January 4 close. S&P 500 deletion may cause offsetting or larger selling. The provider's prose suggests January 4 replacement while its summary lists January 5 deletion; large-cap deletion timing is therefore unresolved. No net buying is assumed.",
+    "source_urls": [
+      "https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices"
     ],
     "market_impact": "high"
   },
