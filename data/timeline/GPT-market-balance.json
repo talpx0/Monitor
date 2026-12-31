@@ -150,6 +150,21 @@
     "market_impact": "medium"
   },
   {
+    "id": "ionq-2027-01-04-index_inclusion",
+    "title": "IONQ S&P MidCap 400 inclusion",
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-04",
+    "category": "Index Inclusion",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"IonQ S&P MidCap 400\" OR \"IONQ S&P 400 inclusion\" OR \"IonQ index inclusion\" OR \"IonQ Equitable Holdings index replacement\"",
+    "description": "S&P Dow Jones Indices announced December 28 that IonQ will replace Equitable Holdings (EQH) before market open January 4. Index-tracking funds may adjust holdings ahead of implementation; actual passive flows and price direction are not guaranteed.",
+    "source_urls": [
+      "https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices"
+    ],
+    "market_impact": "high"
+  },
+  {
     "id": "ant-2027-01-05-ipo_lockup",
     "title": "ANT IPO lockup release (303M)",
     "start_date": "2027-01-05",
