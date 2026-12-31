@@ -1,6 +1,24 @@
 [
   {
     "announced_date": "This field is for Business tier subscribers and above.",
+    "cik": "1516899",
+    "company": "Yatra Online, Inc.",
+    "date": "2027-01-05",
+    "event_subtype": "divestiture",
+    "event_type": "deal_call",
+    "has_transcript": false,
+    "id": "ytra-2027-01-05-deal_call",
+    "previous_dates": "This field is for Business tier subscribers and above.",
+    "related_companies": "This field is for Business tier subscribers and above.",
+    "start_time": "2027-01-05T13:00:00Z",
+    "status": "scheduled",
+    "ticker": "YTRA",
+    "timezone": "America/New_York",
+    "title": "Conference Call to Discuss ixigo’s Acquisition of Yatra India",
+    "webcast_url": "This field is for Business tier subscribers and above."
+  },
+  {
+    "announced_date": "This field is for Business tier subscribers and above.",
     "cik": "2068385",
     "company": "SharonAI Holdings Inc.",
     "date": "2027-01-05",
