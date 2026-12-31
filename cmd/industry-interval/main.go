@@ -143,12 +143,6 @@ func runNarratives(eastern *time.Location) error {
 
 	now := time.Now()
 	today := now.In(eastern).Format("2006-01-02")
-	for _, snapshot := range history {
-		if snapshot.Date == today {
-			fmt.Printf("Narrative intervals already have a %s snapshot; no second fetch was made.\n", today)
-			return nil
-		}
-	}
 	fmt.Printf("Fetching %d Google News RSS narrative intervals for %s.\n", len(topics), today)
 
 	limiter := &narrativeRateLimiter{}

@@ -2,8 +2,10 @@ name: Industry Narrative Intervals
 
 "on":
   schedule:
-    - cron: "0 22 * * *"
-      timezone: "America/New_York"
+    # GitHub schedules use UTC. These two runs cover 10:15 p.m. Eastern in
+    # standard and daylight time; the first step below skips the other one.
+    - cron: "15 2 * * *"
+    - cron: "15 3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,9 +25,21 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
+      - name: Keep only the 10:15 p.m. Eastern scheduled run
+        id: eastern_schedule
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(TZ=America/New_York date +%H)" = "22" ]; then
+            echo "run_update=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_update=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping the UTC schedule that does not correspond to 10 p.m. Eastern."
+          fi
       - name: Update narrative interval frequencies
+        if: steps.eastern_schedule.outputs.run_update != 'false'
         run: go run ./cmd/industry-interval
       - name: Commit the daily frequency snapshot
+        if: steps.eastern_schedule.outputs.run_update != 'false'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
