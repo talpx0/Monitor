@@ -18,29 +18,27 @@
       "futures_expiration": 4,
       "futures_liquidity_roll": 4,
       "futures_official_roll": 4,
-      "ism_manufacturing_pmi": 13,
+      "ism_manufacturing_pmi": 14,
       "ism_services_pmi": 13,
       "macro_release_cpi": 12,
       "macro_release_employment_situation": 12,
-      "macro_release_gdp": 12,
       "macro_release_industrial_production": 11,
-      "macro_release_jobless_claims": 57,
-      "macro_release_pce": 12,
+      "macro_release_jobless_claims": 56,
       "macro_release_ppi": 12,
       "macro_release_retail_sales": 12,
       "market_early_close": 1,
       "market_holiday": 11,
       "monthly_opex": 9,
       "quad_witching": 4,
-      "treasury_auction": 14,
+      "treasury_auction": 12,
       "treasury_quarterly_refunding": 4
     },
     "by_market_impact": {
-      "high": 107,
-      "low": 39,
-      "medium": 111
+      "high": 92,
+      "low": 33,
+      "medium": 106
     },
-    "total": 257
+    "total": 231
   },
   "coverage": {
     "families": {
@@ -67,17 +65,12 @@
       },
       "ism": {
         "complete_to_window_end": true,
-        "confirmed_through": "2028-01-05",
-        "event_count": 26,
+        "confirmed_through": "2028-02-01",
+        "event_count": 27,
         "first_event": "2027-01-04",
         "horizon": "computed"
       },
       "macro_releases": {
-        "bea_schedule_through": "2027-12-22",
-        "bea_schedule_types": [
-          "macro_release_gdp",
-          "macro_release_pce"
-        ],
         "bls_schedule_through": "2027-12-15",
         "bls_schedule_types": [
           "macro_release_cpi",
@@ -91,8 +84,8 @@
         "claims_computed_through": "2028-01-27",
         "complete_to_window_end": true,
         "confirmed_through": "2027-12-30",
-        "event_count": 53,
-        "first_event": "2026-12-31",
+        "event_count": 52,
+        "first_event": "2027-01-07",
         "horizon": "reported"
       },
       "market_sessions": {
@@ -105,8 +98,8 @@
       "treasury_auctions": {
         "complete_to_window_end": false,
         "confirmed_through": "2027-01-13",
-        "event_count": 14,
-        "first_event": "2026-12-31",
+        "event_count": 12,
+        "first_event": "2027-01-04",
         "horizon": "reported"
       },
       "treasury_refunding": {
@@ -118,99 +111,18 @@
       }
     },
     "warnings": [
-      "fomc: upstream has published dates only through 2027-12-08, 54 days short of the window end 2028-01-31. Treat later months as incomplete, not empty.",
-      "fed_board: upstream has published dates only through 2027-12-16, 46 days short of the window end 2028-01-31. Treat later months as incomplete, not empty.",
-      "treasury_auctions: upstream has published dates only through 2027-01-13, 383 days short of the window end 2028-01-31. Treat later months as incomplete, not empty.",
+      "fomc: upstream has published dates only through 2027-12-08, 55 days short of the window end 2028-02-01. Treat later months as incomplete, not empty.",
+      "fed_board: upstream has published dates only through 2027-12-16, 47 days short of the window end 2028-02-01. Treat later months as incomplete, not empty.",
+      "treasury_auctions: upstream has published dates only through 2027-01-13, 384 days short of the window end 2028-02-01. Treat later months as incomplete, not empty.",
       "macro_releases: jobless claims dates continue through 2028-01-27, computed from the weekly Thursday pattern (holiday weeks flagged approximate).",
       "macro_releases: retail sales dates continue through 2027-12-15 from the published Census schedule (census.gov/retail/release_schedule.html).",
-      "macro_releases: gdp, pce dates continue through 2027-12-22 from the published BEA schedule (bea.gov/news/schedule).",
       "macro_releases: cpi, employment situation, ppi dates continue through 2027-12-15 from the published BLS schedule (data/bls_schedule.json); releases without a published schedule stop where FRED does.",
-      "bls_schedule.json ends 2027-12-15, 47 days short of the window end: copy next year's dates in from bls.gov."
+      "bls_schedule.json ends 2027-12-15, 48 days short of the window end: copy next year's dates in from bls.gov."
     ],
-    "window_end": "2028-01-31"
+    "window_end": "2028-02-01"
   },
   "disclaimer": "For informational and educational purposes only. Not investment advice. Times are subject to change; verify against official sources before trading.",
   "events": [
-    {
-      "all_day": false,
-      "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
-      "date_et": "2026-12-31",
-      "end_utc": "2026-12-31T14:00:00Z",
-      "event_type": "macro_release_jobless_claims",
-      "fred_release_id": 180,
-      "id": "fred-jobless-claims-2026-12-31",
-      "market_impact": "medium",
-      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend.",
-      "primary_source_url": "https://www.dol.gov/ui/data.pdf",
-      "source": "FRED",
-      "source_url": "https://fred.stlouisfed.org/releases/180",
-      "start_utc": "2026-12-31T13:30:00Z",
-      "time_et": "08:30",
-      "title": "Initial Jobless Claims",
-      "typical_move": {
-        "move_notable": false,
-        "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
-        },
-        "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.51,
-          "n": 149,
-          "ratio": 1.03
-        },
-        "summary": "Historically moves about as much as a normal day.",
-        "vol_crush": {
-          "excess_pct": -0.006,
-          "median_pct": -0.673,
-          "n": 519
-        },
-        "vol_notable": false,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "announcement_date": "2026-12-29",
-      "cusip": "912797WS2",
-      "date_et": "2026-12-31",
-      "end_utc": "2026-12-31T15:30:00Z",
-      "event_type": "treasury_auction",
-      "id": "treasury-auction-912797WS2-2026-12-31",
-      "market_impact": "low",
-      "note": "Competitive bidding for the 4-Week Bill closes at 10:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "part_of_quarterly_refunding": false,
-      "security_term": "4-Week",
-      "security_type": "Bill",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "start_utc": "2026-12-31T15:00:00Z",
-      "time_et": "10:00",
-      "title": "Treasury Auction: 4-Week Bill"
-    },
-    {
-      "all_day": false,
-      "announcement_date": "2026-12-29",
-      "cusip": "912797XB8",
-      "date_et": "2026-12-31",
-      "end_utc": "2026-12-31T15:30:00Z",
-      "event_type": "treasury_auction",
-      "id": "treasury-auction-912797XB8-2026-12-31",
-      "market_impact": "low",
-      "note": "Competitive bidding for the 8-Week Bill closes at 10:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "part_of_quarterly_refunding": false,
-      "security_term": "8-Week",
-      "security_type": "Bill",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "start_utc": "2026-12-31T15:00:00Z",
-      "time_et": "10:00",
-      "title": "Treasury Auction: 8-Week Bill"
-    },
     {
       "all_day": true,
       "computed": true,
@@ -354,21 +266,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -433,21 +345,21 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 1.221,
+          "median_abs_pct": 1.285,
           "n": 35,
-          "ratio": 1.72
+          "ratio": 1.78
         },
         "notable": true,
-        "ratio": 1.48,
-        "sample_start": "2023-12-02",
+        "ratio": 1.65,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.734,
+          "median_abs_pct": 0.834,
           "n": 35,
-          "ratio": 1.48
+          "ratio": 1.65
         },
-        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.6x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.315,
+          "excess_pct": -2.309,
           "median_pct": -2.982,
           "n": 118
         },
@@ -569,25 +481,25 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 0.959,
+          "median_abs_pct": 1.023,
           "n": 36,
-          "ratio": 1.35
+          "ratio": 1.41
         },
         "notable": true,
-        "ratio": 1.31,
-        "sample_start": "2023-12-02",
+        "ratio": 1.5,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.65,
+          "median_abs_pct": 0.758,
           "n": 36,
-          "ratio": 1.31
+          "ratio": 1.5
         },
-        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.5x as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -1.138,
-          "median_pct": -1.805,
+          "excess_pct": -0.957,
+          "median_pct": -1.63,
           "n": 124
         },
-        "vol_notable": true,
+        "vol_notable": false,
         "vol_window": "full",
         "window": "recent"
       }
@@ -630,21 +542,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -671,21 +583,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.789,
+          "median_abs_pct": 0.772,
           "n": 36,
-          "ratio": 1.11
+          "ratio": 1.07
         },
         "notable": false,
-        "ratio": 1.1,
-        "sample_start": "2023-12-02",
+        "ratio": 1.08,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.547,
           "n": 36,
-          "ratio": 1.1
+          "ratio": 1.08
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.44,
+          "excess_pct": 0.446,
           "median_pct": -0.227,
           "n": 126
         },
@@ -712,22 +624,22 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.561,
+          "median_abs_pct": 0.581,
           "n": 39,
-          "ratio": 0.79
+          "ratio": 0.8
         },
         "notable": false,
-        "ratio": 1.13,
-        "sample_start": "2023-12-02",
+        "ratio": 1.15,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.562,
+          "median_abs_pct": 0.582,
           "n": 39,
-          "ratio": 1.13
+          "ratio": 1.15
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.583,
-          "median_pct": -0.084,
+          "excess_pct": 0.432,
+          "median_pct": -0.241,
           "n": 126
         },
         "vol_notable": false,
@@ -769,19 +681,19 @@
         "ndx": {
           "median_abs_pct": 0.882,
           "n": 24,
-          "ratio": 1.24
+          "ratio": 1.22
         },
         "notable": true,
-        "ratio": 1.43,
-        "sample_start": "2023-12-02",
+        "ratio": 1.4,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.707,
           "n": 24,
-          "ratio": 1.43
+          "ratio": 1.4
         },
         "summary": "Historically moves about 1.4x as much as a normal day. Implied volatility usually drops into it (-1.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -1.191,
+          "excess_pct": -1.185,
           "median_pct": -1.858,
           "n": 80
         },
@@ -825,21 +737,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -883,23 +795,23 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.642,
+          "median_abs_pct": 0.594,
           "n": 24,
-          "ratio": 0.9
+          "ratio": 0.82
         },
         "notable": true,
-        "ratio": 1.15,
-        "sample_start": "2023-12-02",
+        "ratio": 0.91,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.571,
+          "median_abs_pct": 0.458,
           "n": 24,
-          "ratio": 1.15
+          "ratio": 0.91
         },
-        "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.1% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.3% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.462,
-          "median_pct": -3.129,
-          "n": 47
+          "excess_pct": -2.632,
+          "median_pct": -3.305,
+          "n": 48
         },
         "vol_notable": true,
         "vol_window": "full",
@@ -923,48 +835,6 @@
     },
     {
       "all_day": false,
-      "bea_release_title": "GDP (Advance Estimate), 4th Quarter and Year 2026",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-01-28",
-      "end_utc": "2027-01-28T14:00:00Z",
-      "event_type": "macro_release_gdp",
-      "id": "fred-gdp-2027-01-28",
-      "market_impact": "high",
-      "note": "First (advance) estimate of quarterly GDP from the BEA. The advance print is the market-moving one -- it is the first read on the quarter. Date from the published BEA schedule; FRED has not posted it yet.",
-      "release_variant": "advance",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-01-28T13:30:00Z",
-      "time_et": "08:30",
-      "title": "GDP (Advance Estimate)",
-      "typical_move": {
-        "move_notable": true,
-        "ndx": {
-          "median_abs_pct": 0.609,
-          "n": 36,
-          "ratio": 0.86
-        },
-        "notable": true,
-        "ratio": 0.81,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.402,
-          "n": 36,
-          "ratio": 0.81
-        },
-        "summary": "Historically moves less than a normal day (0.8x). Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
-        "vol_crush": {
-          "excess_pct": -1.135,
-          "median_pct": -1.802,
-          "n": 131
-        },
-        "vol_notable": true,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
       "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
       "date_et": "2027-01-28",
       "end_utc": "2027-01-28T14:00:00Z",
@@ -982,64 +852,23 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
-        },
-        "vol_notable": false,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "Personal Income and Outlays, December 2026",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-01-28",
-      "end_utc": "2027-01-28T14:00:00Z",
-      "event_type": "macro_release_pce",
-      "id": "fred-pce-2027-01-28",
-      "market_impact": "high",
-      "note": "BEA report containing core PCE, the Fed's preferred inflation gauge. Watched closely into FOMC meetings. Date from the published BEA schedule; FRED has not posted it yet.",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-01-28T13:30:00Z",
-      "time_et": "08:30",
-      "title": "Personal Income \u0026 Outlays (PCE)",
-      "typical_move": {
-        "move_notable": false,
-        "ndx": {
-          "median_abs_pct": 0.718,
-          "n": 35,
-          "ratio": 1.01
-        },
-        "notable": false,
-        "ratio": 1.05,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.523,
-          "n": 35,
-          "ratio": 1.05
-        },
-        "summary": "Historically moves about as much as a normal day.",
-        "vol_crush": {
-          "excess_pct": 0.037,
-          "median_pct": -0.63,
-          "n": 118
         },
         "vol_notable": false,
         "vol_window": "full",
@@ -1112,21 +941,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -1153,21 +982,21 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 1.221,
+          "median_abs_pct": 1.285,
           "n": 35,
-          "ratio": 1.72
+          "ratio": 1.78
         },
         "notable": true,
-        "ratio": 1.48,
-        "sample_start": "2023-12-02",
+        "ratio": 1.65,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.734,
+          "median_abs_pct": 0.834,
           "n": 35,
-          "ratio": 1.48
+          "ratio": 1.65
         },
-        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.6x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.315,
+          "excess_pct": -2.309,
           "median_pct": -2.982,
           "n": 118
         },
@@ -1194,25 +1023,25 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 0.959,
+          "median_abs_pct": 1.023,
           "n": 36,
-          "ratio": 1.35
+          "ratio": 1.41
         },
         "notable": true,
-        "ratio": 1.31,
-        "sample_start": "2023-12-02",
+        "ratio": 1.5,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.65,
+          "median_abs_pct": 0.758,
           "n": 36,
-          "ratio": 1.31
+          "ratio": 1.5
         },
-        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.5x as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -1.138,
-          "median_pct": -1.805,
+          "excess_pct": -0.957,
+          "median_pct": -1.63,
           "n": 124
         },
-        "vol_notable": true,
+        "vol_notable": false,
         "vol_window": "full",
         "window": "recent"
       }
@@ -1236,21 +1065,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -1277,21 +1106,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.789,
+          "median_abs_pct": 0.772,
           "n": 36,
-          "ratio": 1.11
+          "ratio": 1.07
         },
         "notable": false,
-        "ratio": 1.1,
-        "sample_start": "2023-12-02",
+        "ratio": 1.08,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.547,
           "n": 36,
-          "ratio": 1.1
+          "ratio": 1.08
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.44,
+          "excess_pct": 0.446,
           "median_pct": -0.227,
           "n": 126
         },
@@ -1334,22 +1163,22 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.561,
+          "median_abs_pct": 0.581,
           "n": 39,
-          "ratio": 0.79
+          "ratio": 0.8
         },
         "notable": false,
-        "ratio": 1.13,
-        "sample_start": "2023-12-02",
+        "ratio": 1.15,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.562,
+          "median_abs_pct": 0.582,
           "n": 39,
-          "ratio": 1.13
+          "ratio": 1.15
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.583,
-          "median_pct": -0.084,
+          "excess_pct": 0.432,
+          "median_pct": -0.241,
           "n": 126
         },
         "vol_notable": false,
@@ -1407,21 +1236,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -1450,63 +1279,21 @@
         "ndx": {
           "median_abs_pct": 0.882,
           "n": 24,
-          "ratio": 1.24
+          "ratio": 1.22
         },
         "notable": true,
-        "ratio": 1.43,
-        "sample_start": "2023-12-02",
+        "ratio": 1.4,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.707,
           "n": 24,
-          "ratio": 1.43
+          "ratio": 1.4
         },
         "summary": "Historically moves about 1.4x as much as a normal day. Implied volatility usually drops into it (-1.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -1.191,
+          "excess_pct": -1.185,
           "median_pct": -1.858,
           "n": 80
-        },
-        "vol_notable": true,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "GDP (Second Estimate), 4th Quarter and Year 2026",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-02-25",
-      "end_utc": "2027-02-25T14:00:00Z",
-      "event_type": "macro_release_gdp",
-      "id": "fred-gdp-2027-02-25",
-      "market_impact": "medium",
-      "note": "Second estimate of quarterly GDP, incorporating more complete source data. Revisions are usually small and the reaction is muted. Date from the published BEA schedule; FRED has not posted it yet.",
-      "release_variant": "second",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-02-25T13:30:00Z",
-      "time_et": "08:30",
-      "title": "GDP (Second Estimate)",
-      "typical_move": {
-        "move_notable": true,
-        "ndx": {
-          "median_abs_pct": 0.609,
-          "n": 36,
-          "ratio": 0.86
-        },
-        "notable": true,
-        "ratio": 0.81,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.402,
-          "n": 36,
-          "ratio": 0.81
-        },
-        "summary": "Historically moves less than a normal day (0.8x). Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
-        "vol_crush": {
-          "excess_pct": -1.135,
-          "median_pct": -1.802,
-          "n": 131
         },
         "vol_notable": true,
         "vol_window": "full",
@@ -1532,64 +1319,23 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
-        },
-        "vol_notable": false,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "Personal Income and Outlays, January 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-02-25",
-      "end_utc": "2027-02-25T14:00:00Z",
-      "event_type": "macro_release_pce",
-      "id": "fred-pce-2027-02-25",
-      "market_impact": "high",
-      "note": "BEA report containing core PCE, the Fed's preferred inflation gauge. Watched closely into FOMC meetings. Date from the published BEA schedule; FRED has not posted it yet.",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-02-25T13:30:00Z",
-      "time_et": "08:30",
-      "title": "Personal Income \u0026 Outlays (PCE)",
-      "typical_move": {
-        "move_notable": false,
-        "ndx": {
-          "median_abs_pct": 0.718,
-          "n": 35,
-          "ratio": 1.01
-        },
-        "notable": false,
-        "ratio": 1.05,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.523,
-          "n": 35,
-          "ratio": 1.05
-        },
-        "summary": "Historically moves about as much as a normal day.",
-        "vol_crush": {
-          "excess_pct": 0.037,
-          "median_pct": -0.63,
-          "n": 118
         },
         "vol_notable": false,
         "vol_window": "full",
@@ -1647,21 +1393,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -1688,21 +1434,21 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 1.221,
+          "median_abs_pct": 1.285,
           "n": 35,
-          "ratio": 1.72
+          "ratio": 1.78
         },
         "notable": true,
-        "ratio": 1.48,
-        "sample_start": "2023-12-02",
+        "ratio": 1.65,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.734,
+          "median_abs_pct": 0.834,
           "n": 35,
-          "ratio": 1.48
+          "ratio": 1.65
         },
-        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.6x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.315,
+          "excess_pct": -2.309,
           "median_pct": -2.982,
           "n": 118
         },
@@ -1729,25 +1475,25 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 0.959,
+          "median_abs_pct": 1.023,
           "n": 36,
-          "ratio": 1.35
+          "ratio": 1.41
         },
         "notable": true,
-        "ratio": 1.31,
-        "sample_start": "2023-12-02",
+        "ratio": 1.5,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.65,
+          "median_abs_pct": 0.758,
           "n": 36,
-          "ratio": 1.31
+          "ratio": 1.5
         },
-        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.5x as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -1.138,
-          "median_pct": -1.805,
+          "excess_pct": -0.957,
+          "median_pct": -1.63,
           "n": 124
         },
-        "vol_notable": true,
+        "vol_notable": false,
         "vol_window": "full",
         "window": "recent"
       }
@@ -1793,21 +1539,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -1834,21 +1580,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.789,
+          "median_abs_pct": 0.772,
           "n": 36,
-          "ratio": 1.11
+          "ratio": 1.07
         },
         "notable": false,
-        "ratio": 1.1,
-        "sample_start": "2023-12-02",
+        "ratio": 1.08,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.547,
           "n": 36,
-          "ratio": 1.1
+          "ratio": 1.08
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.44,
+          "excess_pct": 0.446,
           "median_pct": -0.227,
           "n": 126
         },
@@ -1927,22 +1673,22 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.561,
+          "median_abs_pct": 0.581,
           "n": 39,
-          "ratio": 0.79
+          "ratio": 0.8
         },
         "notable": false,
-        "ratio": 1.13,
-        "sample_start": "2023-12-02",
+        "ratio": 1.15,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.562,
+          "median_abs_pct": 0.582,
           "n": 39,
-          "ratio": 1.13
+          "ratio": 1.15
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.583,
-          "median_pct": -0.084,
+          "excess_pct": 0.432,
+          "median_pct": -0.241,
           "n": 126
         },
         "vol_notable": false,
@@ -1984,23 +1730,23 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.642,
+          "median_abs_pct": 0.594,
           "n": 24,
-          "ratio": 0.9
+          "ratio": 0.82
         },
         "notable": true,
-        "ratio": 1.15,
-        "sample_start": "2023-12-02",
+        "ratio": 0.91,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.571,
+          "median_abs_pct": 0.458,
           "n": 24,
-          "ratio": 1.15
+          "ratio": 0.91
         },
-        "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.1% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.3% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.462,
-          "median_pct": -3.129,
-          "n": 47
+          "excess_pct": -2.632,
+          "median_pct": -3.305,
+          "n": 48
         },
         "vol_notable": true,
         "vol_window": "full",
@@ -2041,21 +1787,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -2122,21 +1868,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -2163,89 +1909,6 @@
     },
     {
       "all_day": false,
-      "bea_release_title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 4th Quarter and Year 2026",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-03-31",
-      "end_utc": "2027-03-31T13:00:00Z",
-      "event_type": "macro_release_gdp",
-      "id": "fred-gdp-2027-03-31",
-      "market_impact": "low",
-      "note": "Third estimate of quarterly GDP. The quarter is three months stale by now; this rarely moves index futures. Date from the published BEA schedule; FRED has not posted it yet.",
-      "release_variant": "third",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-03-31T12:30:00Z",
-      "time_et": "08:30",
-      "title": "GDP (Third Estimate)",
-      "typical_move": {
-        "move_notable": true,
-        "ndx": {
-          "median_abs_pct": 0.609,
-          "n": 36,
-          "ratio": 0.86
-        },
-        "notable": true,
-        "ratio": 0.81,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.402,
-          "n": 36,
-          "ratio": 0.81
-        },
-        "summary": "Historically moves less than a normal day (0.8x). Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
-        "vol_crush": {
-          "excess_pct": -1.135,
-          "median_pct": -1.802,
-          "n": 131
-        },
-        "vol_notable": true,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "Personal Income and Outlays, February 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-03-31",
-      "end_utc": "2027-03-31T13:00:00Z",
-      "event_type": "macro_release_pce",
-      "id": "fred-pce-2027-03-31",
-      "market_impact": "high",
-      "note": "BEA report containing core PCE, the Fed's preferred inflation gauge. Watched closely into FOMC meetings. Date from the published BEA schedule; FRED has not posted it yet.",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-03-31T12:30:00Z",
-      "time_et": "08:30",
-      "title": "Personal Income \u0026 Outlays (PCE)",
-      "typical_move": {
-        "move_notable": false,
-        "ndx": {
-          "median_abs_pct": 0.718,
-          "n": 35,
-          "ratio": 1.01
-        },
-        "notable": false,
-        "ratio": 1.05,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.523,
-          "n": 35,
-          "ratio": 1.05
-        },
-        "summary": "Historically moves about as much as a normal day.",
-        "vol_crush": {
-          "excess_pct": 0.037,
-          "median_pct": -0.63,
-          "n": 118
-        },
-        "vol_notable": false,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
       "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
       "date_et": "2027-04-01",
       "end_utc": "2027-04-01T13:00:00Z",
@@ -2263,21 +1926,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -2320,21 +1983,21 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 1.221,
+          "median_abs_pct": 1.285,
           "n": 35,
-          "ratio": 1.72
+          "ratio": 1.78
         },
         "notable": true,
-        "ratio": 1.48,
-        "sample_start": "2023-12-02",
+        "ratio": 1.65,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.734,
+          "median_abs_pct": 0.834,
           "n": 35,
-          "ratio": 1.48
+          "ratio": 1.65
         },
-        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.6x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.315,
+          "excess_pct": -2.309,
           "median_pct": -2.982,
           "n": 118
         },
@@ -2395,21 +2058,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -2436,25 +2099,25 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 0.959,
+          "median_abs_pct": 1.023,
           "n": 36,
-          "ratio": 1.35
+          "ratio": 1.41
         },
         "notable": true,
-        "ratio": 1.31,
-        "sample_start": "2023-12-02",
+        "ratio": 1.5,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.65,
+          "median_abs_pct": 0.758,
           "n": 36,
-          "ratio": 1.31
+          "ratio": 1.5
         },
-        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.5x as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -1.138,
-          "median_pct": -1.805,
+          "excess_pct": -0.957,
+          "median_pct": -1.63,
           "n": 124
         },
-        "vol_notable": true,
+        "vol_notable": false,
         "vol_window": "full",
         "window": "recent"
       }
@@ -2477,21 +2140,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.789,
+          "median_abs_pct": 0.772,
           "n": 36,
-          "ratio": 1.11
+          "ratio": 1.07
         },
         "notable": false,
-        "ratio": 1.1,
-        "sample_start": "2023-12-02",
+        "ratio": 1.08,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.547,
           "n": 36,
-          "ratio": 1.1
+          "ratio": 1.08
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.44,
+          "excess_pct": 0.446,
           "median_pct": -0.227,
           "n": 126
         },
@@ -2519,21 +2182,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -2574,22 +2237,22 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.561,
+          "median_abs_pct": 0.581,
           "n": 39,
-          "ratio": 0.79
+          "ratio": 0.8
         },
         "notable": false,
-        "ratio": 1.13,
-        "sample_start": "2023-12-02",
+        "ratio": 1.15,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.562,
+          "median_abs_pct": 0.582,
           "n": 39,
-          "ratio": 1.13
+          "ratio": 1.15
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.583,
-          "median_pct": -0.084,
+          "excess_pct": 0.432,
+          "median_pct": -0.241,
           "n": 126
         },
         "vol_notable": false,
@@ -2617,19 +2280,19 @@
         "ndx": {
           "median_abs_pct": 0.882,
           "n": 24,
-          "ratio": 1.24
+          "ratio": 1.22
         },
         "notable": true,
-        "ratio": 1.43,
-        "sample_start": "2023-12-02",
+        "ratio": 1.4,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.707,
           "n": 24,
-          "ratio": 1.43
+          "ratio": 1.4
         },
         "summary": "Historically moves about 1.4x as much as a normal day. Implied volatility usually drops into it (-1.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -1.191,
+          "excess_pct": -1.185,
           "median_pct": -1.858,
           "n": 80
         },
@@ -2657,21 +2320,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -2715,23 +2378,23 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.642,
+          "median_abs_pct": 0.594,
           "n": 24,
-          "ratio": 0.9
+          "ratio": 0.82
         },
         "notable": true,
-        "ratio": 1.15,
-        "sample_start": "2023-12-02",
+        "ratio": 0.91,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.571,
+          "median_abs_pct": 0.458,
           "n": 24,
-          "ratio": 1.15
+          "ratio": 0.91
         },
-        "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.1% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.3% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.462,
-          "median_pct": -3.129,
-          "n": 47
+          "excess_pct": -2.632,
+          "median_pct": -3.305,
+          "n": 48
         },
         "vol_notable": true,
         "vol_window": "full",
@@ -2755,48 +2418,6 @@
     },
     {
       "all_day": false,
-      "bea_release_title": "GDP (Advance Estimate), 1st Quarter 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-04-29",
-      "end_utc": "2027-04-29T13:00:00Z",
-      "event_type": "macro_release_gdp",
-      "id": "fred-gdp-2027-04-29",
-      "market_impact": "high",
-      "note": "First (advance) estimate of quarterly GDP from the BEA. The advance print is the market-moving one -- it is the first read on the quarter. Date from the published BEA schedule; FRED has not posted it yet.",
-      "release_variant": "advance",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-04-29T12:30:00Z",
-      "time_et": "08:30",
-      "title": "GDP (Advance Estimate)",
-      "typical_move": {
-        "move_notable": true,
-        "ndx": {
-          "median_abs_pct": 0.609,
-          "n": 36,
-          "ratio": 0.86
-        },
-        "notable": true,
-        "ratio": 0.81,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.402,
-          "n": 36,
-          "ratio": 0.81
-        },
-        "summary": "Historically moves less than a normal day (0.8x). Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
-        "vol_crush": {
-          "excess_pct": -1.135,
-          "median_pct": -1.802,
-          "n": 131
-        },
-        "vol_notable": true,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
       "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
       "date_et": "2027-04-29",
       "end_utc": "2027-04-29T13:00:00Z",
@@ -2814,64 +2435,23 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
-        },
-        "vol_notable": false,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "Personal Income and Outlays, March 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-04-29",
-      "end_utc": "2027-04-29T13:00:00Z",
-      "event_type": "macro_release_pce",
-      "id": "fred-pce-2027-04-29",
-      "market_impact": "high",
-      "note": "BEA report containing core PCE, the Fed's preferred inflation gauge. Watched closely into FOMC meetings. Date from the published BEA schedule; FRED has not posted it yet.",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-04-29T12:30:00Z",
-      "time_et": "08:30",
-      "title": "Personal Income \u0026 Outlays (PCE)",
-      "typical_move": {
-        "move_notable": false,
-        "ndx": {
-          "median_abs_pct": 0.718,
-          "n": 35,
-          "ratio": 1.01
-        },
-        "notable": false,
-        "ratio": 1.05,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.523,
-          "n": 35,
-          "ratio": 1.05
-        },
-        "summary": "Historically moves about as much as a normal day.",
-        "vol_crush": {
-          "excess_pct": 0.037,
-          "median_pct": -0.63,
-          "n": 118
         },
         "vol_notable": false,
         "vol_window": "full",
@@ -2944,21 +2524,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -2985,21 +2565,21 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 1.221,
+          "median_abs_pct": 1.285,
           "n": 35,
-          "ratio": 1.72
+          "ratio": 1.78
         },
         "notable": true,
-        "ratio": 1.48,
-        "sample_start": "2023-12-02",
+        "ratio": 1.65,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.734,
+          "median_abs_pct": 0.834,
           "n": 35,
-          "ratio": 1.48
+          "ratio": 1.65
         },
-        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.6x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.315,
+          "excess_pct": -2.309,
           "median_pct": -2.982,
           "n": 118
         },
@@ -3026,25 +2606,25 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 0.959,
+          "median_abs_pct": 1.023,
           "n": 36,
-          "ratio": 1.35
+          "ratio": 1.41
         },
         "notable": true,
-        "ratio": 1.31,
-        "sample_start": "2023-12-02",
+        "ratio": 1.5,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.65,
+          "median_abs_pct": 0.758,
           "n": 36,
-          "ratio": 1.31
+          "ratio": 1.5
         },
-        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.5x as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -1.138,
-          "median_pct": -1.805,
+          "excess_pct": -0.957,
+          "median_pct": -1.63,
           "n": 124
         },
-        "vol_notable": true,
+        "vol_notable": false,
         "vol_window": "full",
         "window": "recent"
       }
@@ -3068,21 +2648,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -3109,21 +2689,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.789,
+          "median_abs_pct": 0.772,
           "n": 36,
-          "ratio": 1.11
+          "ratio": 1.07
         },
         "notable": false,
-        "ratio": 1.1,
-        "sample_start": "2023-12-02",
+        "ratio": 1.08,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.547,
           "n": 36,
-          "ratio": 1.1
+          "ratio": 1.08
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.44,
+          "excess_pct": 0.446,
           "median_pct": -0.227,
           "n": 126
         },
@@ -3150,22 +2730,22 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.561,
+          "median_abs_pct": 0.581,
           "n": 39,
-          "ratio": 0.79
+          "ratio": 0.8
         },
         "notable": false,
-        "ratio": 1.13,
-        "sample_start": "2023-12-02",
+        "ratio": 1.15,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.562,
+          "median_abs_pct": 0.582,
           "n": 39,
-          "ratio": 1.13
+          "ratio": 1.15
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.583,
-          "median_pct": -0.084,
+          "excess_pct": 0.432,
+          "median_pct": -0.241,
           "n": 126
         },
         "vol_notable": false,
@@ -3223,21 +2803,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -3266,63 +2846,21 @@
         "ndx": {
           "median_abs_pct": 0.882,
           "n": 24,
-          "ratio": 1.24
+          "ratio": 1.22
         },
         "notable": true,
-        "ratio": 1.43,
-        "sample_start": "2023-12-02",
+        "ratio": 1.4,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.707,
           "n": 24,
-          "ratio": 1.43
+          "ratio": 1.4
         },
         "summary": "Historically moves about 1.4x as much as a normal day. Implied volatility usually drops into it (-1.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -1.191,
+          "excess_pct": -1.185,
           "median_pct": -1.858,
           "n": 80
-        },
-        "vol_notable": true,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "GDP (Second Estimate) and Corporate Profits, 1st Quarter 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-05-27",
-      "end_utc": "2027-05-27T13:00:00Z",
-      "event_type": "macro_release_gdp",
-      "id": "fred-gdp-2027-05-27",
-      "market_impact": "medium",
-      "note": "Second estimate of quarterly GDP, incorporating more complete source data. Revisions are usually small and the reaction is muted. Date from the published BEA schedule; FRED has not posted it yet.",
-      "release_variant": "second",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-05-27T12:30:00Z",
-      "time_et": "08:30",
-      "title": "GDP (Second Estimate)",
-      "typical_move": {
-        "move_notable": true,
-        "ndx": {
-          "median_abs_pct": 0.609,
-          "n": 36,
-          "ratio": 0.86
-        },
-        "notable": true,
-        "ratio": 0.81,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.402,
-          "n": 36,
-          "ratio": 0.81
-        },
-        "summary": "Historically moves less than a normal day (0.8x). Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
-        "vol_crush": {
-          "excess_pct": -1.135,
-          "median_pct": -1.802,
-          "n": 131
         },
         "vol_notable": true,
         "vol_window": "full",
@@ -3348,64 +2886,23 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
-        },
-        "vol_notable": false,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "Personal Income and Outlays, April 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-05-27",
-      "end_utc": "2027-05-27T13:00:00Z",
-      "event_type": "macro_release_pce",
-      "id": "fred-pce-2027-05-27",
-      "market_impact": "high",
-      "note": "BEA report containing core PCE, the Fed's preferred inflation gauge. Watched closely into FOMC meetings. Date from the published BEA schedule; FRED has not posted it yet.",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-05-27T12:30:00Z",
-      "time_et": "08:30",
-      "title": "Personal Income \u0026 Outlays (PCE)",
-      "typical_move": {
-        "move_notable": false,
-        "ndx": {
-          "median_abs_pct": 0.718,
-          "n": 35,
-          "ratio": 1.01
-        },
-        "notable": false,
-        "ratio": 1.05,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.523,
-          "n": 35,
-          "ratio": 1.05
-        },
-        "summary": "Historically moves about as much as a normal day.",
-        "vol_crush": {
-          "excess_pct": 0.037,
-          "median_pct": -0.63,
-          "n": 118
         },
         "vol_notable": false,
         "vol_window": "full",
@@ -3463,21 +2960,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -3520,21 +3017,21 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 1.221,
+          "median_abs_pct": 1.285,
           "n": 35,
-          "ratio": 1.72
+          "ratio": 1.78
         },
         "notable": true,
-        "ratio": 1.48,
-        "sample_start": "2023-12-02",
+        "ratio": 1.65,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.734,
+          "median_abs_pct": 0.834,
           "n": 35,
-          "ratio": 1.48
+          "ratio": 1.65
         },
-        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.6x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.315,
+          "excess_pct": -2.309,
           "median_pct": -2.982,
           "n": 118
         },
@@ -3593,23 +3090,23 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.642,
+          "median_abs_pct": 0.594,
           "n": 24,
-          "ratio": 0.9
+          "ratio": 0.82
         },
         "notable": true,
-        "ratio": 1.15,
-        "sample_start": "2023-12-02",
+        "ratio": 0.91,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.571,
+          "median_abs_pct": 0.458,
           "n": 24,
-          "ratio": 1.15
+          "ratio": 0.91
         },
-        "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.1% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.3% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.462,
-          "median_pct": -3.129,
-          "n": 47
+          "excess_pct": -2.632,
+          "median_pct": -3.305,
+          "n": 48
         },
         "vol_notable": true,
         "vol_window": "full",
@@ -3671,25 +3168,25 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 0.959,
+          "median_abs_pct": 1.023,
           "n": 36,
-          "ratio": 1.35
+          "ratio": 1.41
         },
         "notable": true,
-        "ratio": 1.31,
-        "sample_start": "2023-12-02",
+        "ratio": 1.5,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.65,
+          "median_abs_pct": 0.758,
           "n": 36,
-          "ratio": 1.31
+          "ratio": 1.5
         },
-        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.5x as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -1.138,
-          "median_pct": -1.805,
+          "excess_pct": -0.957,
+          "median_pct": -1.63,
           "n": 124
         },
-        "vol_notable": true,
+        "vol_notable": false,
         "vol_window": "full",
         "window": "recent"
       }
@@ -3713,21 +3210,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -3754,21 +3251,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.789,
+          "median_abs_pct": 0.772,
           "n": 36,
-          "ratio": 1.11
+          "ratio": 1.07
         },
         "notable": false,
-        "ratio": 1.1,
-        "sample_start": "2023-12-02",
+        "ratio": 1.08,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.547,
           "n": 36,
-          "ratio": 1.1
+          "ratio": 1.08
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.44,
+          "excess_pct": 0.446,
           "median_pct": -0.227,
           "n": 126
         },
@@ -3817,22 +3314,22 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.561,
+          "median_abs_pct": 0.581,
           "n": 39,
-          "ratio": 0.79
+          "ratio": 0.8
         },
         "notable": false,
-        "ratio": 1.13,
-        "sample_start": "2023-12-02",
+        "ratio": 1.15,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.562,
+          "median_abs_pct": 0.582,
           "n": 39,
-          "ratio": 1.13
+          "ratio": 1.15
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.583,
-          "median_pct": -0.084,
+          "excess_pct": 0.432,
+          "median_pct": -0.241,
           "n": 126
         },
         "vol_notable": false,
@@ -3873,21 +3370,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -3970,106 +3467,23 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
-        },
-        "vol_notable": false,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 1st Quarter 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-06-25",
-      "end_utc": "2027-06-25T13:00:00Z",
-      "event_type": "macro_release_gdp",
-      "id": "fred-gdp-2027-06-25",
-      "market_impact": "low",
-      "note": "Third estimate of quarterly GDP. The quarter is three months stale by now; this rarely moves index futures. Date from the published BEA schedule; FRED has not posted it yet.",
-      "release_variant": "third",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-06-25T12:30:00Z",
-      "time_et": "08:30",
-      "title": "GDP (Third Estimate)",
-      "typical_move": {
-        "move_notable": true,
-        "ndx": {
-          "median_abs_pct": 0.609,
-          "n": 36,
-          "ratio": 0.86
-        },
-        "notable": true,
-        "ratio": 0.81,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.402,
-          "n": 36,
-          "ratio": 0.81
-        },
-        "summary": "Historically moves less than a normal day (0.8x). Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
-        "vol_crush": {
-          "excess_pct": -1.135,
-          "median_pct": -1.802,
-          "n": 131
-        },
-        "vol_notable": true,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "Personal Income and Outlays, May 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-06-25",
-      "end_utc": "2027-06-25T13:00:00Z",
-      "event_type": "macro_release_pce",
-      "id": "fred-pce-2027-06-25",
-      "market_impact": "high",
-      "note": "BEA report containing core PCE, the Fed's preferred inflation gauge. Watched closely into FOMC meetings. Date from the published BEA schedule; FRED has not posted it yet.",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-06-25T12:30:00Z",
-      "time_et": "08:30",
-      "title": "Personal Income \u0026 Outlays (PCE)",
-      "typical_move": {
-        "move_notable": false,
-        "ndx": {
-          "median_abs_pct": 0.718,
-          "n": 35,
-          "ratio": 1.01
-        },
-        "notable": false,
-        "ratio": 1.05,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.523,
-          "n": 35,
-          "ratio": 1.05
-        },
-        "summary": "Historically moves about as much as a normal day.",
-        "vol_crush": {
-          "excess_pct": 0.037,
-          "median_pct": -0.63,
-          "n": 118
         },
         "vol_notable": false,
         "vol_window": "full",
@@ -4112,21 +3526,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -4169,21 +3583,21 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 1.221,
+          "median_abs_pct": 1.285,
           "n": 35,
-          "ratio": 1.72
+          "ratio": 1.78
         },
         "notable": true,
-        "ratio": 1.48,
-        "sample_start": "2023-12-02",
+        "ratio": 1.65,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.734,
+          "median_abs_pct": 0.834,
           "n": 35,
-          "ratio": 1.48
+          "ratio": 1.65
         },
-        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.6x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.315,
+          "excess_pct": -2.309,
           "median_pct": -2.982,
           "n": 118
         },
@@ -4243,21 +3657,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -4284,25 +3698,25 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 0.959,
+          "median_abs_pct": 1.023,
           "n": 36,
-          "ratio": 1.35
+          "ratio": 1.41
         },
         "notable": true,
-        "ratio": 1.31,
-        "sample_start": "2023-12-02",
+        "ratio": 1.5,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.65,
+          "median_abs_pct": 0.758,
           "n": 36,
-          "ratio": 1.31
+          "ratio": 1.5
         },
-        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.5x as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -1.138,
-          "median_pct": -1.805,
+          "excess_pct": -0.957,
+          "median_pct": -1.63,
           "n": 124
         },
-        "vol_notable": true,
+        "vol_notable": false,
         "vol_window": "full",
         "window": "recent"
       }
@@ -4326,21 +3740,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -4367,21 +3781,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.789,
+          "median_abs_pct": 0.772,
           "n": 36,
-          "ratio": 1.11
+          "ratio": 1.07
         },
         "notable": false,
-        "ratio": 1.1,
-        "sample_start": "2023-12-02",
+        "ratio": 1.08,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.547,
           "n": 36,
-          "ratio": 1.1
+          "ratio": 1.08
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.44,
+          "excess_pct": 0.446,
           "median_pct": -0.227,
           "n": 126
         },
@@ -4408,22 +3822,22 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.561,
+          "median_abs_pct": 0.581,
           "n": 39,
-          "ratio": 0.79
+          "ratio": 0.8
         },
         "notable": false,
-        "ratio": 1.13,
-        "sample_start": "2023-12-02",
+        "ratio": 1.15,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.562,
+          "median_abs_pct": 0.582,
           "n": 39,
-          "ratio": 1.13
+          "ratio": 1.15
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.583,
-          "median_pct": -0.084,
+          "excess_pct": 0.432,
+          "median_pct": -0.241,
           "n": 126
         },
         "vol_notable": false,
@@ -4465,19 +3879,19 @@
         "ndx": {
           "median_abs_pct": 0.882,
           "n": 24,
-          "ratio": 1.24
+          "ratio": 1.22
         },
         "notable": true,
-        "ratio": 1.43,
-        "sample_start": "2023-12-02",
+        "ratio": 1.4,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.707,
           "n": 24,
-          "ratio": 1.43
+          "ratio": 1.4
         },
         "summary": "Historically moves about 1.4x as much as a normal day. Implied volatility usually drops into it (-1.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -1.191,
+          "excess_pct": -1.185,
           "median_pct": -1.858,
           "n": 80
         },
@@ -4505,21 +3919,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -4563,23 +3977,23 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.642,
+          "median_abs_pct": 0.594,
           "n": 24,
-          "ratio": 0.9
+          "ratio": 0.82
         },
         "notable": true,
-        "ratio": 1.15,
-        "sample_start": "2023-12-02",
+        "ratio": 0.91,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.571,
+          "median_abs_pct": 0.458,
           "n": 24,
-          "ratio": 1.15
+          "ratio": 0.91
         },
-        "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.1% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.3% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.462,
-          "median_pct": -3.129,
-          "n": 47
+          "excess_pct": -2.632,
+          "median_pct": -3.305,
+          "n": 48
         },
         "vol_notable": true,
         "vol_window": "full",
@@ -4603,48 +4017,6 @@
     },
     {
       "all_day": false,
-      "bea_release_title": "GDP (Advance Estimate), 2nd Quarter 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-07-29",
-      "end_utc": "2027-07-29T13:00:00Z",
-      "event_type": "macro_release_gdp",
-      "id": "fred-gdp-2027-07-29",
-      "market_impact": "high",
-      "note": "First (advance) estimate of quarterly GDP from the BEA. The advance print is the market-moving one -- it is the first read on the quarter. Date from the published BEA schedule; FRED has not posted it yet.",
-      "release_variant": "advance",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-07-29T12:30:00Z",
-      "time_et": "08:30",
-      "title": "GDP (Advance Estimate)",
-      "typical_move": {
-        "move_notable": true,
-        "ndx": {
-          "median_abs_pct": 0.609,
-          "n": 36,
-          "ratio": 0.86
-        },
-        "notable": true,
-        "ratio": 0.81,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.402,
-          "n": 36,
-          "ratio": 0.81
-        },
-        "summary": "Historically moves less than a normal day (0.8x). Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
-        "vol_crush": {
-          "excess_pct": -1.135,
-          "median_pct": -1.802,
-          "n": 131
-        },
-        "vol_notable": true,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
       "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
       "date_et": "2027-07-29",
       "end_utc": "2027-07-29T13:00:00Z",
@@ -4662,64 +4034,23 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
-        },
-        "vol_notable": false,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "Personal Income and Outlays, June 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-07-29",
-      "end_utc": "2027-07-29T13:00:00Z",
-      "event_type": "macro_release_pce",
-      "id": "fred-pce-2027-07-29",
-      "market_impact": "high",
-      "note": "BEA report containing core PCE, the Fed's preferred inflation gauge. Watched closely into FOMC meetings. Date from the published BEA schedule; FRED has not posted it yet.",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-07-29T12:30:00Z",
-      "time_et": "08:30",
-      "title": "Personal Income \u0026 Outlays (PCE)",
-      "typical_move": {
-        "move_notable": false,
-        "ndx": {
-          "median_abs_pct": 0.718,
-          "n": 35,
-          "ratio": 1.01
-        },
-        "notable": false,
-        "ratio": 1.05,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.523,
-          "n": 35,
-          "ratio": 1.05
-        },
-        "summary": "Historically moves about as much as a normal day.",
-        "vol_crush": {
-          "excess_pct": 0.037,
-          "median_pct": -0.63,
-          "n": 118
         },
         "vol_notable": false,
         "vol_window": "full",
@@ -4792,21 +4123,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -4833,21 +4164,21 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 1.221,
+          "median_abs_pct": 1.285,
           "n": 35,
-          "ratio": 1.72
+          "ratio": 1.78
         },
         "notable": true,
-        "ratio": 1.48,
-        "sample_start": "2023-12-02",
+        "ratio": 1.65,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.734,
+          "median_abs_pct": 0.834,
           "n": 35,
-          "ratio": 1.48
+          "ratio": 1.65
         },
-        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.6x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.315,
+          "excess_pct": -2.309,
           "median_pct": -2.982,
           "n": 118
         },
@@ -4874,21 +4205,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.789,
+          "median_abs_pct": 0.772,
           "n": 36,
-          "ratio": 1.11
+          "ratio": 1.07
         },
         "notable": false,
-        "ratio": 1.1,
-        "sample_start": "2023-12-02",
+        "ratio": 1.08,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.547,
           "n": 36,
-          "ratio": 1.1
+          "ratio": 1.08
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.44,
+          "excess_pct": 0.446,
           "median_pct": -0.227,
           "n": 126
         },
@@ -4915,25 +4246,25 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 0.959,
+          "median_abs_pct": 1.023,
           "n": 36,
-          "ratio": 1.35
+          "ratio": 1.41
         },
         "notable": true,
-        "ratio": 1.31,
-        "sample_start": "2023-12-02",
+        "ratio": 1.5,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.65,
+          "median_abs_pct": 0.758,
           "n": 36,
-          "ratio": 1.31
+          "ratio": 1.5
         },
-        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.5x as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -1.138,
-          "median_pct": -1.805,
+          "excess_pct": -0.957,
+          "median_pct": -1.63,
           "n": 124
         },
-        "vol_notable": true,
+        "vol_notable": false,
         "vol_window": "full",
         "window": "recent"
       }
@@ -4957,21 +4288,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -4998,22 +4329,22 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.561,
+          "median_abs_pct": 0.581,
           "n": 39,
-          "ratio": 0.79
+          "ratio": 0.8
         },
         "notable": false,
-        "ratio": 1.13,
-        "sample_start": "2023-12-02",
+        "ratio": 1.15,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.562,
+          "median_abs_pct": 0.582,
           "n": 39,
-          "ratio": 1.13
+          "ratio": 1.15
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.583,
-          "median_pct": -0.084,
+          "excess_pct": 0.432,
+          "median_pct": -0.241,
           "n": 126
         },
         "vol_notable": false,
@@ -5071,21 +4402,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -5114,106 +4445,23 @@
         "ndx": {
           "median_abs_pct": 0.882,
           "n": 24,
-          "ratio": 1.24
+          "ratio": 1.22
         },
         "notable": true,
-        "ratio": 1.43,
-        "sample_start": "2023-12-02",
+        "ratio": 1.4,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.707,
           "n": 24,
-          "ratio": 1.43
+          "ratio": 1.4
         },
         "summary": "Historically moves about 1.4x as much as a normal day. Implied volatility usually drops into it (-1.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -1.191,
+          "excess_pct": -1.185,
           "median_pct": -1.858,
           "n": 80
         },
         "vol_notable": true,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "GDP (Second Estimate) and Corporate Profits, 2nd Quarter 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-08-25",
-      "end_utc": "2027-08-25T13:00:00Z",
-      "event_type": "macro_release_gdp",
-      "id": "fred-gdp-2027-08-25",
-      "market_impact": "medium",
-      "note": "Second estimate of quarterly GDP, incorporating more complete source data. Revisions are usually small and the reaction is muted. Date from the published BEA schedule; FRED has not posted it yet.",
-      "release_variant": "second",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-08-25T12:30:00Z",
-      "time_et": "08:30",
-      "title": "GDP (Second Estimate)",
-      "typical_move": {
-        "move_notable": true,
-        "ndx": {
-          "median_abs_pct": 0.609,
-          "n": 36,
-          "ratio": 0.86
-        },
-        "notable": true,
-        "ratio": 0.81,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.402,
-          "n": 36,
-          "ratio": 0.81
-        },
-        "summary": "Historically moves less than a normal day (0.8x). Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
-        "vol_crush": {
-          "excess_pct": -1.135,
-          "median_pct": -1.802,
-          "n": 131
-        },
-        "vol_notable": true,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "Personal Income and Outlays, July 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-08-25",
-      "end_utc": "2027-08-25T13:00:00Z",
-      "event_type": "macro_release_pce",
-      "id": "fred-pce-2027-08-25",
-      "market_impact": "high",
-      "note": "BEA report containing core PCE, the Fed's preferred inflation gauge. Watched closely into FOMC meetings. Date from the published BEA schedule; FRED has not posted it yet.",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-08-25T12:30:00Z",
-      "time_et": "08:30",
-      "title": "Personal Income \u0026 Outlays (PCE)",
-      "typical_move": {
-        "move_notable": false,
-        "ndx": {
-          "median_abs_pct": 0.718,
-          "n": 35,
-          "ratio": 1.01
-        },
-        "notable": false,
-        "ratio": 1.05,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.523,
-          "n": 35,
-          "ratio": 1.05
-        },
-        "summary": "Historically moves about as much as a normal day.",
-        "vol_crush": {
-          "excess_pct": 0.037,
-          "median_pct": -0.63,
-          "n": 118
-        },
-        "vol_notable": false,
         "vol_window": "full",
         "window": "recent"
       }
@@ -5237,21 +4485,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -5295,21 +4543,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -5336,21 +4584,21 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 1.221,
+          "median_abs_pct": 1.285,
           "n": 35,
-          "ratio": 1.72
+          "ratio": 1.78
         },
         "notable": true,
-        "ratio": 1.48,
-        "sample_start": "2023-12-02",
+        "ratio": 1.65,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.734,
+          "median_abs_pct": 0.834,
           "n": 35,
-          "ratio": 1.48
+          "ratio": 1.65
         },
-        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.6x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.315,
+          "excess_pct": -2.309,
           "median_pct": -2.982,
           "n": 118
         },
@@ -5432,21 +4680,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -5473,21 +4721,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.789,
+          "median_abs_pct": 0.772,
           "n": 36,
-          "ratio": 1.11
+          "ratio": 1.07
         },
         "notable": false,
-        "ratio": 1.1,
-        "sample_start": "2023-12-02",
+        "ratio": 1.08,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.547,
           "n": 36,
-          "ratio": 1.1
+          "ratio": 1.08
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.44,
+          "excess_pct": 0.446,
           "median_pct": -0.227,
           "n": 126
         },
@@ -5552,25 +4800,25 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 0.959,
+          "median_abs_pct": 1.023,
           "n": 36,
-          "ratio": 1.35
+          "ratio": 1.41
         },
         "notable": true,
-        "ratio": 1.31,
-        "sample_start": "2023-12-02",
+        "ratio": 1.5,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.65,
+          "median_abs_pct": 0.758,
           "n": 36,
-          "ratio": 1.31
+          "ratio": 1.5
         },
-        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.5x as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -1.138,
-          "median_pct": -1.805,
+          "excess_pct": -0.957,
+          "median_pct": -1.63,
           "n": 124
         },
-        "vol_notable": true,
+        "vol_notable": false,
         "vol_window": "full",
         "window": "recent"
       }
@@ -5609,23 +4857,23 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.642,
+          "median_abs_pct": 0.594,
           "n": 24,
-          "ratio": 0.9
+          "ratio": 0.82
         },
         "notable": true,
-        "ratio": 1.15,
-        "sample_start": "2023-12-02",
+        "ratio": 0.91,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.571,
+          "median_abs_pct": 0.458,
           "n": 24,
-          "ratio": 1.15
+          "ratio": 0.91
         },
-        "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.1% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.3% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.462,
-          "median_pct": -3.129,
-          "n": 47
+          "excess_pct": -2.632,
+          "median_pct": -3.305,
+          "n": 48
         },
         "vol_notable": true,
         "vol_window": "full",
@@ -5666,21 +4914,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -5707,22 +4955,22 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.561,
+          "median_abs_pct": 0.581,
           "n": 39,
-          "ratio": 0.79
+          "ratio": 0.8
         },
         "notable": false,
-        "ratio": 1.13,
-        "sample_start": "2023-12-02",
+        "ratio": 1.15,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.562,
+          "median_abs_pct": 0.582,
           "n": 39,
-          "ratio": 1.13
+          "ratio": 1.15
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.583,
-          "median_pct": -0.084,
+          "excess_pct": 0.432,
+          "median_pct": -0.241,
           "n": 126
         },
         "vol_notable": false,
@@ -5788,67 +5036,25 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
         "vol_notable": false,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 2nd Quarter 2027; State Consumer Spending, 2026",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-09-30",
-      "end_utc": "2027-09-30T13:00:00Z",
-      "event_type": "macro_release_gdp",
-      "id": "fred-gdp-2027-09-30",
-      "market_impact": "low",
-      "note": "Third estimate of quarterly GDP. The quarter is three months stale by now; this rarely moves index futures. Date from the published BEA schedule; FRED has not posted it yet.",
-      "release_variant": "third",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-09-30T12:30:00Z",
-      "time_et": "08:30",
-      "title": "GDP (Third Estimate)",
-      "typical_move": {
-        "move_notable": true,
-        "ndx": {
-          "median_abs_pct": 0.609,
-          "n": 36,
-          "ratio": 0.86
-        },
-        "notable": true,
-        "ratio": 0.81,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.402,
-          "n": 36,
-          "ratio": 0.81
-        },
-        "summary": "Historically moves less than a normal day (0.8x). Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
-        "vol_crush": {
-          "excess_pct": -1.135,
-          "median_pct": -1.802,
-          "n": 131
-        },
-        "vol_notable": true,
         "vol_window": "full",
         "window": "recent"
       }
@@ -5872,64 +5078,23 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
-        },
-        "vol_notable": false,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "Personal Income and Outlays, August 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-09-30",
-      "end_utc": "2027-09-30T13:00:00Z",
-      "event_type": "macro_release_pce",
-      "id": "fred-pce-2027-09-30",
-      "market_impact": "high",
-      "note": "BEA report containing core PCE, the Fed's preferred inflation gauge. Watched closely into FOMC meetings. Date from the published BEA schedule; FRED has not posted it yet.",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-09-30T12:30:00Z",
-      "time_et": "08:30",
-      "title": "Personal Income \u0026 Outlays (PCE)",
-      "typical_move": {
-        "move_notable": false,
-        "ndx": {
-          "median_abs_pct": 0.718,
-          "n": 35,
-          "ratio": 1.01
-        },
-        "notable": false,
-        "ratio": 1.05,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.523,
-          "n": 35,
-          "ratio": 1.05
-        },
-        "summary": "Historically moves about as much as a normal day.",
-        "vol_crush": {
-          "excess_pct": 0.037,
-          "median_pct": -0.63,
-          "n": 118
         },
         "vol_notable": false,
         "vol_window": "full",
@@ -6004,21 +5169,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -6045,21 +5210,21 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 1.221,
+          "median_abs_pct": 1.285,
           "n": 35,
-          "ratio": 1.72
+          "ratio": 1.78
         },
         "notable": true,
-        "ratio": 1.48,
-        "sample_start": "2023-12-02",
+        "ratio": 1.65,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.734,
+          "median_abs_pct": 0.834,
           "n": 35,
-          "ratio": 1.48
+          "ratio": 1.65
         },
-        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.6x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.315,
+          "excess_pct": -2.309,
           "median_pct": -2.982,
           "n": 118
         },
@@ -6086,25 +5251,25 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 0.959,
+          "median_abs_pct": 1.023,
           "n": 36,
-          "ratio": 1.35
+          "ratio": 1.41
         },
         "notable": true,
-        "ratio": 1.31,
-        "sample_start": "2023-12-02",
+        "ratio": 1.5,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.65,
+          "median_abs_pct": 0.758,
           "n": 36,
-          "ratio": 1.31
+          "ratio": 1.5
         },
-        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.5x as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -1.138,
-          "median_pct": -1.805,
+          "excess_pct": -0.957,
+          "median_pct": -1.63,
           "n": 124
         },
-        "vol_notable": true,
+        "vol_notable": false,
         "vol_window": "full",
         "window": "recent"
       }
@@ -6128,21 +5293,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -6169,21 +5334,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.789,
+          "median_abs_pct": 0.772,
           "n": 36,
-          "ratio": 1.11
+          "ratio": 1.07
         },
         "notable": false,
-        "ratio": 1.1,
-        "sample_start": "2023-12-02",
+        "ratio": 1.08,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.547,
           "n": 36,
-          "ratio": 1.1
+          "ratio": 1.08
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.44,
+          "excess_pct": 0.446,
           "median_pct": -0.227,
           "n": 126
         },
@@ -6210,22 +5375,22 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.561,
+          "median_abs_pct": 0.581,
           "n": 39,
-          "ratio": 0.79
+          "ratio": 0.8
         },
         "notable": false,
-        "ratio": 1.13,
-        "sample_start": "2023-12-02",
+        "ratio": 1.15,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.562,
+          "median_abs_pct": 0.582,
           "n": 39,
-          "ratio": 1.13
+          "ratio": 1.15
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.583,
-          "median_pct": -0.084,
+          "excess_pct": 0.432,
+          "median_pct": -0.241,
           "n": 126
         },
         "vol_notable": false,
@@ -6253,19 +5418,19 @@
         "ndx": {
           "median_abs_pct": 0.882,
           "n": 24,
-          "ratio": 1.24
+          "ratio": 1.22
         },
         "notable": true,
-        "ratio": 1.43,
-        "sample_start": "2023-12-02",
+        "ratio": 1.4,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.707,
           "n": 24,
-          "ratio": 1.43
+          "ratio": 1.4
         },
         "summary": "Historically moves about 1.4x as much as a normal day. Implied volatility usually drops into it (-1.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -1.191,
+          "excess_pct": -1.185,
           "median_pct": -1.858,
           "n": 80
         },
@@ -6307,21 +5472,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -6365,23 +5530,23 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.642,
+          "median_abs_pct": 0.594,
           "n": 24,
-          "ratio": 0.9
+          "ratio": 0.82
         },
         "notable": true,
-        "ratio": 1.15,
-        "sample_start": "2023-12-02",
+        "ratio": 0.91,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.571,
+          "median_abs_pct": 0.458,
           "n": 24,
-          "ratio": 1.15
+          "ratio": 0.91
         },
-        "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.1% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.3% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.462,
-          "median_pct": -3.129,
-          "n": 47
+          "excess_pct": -2.632,
+          "median_pct": -3.305,
+          "n": 48
         },
         "vol_notable": true,
         "vol_window": "full",
@@ -6405,48 +5570,6 @@
     },
     {
       "all_day": false,
-      "bea_release_title": "GDP (Advance Estimate), 3rd Quarter 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-10-28",
-      "end_utc": "2027-10-28T13:00:00Z",
-      "event_type": "macro_release_gdp",
-      "id": "fred-gdp-2027-10-28",
-      "market_impact": "high",
-      "note": "First (advance) estimate of quarterly GDP from the BEA. The advance print is the market-moving one -- it is the first read on the quarter. Date from the published BEA schedule; FRED has not posted it yet.",
-      "release_variant": "advance",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-10-28T12:30:00Z",
-      "time_et": "08:30",
-      "title": "GDP (Advance Estimate)",
-      "typical_move": {
-        "move_notable": true,
-        "ndx": {
-          "median_abs_pct": 0.609,
-          "n": 36,
-          "ratio": 0.86
-        },
-        "notable": true,
-        "ratio": 0.81,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.402,
-          "n": 36,
-          "ratio": 0.81
-        },
-        "summary": "Historically moves less than a normal day (0.8x). Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
-        "vol_crush": {
-          "excess_pct": -1.135,
-          "median_pct": -1.802,
-          "n": 131
-        },
-        "vol_notable": true,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
       "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
       "date_et": "2027-10-28",
       "end_utc": "2027-10-28T13:00:00Z",
@@ -6464,64 +5587,23 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
-        },
-        "vol_notable": false,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "Personal Income and Outlays, September 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-10-28",
-      "end_utc": "2027-10-28T13:00:00Z",
-      "event_type": "macro_release_pce",
-      "id": "fred-pce-2027-10-28",
-      "market_impact": "high",
-      "note": "BEA report containing core PCE, the Fed's preferred inflation gauge. Watched closely into FOMC meetings. Date from the published BEA schedule; FRED has not posted it yet.",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-10-28T12:30:00Z",
-      "time_et": "08:30",
-      "title": "Personal Income \u0026 Outlays (PCE)",
-      "typical_move": {
-        "move_notable": false,
-        "ndx": {
-          "median_abs_pct": 0.718,
-          "n": 35,
-          "ratio": 1.01
-        },
-        "notable": false,
-        "ratio": 1.05,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.523,
-          "n": 35,
-          "ratio": 1.05
-        },
-        "summary": "Historically moves about as much as a normal day.",
-        "vol_crush": {
-          "excess_pct": 0.037,
-          "median_pct": -0.63,
-          "n": 118
         },
         "vol_notable": false,
         "vol_window": "full",
@@ -6594,21 +5676,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -6635,21 +5717,21 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 1.221,
+          "median_abs_pct": 1.285,
           "n": 35,
-          "ratio": 1.72
+          "ratio": 1.78
         },
         "notable": true,
-        "ratio": 1.48,
-        "sample_start": "2023-12-02",
+        "ratio": 1.65,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.734,
+          "median_abs_pct": 0.834,
           "n": 35,
-          "ratio": 1.48
+          "ratio": 1.65
         },
-        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.6x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.315,
+          "excess_pct": -2.309,
           "median_pct": -2.982,
           "n": 118
         },
@@ -6676,25 +5758,25 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 0.959,
+          "median_abs_pct": 1.023,
           "n": 36,
-          "ratio": 1.35
+          "ratio": 1.41
         },
         "notable": true,
-        "ratio": 1.31,
-        "sample_start": "2023-12-02",
+        "ratio": 1.5,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.65,
+          "median_abs_pct": 0.758,
           "n": 36,
-          "ratio": 1.31
+          "ratio": 1.5
         },
-        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.5x as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -1.138,
-          "median_pct": -1.805,
+          "excess_pct": -0.957,
+          "median_pct": -1.63,
           "n": 124
         },
-        "vol_notable": true,
+        "vol_notable": false,
         "vol_window": "full",
         "window": "recent"
       }
@@ -6718,21 +5800,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -6759,21 +5841,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.789,
+          "median_abs_pct": 0.772,
           "n": 36,
-          "ratio": 1.11
+          "ratio": 1.07
         },
         "notable": false,
-        "ratio": 1.1,
-        "sample_start": "2023-12-02",
+        "ratio": 1.08,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.547,
           "n": 36,
-          "ratio": 1.1
+          "ratio": 1.08
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.44,
+          "excess_pct": 0.446,
           "median_pct": -0.227,
           "n": 126
         },
@@ -6816,22 +5898,22 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.561,
+          "median_abs_pct": 0.581,
           "n": 39,
-          "ratio": 0.79
+          "ratio": 0.8
         },
         "notable": false,
-        "ratio": 1.13,
-        "sample_start": "2023-12-02",
+        "ratio": 1.15,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.562,
+          "median_abs_pct": 0.582,
           "n": 39,
-          "ratio": 1.13
+          "ratio": 1.15
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.583,
-          "median_pct": -0.084,
+          "excess_pct": 0.432,
+          "median_pct": -0.241,
           "n": 126
         },
         "vol_notable": false,
@@ -6904,23 +5986,23 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.642,
+          "median_abs_pct": 0.594,
           "n": 24,
-          "ratio": 0.9
+          "ratio": 0.82
         },
         "notable": true,
-        "ratio": 1.15,
-        "sample_start": "2023-12-02",
+        "ratio": 0.91,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.571,
+          "median_abs_pct": 0.458,
           "n": 24,
-          "ratio": 1.15
+          "ratio": 0.91
         },
-        "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.1% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.3% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.462,
-          "median_pct": -3.129,
-          "n": 47
+          "excess_pct": -2.632,
+          "median_pct": -3.305,
+          "n": 48
         },
         "vol_notable": true,
         "vol_window": "full",
@@ -6961,21 +6043,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -7004,63 +6086,21 @@
         "ndx": {
           "median_abs_pct": 0.882,
           "n": 24,
-          "ratio": 1.24
+          "ratio": 1.22
         },
         "notable": true,
-        "ratio": 1.43,
-        "sample_start": "2023-12-02",
+        "ratio": 1.4,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.707,
           "n": 24,
-          "ratio": 1.43
+          "ratio": 1.4
         },
         "summary": "Historically moves about 1.4x as much as a normal day. Implied volatility usually drops into it (-1.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -1.191,
+          "excess_pct": -1.185,
           "median_pct": -1.858,
           "n": 80
-        },
-        "vol_notable": true,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-11-24",
-      "end_utc": "2027-11-24T14:00:00Z",
-      "event_type": "macro_release_gdp",
-      "id": "fred-gdp-2027-11-24",
-      "market_impact": "medium",
-      "note": "Second estimate of quarterly GDP, incorporating more complete source data. Revisions are usually small and the reaction is muted. Date from the published BEA schedule; FRED has not posted it yet.",
-      "release_variant": "second",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-11-24T13:30:00Z",
-      "time_et": "08:30",
-      "title": "GDP (Second Estimate)",
-      "typical_move": {
-        "move_notable": true,
-        "ndx": {
-          "median_abs_pct": 0.609,
-          "n": 36,
-          "ratio": 0.86
-        },
-        "notable": true,
-        "ratio": 0.81,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.402,
-          "n": 36,
-          "ratio": 0.81
-        },
-        "summary": "Historically moves less than a normal day (0.8x). Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
-        "vol_crush": {
-          "excess_pct": -1.135,
-          "median_pct": -1.802,
-          "n": 131
         },
         "vol_notable": true,
         "vol_window": "full",
@@ -7086,64 +6126,23 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
-        },
-        "vol_notable": false,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "Personal Income and Outlays, October 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-11-24",
-      "end_utc": "2027-11-24T14:00:00Z",
-      "event_type": "macro_release_pce",
-      "id": "fred-pce-2027-11-24",
-      "market_impact": "high",
-      "note": "BEA report containing core PCE, the Fed's preferred inflation gauge. Watched closely into FOMC meetings. Date from the published BEA schedule; FRED has not posted it yet.",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-11-24T13:30:00Z",
-      "time_et": "08:30",
-      "title": "Personal Income \u0026 Outlays (PCE)",
-      "typical_move": {
-        "move_notable": false,
-        "ndx": {
-          "median_abs_pct": 0.718,
-          "n": 35,
-          "ratio": 1.01
-        },
-        "notable": false,
-        "ratio": 1.05,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.523,
-          "n": 35,
-          "ratio": 1.05
-        },
-        "summary": "Historically moves about as much as a normal day.",
-        "vol_crush": {
-          "excess_pct": 0.037,
-          "median_pct": -0.63,
-          "n": 118
         },
         "vol_notable": false,
         "vol_window": "full",
@@ -7217,21 +6216,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -7258,21 +6257,21 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 1.221,
+          "median_abs_pct": 1.285,
           "n": 35,
-          "ratio": 1.72
+          "ratio": 1.78
         },
         "notable": true,
-        "ratio": 1.48,
-        "sample_start": "2023-12-02",
+        "ratio": 1.65,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.734,
+          "median_abs_pct": 0.834,
           "n": 35,
-          "ratio": 1.48
+          "ratio": 1.65
         },
-        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.6x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -2.315,
+          "excess_pct": -2.309,
           "median_pct": -2.982,
           "n": 118
         },
@@ -7355,21 +6354,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -7396,25 +6395,25 @@
       "typical_move": {
         "move_notable": true,
         "ndx": {
-          "median_abs_pct": 0.959,
+          "median_abs_pct": 1.023,
           "n": 36,
-          "ratio": 1.35
+          "ratio": 1.41
         },
         "notable": true,
-        "ratio": 1.31,
-        "sample_start": "2023-12-02",
+        "ratio": 1.5,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.65,
+          "median_abs_pct": 0.758,
           "n": 36,
-          "ratio": 1.31
+          "ratio": 1.5
         },
-        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.5x as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -1.138,
-          "median_pct": -1.805,
+          "excess_pct": -0.957,
+          "median_pct": -1.63,
           "n": 124
         },
-        "vol_notable": true,
+        "vol_notable": false,
         "vol_window": "full",
         "window": "recent"
       }
@@ -7459,21 +6458,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.789,
+          "median_abs_pct": 0.772,
           "n": 36,
-          "ratio": 1.11
+          "ratio": 1.07
         },
         "notable": false,
-        "ratio": 1.1,
-        "sample_start": "2023-12-02",
+        "ratio": 1.08,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.547,
           "n": 36,
-          "ratio": 1.1
+          "ratio": 1.08
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.44,
+          "excess_pct": 0.446,
           "median_pct": -0.227,
           "n": 126
         },
@@ -7500,22 +6499,22 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.561,
+          "median_abs_pct": 0.581,
           "n": 39,
-          "ratio": 0.79
+          "ratio": 0.8
         },
         "notable": false,
-        "ratio": 1.13,
-        "sample_start": "2023-12-02",
+        "ratio": 1.15,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.562,
+          "median_abs_pct": 0.582,
           "n": 39,
-          "ratio": 1.13
+          "ratio": 1.15
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": 0.583,
-          "median_pct": -0.084,
+          "excess_pct": 0.432,
+          "median_pct": -0.241,
           "n": 126
         },
         "vol_notable": false,
@@ -7542,21 +6541,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -7620,89 +6619,6 @@
     },
     {
       "all_day": false,
-      "bea_release_title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-12-22",
-      "end_utc": "2027-12-22T14:00:00Z",
-      "event_type": "macro_release_gdp",
-      "id": "fred-gdp-2027-12-22",
-      "market_impact": "low",
-      "note": "Third estimate of quarterly GDP. The quarter is three months stale by now; this rarely moves index futures. Date from the published BEA schedule; FRED has not posted it yet.",
-      "release_variant": "third",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-12-22T13:30:00Z",
-      "time_et": "08:30",
-      "title": "GDP (Third Estimate)",
-      "typical_move": {
-        "move_notable": true,
-        "ndx": {
-          "median_abs_pct": 0.609,
-          "n": 36,
-          "ratio": 0.86
-        },
-        "notable": true,
-        "ratio": 0.81,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.402,
-          "n": 36,
-          "ratio": 0.81
-        },
-        "summary": "Historically moves less than a normal day (0.8x). Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
-        "vol_crush": {
-          "excess_pct": -1.135,
-          "median_pct": -1.802,
-          "n": 131
-        },
-        "vol_notable": true,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
-      "bea_release_title": "Personal Income and Outlays, November 2027",
-      "confirmed_by": "bea.gov",
-      "date_et": "2027-12-22",
-      "end_utc": "2027-12-22T14:00:00Z",
-      "event_type": "macro_release_pce",
-      "id": "fred-pce-2027-12-22",
-      "market_impact": "high",
-      "note": "BEA report containing core PCE, the Fed's preferred inflation gauge. Watched closely into FOMC meetings. Date from the published BEA schedule; FRED has not posted it yet.",
-      "source": "BEA schedule",
-      "source_url": "https://www.bea.gov/news/schedule",
-      "start_utc": "2027-12-22T13:30:00Z",
-      "time_et": "08:30",
-      "title": "Personal Income \u0026 Outlays (PCE)",
-      "typical_move": {
-        "move_notable": false,
-        "ndx": {
-          "median_abs_pct": 0.718,
-          "n": 35,
-          "ratio": 1.01
-        },
-        "notable": false,
-        "ratio": 1.05,
-        "sample_start": "2023-12-02",
-        "spx": {
-          "median_abs_pct": 0.523,
-          "n": 35,
-          "ratio": 1.05
-        },
-        "summary": "Historically moves about as much as a normal day.",
-        "vol_crush": {
-          "excess_pct": 0.037,
-          "median_pct": -0.63,
-          "n": 118
-        },
-        "vol_notable": false,
-        "vol_window": "full",
-        "window": "recent"
-      }
-    },
-    {
-      "all_day": false,
       "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
       "date_et": "2027-12-23",
       "end_utc": "2027-12-23T14:00:00Z",
@@ -7720,21 +6636,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -7778,21 +6694,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -7850,21 +6766,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -7890,21 +6806,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -7946,21 +6862,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -7989,19 +6905,19 @@
         "ndx": {
           "median_abs_pct": 0.882,
           "n": 24,
-          "ratio": 1.24
+          "ratio": 1.22
         },
         "notable": true,
-        "ratio": 1.43,
-        "sample_start": "2023-12-02",
+        "ratio": 1.4,
+        "sample_start": "2024-01-02",
         "spx": {
           "median_abs_pct": 0.707,
           "n": 24,
-          "ratio": 1.43
+          "ratio": 1.4
         },
         "summary": "Historically moves about 1.4x as much as a normal day. Implied volatility usually drops into it (-1.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "vol_crush": {
-          "excess_pct": -1.191,
+          "excess_pct": -1.185,
           "median_pct": -1.858,
           "n": 80
         },
@@ -8027,21 +6943,21 @@
       "typical_move": {
         "move_notable": false,
         "ndx": {
-          "median_abs_pct": 0.69,
-          "n": 149,
-          "ratio": 0.97
+          "median_abs_pct": 0.717,
+          "n": 150,
+          "ratio": 0.99
         },
         "notable": false,
-        "ratio": 1.03,
-        "sample_start": "2023-12-02",
+        "ratio": 1.02,
+        "sample_start": "2024-01-02",
         "spx": {
-          "median_abs_pct": 0.51,
+          "median_abs_pct": 0.514,
           "n": 149,
-          "ratio": 1.03
+          "ratio": 1.02
         },
         "summary": "Historically moves about as much as a normal day.",
         "vol_crush": {
-          "excess_pct": -0.006,
+          "excess_pct": 0,
           "median_pct": -0.673,
           "n": 519
         },
@@ -8049,9 +6965,25 @@
         "vol_window": "full",
         "window": "recent"
       }
+    },
+    {
+      "all_day": false,
+      "approximate": true,
+      "computed": true,
+      "date_et": "2028-02-01",
+      "end_utc": "2028-02-01T15:30:00Z",
+      "event_type": "ism_manufacturing_pmi",
+      "id": "ism-manufacturing-pmi-2028-02-01",
+      "market_impact": "high",
+      "note": "Purchasing managers' index for manufacturing, normally released on the first business day of the month at 10:00am ET. A sub-50 print reads as contraction. Date is estimated from ISM's usual pattern -- confirm against ism.ws before trading it.",
+      "source": "computed",
+      "source_url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-report-on-business/",
+      "start_utc": "2028-02-01T15:00:00Z",
+      "time_et": "10:00",
+      "title": "ISM Manufacturing PMI (estimated)"
     }
   ],
-  "generated_at_utc": "2026-12-31T17:20:21Z",
+  "generated_at_utc": "2027-01-01T17:35:42Z",
   "market_hours": {
     "equities": {
       "afterhours_close": "20:00",
@@ -8105,46 +7037,46 @@
     "baseline": {
       "NDX": {
         "max_abs_pct": 12.193,
-        "mean_abs_pct": 1.009,
-        "median_abs_pct": 0.717,
-        "n": 2512,
-        "p90_abs_pct": 2.231,
-        "share_up": 0.565
+        "mean_abs_pct": 1.016,
+        "median_abs_pct": 0.723,
+        "n": 2513,
+        "p90_abs_pct": 2.238,
+        "share_up": 0.564
       },
       "SPX": {
         "max_abs_pct": 11.984,
-        "mean_abs_pct": 0.744,
-        "median_abs_pct": 0.507,
+        "mean_abs_pct": 0.748,
+        "median_abs_pct": 0.51,
         "n": 2511,
-        "p90_abs_pct": 1.615,
-        "share_up": 0.547
+        "p90_abs_pct": 1.62,
+        "share_up": 0.546
       }
     },
     "caveat": "Past behaviour over a limited sample. Not a forecast, not investment advice, and no indication of direction.",
-    "generated_at_utc": "2026-12-01T23:19:34Z",
+    "generated_at_utc": "2027-01-01T13:18:37Z",
     "indices": {
       "NDX": "Nasdaq 100",
       "SPX": "S\u0026P 500"
     },
     "method": "Absolute close-to-close percentage change of the index on each historical occurrence of the event. ratio_to_baseline compares the mean absolute move on those days with the mean absolute move on every trading day in the same period.",
     "recent_sample_period": {
-      "end": "2026-12-01",
-      "start": "2023-12-02"
+      "end": "2027-01-01",
+      "start": "2024-01-02"
     },
     "sample_period": {
-      "end": "2026-12-01",
-      "start": "2016-12-01"
+      "end": "2027-01-01",
+      "start": "2017-01-01"
     },
     "vix_baseline": {
-      "mean_pct": 0.356,
-      "median_pct": -0.667,
-      "n": 2546,
-      "share_falling": 0.547
+      "mean_pct": 0.349,
+      "median_pct": -0.673,
+      "n": 2547,
+      "share_falling": 0.548
     },
     "vix_source": "Cboe daily VIX history (cboe.com), used for the vol-crush measure."
   },
   "window": {
-    "end": "2028-01-31",
-    "start": "2026-12-31"
+    "end": "2028-02-01",
+    "start": "2027-01-01"
   }
 }
