@@ -16,6 +16,7 @@ import {
   Card,
   CardContent,
   CardHeader,
+  CardTitle,
 } from "@/components/ui/card"
 import { getDateTimeFormatter } from "@/lib/intl-formatters"
 import { fetchJsonWithUserCache } from "@/lib/user-data-cache"
@@ -59,8 +60,20 @@ type SortKey =
 const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 const reverseIpoPeriods = ["10D", "25D", "30D", "90D", "180D", "12M", "15M"]
 
+type IpoRecord = {
+  cik?: unknown
+  exchange?: unknown
+  filing_date?: unknown
+  listing_date?: unknown
+  name?: unknown
+  priced_date?: unknown
+  status?: unknown
+  ticker?: unknown
+}
+
+type IpoCalendarFile = { rows?: IpoRecord[] }
+
 export function EarningsPage() {
-  const [ipoMode, setIpoMode] = useState<"reverse-ipo" | "now-upcoming">("now-upcoming")
   const [reverseIpoPeriod, setReverseIpoPeriod] = useState("30D")
   const [ipoMonthOffset, setIpoMonthOffset] = useState(0)
   const [ipoSelectedDate, setIpoSelectedDate] = useState(fallbackEarnings.today)
@@ -75,6 +88,9 @@ export function EarningsPage() {
   const [monthOffset, setMonthOffset] = useState(0)
   const [sortKey, setSortKey] = useState<SortKey>("marketCap")
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc")
+  const [historicalIpos, setHistoricalIpos] = useState<IpoRecord[]>([])
+  const [historicalIpoError, setHistoricalIpoError] = useState("")
+  const [ipoLoading, setIpoLoading] = useState(true)
 
   const days = mode === "earnings"
     ? combineEarningsDays(data.days, data.upcoming ?? [])
@@ -106,7 +122,9 @@ export function EarningsPage() {
     year: "numeric",
     timeZone: "UTC",
   }).format(ipoMonth)
-  const ipoCalendarDays = getCalendarDays(ipoMonth, [], "earnings", week)
+  const ipoCalendarDays = getIpoCalendarDays(ipoMonth, historicalIpos, reverseIpoPeriod)
+  const selectedIpoSourceDate = ipoSourceDate(ipoSelectedDate, reverseIpoPeriod)
+  const selectedIpoRows = historicalIpos.filter((row) => ipoString(row.listing_date) === selectedIpoSourceDate)
 
   const loadEarnings = useCallback(async (forceRefresh = false) => {
     const payload = await fetchJsonWithUserCache<{
@@ -179,6 +197,28 @@ export function EarningsPage() {
     }, 0)
     return () => window.clearTimeout(timer)
   }, [checkForPriceUpdates])
+
+  useEffect(() => {
+    let cancelled = false
+    const loadIpoFiles = async () => {
+      const results = await Promise.allSettled([
+        fetchJsonWithUserCache<IpoCalendarFile>("/api/published-data?path=ipo-calendar-historical.json", { ttlMs: 60_000 }),
+      ])
+      if (cancelled) return
+
+      const historical = results[0]
+      if (historical.status === "fulfilled") {
+        setHistoricalIpos(Array.isArray(historical.value.rows) ? historical.value.rows : [])
+      } else {
+        setHistoricalIpoError(historical.reason instanceof Error ? historical.reason.message : "Historical IPO data could not be loaded.")
+      }
+
+      setIpoLoading(false)
+    }
+
+    void loadIpoFiles()
+    return () => { cancelled = true }
+  }, [])
 
   function changeMode(value: string) {
     const nextMode = value as EarningsMode
@@ -332,64 +372,66 @@ export function EarningsPage() {
       </div>
       <Card className="h-full min-h-128 xl:col-start-2 xl:row-start-1">
         <CardHeader className="border-b">
-          <Tabs
-            className="pt-3"
-            value={ipoMode}
-            onValueChange={(value) => {
-              if (value === "reverse-ipo" || value === "now-upcoming") setIpoMode(value)
-            }}
-          >
+          <Tabs className="pt-3" value="reverse-ipo">
             <TabsList aria-label="IPO view">
               <TabsTrigger value="reverse-ipo">Reverse IPO</TabsTrigger>
-              <TabsTrigger value="now-upcoming">Now &amp; Upcoming</TabsTrigger>
             </TabsList>
           </Tabs>
         </CardHeader>
         <CardContent className="flex-1 space-y-4 pt-4">
-          {ipoMode === "reverse-ipo" && (
-            <div className="flex flex-wrap gap-1 rounded-lg bg-muted p-1" aria-label="Reverse IPO period">
-              {reverseIpoPeriods.map((period) => (
-                <Button
-                  key={period}
-                  variant={reverseIpoPeriod === period ? "default" : "ghost"}
-                  size="sm"
-                  aria-pressed={reverseIpoPeriod === period}
-                  onClick={() => setReverseIpoPeriod(period)}
-                >
-                  {period}
+          {ipoLoading ? (
+            <p className="text-sm text-muted-foreground" role="status">Loading IPO data…</p>
+          ) : historicalIpoError ? (
+            <p className="text-sm text-destructive" role="alert">{historicalIpoError}</p>
+          ) : (
+            <>
+              <div className="flex flex-wrap gap-1 rounded-lg bg-muted p-1" aria-label="Reverse IPO period">
+                {reverseIpoPeriods.map((period) => (
+                  <Button
+                    key={period}
+                    variant={reverseIpoPeriod === period ? "default" : "ghost"}
+                    size="sm"
+                    aria-pressed={reverseIpoPeriod === period}
+                    onClick={() => setReverseIpoPeriod(period)}
+                  >
+                    {period}
+                  </Button>
+                ))}
+              </div>
+              <div className="flex items-center justify-between">
+                <Button variant="outline" size="icon-sm" aria-label="Previous IPO month" onClick={() => setIpoMonthOffset((offset) => offset - 1)}>
+                  <ChevronLeftIcon />
                 </Button>
-              ))}
-            </div>
+                <h2 className="font-heading font-semibold">{ipoMonthLabel}</h2>
+                <Button variant="outline" size="icon-sm" aria-label="Next IPO month" onClick={() => setIpoMonthOffset((offset) => offset + 1)}>
+                  <ChevronRightIcon />
+                </Button>
+              </div>
+              <div className="grid grid-cols-7 gap-1 text-center text-xs text-muted-foreground">
+                {dayNames.map((name) => <div key={name} className="py-2">{name}</div>)}
+                {ipoCalendarDays.map((day) => day.day == null ? (
+                  <div key={day.date} className="min-h-16" />
+                ) : (
+                  <button
+                    key={day.date}
+                    type="button"
+                    aria-pressed={day.date === ipoSelectedDate}
+                    aria-label={`Select IPO calendar date ${day.date}; ${day.rows.length} IPOs listed on ${ipoSourceDate(day.date, reverseIpoPeriod)}`}
+                    onClick={() => {
+                      setIpoSelectedDate(day.date)
+                      setShowSelectedDayTemplate(true)
+                    }}
+                    className={`min-h-16 rounded-lg border p-2 text-start transition-colors hover:bg-muted ${day.date === ipoSelectedDate ? "border-primary bg-primary/15 ring-2 ring-primary/40" : day.date === data.today ? "border-amber-400/80 ring-1 ring-amber-400/40" : "border-border/60"}`}
+                  >
+                    <span className="flex items-center justify-between gap-1 font-medium"><span>{day.day}</span></span>
+                    <span className={`mt-2 block text-xs ${day.rows.length ? "font-semibold text-primary" : "text-muted-foreground"}`}>
+                      {day.rows.length || "—"}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </>
           )}
-          <div className="flex items-center justify-between">
-            <Button variant="outline" size="icon-sm" aria-label="Previous IPO month" onClick={() => setIpoMonthOffset((offset) => offset - 1)}>
-              <ChevronLeftIcon />
-            </Button>
-            <h2 className="font-heading font-semibold">{ipoMonthLabel}</h2>
-            <Button variant="outline" size="icon-sm" aria-label="Next IPO month" onClick={() => setIpoMonthOffset((offset) => offset + 1)}>
-              <ChevronRightIcon />
-            </Button>
-          </div>
-          <div className="grid grid-cols-7 gap-1 text-center text-xs text-muted-foreground">
-            {dayNames.map((name) => <div key={name} className="py-2">{name}</div>)}
-            {ipoCalendarDays.map((day) => day.day == null ? (
-              <div key={day.date} className="min-h-16" />
-            ) : (
-              <button
-                key={day.date}
-                type="button"
-                aria-pressed={day.date === ipoSelectedDate}
-                aria-label={`Select IPO calendar date ${day.date}`}
-                onClick={() => {
-                  setIpoSelectedDate(day.date)
-                  setShowSelectedDayTemplate(true)
-                }}
-                className={`min-h-16 rounded-lg border p-2 text-start transition-colors hover:bg-muted ${day.date === ipoSelectedDate ? "border-primary bg-primary/15 ring-2 ring-primary/40" : day.date === data.today ? "border-amber-400/80 ring-1 ring-amber-400/40" : "border-border/60"}`}
-              >
-                <span className="font-medium">{day.day}</span>
-              </button>
-            ))}
-          </div>
         </CardContent>
       </Card>
       <Card className="xl:col-span-2 xl:row-start-2">
@@ -523,14 +565,114 @@ export function EarningsPage() {
         </CardContent>
       </Card>
       {showSelectedDayTemplate && (
-        <div
-          className="min-h-32 rounded-lg border border-border/60 xl:col-span-2"
-          aria-label={`Empty section for selected calendar date ${ipoSelectedDate}`}
-        />
+        <Card className="min-h-32 xl:col-span-2">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm">
+              {formatDate(selectedIpoSourceDate)}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            {selectedIpoRows.length > 0 ? selectedIpoRows.map((row, index) => (
+              <IpoSummaryRow key={`${ipoString(row.cik) || ipoString(row.ticker) || ipoString(row.name)}-${index}`} row={row} />
+            )) : <p className="text-sm text-muted-foreground">No IPOs match this date.</p>}
+          </CardContent>
+        </Card>
       )}
       </div>
     </div>
   )
+}
+
+function IpoSummaryRow({ row }: { row: IpoRecord }) {
+  const ticker = ipoString(row.ticker)
+  const name = ipoString(row.name) || ticker || ipoString(row.cik) || "Unnamed IPO"
+  const exchange = ipoString(row.exchange)
+  const status = ipoString(row.status) || "unknown"
+  const listingDate = ipoString(row.listing_date)
+  const pricedDate = ipoString(row.priced_date)
+  const filingDate = ipoString(row.filing_date)
+  return (
+    <div className="flex items-start justify-between gap-3 py-2">
+      <div className="flex min-w-0 items-center gap-2">
+        {ticker ? (
+          <TradingViewCompanyHoverCard
+            ticker={ticker}
+            exchange={exchange || undefined}
+            triggerClassName="shrink-0 truncate text-xs text-muted-foreground"
+          >
+            {[ticker, exchange].filter(Boolean).join(" · ")}
+          </TradingViewCompanyHoverCard>
+        ) : (
+          <p className="shrink-0 truncate text-xs text-muted-foreground">
+            {filingDate ? `Filed ${formatIpoDate(filingDate)}` : "Registration"}
+          </p>
+        )}
+        <p className="min-w-0 truncate text-sm font-medium" title={name}>{name}</p>
+        {!listingDate && !pricedDate && filingDate && (
+          <p className="mt-1 text-xs text-muted-foreground">Listing date not announced · filed {formatIpoDate(filingDate)}</p>
+        )}
+      </div>
+      <div className="shrink-0 text-end">
+        <Badge variant={status === "listed" ? "outline" : "secondary"} className="capitalize">{status}</Badge>
+      </div>
+    </div>
+  )
+}
+
+function ipoString(value: unknown) {
+  if (typeof value !== "string") return ""
+  const text = value.trim()
+  return text.startsWith("This field is available") ? "" : text
+}
+
+function formatIpoDate(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return value
+  return getDateTimeFormatter("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${value}T12:00:00Z`))
+}
+
+function ipoSourceDate(calendarDate: string, period: string) {
+  const date = new Date(`${calendarDate}T12:00:00Z`)
+  const value = Number.parseInt(period, 10)
+  if (period.endsWith("D")) {
+    date.setUTCDate(date.getUTCDate() - value)
+  } else {
+    const day = date.getUTCDate()
+    date.setUTCDate(1)
+    date.setUTCMonth(date.getUTCMonth() - value)
+    const lastDay = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate()
+    date.setUTCDate(Math.min(day, lastDay))
+  }
+  return date.toISOString().slice(0, 10)
+}
+
+function getIpoCalendarDays(
+  month: Date,
+  rows: IpoRecord[],
+  period: string
+) {
+  const first = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth(), 1))
+  const count = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + 1, 0)).getUTCDate()
+  const byDate = new Map<string, IpoRecord[]>()
+  for (const row of rows) {
+    const date = ipoString(row.listing_date)
+    if (!date) continue
+    const dateRows = byDate.get(date) ?? []
+    dateRows.push(row)
+    byDate.set(date, dateRows)
+  }
+  return [
+    ...Array.from({ length: first.getUTCDay() }, (_, index) => ({ date: `empty-${index}`, day: null, rows: [] as IpoRecord[] })),
+    ...Array.from({ length: count }, (_, index) => {
+      const date = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth(), index + 1)).toISOString().slice(0, 10)
+      const sourceDate = ipoSourceDate(date, period)
+      return { date, day: index + 1, rows: byDate.get(sourceDate) ?? [] }
+    }),
+  ]
 }
 
 function EarningsTableRow({ row, rank }: { row: EarningsRow; rank: number }) {
