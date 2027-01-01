@@ -28,7 +28,10 @@ func runIPOCalendar() error {
 	defer cancel()
 
 	byID := make(map[string]map[string]any)
-	for _, dateField := range []string{"listing_date", "filing_date", ""} {
+	// Keep every query within the free API plan's 24-month history window.
+	// An unbounded "current calendar" request is treated as a full-history
+	// query by API Ninjas and fails with HTTP 400 on free accounts.
+	for _, dateField := range []string{"listing_date", "filing_date"} {
 		rows, err := fetchIPOCalendarRange(ctx, key, start, today, dateField)
 		if err != nil {
 			return err
@@ -57,7 +60,7 @@ func runIPOCalendar() error {
 	if err := atomicJSON("data/ipo-calendar.json", result); err != nil {
 		return err
 	}
-	fmt.Printf("Wrote %d IPO records for %s through today, including current registrations.\n", len(rows), start)
+	fmt.Printf("Wrote %d IPO records with listing or filing dates from %s through today.\n", len(rows), start)
 	return nil
 }
 
@@ -70,13 +73,9 @@ func fetchIPOCalendarRange(ctx context.Context, key, start, end, dateField strin
 			"limit":  {strconv.Itoa(pageSize)},
 			"offset": {strconv.Itoa(offset)},
 		}
-		if dateField != "" {
-			query.Set("date_start", start)
-			query.Set("date_end", end)
-			query.Set("date_field", dateField)
-		} else {
-			queryLabel = "current calendar"
-		}
+		query.Set("date_start", start)
+		query.Set("date_end", end)
+		query.Set("date_field", dateField)
 		req, err := http.NewRequestWithContext(ctx, http.MethodGet, ipoCalendarEndpoint+"?"+query.Encode(), nil)
 		if err != nil {
 			return nil, err
