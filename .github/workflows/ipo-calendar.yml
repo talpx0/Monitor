@@ -1,0 +1,37 @@
+name: IPO Calendar Data
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+      timezone: "America/New_York"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ipo-calendar-data-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Fetch IPO calendar
+        env:
+          API_NINJAS_KEY: ${{ secrets.API_NINJAS_KEY }}
+        run: go run ./cmd/monitor-updater ipo-calendar
+      - name: Commit refreshed IPO calendar
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/ipo-calendar.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update IPO calendar data"
+          git push origin HEAD:"${GITHUB_REF_NAME}"
