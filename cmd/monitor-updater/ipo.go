@@ -126,12 +126,12 @@ func dedupeIPORecords(rows []map[string]any) ([]map[string]any, error) {
 		byID[id] = mergeRow(byID[id], row)
 	}
 
-	rows := make([]map[string]any, 0, len(byID))
+	dedupedRows := make([]map[string]any, 0, len(byID))
 	for _, row := range byID {
-		rows = append(rows, row)
+		dedupedRows = append(dedupedRows, row)
 	}
-	sortIPORecords(rows)
-	return rows, nil
+	sortIPORecords(dedupedRows)
+	return dedupedRows, nil
 }
 
 func fetchIPOCalendarRequest(ctx context.Context, key, endpoint, label string, query url.Values) ([]map[string]any, error) {
