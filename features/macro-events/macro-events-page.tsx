@@ -1,6 +1,6 @@
 "use client"
 
-import { RefreshCwIcon, RotateCcwIcon } from "lucide-react"
+import { RefreshCwIcon } from "lucide-react"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import type * as echarts from "echarts"
 
@@ -12,6 +12,7 @@ import { HeaderPortal } from "@/kit/shell/header-portal"
 import { getDateTimeFormatter, getNumberFormatter } from "@/lib/intl-formatters"
 import { fetchJsonWithUserCache } from "@/lib/user-data-cache"
 import { Widget, WidgetHeader } from "@/kit/widgets/widget"
+import { EconomicCalendarWidget } from "@/features/economic-calendar/economic-calendar-widget"
 import {
   RATE_BY_ID,
   RATE_SERIES,
@@ -302,7 +303,7 @@ function movement(payload: RatePayload, earlier: string) {
   return "Mixed / unchanged"
 }
 function MetricStrip({ payload }: { payload: RatePayload | null }) {
-  const ids = ["EFFR", "SOFR", "IORB", "DGS10", "DGS2MO", "DGS2"]
+  const ids = ["EFFR", "SOFR", "IORB", "DGS10", "DGS3MO", "DGS2"]
   return (
     <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-border sm:grid-cols-3 lg:grid-cols-6">
       {ids.map((id) => {
@@ -430,54 +431,10 @@ export function MacroEventsPage() {
       ),
     }
   }, [payload, compareDate, curveDate])
-  const spreadDefinitions = [
-    ["EFFR − IORB", "EFFR", "IORB"],
-    ["SOFR − IORB", "SOFR", "IORB"],
-    ["SOFR − EFFR", "SOFR", "EFFR"],
-    ["10Y − 2Y", "DGS10", "DGS2"],
-    ["10Y − 3M", "DGS10", "DGS3MO"],
-    ["30Y − 10Y", "DGS30", "DGS10"],
-    ["5Y − 2Y", "DGS5", "DGS2"],
-    ["2Y − EFFR", "DGS2", "EFFR"],
-  ] as const
-  const spreadAt = (a: string, b: string, date?: string) => {
-    const av = curvePoint(payload, a, date)
-    const bv = curvePoint(payload, b, date)
-    return av !== null && bv !== null ? (av - bv) * 100 : null
-  }
-  const priorDate = (days: number) => {
-    const date = new Date()
-    date.setDate(date.getDate() - days)
-    return date.toISOString().slice(0, 10)
-  }
-  const spreadRows = payload
-    ? spreadDefinitions.map(([label, a, b]) => {
-        const value = spreadAt(a, b)
-        return {
-          label,
-          value,
-          daily:
-            value === null
-              ? null
-              : value - (spreadAt(a, b, priorDate(1)) ?? value),
-          weekly:
-            value === null
-              ? null
-              : value - (spreadAt(a, b, priorDate(7)) ?? value),
-          monthly:
-            value === null
-              ? null
-              : value - (spreadAt(a, b, priorDate(30)) ?? value),
-        }
-      })
-    : []
   return (
-    <div className="flex flex-col gap-6 p-4 sm:p-6 lg:p-8">
+    <>
       <HeaderPortal>
         <div className="flex items-center gap-3">
-          <span className="hidden rounded-full bg-primary/15 px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-primary sm:inline">
-            Latest Published Data
-          </span>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <Button variant="outline" size="icon-sm" onClick={() => refresh(true)} disabled={loading} aria-label={loading ? "Refreshing macro events" : "Refresh macro events"} title={loading ? "Refreshing macro events" : "Refresh macro events"}>
               <RefreshCwIcon className={loading ? "animate-spin" : undefined} />
@@ -486,6 +443,7 @@ export function MacroEventsPage() {
           </div>
         </div>
       </HeaderPortal>
+      <EconomicCalendarWidget />
       <MetricStrip payload={payload} />
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex flex-wrap gap-1 rounded-lg bg-muted p-1">
@@ -698,64 +656,6 @@ export function MacroEventsPage() {
           </Card>
         </div>
       </section>
-      <section className="grid gap-4 xl:grid-cols-[1.4fr_.6fr]">
-        <Widget>
-          <WidgetHeader
-            title={
-              <CardTitle
-                title="Spread monitor"
-                caption="Date-aligned · basis points"
-              />
-            }
-          />
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b text-left text-xs text-muted-foreground">
-                  <th className="px-5 py-3 font-medium">Spread</th>
-                  <th className="px-3 py-3 text-right font-medium">Latest</th>
-                  <th className="px-3 py-3 text-right font-medium">1D</th>
-                  <th className="px-3 py-3 text-right font-medium">1W</th>
-                  <th className="px-3 py-3 text-right font-medium">1M</th>
-                  <th className="px-5 py-3 text-right font-medium">Date</th>
-                </tr>
-              </thead>
-              <tbody>
-                {spreadRows.map((row) => (
-                  <tr key={row.label} className="border-b last:border-0">
-                    <td className="px-5 py-3">{row.label}</td>
-                    {[row.value, row.daily, row.weekly, row.monthly].map(
-                      (value, index) => (
-                        <td
-                          key={index}
-                          className="px-3 py-3 text-right font-mono tabular-nums"
-                        >
-                          {value === null
-                            ? "—"
-                            : `${value.toFixed(1)}${index ? "" : " bp"}`}
-                        </td>
-                      )
-                    )}
-                    <td className="px-5 py-3 text-right font-mono text-xs text-muted-foreground">
-                      {lastValue(
-                        payload,
-                        spreadDefinitions.find(
-                          (item) => item[0] === row.label
-                        )?.[1] ?? ""
-                      )?.date ?? "—"}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Widget>
-      </section>
-      <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
-        <RotateCcwIcon className="size-3" /> Missing observations are left
-        blank; no interpolation. Source: Federal Reserve Bank of St. Louis FRED
-        API v1. Units are preserved by series.
-      </div>
-    </div>
+    </>
   )
 }

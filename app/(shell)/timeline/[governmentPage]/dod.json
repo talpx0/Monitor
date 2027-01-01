@@ -21,6 +21,23 @@
       "coverageNote": "DoD / DoW releases."
     },
     {
+      "id": "dod-nsa",
+      "label": "National Security Agency (NSA)",
+      "methods": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "label": "NSA news",
+          "url": "https://www.nsa.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=1282&max=50",
+          "type": "rss_endpoint",
+          "format": "xml",
+          "coverage": "news"
+        }
+      ],
+      "coverage": "news"
+    },
+    {
       "id": "dod-osc",
       "label": "Office of Strategic Capital (OSC)",
       "methods": [

@@ -8,7 +8,7 @@ import {
   ChevronRightIcon,
   RefreshCwIcon,
 } from "lucide-react"
-import { createElement, useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -56,64 +56,18 @@ type SortKey =
   | "result"
   | "priceChangeSinceEarnings"
 
-const economicCalendarScriptUrl = "https://vunelix.com/assets/bundles/js/widgets/calendars/vunelix-economic-calendar.js"
-let economicCalendarScriptPromise: Promise<void> | undefined
-const economicCalendarCustomCss = `
-  .screener-main-content.dividends-calendar-wrapper,
-  .dividends-calendar-wrapper .container-xxl,
-  .dividends-calendar-wrapper .data-controls,
-  .dividends-calendar-wrapper .fx-table-scroll-shadow,
-  .dividends-calendar-wrapper .screener-table-container,
-  .dividends-calendar-wrapper .table-responsive,
-  .dividends-calendar-wrapper table,
-  .dividends-calendar-wrapper thead,
-  .dividends-calendar-wrapper tbody,
-  .dividends-calendar-wrapper tr,
-  .dividends-calendar-wrapper th,
-  .dividends-calendar-wrapper td {
-    background: var(--economic-calendar-card) !important;
-    background-color: var(--economic-calendar-card) !important;
-    color: var(--economic-calendar-foreground);
-  }
-
-  .dividends-calendar-wrapper {
-    height: 100% !important;
-    max-height: 100% !important;
-    overflow-y: auto !important;
-    color: var(--economic-calendar-foreground) !important;
-    scrollbar-width: thin;
-    scrollbar-color: color-mix(in oklab, var(--muted-foreground, #888) 45%, transparent) transparent;
-  }
-
-  .dividends-calendar-wrapper > .container-xxl {
-    padding-right: 0 !important;
-  }
-
-  .dividends-calendar-wrapper::-webkit-scrollbar {
-    width: 3px;
-  }
-
-  .dividends-calendar-wrapper::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  .dividends-calendar-wrapper::-webkit-scrollbar-thumb {
-    border-radius: 9999px;
-    background-color: color-mix(in oklab, var(--muted-foreground, #888) 45%, transparent);
-  }
-
-  .dividends-calendar-wrapper::-webkit-scrollbar-thumb:hover {
-    background-color: color-mix(in oklab, var(--muted-foreground, #888) 70%, transparent);
-  }
-`
-
 const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+const reverseIpoPeriods = ["10D", "25D", "30D", "90D", "180D", "12M", "15M"]
 
 export function EarningsPage() {
-  const economicCalendarRef = useRef<HTMLDivElement>(null)
+  const [ipoMode, setIpoMode] = useState<"reverse-ipo" | "now-upcoming">("now-upcoming")
+  const [reverseIpoPeriod, setReverseIpoPeriod] = useState("30D")
+  const [ipoMonthOffset, setIpoMonthOffset] = useState(0)
+  const [ipoSelectedDate, setIpoSelectedDate] = useState(fallbackEarnings.today)
   const [mode, setMode] = useState<EarningsMode>("earnings")
   const [week, setWeek] = useState(4)
   const [selected, setSelected] = useState(fallbackEarnings.today)
+  const [showSelectedDayTemplate, setShowSelectedDayTemplate] = useState(true)
   const [filter, setFilter] = useState("all")
   const [data, setData] = useState(fallbackEarnings)
   const [loading, setLoading] = useState(false)
@@ -121,59 +75,6 @@ export function EarningsPage() {
   const [monthOffset, setMonthOffset] = useState(0)
   const [sortKey, setSortKey] = useState<SortKey>("marketCap")
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc")
-
-  useEffect(() => {
-    const root = economicCalendarRef.current
-    if (!root) return
-
-    const widget = root.querySelector<HTMLElement>("vunelix-economic-calendar")
-    widget?.style.setProperty("--economic-calendar-card", "var(--card)")
-    widget?.style.setProperty("--economic-calendar-muted", "var(--muted)")
-    widget?.style.setProperty("--economic-calendar-foreground", "var(--foreground)")
-    widget?.style.setProperty("--economic-calendar-border", "var(--border)")
-
-    let attribution: HTMLElement | null = null
-    let observer: MutationObserver | undefined
-    let disposed = false
-    const moveAttributionToHeader = () => {
-      const headerSlot = document.getElementById("app-header-slot")
-      if (!headerSlot) return
-
-      const credit =
-        headerSlot.querySelector<HTMLElement>("[data-earnings-attribution='true']") ??
-        root.querySelector<HTMLElement>(".vnx-credit") ??
-        widget?.shadowRoot?.querySelector<HTMLElement>(".vnx-credit")
-      if (!credit) return
-
-      credit.style.setProperty("position", "static", "important")
-      credit.style.setProperty("margin", "0", "important")
-      credit.style.setProperty("padding", "0", "important")
-      credit.style.setProperty("font-size", "10px", "important")
-      credit.style.setProperty("line-height", "1.25", "important")
-      credit.querySelector("a")?.style.setProperty("font-size", "10px", "important")
-      credit.dataset.earningsAttribution = "true"
-      const portalControls = headerSlot.firstElementChild
-      if (credit.parentElement !== headerSlot || credit.nextElementSibling !== portalControls) {
-        headerSlot.insertBefore(credit, portalControls)
-      }
-      attribution = credit
-    }
-
-    void loadEconomicCalendarScript()
-      .then(() => {
-        if (disposed || !widget?.shadowRoot) return
-        observer = new MutationObserver(moveAttributionToHeader)
-        observer.observe(widget.shadowRoot, { childList: true, subtree: true })
-        moveAttributionToHeader()
-      })
-      .catch(() => undefined)
-
-    return () => {
-      disposed = true
-      observer?.disconnect()
-      attribution?.remove()
-    }
-  }, [])
 
   const days = mode === "earnings"
     ? combineEarningsDays(data.days, data.upcoming ?? [])
@@ -198,6 +99,14 @@ export function EarningsPage() {
     timeZone: "UTC",
   }).format(month)
   const calendarDays = getCalendarDays(month, days, mode, week)
+  const ipoMonth = new Date(`${data.today}T12:00:00Z`)
+  ipoMonth.setUTCMonth(ipoMonth.getUTCMonth() + ipoMonthOffset)
+  const ipoMonthLabel = getDateTimeFormatter("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(ipoMonth)
+  const ipoCalendarDays = getCalendarDays(ipoMonth, [], "earnings", week)
 
   const loadEarnings = useCallback(async (forceRefresh = false) => {
     const payload = await fetchJsonWithUserCache<{
@@ -320,7 +229,7 @@ export function EarningsPage() {
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-6">
       <HeaderPortal>
-        <div className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
+        <div className="flex min-w-0 shrink-0 items-center gap-2 text-xs text-muted-foreground">
           <Button
             variant="outline"
             size="icon-sm"
@@ -333,7 +242,8 @@ export function EarningsPage() {
           </Button>
         </div>
       </HeaderPortal>
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(420px,1fr)]">
+      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="grid gap-4">
         <Card>
           <CardHeader className="border-b">
             {refreshMessage && (
@@ -342,7 +252,7 @@ export function EarningsPage() {
               </p>
             )}
             <Tabs value={mode} onValueChange={changeMode} className="pt-3">
-              <TabsList>
+              <TabsList aria-label="Earnings view">
                 <TabsTrigger value="reverse">Reverse earnings</TabsTrigger>
                 <TabsTrigger value="earnings">Now &amp; Upcoming</TabsTrigger>
               </TabsList>
@@ -401,7 +311,9 @@ export function EarningsPage() {
                     type="button"
                     aria-pressed={day.date === selected}
                     className={`min-h-16 rounded-lg border p-2 text-start transition-colors hover:bg-muted ${day.date === selected ? "border-primary bg-primary/15 ring-2 ring-primary/40" : day.date === data.today ? "border-amber-400/80 ring-1 ring-amber-400/40" : "border-border/60"}`}
-                    onClick={() => setSelected(day.date)}
+                    onClick={() => {
+                      setSelected(day.date)
+                    }}
                   >
                     <span className="flex items-center justify-between gap-1 font-medium">
                       <span>{day.day}</span>
@@ -417,23 +329,70 @@ export function EarningsPage() {
             </div>
           </CardContent>
         </Card>
-        <Card className="min-w-0 gap-0 overflow-hidden bg-card py-0">
-          <CardContent className="p-0">
-            <div className="relative h-150 w-full overflow-hidden">
-              <div ref={economicCalendarRef} className="h-full w-full">
-                {createElement("vunelix-economic-calendar", {
-                  "data-countries": "US",
-                  "data-bg-color": "var(--card),var(--card)",
-                  "data-custom-css": economicCalendarCustomCss,
-                  className: "panel-scroll-area block h-full w-full overflow-x-hidden overflow-y-auto",
-                  style: { backgroundColor: "var(--card)" },
-                })}
-              </div>
-            </div>
-          </CardContent>
-        </Card>
       </div>
-      <Card>
+      <Card className="h-full min-h-128 xl:col-start-2 xl:row-start-1">
+        <CardHeader className="border-b">
+          <Tabs
+            className="pt-3"
+            value={ipoMode}
+            onValueChange={(value) => {
+              if (value === "reverse-ipo" || value === "now-upcoming") setIpoMode(value)
+            }}
+          >
+            <TabsList aria-label="IPO view">
+              <TabsTrigger value="reverse-ipo">Reverse IPO</TabsTrigger>
+              <TabsTrigger value="now-upcoming">Now &amp; Upcoming</TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </CardHeader>
+        <CardContent className="flex-1 space-y-4 pt-4">
+          {ipoMode === "reverse-ipo" && (
+            <div className="flex flex-wrap gap-1 rounded-lg bg-muted p-1" aria-label="Reverse IPO period">
+              {reverseIpoPeriods.map((period) => (
+                <Button
+                  key={period}
+                  variant={reverseIpoPeriod === period ? "default" : "ghost"}
+                  size="sm"
+                  aria-pressed={reverseIpoPeriod === period}
+                  onClick={() => setReverseIpoPeriod(period)}
+                >
+                  {period}
+                </Button>
+              ))}
+            </div>
+          )}
+          <div className="flex items-center justify-between">
+            <Button variant="outline" size="icon-sm" aria-label="Previous IPO month" onClick={() => setIpoMonthOffset((offset) => offset - 1)}>
+              <ChevronLeftIcon />
+            </Button>
+            <h2 className="font-heading font-semibold">{ipoMonthLabel}</h2>
+            <Button variant="outline" size="icon-sm" aria-label="Next IPO month" onClick={() => setIpoMonthOffset((offset) => offset + 1)}>
+              <ChevronRightIcon />
+            </Button>
+          </div>
+          <div className="grid grid-cols-7 gap-1 text-center text-xs text-muted-foreground">
+            {dayNames.map((name) => <div key={name} className="py-2">{name}</div>)}
+            {ipoCalendarDays.map((day) => day.day == null ? (
+              <div key={day.date} className="min-h-16" />
+            ) : (
+              <button
+                key={day.date}
+                type="button"
+                aria-pressed={day.date === ipoSelectedDate}
+                aria-label={`Select IPO calendar date ${day.date}`}
+                onClick={() => {
+                  setIpoSelectedDate(day.date)
+                  setShowSelectedDayTemplate(true)
+                }}
+                className={`min-h-16 rounded-lg border p-2 text-start transition-colors hover:bg-muted ${day.date === ipoSelectedDate ? "border-primary bg-primary/15 ring-2 ring-primary/40" : day.date === data.today ? "border-amber-400/80 ring-1 ring-amber-400/40" : "border-border/60"}`}
+              >
+                <span className="font-medium">{day.day}</span>
+              </button>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+      <Card className="xl:col-span-2 xl:row-start-2">
         <CardHeader>
           <div className="flex min-w-0 flex-nowrap items-center gap-2 overflow-x-auto">
             <div
@@ -563,31 +522,15 @@ export function EarningsPage() {
           </p>
         </CardContent>
       </Card>
+      {showSelectedDayTemplate && (
+        <div
+          className="min-h-32 rounded-lg border border-border/60 xl:col-span-2"
+          aria-label={`Empty section for selected calendar date ${ipoSelectedDate}`}
+        />
+      )}
+      </div>
     </div>
   )
-}
-
-function loadEconomicCalendarScript() {
-  if (!economicCalendarScriptPromise) {
-    economicCalendarScriptPromise = new Promise<void>((resolve, reject) => {
-      if (customElements.get("vunelix-economic-calendar")) {
-        resolve()
-        return
-      }
-
-      const existing = document.querySelector<HTMLScriptElement>(
-        `script[src="${economicCalendarScriptUrl}"]`
-      )
-      const script = existing ?? document.createElement("script")
-      script.type = "module"
-      script.src = economicCalendarScriptUrl
-      script.addEventListener("load", () => resolve(), { once: true })
-      script.addEventListener("error", () => reject(new Error("Vunelix economic calendar failed to load.")), { once: true })
-      if (!existing) document.head.append(script)
-    })
-  }
-
-  return economicCalendarScriptPromise
 }
 
 function EarningsTableRow({ row, rank }: { row: EarningsRow; rank: number }) {

@@ -102,6 +102,8 @@ export function MailportWorkspace({ children }: { children: ReactNode }) {
     return () => { active = false }
   }, [])
 
+  const activeThreadId = selectedThreadId || (routeThreadId === "mailport" ? messages[0]?.threadId ?? "" : "")
+
   return (
     <MailportNavigationContext.Provider value={selectThread}>
       <HeaderPortal>
@@ -117,7 +119,7 @@ export function MailportWorkspace({ children }: { children: ReactNode }) {
                   {messagesLoading && messages.length === 0 && <p className="px-2 py-1 text-xs text-muted-foreground">Loading mail…</p>}
                   {!messagesLoading && messages.length === 0 && <p className="px-2 py-1 text-xs text-muted-foreground">No mail available.</p>}
                   {messages.map((message) => {
-                    const selected = selectedThreadId === message.threadId
+                    const selected = activeThreadId === message.threadId
                     return (
                       <button
                         key={message.threadId}
@@ -141,14 +143,14 @@ export function MailportWorkspace({ children }: { children: ReactNode }) {
       </HeaderPortal>
       <div className="min-w-0 overflow-hidden rounded-xl bg-card p-4">
         <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_240px] xl:items-start">
-          <div className="min-w-0">{selectedThreadId ? <MailportMessage threadId={selectedThreadId} /> : children}</div>
+          <div className="min-w-0">{activeThreadId ? <MailportMessage threadId={activeThreadId} /> : children}</div>
           <nav aria-label="Mail" className="panel-scroll-area hidden h-[calc(100svh-7rem)] min-w-0 overflow-y-auto rounded-lg border bg-card p-3 xl:sticky xl:top-4 xl:block">
             <h2 className="mb-3 text-sm font-medium">Mail</h2>
             <div className="grid grid-cols-2 gap-2 xl:grid-cols-1">
               {messagesLoading && messages.length === 0 && <p className="px-2 py-1 text-xs text-muted-foreground">Loading mail…</p>}
               {!messagesLoading && messages.length === 0 && <p className="px-2 py-1 text-xs text-muted-foreground">No mail available.</p>}
               {messages.map((message) => {
-                const selected = selectedThreadId === message.threadId
+                const selected = activeThreadId === message.threadId
                 return (
                   <MailNavItem
                     key={message.threadId}

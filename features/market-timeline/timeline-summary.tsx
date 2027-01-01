@@ -1,7 +1,7 @@
 "use client"
 
-import { useSyncExternalStore } from "react"
-import { CalendarDaysIcon } from "lucide-react"
+import { useState, useSyncExternalStore } from "react"
+import { CalendarDaysIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -87,6 +87,7 @@ export function TimelineSummary({
   resources: TimelineResource[]
   weekStartsOn: TimelineView["weekStartsOn"]
 }) {
+  const [weekOffset, setWeekOffset] = useState(0)
   const currentMinute = useSyncExternalStore(
     subscribeToLocalMinute,
     getLocalCurrentMinute,
@@ -94,12 +95,20 @@ export function TimelineSummary({
   )
   const now = currentMinute === null ? null : new Date(currentMinute * 60_000)
   const todayKey = now ? localDateKey(now) : null
-  const weekRange = todayKey ? getLocalWeekRange(todayKey, weekStartsOn) : null
+  const currentWeekRange = todayKey ? getLocalWeekRange(todayKey, weekStartsOn) : null
+  const weekRange = currentWeekRange ? {
+    start: new Date(currentWeekRange.start),
+    end: new Date(currentWeekRange.end),
+  } : null
+  if (weekRange) {
+    weekRange.start.setDate(weekRange.start.getDate() + weekOffset * 7)
+    weekRange.end.setDate(weekRange.end.getDate() + weekOffset * 7)
+  }
 
   const upcomingWeekEvents = weekRange && now
     ? events.filter((event) =>
         eventOverlapsWeek(event, weekRange.start, weekRange.end) &&
-        isUpcomingEvent(event, now)
+        (weekOffset !== 0 || isUpcomingEvent(event, now))
       )
     : []
   const summaryEvents = [...upcomingWeekEvents].sort(
@@ -111,11 +120,22 @@ export function TimelineSummary({
       count: summaryEvents.filter((event) => event.resourceId === resource.id).length,
     }))
     .filter(({ count }) => count > 0)
+  const weekLabel = weekRange
+    ? `${getDateTimeFormatter(undefined, { month: "short", day: "numeric" }).format(weekRange.start)} – ${getDateTimeFormatter(undefined, { month: "short", day: "numeric", year: "numeric" }).format(new Date(weekRange.end.getTime() - 1))}`
+    : null
 
   return (
     <aside aria-label="Timeline summary" aria-busy={todayKey === null} className="min-h-128 rounded-2xl bg-card p-4 shadow-(--surface-shadow)">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-heading text-base font-semibold tracking-tight">Next up this week</h2>
+        <div className="flex shrink-0 items-center gap-1">
+          <button type="button" onClick={() => setWeekOffset((offset) => offset - 1)} aria-label="Previous week" className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <ChevronLeftIcon className="size-4" aria-hidden="true" />
+          </button>
+          {weekLabel && <p className="mt-0.5 text-xs text-muted-foreground">{weekLabel}</p>}
+          <button type="button" onClick={() => setWeekOffset((offset) => offset + 1)} aria-label="Next week" className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <ChevronRightIcon className="size-4" aria-hidden="true" />
+          </button>
+        </div>
         {todayKey === null ? <Skeleton className="h-4 w-12" aria-hidden="true" /> : (
           <span className="text-xs text-muted-foreground">
             {summaryEvents.length} {summaryEvents.length === 1 ? "event" : "events"}
@@ -142,7 +162,7 @@ export function TimelineSummary({
       <section aria-label="Timeline events" className="mt-4 border-t pt-3">
         {todayKey === null ? (
           <div className="space-y-3 py-2" role="status">
-            <span className="sr-only">Loading this week’s events</span>
+            <span className="sr-only">Loading events for the selected week</span>
             <div aria-hidden="true">
               {Array.from({ length: 2 }, (_, index) => (
                 <div key={index} className="flex items-start gap-2 px-2 py-2">
@@ -171,8 +191,8 @@ export function TimelineSummary({
           <Empty className="border border-dashed py-6">
             <EmptyHeader>
               <EmptyMedia variant="icon"><CalendarDaysIcon /></EmptyMedia>
-              <EmptyTitle>No upcoming events this week</EmptyTitle>
-              <EmptyDescription>The next event for this week will appear here.</EmptyDescription>
+              <EmptyTitle>{weekOffset === 0 ? "No upcoming events this week" : "No events this week"}</EmptyTitle>
+              <EmptyDescription>{weekOffset === 0 ? "The next event for this week will appear here." : "There are no events in the selected week."}</EmptyDescription>
             </EmptyHeader>
           </Empty>
         )}

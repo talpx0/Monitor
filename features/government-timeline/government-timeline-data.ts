@@ -41,10 +41,15 @@ function isRecord(value: unknown): value is JsonRecord {
 
 function text(value: unknown): string {
   if (typeof value === "string" || typeof value === "number") return String(value)
+  if (Array.isArray(value)) return value.map(text).filter(Boolean).join(" ")
   if (!isRecord(value)) return ""
   if (typeof value["#text"] === "string") return value["#text"]
   if (typeof value.rendered === "string") return value.rendered
-  return ""
+  return Object.entries(value)
+    .filter(([key]) => !key.startsWith("@"))
+    .map(([, nested]) => text(nested))
+    .filter(Boolean)
+    .join(" ")
 }
 
 function clean(value: string): string {

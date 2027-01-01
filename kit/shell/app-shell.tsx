@@ -78,11 +78,12 @@ export function AppShell({ config, badges, aside, children }: AppShellProps) {
           <header className="relative sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur supports-backdrop-filter:bg-background/80 md:rounded-t-xl">
             <SidebarTrigger className="-ms-1 md:hidden" aria-label="Toggle navigation" />
             <Separator orientation="vertical" className="me-1 data-vertical:h-4 data-vertical:self-center md:hidden" />
-            <span className="min-w-0 truncate text-sm font-medium">
+            <div id="app-header-title-slot" className="flex shrink-0 items-center" />
+            {pathname !== "/earnings" && <span className="min-w-0 truncate text-sm font-medium">
               {currentTitle ?? config.brand.name}
               {pathname === "/news-trends" && <span className="font-normal text-muted-foreground"> · Lower interval is better</span>}
-            </span>
-          <div id="app-header-slot" className="ms-auto flex min-w-0 flex-1 items-center justify-end gap-3" />
+            </span>}
+            <div id="app-header-slot" className="ms-auto flex min-w-0 flex-1 items-center justify-end gap-3" />
           </header>
           {main}
         </SidebarInset>
