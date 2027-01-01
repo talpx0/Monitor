@@ -16,33 +16,74 @@ import (
 
 const ipoCalendarEndpoint = "https://api.api-ninjas.com/v1/ipocalendar"
 
+type ipoCalendarHTTPError struct {
+	status  int
+	message string
+}
+
+func (e *ipoCalendarHTTPError) Error() string {
+	return fmt.Sprintf("API Ninjas IPO calendar returned HTTP %d: %s", e.status, e.message)
+}
+
 func runIPOCalendar() error {
 	key, err := requireEnv("API_NINJAS_KEY")
 	if err != nil {
 		return err
 	}
 
-	today := time.Now().In(et).Format("2006-01-02")
-	start := time.Now().In(et).AddDate(0, -24, 0).Format("2006-01-02")
+	todayTime := time.Now().In(et)
+	today := todayTime.Format("2006-01-02")
+	// Keep the start strictly inside API Ninjas' 24-month free-plan boundary.
+	start := todayTime.AddDate(0, -24, 1).Format("2006-01-02")
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
 	defer cancel()
 
-	byID := make(map[string]map[string]any)
-	// Keep every query within the free API plan's 24-month history window.
-	// An unbounded "current calendar" request is treated as a full-history
-	// query by API Ninjas and fails with HTTP 400 on free accounts.
-	for _, dateField := range []string{"listing_date", "filing_date"} {
-		rows, err := fetchIPOCalendarRange(ctx, key, start, today, dateField)
-		if err != nil {
-			return err
-		}
-		for _, row := range rows {
-			id := ipoRecordID(row)
-			if id == "" {
-				return errors.New("IPO response contains a record without a stable identifier")
+	historicalQuery := url.Values{
+		"date_field": {"listing_date"},
+		"date_start": {start},
+		"date_end":   {today},
+		"limit":      {"1000"},
+	}
+	historicalRows, err := fetchIPOCalendarRequest(ctx, key, ipoCalendarEndpoint, "historical IPOs", historicalQuery)
+	var fetchErrors []error
+	if err != nil {
+		fetchErrors = append(fetchErrors, fmt.Errorf("historical IPO request failed: %w", err))
+	}
+
+	upcomingQuery := url.Values{
+		"status": {"filed,amended,priced"},
+		"limit":  {"1000"},
+	}
+	upcomingRows, err := fetchIPOCalendarRequest(ctx, key, ipoCalendarEndpoint, "upcoming IPOs", upcomingQuery)
+	if err != nil {
+		var httpErr *ipoCalendarHTTPError
+		if !errors.As(err, &httpErr) || httpErr.status != http.StatusBadRequest {
+			fetchErrors = append(fetchErrors, fmt.Errorf("upcoming IPO request failed: %w", err))
+		} else {
+			fallbackQuery := url.Values{
+				"date_field": {"filing_date"},
+				"date_start": {start},
+				"date_end":   {today},
+				"status":     {"filed,amended,priced"},
+				"limit":      {"1000"},
 			}
-			byID[id] = mergeRow(byID[id], row)
+			upcomingRows, err = fetchIPOCalendarRequest(ctx, key, ipoCalendarEndpoint, "upcoming IPOs bounded filing-date fallback", fallbackQuery)
+			if err != nil {
+				fetchErrors = append(fetchErrors, fmt.Errorf("upcoming IPO request failed (%v); bounded filing-date fallback failed: %w", httpErr, err))
+			}
 		}
+	}
+	if len(fetchErrors) > 0 {
+		return errors.Join(fetchErrors...)
+	}
+
+	byID := make(map[string]map[string]any, len(historicalRows)+len(upcomingRows))
+	for _, row := range append(historicalRows, upcomingRows...) {
+		id := ipoRecordID(row)
+		if id == "" {
+			return errors.New("IPO response contains a record without a stable identifier")
+		}
+		byID[id] = mergeRow(byID[id], row)
 	}
 
 	rows := make([]map[string]any, 0, len(byID))
@@ -60,51 +101,49 @@ func runIPOCalendar() error {
 	if err := atomicJSON("data/ipo-calendar.json", result); err != nil {
 		return err
 	}
-	fmt.Printf("Wrote %d IPO records with listing or filing dates from %s through today.\n", len(rows), start)
+	fmt.Printf("Wrote %d IPO records, including upcoming registrations, with a historical listing window from %s through today.\n", len(rows), start)
 	return nil
 }
 
-func fetchIPOCalendarRange(ctx context.Context, key, start, end, dateField string) ([]map[string]any, error) {
+func fetchIPOCalendarRequest(ctx context.Context, key, endpoint, label string, query url.Values) ([]map[string]any, error) {
 	const pageSize = 1000
 	rows := make([]map[string]any, 0)
 	for offset := 0; ; offset += pageSize {
-		queryLabel := dateField
-		query := url.Values{
-			"limit":  {strconv.Itoa(pageSize)},
-			"offset": {strconv.Itoa(offset)},
+		pageQuery := url.Values{}
+		for name, values := range query {
+			pageQuery[name] = append([]string(nil), values...)
 		}
-		query.Set("date_start", start)
-		query.Set("date_end", end)
-		query.Set("date_field", dateField)
-		req, err := http.NewRequestWithContext(ctx, http.MethodGet, ipoCalendarEndpoint+"?"+query.Encode(), nil)
+		pageQuery.Set("limit", strconv.Itoa(pageSize))
+		pageQuery.Set("offset", strconv.Itoa(offset))
+		req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint+"?"+pageQuery.Encode(), nil)
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("build %s request: %w", label, err)
 		}
 		req.Header.Set("X-Api-Key", key)
 		req.Header.Set("Accept", "application/json")
 		resp, err := client.Do(req)
 		if err != nil {
-			return nil, fmt.Errorf("fetch IPO calendar by %s: %w", queryLabel, err)
+			return nil, fmt.Errorf("send %s request: %w", label, err)
 		}
 		body, readErr := io.ReadAll(resp.Body)
 		resp.Body.Close()
 		if readErr != nil {
-			return nil, fmt.Errorf("read IPO calendar response: %w", readErr)
+			return nil, fmt.Errorf("read %s response: %w", label, readErr)
 		}
 		if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 			message := strings.TrimSpace(string(body))
 			if len(message) > 500 {
 				message = message[:500]
 			}
-			return nil, fmt.Errorf("API Ninjas IPO calendar returned HTTP %d: %s", resp.StatusCode, message)
+			return nil, &ipoCalendarHTTPError{status: resp.StatusCode, message: message}
 		}
 
 		var page []map[string]any
 		if err := json.Unmarshal(body, &page); err != nil {
-			return nil, fmt.Errorf("decode IPO calendar response: %w", err)
+			return nil, fmt.Errorf("decode %s response: %w", label, err)
 		}
 		if page == nil {
-			return nil, errors.New("API Ninjas returned an invalid IPO calendar response")
+			return nil, fmt.Errorf("%s response is not a JSON array", label)
 		}
 		rows = append(rows, page...)
 		if len(page) < pageSize {
