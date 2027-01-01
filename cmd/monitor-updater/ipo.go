@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"os"
 	"sort"
 	"strconv"
 	"strings"
@@ -77,11 +78,50 @@ func runIPOCalendar() error {
 		return errors.Join(fetchErrors...)
 	}
 
-	byID := make(map[string]map[string]any, len(historicalRows)+len(upcomingRows))
-	for _, row := range append(historicalRows, upcomingRows...) {
+	historicalRows, err = dedupeIPORecords(historicalRows)
+	if err != nil {
+		return fmt.Errorf("historical IPO records are invalid: %w", err)
+	}
+	upcomingRows, err = dedupeIPORecords(upcomingRows)
+	if err != nil {
+		return fmt.Errorf("upcoming IPO records are invalid: %w", err)
+	}
+	fetchedAt := time.Now().UTC().Format(time.RFC3339Nano)
+	historicalResult := map[string]any{
+		"source":    "API Ninjas IPO Calendar",
+		"fetchedAt": fetchedAt,
+		"dateStart": start,
+		"dateEnd":   today,
+		"rows":      historicalRows,
+	}
+	upcomingResult := map[string]any{
+		"source":    "API Ninjas IPO Calendar",
+		"fetchedAt": fetchedAt,
+		"dateStart": start,
+		"dateEnd":   today,
+		"rows":      upcomingRows,
+	}
+	if err := atomicJSON("data/ipo-calendar-historical.json", historicalResult); err != nil {
+		return fmt.Errorf("write historical IPO data: %w", err)
+	}
+	if err := atomicJSON("data/ipo-calendar-upcoming.json", upcomingResult); err != nil {
+		return fmt.Errorf("write upcoming IPO data: %w", err)
+	}
+	// Retire the former combined snapshot only after both separate snapshots
+	// have been fetched and written successfully.
+	if err := os.Remove("data/ipo-calendar.json"); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return fmt.Errorf("remove legacy combined IPO data: %w", err)
+	}
+	fmt.Printf("Wrote %d historical IPO records and %d upcoming IPO records.\n", len(historicalRows), len(upcomingRows))
+	return nil
+}
+
+func dedupeIPORecords(rows []map[string]any) ([]map[string]any, error) {
+	byID := make(map[string]map[string]any, len(rows))
+	for _, row := range rows {
 		id := ipoRecordID(row)
 		if id == "" {
-			return errors.New("IPO response contains a record without a stable identifier")
+			return nil, errors.New("IPO response contains a record without a stable identifier")
 		}
 		byID[id] = mergeRow(byID[id], row)
 	}
@@ -91,18 +131,7 @@ func runIPOCalendar() error {
 		rows = append(rows, row)
 	}
 	sortIPORecords(rows)
-	result := map[string]any{
-		"source":    "API Ninjas IPO Calendar",
-		"fetchedAt": time.Now().UTC().Format(time.RFC3339Nano),
-		"dateStart": start,
-		"dateEnd":   today,
-		"rows":      rows,
-	}
-	if err := atomicJSON("data/ipo-calendar.json", result); err != nil {
-		return err
-	}
-	fmt.Printf("Wrote %d IPO records, including upcoming registrations, with a historical listing window from %s through today.\n", len(rows), start)
-	return nil
+	return rows, nil
 }
 
 func fetchIPOCalendarRequest(ctx context.Context, key, endpoint, label string, query url.Values) ([]map[string]any, error) {
