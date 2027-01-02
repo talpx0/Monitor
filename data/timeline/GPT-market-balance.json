@@ -182,6 +182,36 @@
     "market_impact": "medium"
   },
   {
+    "id": "axm-2027-01-04-index_inclusion",
+    "title": "AXM S&P 500 inclusion",
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-04",
+    "category": "Index Inclusion",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Axiom Solutions International S&P 500\" OR \"AXM index inclusion\"",
+    "description": "Announced December 28, 2026. Flex spin-off scheduled to enter before the open; distributed shares may reduce open-market purchases. Actual flows are uncertain.",
+    "source_urls": [
+      "https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20261228-spdji-flex5eqh4csr6.pdf#page=1"
+    ],
+    "market_impact": "high"
+  },
+  {
+    "id": "eqh-2027-01-04-index_removal",
+    "title": "EQH S&P MidCap 400 removal",
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-04",
+    "category": "Index Removal",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Equitable Holdings S&P MidCap 400\" OR \"EQH index removal\"",
+    "description": "Announced December 28, 2026. Scheduled deletion before the open in connection with the pending Corebridge acquisition. Actual flows are uncertain.",
+    "source_urls": [
+      "https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20261228-spdji-flex5eqh4csr6.pdf#page=1"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "ant-2027-01-05-ipo_lockup",
     "title": "ANT IPO lockup release (303M)",
     "start_date": "2027-01-05",
@@ -240,6 +270,36 @@
       "https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices"
     ],
     "market_impact": "high"
+  },
+  {
+    "id": "wrld-2027-01-05-index_removal",
+    "title": "WRLD S&P SmallCap 600 removal",
+    "start_date": "2027-01-05",
+    "end_date": "2027-01-05",
+    "category": "Index Removal",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"World Acceptance S&P SmallCap 600\" OR \"WRLD index removal\"",
+    "description": "Announced December 28, 2026. Scheduled deletion before the open; potential passive selling at the January 4 close. Actual flows are uncertain.",
+    "source_urls": [
+      "https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20261228-spdji-flex5eqh4csr6.pdf#page=1"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "csr-2027-01-05-index_removal",
+    "title": "CSR S&P SmallCap 600 removal",
+    "start_date": "2027-01-05",
+    "end_date": "2027-01-05",
+    "category": "Index Removal",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Centerspace S&P SmallCap 600\" OR \"CSR index removal\"",
+    "description": "Announced December 28, 2026. Scheduled deletion before the open in connection with the pending Independence Realty Trust acquisition. Actual flows are uncertain.",
+    "source_urls": [
+      "https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20261228-spdji-flex5eqh4csr6.pdf#page=1"
+    ],
+    "market_impact": "medium"
   },
   {
     "id": "buda-2027-01-11-ipo_lockup",
