@@ -121,19 +121,7 @@
   },
   {
     "category": "Corporate",
-    "keyword": "\"Series D\" OR \"Series E\" OR \"Series F\" OR \"Series G\" OR \"Series H\" OR \"Series I\" OR \"Series J\" OR \"Series K\"",
-    "region": "US",
-    "active": true
-  },
-  {
-    "category": "Corporate",
-    "keyword": "\"Series L\" OR \"Series M\" OR \"Series N\" OR \"Series O\" OR \"Series P\" OR \"Series Q\" OR \"Series R\" OR \"Series S\"",
-    "region": "US",
-    "active": true
-  },
-  {
-    "category": "Corporate",
-    "keyword": "\"Series T\" OR \"Series U\" OR \"Series V\" OR \"Series W\" OR \"Series X\" OR \"Series Y\" OR \"Series Z\"",
+    "keyword": "\"Series D\" OR \"Series E\" OR \"Series F\" OR \"Series G\" OR \"Series H\"",
     "region": "US",
     "active": true
   }
