@@ -196,6 +196,36 @@
     "market_impact": "medium"
   },
   {
+    "id": "conf-2027-projects-money",
+    "title": "Projects & Money",
+    "start_date": "2027-01-19",
+    "end_date": "2027-01-21",
+    "category": "Energy & Materials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Projects & Money\" OR \"Projects & Money 2027\"",
+    "description": "Energy project finance discussions address power demand, funding availability and development risk.",
+    "source_urls": [
+      "https://www.infocastinc.com/event/projects-money"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-vic-defense-metals",
+    "title": "Defense & Energy Security Metals Virtual Investor Conference",
+    "start_date": "2027-01-19",
+    "end_date": "2027-01-19",
+    "category": "Energy & Materials",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"Defense & Energy Security Metals Virtual Investor Conference\" OR \"Defense & Energy Security Metals Virtual Investor Conference 2027\"",
+    "description": "Critical mineral issuer presentations may update project development and funding expectations.",
+    "source_urls": [
+      "https://b2idigital.com/conferences"
+    ],
+    "market_impact": "medium"
+  },
+  {
     "id": "conf-2027-jefferies-transport",
     "title": "Jefferies Transportation, Aerospace and Shipping Conference",
     "start_date": "2027-01-20",
@@ -252,6 +282,21 @@
     "description": "Regional corporate and investment outlooks.",
     "source_urls": [
       "https://www.adrbny.com/news-and-publications/dr-calendar/highlights.html?coid=272776&eventId=16756308&type=conf"
+    ],
+    "market_impact": "medium"
+  },
+  {
+    "id": "conf-2027-dealflow-discovery",
+    "title": "DealFlow Discovery Conference",
+    "start_date": "2027-01-26",
+    "end_date": "2027-01-28",
+    "category": "Multi-Sector",
+    "region": "US",
+    "date_status": "Scheduled",
+    "news_keywords": "\"DealFlow Discovery Conference\" OR \"DealFlow Discovery Conference 2027\"",
+    "description": "Public microcap management presentations may update financing and operating outlooks.",
+    "source_urls": [
+      "https://b2idigital.com/dealflow-discovery-conference-2027"
     ],
     "market_impact": "medium"
   },
